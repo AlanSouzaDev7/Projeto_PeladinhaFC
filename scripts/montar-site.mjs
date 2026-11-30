@@ -36,11 +36,20 @@ const PAGINAS = geraPaginas({ raiz: RAIZ, saida: SAIDA, site: SITE, html });
 // widget para outros sites: nome curto, sigla e cores de cada clube (widget/widget.js)
 fs.writeFileSync(path.join(SAIDA, "widget", "clubes.json"), JSON.stringify(Object.fromEntries(clubesDoSite(RAIZ).map((c) => [c.id, { a: c.abbr, s: c.short, c: c.colors }]))));
 
+// política de conteúdo também no cabeçalho (vale antes do HTML ser lido e permite frame-ancestors, que a <meta> não
+// aceita): a mesma do index.html, para nunca divergirem
+const CSP_META = (/<meta http-equiv="Content-Security-Policy" content="([^"]+)"/.exec(html) || [])[1];
+if (!CSP_META) throw new Error("index.html sem a política de conteúdo (Content-Security-Policy)");
+const CSP = `${CSP_META}; frame-ancestors 'none'; upgrade-insecure-requests`;
 fs.writeFileSync(path.join(SAIDA, "_headers"), `/*
   X-Content-Type-Options: nosniff
   X-Frame-Options: DENY
   Referrer-Policy: strict-origin-when-cross-origin
-  Permissions-Policy: geolocation=(), camera=(), microphone=()
+  Permissions-Policy: geolocation=(), camera=(), microphone=(), payment=(), usb=(), interest-cohort=()
+  Strict-Transport-Security: max-age=31536000; includeSubDomains
+  Cross-Origin-Opener-Policy: same-origin-allow-popups
+  X-Permitted-Cross-Domain-Policies: none
+  Content-Security-Policy: ${CSP}
 /index.html
   Cache-Control: no-cache
 /sw.js
@@ -49,6 +58,8 @@ fs.writeFileSync(path.join(SAIDA, "_headers"), `/*
   Cache-Control: public, max-age=300
 /widget/*
   ! X-Frame-Options
+  ! Content-Security-Policy
+  ! Cross-Origin-Opener-Policy
   Content-Security-Policy: frame-ancestors *
   Cache-Control: public, max-age=300
 /clube/*

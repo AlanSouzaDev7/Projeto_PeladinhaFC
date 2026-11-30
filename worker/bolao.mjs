@@ -13,6 +13,7 @@
    Pontos (calculados pelo servidor, com o placar da tabela jogos, que o robô atualiza):
      placar exato 10 · vencedor e saldo de gols certos 7 · só o resultado (vitória ou empate) 5 · errou 0
    ========================================================================== */
+import { gastaCotaConta } from "./cotas.mjs";
 
 export const PONTOS = { exato: 10, saldo: 7, resultado: 5 };
 const APELIDO_OK = /^[\p{L}\p{N}][\p{L}\p{N} ._-]{1,18}[\p{L}\p{N}]$/u;
@@ -99,6 +100,7 @@ export async function gravaApelido(env, usuario, txt) {
   if (!APELIDO_OK.test(apelido)) return erro(400, "O apelido precisa de 3 a 20 letras ou números (pode ter espaço, ponto, hífen e _).");
   const outro = await env.DB.prepare("SELECT usuario FROM apelidos WHERE apelido = ?1 COLLATE NOCASE").bind(apelido).first();
   if (outro && outro.usuario !== usuario) return erro(409, "Esse apelido já é de outro torcedor. Tente outro.");
+  if (!(await gastaCotaConta(env, usuario, 1))) return erro(429, "Muitas mudanças hoje. Tente amanhã.");
   await env.DB.prepare("INSERT INTO apelidos (usuario, apelido, atualizado) VALUES (?1, ?2, ?3) ON CONFLICT(usuario) DO UPDATE SET apelido = ?2, atualizado = ?3")
     .bind(usuario, apelido, Date.now()).run();
   return { status: 200, apelido };
@@ -111,6 +113,7 @@ export async function gravaPalpite(env, usuario, txt, agora = Date.now()) {
   if (![casa, fora].every((n) => Number.isInteger(n) && n >= 0 && n <= GOLS_MAX)) return erro(400, `O placar vai de 0 a ${GOLS_MAX} gols para cada time.`);
   const j = await env.DB.prepare("SELECT data, hora, estado FROM jogos WHERE id = ?1").bind(jogo).first();
   if (!j) return erro(404, "Esse jogo ainda não está na tabela do bolão.");
+  if (!(await gastaCotaConta(env, usuario, 1))) return erro(429, "Muitos palpites trocados hoje. Tente amanhã.");
   if (j.estado !== "pre" || !(inicioDo(j) > agora)) return erro(409, "O jogo já começou: palpites encerrados.");
   await env.DB.prepare("INSERT INTO palpites (usuario, jogo, casa, fora, criado, atualizado) VALUES (?1, ?2, ?3, ?4, ?5, ?5) ON CONFLICT(usuario, jogo) DO UPDATE SET casa = ?3, fora = ?4, atualizado = ?5")
     .bind(usuario, jogo, casa, fora, agora).run();

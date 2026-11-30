@@ -49,6 +49,11 @@ namespace_id = "1002"
 simple = { limit = 60, period = 60 }
 
 [[ratelimits]]
+name = "LIMITE_ANONIMO"  # rotas que gravam sem login (erros, buscas, avisos, votos): worker/cotas.mjs
+namespace_id = "1004"
+simple = { limit = 20, period = 60 }
+
+[[ratelimits]]
 name = "LIMITE_VISITA"
 namespace_id = "1003"
 simple = { limit = 240, period = 60 }

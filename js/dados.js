@@ -44,8 +44,20 @@
   let falhasBanco = 0;
   // de onde ler, na ordem: o banco (enquanto responde) e a cópia estática
   const origens = () => (BANCO && falhasBanco < 2 ? [BANCO, DADOS.base] : [DADOS.base]);
+  /* frescor (segurança): se o banco ficar sem gravar (cota esgotada por abuso, falha do robô), ele continua
+     respondendo com dados velhos. Uma vez por visita, compara o "quando" do meta.json do banco com o da cópia
+     publicada; se a cópia publicada estiver mais de 10 minutos à frente, a visita lê só dela. */
+  let frescor = null;
+  const confereFrescor = () => frescor || (frescor = (async () => {
+    try {
+      const le = (u, o) => fetch(u, o).then((r) => (r.ok ? r.json() : null)).catch(() => null);
+      const [b, l] = await Promise.all([le(`${BANCO}meta.json`), le(`${DADOS.base}meta.json?v=${Date.now()}`, { cache: "no-store" })]);
+      if (Number.isFinite(l?.quando) && (!Number.isFinite(b?.quando) || l.quando - b.quando > 600)) falhasBanco = 2;
+    } catch { /* sem como comparar: segue a ordem normal */ }
+  })());
   // baixa <base><arquivo> tentando cada origem; 404 no banco é só "arquivo ainda não chegou", não falha do banco
   async function baixa(arquivo, fresco) {
+    if (BANCO && falhasBanco < 2) await confereFrescor();
     let ultimo = null;
     for (const base of origens()) {
       const banco = base === BANCO;

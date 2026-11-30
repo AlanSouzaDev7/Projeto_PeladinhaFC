@@ -13,7 +13,7 @@ O contato também está em [`/.well-known/security.txt`](.well-known/security.tx
 
 ## Versões cobertas
 
-Só a versão publicada no GitHub Pages (ramo `main`) recebe correções.
+Só a versão publicada (Cloudflare Pages, ramo `main`) e o Worker da API em produção recebem correções.
 
 ## Requisitos de segurança implementados
 
@@ -27,7 +27,7 @@ A lista abaixo descreve **o que** é garantido, não **como**. Os detalhes de co
 | 4 | **Endereços do site validados:** página ou clube inexistente cai em "página não existe", sem efeito colateral | Site |
 | 5 | **Armazenamento local tratado como não confiável:** preferências adulteradas são ignoradas | Site |
 | 6 | **Exposição mínima:** a API entrega só os arquivos do site, nunca código, configuração, cache ou histórico; não lista pastas | API |
-| 7 | **Só leitura:** nenhuma rota aceita escrita; os parâmetros são conferidos contra listas fechadas | API e Worker |
+| 7 | **Escrita mínima e conferida:** só gravam a conta do torcedor (com login do Google), o bolão (com login), votos, avisos, buscas e erros (sem login, com cota) e o robô (com chave); todo parâmetro é conferido contra listas fechadas | Worker |
 | 8 | **Limites de uso:** número de acessos, conexões, tamanho de pedido e tempo de conexão; downloads das fontes com tamanho máximo | API e Worker |
 | 9 | **Erros sem detalhes internos:** quem acessa recebe uma mensagem genérica, e o detalhe fica só no registro | API e Worker |
 | 10 | **Cabeçalhos de segurança** em toda resposta e acesso de outros sites só para endereços autorizados | API e Worker |
@@ -37,6 +37,14 @@ A lista abaixo descreve **o que** é garantido, não **como**. Os detalhes de co
 | 14 | **Cadeia de fornecimento controlada:** nenhuma biblioteca de terceiros no site; ações do GitHub fixadas em versão verificada; atualizações monitoradas | Repositório |
 | 15 | **Análise automática de código** (CodeQL) a cada mudança e toda semana | Repositório |
 | 16 | **Testes de invasão automatizados** no PC, no iPhone e no Android, a cada mudança relevante | `tests/seguranca/` |
+| 17 | **Cotas contra esgotamento do banco:** limite por origem nas rotas sem login, teto global por hora e orçamento diário por conta; ninguém consegue gastar a cota diária de gravações e congelar o site | Worker |
+| 18 | **Validação dos dados que entram:** mesmo com a chave do robô, só entra JSON íntegro (hash conferido), sem código para navegador em nenhum texto e sem estruturas abusivas; a mesma checagem roda no robô antes de enviar | Robô e Worker |
+| 19 | **Dados velhos não enganam o site:** se o banco ficar atrás da cópia publicada, o site lê a cópia publicada | Site |
+| 20 | **Login à prova de falsificação:** comprovante do Google conferido por assinatura, emissor, público e validade; recusas com mensagem única; app Android com PKCE; "sair de todos os aparelhos" | Worker e site |
+| 21 | **Administração só para o dono:** decidida no servidor pela conta Google; nada da administração chega a quem não é o dono | Worker |
+| 22 | **Sem IA para enganar:** o assistente de reforços é por regras fixas; texto do usuário só vira filtro, nunca comando | Site |
+| 23 | **Cabeçalhos fortes no site:** HSTS, política de conteúdo também no cabeçalho, isolamento de janela (COOP) e bloqueio de moldura | Site |
+| 24 | **App sem backup da sessão:** o armazenamento do app não vai para backup na nuvem nem para outro aparelho | App Android |
 
 ## Regras para funcionalidades novas
 
@@ -53,6 +61,7 @@ Toda mudança tem de manter os requisitos acima:
 
 Algumas proteções dependem da conta e não do código:
 
-- Verificação em duas etapas ativa na conta do GitHub e na da Cloudflare.
+- Verificação em duas etapas ativa na conta do GitHub, na da Cloudflare e na conta Google do dono (ela abre a administração).
+- Chave do robô (`ROBO_CHAVE`) longa e trocada se houver qualquer suspeita (no cofre do GitHub e no do Worker ao mesmo tempo).
 - Alertas de dependência, varredura de segredos e bloqueio de envio de segredos ligados nas configurações do repositório.
 - Revisão dos pedidos automáticos de atualização (Dependabot) antes de aceitar.

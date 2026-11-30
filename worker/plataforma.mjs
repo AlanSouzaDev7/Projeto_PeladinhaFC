@@ -21,6 +21,8 @@
 
 /* ---------- 1) cache compartilhado ---------- */
 const memoria = new Map(); // reserva quando a Cache API não existe (testes em Node)
+import { validaArquivo } from "./validacao.mjs";
+
 export const _cacheCompartilhado = { limpa: () => memoria.clear() }; // testes: simula outro data center
 export async function guardaCompartilhado(chave, segundos, produz) {
   const cache = typeof caches !== "undefined" ? caches.default : null;
@@ -84,20 +86,6 @@ export async function registraErro(env, d) {
   return true;
 }
 const novoId = () => Array.from(crypto.getRandomValues(new Uint8Array(8)), (b) => "abcdefghijkmnpqrstuvwxyz23456789"[b % 32]).join("");
-export async function salvaEscalacao(env, txt) {
-  if (!txt || txt.length > 8192) return null;
-  let d;
-  try { d = JSON.parse(txt); } catch { return null; }
-  if (!d || typeof d !== "object" || Array.isArray(d)) return null;
-  const id = novoId();
-  await env.DB.prepare("INSERT INTO escalacoes (id, criado, dados) VALUES (?1, ?2, ?3)").bind(id, Date.now(), JSON.stringify(d)).run();
-  return id;
-}
-export async function lerEscalacao(env, id) {
-  if (!ESCALACAO_ID.test(id)) return null;
-  const r = await env.DB.prepare("SELECT dados FROM escalacoes WHERE id = ?1").bind(id).first();
-  return r ? JSON.parse(r.dados) : null;
-}
 export async function limpaAntigos(env) {
   const agora = Date.now();
   await env.DB.batch([
@@ -134,7 +122,13 @@ export async function gravaArquivo(env, nome, req) {
   if (!HASH_OK.test(hash)) return { status: 400, erro: "x-hash inválido" };
   if (+(req.headers.get("content-length") || 0) > DADOS_MAX) return { status: 413, erro: "arquivo grande demais" };
   const txt = await req.text();
-  if (!txt || txt.length > DADOS_MAX || !/^\s*[[{]/.test(txt)) return { status: 400, erro: "não parece JSON" };
+  if (!txt || txt.length > DADOS_MAX) return { status: 400, erro: "não parece JSON" };
+  // API de validação (worker/validacao.mjs): hash do conteúdo, JSON de verdade e nenhum código para o navegador
+  const v = await validaArquivo(nome, txt, hash);
+  if (!v.ok) {
+    if (v.suspeito) console.warn(`dados recusados (${nome}): ${v.suspeito.onde} ${JSON.stringify(v.suspeito.trecho)}`);
+    return { status: v.status, erro: v.erro };
+  }
   await env.DB.prepare(
     "INSERT INTO arquivos (nome, hash, quando, tamanho, dados) VALUES (?1, ?2, ?3, ?4, ?5) " +
       "ON CONFLICT(nome) DO UPDATE SET hash = ?2, quando = ?3, tamanho = ?4, dados = ?5",

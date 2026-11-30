@@ -34,16 +34,17 @@
        (UTC, quando a API-Football renova o limite) e o site volta para a ESPN sozinho.
    ========================================================================== */
 
-import { entrar, entrarApp, trocaCodigo, usuarioDa, lerDados, gravarDados, sair, apagarConta, limpaSessoes } from "./conta.mjs";
+import { entrar, entrarApp, trocaCodigo, usuarioDa, lerDados, gravarDados, sair, sairDeTodos, apagarConta, limpaSessoes } from "./conta.mjs";
 import { eu, gravaApelido, gravaPalpite, ranking, criaLiga, entraLiga, saiLiga, atualizaTotais, limpaTotais } from "./bolao.mjs";
 import { avisar, recentes, montaAvisos, enviaAvisos, limpaAvisos } from "./bolao-avisos.mjs";
 import { vota, resultado as resultadoTorcida, limpaVotos } from "./torcida.mjs";
 import { status, batimento } from "./status.mjs";
 import { protege, desbloqueia, limpaBloqueios } from "./protecao.mjs";
-import { contaVisita, gravaVisitas, ehDono, painel, observa, limpaPainel } from "./painel.mjs";
+import { contaVisita, gravaVisitas, ehDono, painel, observa, limpaPainel, origemDoIp } from "./painel.mjs";
+import { cotaAnonima } from "./cotas.mjs";
 import { inscrever, verificaGols, enviaPushes, golsRecentes, limpaGols } from "./alertas.mjs";
 import { agenda } from "./agenda.mjs";
-import { guardaCompartilhado, rotaEspn, repassaEspn, contaBuscaD1, emAltaD1, registraErro, salvaEscalacao, lerEscalacao, limpaAntigos, disparaRobo, roboAutorizado, gravaArquivo, listaArquivos, serveArquivo, gravaJogos, consultaJogos } from "./plataforma.mjs";
+import { guardaCompartilhado, rotaEspn, repassaEspn, contaBuscaD1, emAltaD1, registraErro, limpaAntigos, disparaRobo, roboAutorizado, gravaArquivo, listaArquivos, serveArquivo, gravaJogos, consultaJogos } from "./plataforma.mjs";
 
 const BASE = "https://v3.football.api-sports.io";
 
@@ -243,6 +244,8 @@ const app = {
     const json = (d, status = 200) => new Response(JSON.stringify(d), { status, headers: cors });
     if (req.url.length > 512) return json({ erro: "endereço longo demais" }, 414);
     const path = new URL(req.url).pathname.replace(/\/+$/, "");
+    // rotas que gravam sem login: limite por origem e teto global por hora (worker/cotas.mjs, contra o esgotamento do banco)
+    const cota = async (rota) => cotaAnonima(env, rota, await origemDoIp(env, req.headers.get("cf-connecting-ip") || ""));
     // a única escrita: contar uma busca (corpo de até 200 bytes, só ids de clube ou jogador)
     if (req.method === "POST" && path === "/erro") {
       if (!env.DB) return json({ erro: "banco não configurado" }, 503);
@@ -250,14 +253,13 @@ const app = {
       if (!txt || txt.length > 600) return json({ erro: "corpo inválido" }, 400);
       let d;
       try { d = JSON.parse(txt); } catch { return json({ erro: "corpo inválido" }, 400); }
+      const c = await cota("erro");
+      if (!c.ok) return new Response(null, { status: 204, headers: cors }); // registro de erro é descartável: some em silêncio
       return (await registraErro(env, d)) ? json({ ok: true }) : json({ erro: "erro inválido" }, 400);
     }
-    if (req.method === "POST" && path === "/escalacao") {
-      if (!env.DB) return json({ erro: "banco não configurado" }, 503);
-      if (+(req.headers.get("content-length") || 0) > 8192) return json({ erro: "escalação grande demais" }, 413);
-      const id = await salvaEscalacao(env, await req.text());
-      return id ? json({ ok: true, id }) : json({ erro: "escalação inválida" }, 400);
-    }
+    // escalação compartilhada pelo banco: desativada (o site compartilha pelo próprio endereço; a rota só servia de
+    // porta para gravar JSON livre sem login)
+    if (path === "/escalacao" || path.startsWith("/escalacao/")) return json({ erro: "rota desativada" }, 410);
     if (req.method === "POST" && path === "/busca") {
       if (env.DB) {
         if (+(req.headers.get("content-length") || 0) > 200) return json({ erro: "corpo inválido" }, 400);
@@ -265,6 +267,8 @@ const app = {
         try { d = JSON.parse(await req.text()); } catch { return json({ erro: "corpo inválido" }, 400); }
         const k = `${d && d.t}:${d && d.id}`;
         if (!BUSCA_OK.test(k)) return json({ erro: "busca inválida" }, 400);
+        const c = await cota("busca");
+        if (!c.ok) return json({ ok: true }); // contagem do "Em alta" é descartável
         await contaBuscaD1(env, k, horaUTC());
         return json({ ok: true });
       }
@@ -281,7 +285,7 @@ const app = {
       return json({ ok: true });
     }
     // conta opcional (Entrar com Google) e sincronização do que o torcedor salva
-    if (path === "/conta/entrar" || path === "/conta/dados" || path === "/conta/sair" || path === "/conta" || path === "/conta/entrar-app" || path === "/conta/troca") {
+    if (path === "/conta/entrar" || path === "/conta/dados" || path === "/conta/sair" || path === "/conta" || path === "/conta/entrar-app" || path === "/conta/troca" || path === "/conta/sair-todos") {
       if (!env.DB) return json({ erro: "banco não configurado" }, 503);
       // app Android: entrar no navegador e voltar com um código de uso único (worker/conta.mjs)
       if (path === "/conta/entrar-app" && req.method === "POST") {
@@ -305,6 +309,7 @@ const app = {
         return r.erro ? json({ erro: r.erro }, r.status) : json({ ok: true, gravados: r.gravados });
       }
       if (path === "/conta/sair" && req.method === "POST") { await sair(env, sessao); return json({ ok: true }); }
+      if (path === "/conta/sair-todos" && req.method === "POST") { await sairDeTodos(env, sessao.id); return json({ ok: true }); }
       if (path === "/conta" && req.method === "DELETE") { await apagarConta(env, sessao.id); return json({ ok: true }); }
       return json({ erro: "método não permitido" }, 405);
     }
@@ -335,6 +340,8 @@ const app = {
     if (path === "/torcida/voto" && req.method === "POST") {
       if (!env.DB) return json({ erro: "banco não configurado" }, 503);
       if (+(req.headers.get("content-length") || 0) > 1024) return json({ erro: "pedido grande demais" }, 413);
+      const c = await cota("voto");
+      if (!c.ok) return json({ erro: c.erro }, c.status);
       const r = await vota(env, await req.text(), req.headers.get("cf-connecting-ip") || "");
       return r.erro ? json({ erro: r.erro }, r.status) : json({ ok: true, ...r, status: undefined });
     }
@@ -367,6 +374,8 @@ const app = {
     if (path === "/alerta" && req.method === "POST") {
       if (!env.DB) return json({ erro: "banco não configurado" }, 503);
       if (+(req.headers.get("content-length") || 0) > 4096) return json({ erro: "inscrição grande demais" }, 413);
+      const c = await cota("alerta");
+      if (!c.ok) return json({ erro: c.erro }, c.status);
       const r = await inscrever(env, await req.text());
       return r.erro ? json({ erro: r.erro }, r.status) : json({ ok: true, clubes: r.clubes, tipos: r.tipos });
     }
@@ -408,11 +417,6 @@ const app = {
     if (req.method !== "GET" && req.method !== "HEAD") return new Response(null, { status: 405, headers: { ...cors, allow: "GET, HEAD, POST, OPTIONS" } });
     const espn = path.startsWith("/espn/") ? rotaEspn(path, new URL(req.url).search) : null;
     if (path.startsWith("/espn/")) return espn ? repassaEspn(espn, cors) : json({ erro: "caminho da ESPN não permitido" }, 400);
-    if (path.startsWith("/escalacao/")) {
-      if (!env.DB) return json({ erro: "banco não configurado" }, 503);
-      const d = await lerEscalacao(env, path.slice("/escalacao/".length));
-      return d ? new Response(JSON.stringify(d), { headers: { ...cors, "cache-control": "public, max-age=86400" } }) : json({ erro: "escalação não encontrada" }, 404);
-    }
     if (path === "/em-alta") {
       if (!env.BUSCAS && !env.DB) return json({ erro: "contagem de buscas não configurada", itens: [] }, 503);
       const cache = typeof caches !== "undefined" ? caches.default : null, chave = new Request(new URL("/em-alta", req.url).toString());

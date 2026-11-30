@@ -132,6 +132,10 @@ jobs:
         run: node tests/pressao.mjs
       - name: Proteção contra abuso
         run: node tests/protecao.mjs
+      - name: APIs de segurança (validação dos dados e cotas contra o esgotamento do banco)
+        run: node tests/seguranca-apis.mjs
+      - name: Validador de segurança dos dados (nada de código para navegador vindo das fontes)
+        run: python -X utf8 server/validador_dados.py
       - name: Mapa de chutes e xG
         run: node tests/chutes.mjs
       - name: Previsão da tabela final

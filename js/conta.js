@@ -111,7 +111,7 @@
       ? `<p class="conta-ola">Olá, <b>${esc(s.nome || "torcedor")}</b></p>
          <p class="conta-txt">Favoritos, escalações, janela e palpites ficam salvos na sua conta e aparecem nos outros aparelhos em que você entrar.${q ? ` Última sincronização: ${new Date(q).toLocaleString("pt-BR", { day: "2-digit", month: "2-digit", hour: "2-digit", minute: "2-digit" })}.` : ""}</p>
          <a class="conta-bolao" href="#/bolao">Bolão: palpites e ranking</a>
-         <div class="conta-acoes"><button type="button" data-conta="sincronizar">Sincronizar agora</button><button type="button" data-conta="sair">Sair</button></div>
+         <div class="conta-acoes"><button type="button" data-conta="sincronizar">Sincronizar agora</button><button type="button" data-conta="sair">Sair</button><button type="button" data-conta="sair-todos" title="Encerra a conta em todos os celulares e computadores (use se perdeu um aparelho)">Sair de todos os aparelhos</button></div>
          <button type="button" class="conta-apagar" data-conta="apagar">Apagar minha conta e os dados salvos</button>
          <p class="conta-msg" role="status" aria-live="polite"></p>`
       : `<p class="conta-ola"><b>Entre para salvar na nuvem</b></p>
@@ -212,6 +212,7 @@
       try {
         if (a === "sincronizar") { msg("Sincronizando…"); (await sincroniza()) ? location.reload() : msg("Tudo sincronizado."); }
         if (a === "entrar-app") { msg("Abrindo o navegador…"); await window.APP_NATIVO?.entrar?.(); return; }
+        if (a === "sair-todos" && confirm("Sair da conta em todos os aparelhos? Os dados salvos continuam na conta.")) { await pede("/conta/sair-todos", { metodo: "POST" }).catch(() => {}); rm0.call(localStorage, SESSAO); desenha(); mostraPainel(); window.dispatchEvent(new Event("conta:mudou")); }
         if (a === "sair") { await pede("/conta/sair", { metodo: "POST" }).catch(() => {}); rm0.call(localStorage, SESSAO); desenha(); mostraPainel(); window.dispatchEvent(new Event("conta:mudou")); }
         if (a === "apagar" && confirm("Apagar a conta e tudo que ela salvou no servidor? Os dados deste aparelho continuam aqui.")) {
           await pede("/conta", { metodo: "DELETE" });

@@ -14,6 +14,7 @@
    ========================================================================== */
 
 import { apagaDoBolao } from "./bolao.mjs";
+import { gastaCotaConta } from "./cotas.mjs";
 
 const CHAVES_GOOGLE = "https://www.googleapis.com/oauth2/v3/certs";
 const EMISSORES = new Set(["accounts.google.com", "https://accounts.google.com"]);
@@ -62,7 +63,9 @@ export async function entrar(env, txt, buscar = fetch) {
   try {
     g = await confereGoogle(d?.credential, env.GOOGLE_CLIENT_ID, buscar);
   } catch (e) {
-    return { status: 401, erro: `não deu para entrar: ${String(e?.message || e).slice(0, 80)}` };
+    // o motivo exato fica só no registro: para quem tenta forjar o comprovante, a resposta é sempre a mesma
+    console.warn("login recusado:", String(e?.message || e).slice(0, 80));
+    return { status: 401, erro: "não deu para entrar com esta conta Google. Tente de novo." };
   }
   const usuario = await sha256(`google:${g.sub}`);
   const token = b64url(crypto.getRandomValues(new Uint8Array(32)));
@@ -134,12 +137,18 @@ export async function gravarDados(env, usuario, txt) {
   }
   const { n } = await env.DB.prepare("SELECT COUNT(*) AS n FROM salvos WHERE usuario = ?1").bind(usuario).first();
   if (n + ops.length > ITENS_MAX * 2) return { status: 413, erro: "a conta chegou ao limite de itens salvos" };
+  // orçamento diário de gravações da conta (worker/cotas.mjs): uma conta sozinha não esgota o banco do site
+  if (!(await gastaCotaConta(env, usuario, ops.length))) return { status: 429, erro: "a conta gravou demais hoje; o resto sincroniza amanhã" };
   if (ops.length) await env.DB.batch(ops);
   return { status: 200, gravados: ops.length };
 }
 
 export async function sair(env, sessao) {
   await env.DB.prepare("DELETE FROM sessoes WHERE token = ?1").bind(sessao.tokenHash).run();
+}
+/* sair de todos os aparelhos: apaga todas as sessões da conta (ex.: celular perdido) */
+export async function sairDeTodos(env, usuario) {
+  await env.DB.prepare("DELETE FROM sessoes WHERE usuario = ?1").bind(usuario).run();
 }
 export async function apagarConta(env, usuario) {
   await env.DB.batch([

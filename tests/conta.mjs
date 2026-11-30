@@ -100,5 +100,13 @@ await t("app Android: entrar no navegador e trocar o código de uso único pela 
   assert.equal((await pede("/conta/entrar-app", { metodo: "POST", corpo: { credential: await comprovante(), desafio: "curto" } })).status, 400);
   assert.equal((await pede("/conta/entrar-app", { metodo: "POST", corpo: { credential: "falso", desafio } })).status, 401);
 });
+await t("sair de todos os aparelhos encerra todas as sessões da conta (celular perdido)", async () => {
+  const s1 = (await (await pede("/conta/entrar", { metodo: "POST", corpo: { credential: await comprovante({ sub: "777" }) } })).json()).sessao;
+  const s2 = (await (await pede("/conta/entrar", { metodo: "POST", corpo: { credential: await comprovante({ sub: "777" }) } })).json()).sessao;
+  assert.equal((await pede("/conta/dados", { token: s2 })).status, 200);
+  assert.equal((await pede("/conta/sair-todos", { metodo: "POST", token: s1 })).status, 200);
+  assert.equal((await pede("/conta/dados", { token: s1 })).status, 401);
+  assert.equal((await pede("/conta/dados", { token: s2 })).status, 401, "a sessão do outro aparelho também caiu");
+});
 globalThis.fetch = fetchOriginal;
 console.log(`\n${ok} testes da conta passaram`);

@@ -76,6 +76,7 @@ CREATE TABLE IF NOT EXISTS alertas (
   PRIMARY KEY (endpoint, clube)
 );
 CREATE INDEX IF NOT EXISTS alertas_clube ON alertas (clube, endpoint);
+CREATE INDEX IF NOT EXISTS alertas_criado ON alertas (criado);
 CREATE TABLE IF NOT EXISTS placares (
   jogo   TEXT    PRIMARY KEY,     -- id do jogo na ESPN
   casa   INTEGER NOT NULL,
@@ -100,7 +101,9 @@ CREATE INDEX IF NOT EXISTS gols_quando ON gols (quando);
 CREATE TABLE IF NOT EXISTS usuarios (
   id     TEXT    PRIMARY KEY,     -- hash do id da conta Google
   criado INTEGER NOT NULL,
-  visto  INTEGER NOT NULL
+  visto  INTEGER NOT NULL,
+  cota_dia TEXT,                  -- orçamento diário de gravações da conta (worker/cotas.mjs)
+  cota_n   INTEGER NOT NULL DEFAULT 0
 );
 CREATE TABLE IF NOT EXISTS sessoes (
   token   TEXT    PRIMARY KEY,    -- hash do token da sessão (o token só fica no aparelho)
@@ -179,6 +182,7 @@ CREATE TABLE IF NOT EXISTS torcida_votos (
   PRIMARY KEY (jogo, tipo, votante)
 );
 CREATE INDEX IF NOT EXISTS torcida_conexao ON torcida_votos (jogo, tipo, conexao);
+CREATE INDEX IF NOT EXISTS torcida_quando ON torcida_votos (quando);
 
 -- saúde do sistema (worker/status.mjs): batimento do agendador
 CREATE TABLE IF NOT EXISTS saude (

@@ -26,6 +26,9 @@ import urllib.request
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
+import validador_dados as VD  # noqa: E402
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
 import historico_jogos  # noqa: E402  (módulo irmão, também só biblioteca padrão)
 
 RAIZ = Path(__file__).resolve().parent.parent
@@ -76,11 +79,16 @@ def valido(nome, b):
         print(f"  ! {nome}: {len(b) / 1e6:.1f} MB, passa do limite de uma linha do D1", file=sys.stderr)
         return False
     try:
-        json.loads(b)
-        return True
+        obj = json.loads(b)
     except ValueError as e:
         print(f"  ! {nome}: JSON inválido ({e})", file=sys.stderr)
         return False
+    # validador de segurança (server/validador_dados.py): nada de código para navegador vindo das fontes
+    achado = VD.problema(obj)
+    if achado:
+        print(f"  ! {nome}: conteúdo suspeito em {achado['onde']}: {achado['trecho']!r} (não enviado)", file=sys.stderr)
+        return False
+    return True
 
 
 def enviar(api, chave):

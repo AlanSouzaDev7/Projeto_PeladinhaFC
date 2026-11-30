@@ -478,6 +478,9 @@
   }
   // pergunta → resposta (a busca e a frase do que foi entendido)
   function responde(cid, D, G, pergunta) {
+    // segurança: sem caracteres de controle nem de inversão/ocultação de texto (U+202E e afins), no máximo 160
+    pergunta = String(pergunta || "").replace(/[\u0000-\u001F\u007F-\u009F​-‏‪-‮⁠-⁩﻿]/g, "").trim().slice(0, 160);
+    if (!pergunta) return;
     const A = AS(), cambio = D.financas?.cambio?.valor || D.eurBrl || 6;
     const { f: af, entendi, reconheceu } = A.entende(pergunta, { cambio });
     const c = (conversas[cid] = conversas[cid] || []);
