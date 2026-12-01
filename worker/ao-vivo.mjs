@@ -42,6 +42,7 @@ import { status, batimento } from "./status.mjs";
 import { protege, desbloqueia, limpaBloqueios } from "./protecao.mjs";
 import { contaVisita, gravaVisitas, ehDono, painel, observa, limpaPainel, origemDoIp } from "./painel.mjs";
 import { cotaAnonima } from "./cotas.mjs";
+import { provaDoRobo } from "./oidc.mjs";
 import { inscrever, verificaGols, enviaPushes, golsRecentes, limpaGols } from "./alertas.mjs";
 import { agenda } from "./agenda.mjs";
 import { guardaCompartilhado, rotaEspn, repassaEspn, contaBuscaD1, emAltaD1, registraErro, limpaAntigos, disparaRobo, roboAutorizado, gravaArquivo, listaArquivos, serveArquivo, gravaJogos, consultaJogos } from "./plataforma.mjs";
@@ -395,7 +396,7 @@ const app = {
     if (path === "/jogos") {
       if (!env.DB) return json({ erro: "banco não configurado" }, 503);
       if (req.method === "POST") {
-        if (!roboAutorizado(req, env)) return json({ erro: "não autorizado" }, 401);
+        if (!roboAutorizado(req, env) || !(await provaDoRobo(req, env))) return json({ erro: "não autorizado" }, 401);
         const r = await gravaJogos(env, req);
         return r.erro ? json({ erro: r.erro }, r.status) : json({ ok: true, gravados: r.gravados });
       }
@@ -406,11 +407,12 @@ const app = {
       if (!env.DB) return json({ erro: "banco não configurado" }, 503);
       const nome = path.slice("/dados/".length).replace(/\.json$/, "");
       if (req.method === "PUT") {
-        if (!roboAutorizado(req, env)) return json({ erro: "não autorizado" }, 401);
+        // chave do robô E prova do GitHub (worker/oidc.mjs): a chave vazada sozinha não grava nada
+        if (!roboAutorizado(req, env) || !(await provaDoRobo(req, env))) return json({ erro: "não autorizado" }, 401);
         const r = await gravaArquivo(env, nome, req);
         return r.erro ? json({ erro: r.erro }, r.status) : json({ ok: true, hash: r.hash });
       }
-      if (nome === "_lista") return roboAutorizado(req, env) ? json(await listaArquivos(env)) : json({ erro: "não autorizado" }, 401);
+      if (nome === "_lista") return roboAutorizado(req, env) && (await provaDoRobo(req, env)) ? json(await listaArquivos(env)) : json({ erro: "não autorizado" }, 401);
       if (req.method === "GET" || req.method === "HEAD") return serveArquivo(env, nome, req, cors);
     }
     // fora isso, só leitura: qualquer outro método é recusado

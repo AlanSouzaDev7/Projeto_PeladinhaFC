@@ -251,6 +251,11 @@ CREATE INDEX IF NOT EXISTS jogos_data ON jogos (data);
 -- com um código de uso único. O código só vira sessão com o verificador que ficou no app (o mesmo esquema PKCE dos apps
 -- oficiais): outro app que pegue o código no caminho não consegue usá-lo. Vale 5 minutos.
 -- Migração: worker/migracoes/010-entrar-no-app.sql
+-- comprovantes do Google já usados (uso único, contra replay): resumo do jti até ele vencer
+CREATE TABLE IF NOT EXISTS conta_jti (
+  jti    TEXT    PRIMARY KEY,
+  expira INTEGER NOT NULL
+);
 CREATE TABLE IF NOT EXISTS conta_trocas (
   codigo  TEXT    PRIMARY KEY,   -- resumo (SHA-256) do código de uso único
   desafio TEXT    NOT NULL,      -- SHA-256 do verificador que ficou no app

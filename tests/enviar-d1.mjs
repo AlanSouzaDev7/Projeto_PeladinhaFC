@@ -24,7 +24,7 @@ const api = `http://127.0.0.1:${srv.address().port}`;
 // assíncrono: com execFileSync o Node pararia e o servidor do Worker (no mesmo processo) nunca responderia
 const roda = (chave = ROBO_CHAVE) =>
   new Promise((ok) =>
-    execFile("python", ["-X", "utf8", "server/enviar_d1.py", "--api", api], { env: { ...process.env, ROBO_CHAVE: chave }, encoding: "utf8", timeout: 120000 }, (e, out, err) =>
+    execFile("python", ["-X", "utf8", "server/enviar_d1.py", "--api", api], { env: { ...process.env, ROBO_CHAVE: chave, CAZESTATS_REDE_LOCAL: "1" }, encoding: "utf8", timeout: 120000 }, (e, out, err) =>
       ok({ codigo: e ? (e.code ?? 1) : 0, saida: `${out}${err}` }),
     ),
   );

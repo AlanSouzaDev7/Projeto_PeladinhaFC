@@ -16,7 +16,7 @@ const fetchOriginal = globalThis.fetch;
 globalThis.fetch = async (url, init) => (String(url).startsWith("https://www.googleapis.com/oauth2/v3/certs") ? new Response(JSON.stringify({ keys: [jwk] })) : fetchOriginal(url, init));
 const b64 = (o) => Buffer.from(JSON.stringify(o)).toString("base64url");
 async function comprovante(sub) {
-  const cab = b64({ alg: "RS256", kid: "chave-1", typ: "JWT" }), corpo = b64({ iss: "https://accounts.google.com", aud: CLIENTE, sub, exp: Math.floor(Date.now() / 1000) + 3600 });
+  const cab = b64({ alg: "RS256", kid: "chave-1", typ: "JWT" }), corpo = b64({ iss: "https://accounts.google.com", aud: CLIENTE, iat: Math.floor(Date.now() / 1000), jti: crypto.randomUUID(), sub, exp: Math.floor(Date.now() / 1000) + 3600 });
   const sig = Buffer.from(await crypto.subtle.sign("RSASSA-PKCS1-v1_5", par.privateKey, new TextEncoder().encode(`${cab}.${corpo}`))).toString("base64url");
   return `${cab}.${corpo}.${sig}`;
 }

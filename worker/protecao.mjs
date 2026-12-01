@@ -12,7 +12,7 @@
 import { origemDoIp } from "./painel.mjs";
 
 export const LIMITES = { leitura: 600, escrita: 60, visita: 240 };
-const GRAVES = ["varredura", "login-invalido", "admin-negado", "chave-robo-invalida"];
+const GRAVES = ["varredura", "login-invalido", "admin-negado", "chave-robo-invalida", "liga-inexistente"];
 export const BLOQUEIO_TENTATIVAS = 20, BLOQUEIO_HORAS = 24;
 let memoria = new Map(), bloqueadosCache = { ate: 0, set: new Set() };
 
@@ -49,7 +49,8 @@ export async function protege(env, req, cors, roboAutorizado) {
   if (!path.startsWith("/painel") && await estaBloqueado(env, origem)) {
     return new Response(JSON.stringify({ erro: "Acesso bloqueado temporariamente por excesso de tentativas suspeitas." }), { status: 403, headers: { ...cors, "x-bloqueio": "1" } });
   }
-  if (roboAutorizado(req, env) || origem === "sem-ip") return null; // robô com a chave; sem IP só acontece em teste local (a Cloudflare sempre informa)
+  if (roboAutorizado(req, env)) return null; // robô com a chave (a gravação ainda pede a prova do GitHub)
+  // sem IP (não acontece pela Cloudflare): vai para um balde "sem-ip" com os mesmos limites, nunca fica isento
   if (!(await dentroDoLimite(env, grupoDe(req, path), origem))) {
     return new Response(JSON.stringify({ erro: "Muitos pedidos em pouco tempo. Tente de novo em 1 minuto." }), { status: 429, headers: { ...cors, "retry-after": "60" } });
   }

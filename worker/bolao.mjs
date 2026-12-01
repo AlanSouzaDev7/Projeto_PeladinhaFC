@@ -16,7 +16,11 @@
 import { gastaCotaConta } from "./cotas.mjs";
 
 export const PONTOS = { exato: 10, saldo: 7, resultado: 5 };
-const APELIDO_OK = /^[\p{L}\p{N}][\p{L}\p{N} ._-]{1,18}[\p{L}\p{N}]$/u;
+// só alfabeto latino (com acentos) e números: letras de outros alfabetos que parecem latinas (С, О cirílicos)
+// permitiriam fingir ser outra pessoa ou o próprio site no ranking
+const APELIDO_OK = /^[\p{Script=Latin}\p{Nd}][\p{Script=Latin}\p{Nd} ._-]{1,18}[\p{Script=Latin}\p{Nd}]$/u;
+const RESERVADOS = /cazestats|caze ?stats|433fut|admin|moderador|oficial|suporte|sistema|staff/;
+const semAcento = (t) => t.normalize("NFKD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
 const CODIGO_LETRAS = "ABCDEFGHJKMNPQRSTUVWXYZ23456789"; // sem 0/O e 1/I/L, que se confundem ao ditar o código
 const CODIGO_OK = /^[A-HJKMNP-Z2-9]{6}$/;
 const LIGAS_CRIADAS_MAX = 10, LIGAS_MAX = 20, MEMBROS_MAX = 200, GOLS_MAX = 20;
@@ -98,6 +102,7 @@ export async function eu(env, usuario) {
 export async function gravaApelido(env, usuario, txt) {
   const apelido = String(corpoJSON(txt)?.apelido ?? "").trim().replace(/\s+/g, " ");
   if (!APELIDO_OK.test(apelido)) return erro(400, "O apelido precisa de 3 a 20 letras ou números (pode ter espaço, ponto, hífen e _).");
+  if (RESERVADOS.test(semAcento(apelido).replace(/[._-]/g, ""))) return erro(400, "Esse apelido é reservado. Escolha outro.");
   const outro = await env.DB.prepare("SELECT usuario FROM apelidos WHERE apelido = ?1 COLLATE NOCASE").bind(apelido).first();
   if (outro && outro.usuario !== usuario) return erro(409, "Esse apelido já é de outro torcedor. Tente outro.");
   if (!(await gastaCotaConta(env, usuario, 1))) return erro(429, "Muitas mudanças hoje. Tente amanhã.");

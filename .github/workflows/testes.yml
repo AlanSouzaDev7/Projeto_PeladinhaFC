@@ -136,6 +136,12 @@ jobs:
         run: node tests/protecao.mjs
       - name: APIs de segurança (validação dos dados e cotas contra o esgotamento do banco)
         run: node tests/seguranca-apis.mjs
+      - name: Ataque de um invasor (renomear clubes, derrubar, tomar contas) numa cópia local
+        run: node tests/seguranca/ataque-hacker.mjs
+      - name: Ataques famosos e raros ao Worker (ReDoS, CRLF, cache, Unicode, JWT, CORS)
+        run: node tests/seguranca-cenarios.mjs
+      - name: Ataques ao robô vindos da internet (SSRF, bombas de imagem e compressão, XML)
+        run: python -X utf8 tests/seguranca_robo_casos.py
       - name: Vagas do Brasileirão (G-7 com o Palmeiras campeão da Libertadores, 8º se o Grêmio cair)
         run: node tests/vagas.mjs
       - name: Validador de segurança dos dados (nada de código para navegador vindo das fontes)

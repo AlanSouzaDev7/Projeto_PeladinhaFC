@@ -27,6 +27,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import validador_dados as VD  # noqa: E402
+import rede_segura  # noqa: E402,F401  (só https público)
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import historico_jogos  # noqa: E402  (módulo irmão, também só biblioteca padrão)
@@ -46,8 +47,32 @@ def api_da_config():
     return m.group(1) if m else ""
 
 
+_OIDC = {"t": 0, "token": None}
+
+
+def prova_github():
+    """Token OIDC que o GitHub emite na hora para este fluxo (worker/oidc.mjs confere repositório, ramo e fluxo).
+    Fora do GitHub Actions (sem ACTIONS_ID_TOKEN_REQUEST_URL) não há prova: o Worker com EXIGIR_OIDC=1 recusa."""
+    url, tok = os.environ.get("ACTIONS_ID_TOKEN_REQUEST_URL"), os.environ.get("ACTIONS_ID_TOKEN_REQUEST_TOKEN")
+    if not url or not tok:
+        return None
+    if _OIDC["token"] and time.time() - _OIDC["t"] < 240:  # renova a cada 4 min (o token vale poucos minutos)
+        return _OIDC["token"]
+    try:
+        req = urllib.request.Request(f"{url}&audience=cazestats-api", headers={"authorization": f"bearer {tok}", "user-agent": UA})
+        with urllib.request.urlopen(req, timeout=20) as r:
+            _OIDC.update(t=time.time(), token=json.loads(r.read())["value"])
+    except Exception as ex:
+        print(f"  ! sem a prova do GitHub (OIDC): {ex}", file=sys.stderr)
+        return None
+    return _OIDC["token"]
+
+
 def pedido(metodo, url, chave, corpo=None, cab=None, tentativas=3):
     cab = {"authorization": f"Bearer {chave}", "user-agent": UA, **(cab or {})}
+    prova = prova_github()
+    if prova:
+        cab["x-github-oidc"] = prova
     for i in range(tentativas):
         try:
             req = urllib.request.Request(url, data=corpo, method=metodo, headers=cab)

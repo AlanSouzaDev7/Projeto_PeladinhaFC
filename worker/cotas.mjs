@@ -27,7 +27,6 @@ let memoria = new Map(), cache = {};
 
 /* camada 1: limite por origem para as rotas sem login */
 export async function limiteAnonimo(env, origem) {
-  if (origem === "sem-ip") return true;
   if (env.LIMITE_ANONIMO?.limit) {
     try { return (await env.LIMITE_ANONIMO.limit({ key: `anon:${origem}` })).success; } catch { /* cai na memória */ }
   }

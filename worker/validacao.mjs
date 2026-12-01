@@ -15,6 +15,32 @@
 // marcadores de código para o navegador dentro de um texto de dados (nenhum dado legítimo do site tem isso)
 export const SUSPEITO = /<\s*\/?\s*(script|iframe|frame|object|embed|applet|svg|math|link|meta|style|base|form|input|button|textarea|img|video|audio|source|template)\b|javascript\s*:|vbscript\s*:|data\s*:\s*text\/html|\bon[a-z]{3,20}\s*=\s*["'`]?[^\s"'`>]|-moz-binding|expression\s*\(|srcdoc\s*=/i;
 export const PROFUNDIDADE_MAX = 40, NOS_MAX = 400_000;
+import { CLUBES_OFICIAIS } from "./clubes-oficiais.mjs";
+
+/* trava dos nomes: um time que é um dos 20 clubes da Série A (pelo id da ESPN ou pelo escudo da ESPN) só pode
+   aparecer com um dos seus nomes oficiais e ligado ao próprio clube. Contra a desfiguração ("Raposa Hackeada" no lugar
+   do Cruzeiro) mesmo com credenciais válidas. */
+const normNome = (t) => String(t || "").normalize("NFKD").replace(/[̀-ͯ]/g, "").toLowerCase().replace(/[^a-z0-9]/g, "");
+const OFICIAIS = Object.fromEntries(Object.entries(CLUBES_OFICIAIS).map(([id, c]) => [id, { clube: c.clube, nomes: new Set(c.nomes.map(normNome)) }]));
+const idDoEscudo = (u) => (/\/teamlogos\/soccer\/500\/(\d+)\.png/.exec(String(u || "")) || [])[1];
+export function procuraNomeTrocado(valor) {
+  const pilha = [[valor, "$", 0]];
+  let nos = 0;
+  while (pilha.length) {
+    const [v, onde, prof] = pilha.pop();
+    if (++nos > NOS_MAX || prof > PROFUNDIDADE_MAX) return null; // estrutura já conferida por procuraInjecao
+    if (Array.isArray(v)) { v.forEach((x, i) => pilha.push([x, `${onde}[${i}]`, prof + 1])); continue; }
+    if (!v || typeof v !== "object") continue;
+    const of = ("abrev" in v && OFICIAIS[String(v.id)]) || (("abrev" in v || "timeNome" in v) && OFICIAIS[idDoEscudo(v.logo)]);
+    if (of) {
+      const nome = "abrev" in v ? v.nome : v.timeNome;
+      if (nome != null && !of.nomes.has(normNome(nome))) return { onde, trecho: `${of.clube}: ${String(nome).slice(0, 40)}` };
+      if ("clube" in v && v.clube !== of.clube && !("timeNome" in v && v.clube == null)) return { onde, trecho: `${of.clube} desligado do clube (${String(v.clube).slice(0, 20)})` };
+    }
+    for (const [k, x] of Object.entries(v)) if (x && typeof x === "object") pilha.push([x, `${onde}.${k.slice(0, 40)}`, prof + 1]);
+  }
+  return null;
+}
 
 export async function sha256hex(txt) {
   const b = new Uint8Array(await crypto.subtle.digest("SHA-256", new TextEncoder().encode(txt)));
@@ -54,6 +80,8 @@ export async function validaArquivo(nome, txt, hash) {
   const achado = procuraInjecao(d);
   if (achado?.estrutura) return { ok: false, status: 400, erro: `estrutura recusada: ${achado.estrutura}` };
   if (achado) return { ok: false, status: 422, erro: `conteúdo recusado: código para navegador em ${achado.onde}`, suspeito: achado };
+  const trocado = procuraNomeTrocado(d);
+  if (trocado) return { ok: false, status: 422, erro: `conteúdo recusado: nome de clube da Série A trocado em ${trocado.onde}`, suspeito: trocado };
   if (nome === "meta" && !Number.isFinite(d.quando)) return { ok: false, status: 400, erro: "meta sem o campo quando" };
   return { ok: true };
 }

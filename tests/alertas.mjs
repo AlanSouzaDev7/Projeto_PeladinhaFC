@@ -11,7 +11,9 @@ const t = async (nome, fn) => { await fn(); ok++; console.log("✓", nome); };
 const par = await crypto.subtle.generateKey({ name: "ECDSA", namedCurve: "P-256" }, true, ["sign", "verify"]);
 const pub = Buffer.from(await crypto.subtle.exportKey("raw", par.publicKey)).toString("base64url");
 const DB = d1Simulado(), env = { DB, VAPID_PRIVADA: JSON.stringify(await crypto.subtle.exportKey("jwk", par.privateKey)), VAPID_PUBLICA: pub };
-const req = (caminho, corpo) => worker.fetch(new Request(`https://w.test${caminho}`, corpo === undefined ? {} : { method: "POST", body: typeof corpo === "string" ? corpo : JSON.stringify(corpo) }), env);
+// cada inscrição vem de um aparelho (IP) diferente: as rotas sem login têm limite por origem (worker/cotas.mjs)
+let ipN = 0;
+const req = (caminho, corpo) => worker.fetch(new Request(`https://w.test${caminho}`, corpo === undefined ? {} : { method: "POST", body: typeof corpo === "string" ? corpo : JSON.stringify(corpo), headers: { "cf-connecting-ip": `198.18.${(++ipN >> 8) & 255}.${ipN & 255}` } }), env);
 const sub = (n) => ({ endpoint: `https://fcm.googleapis.com/fcm/send/aparelho-${String(n).padStart(3, "0")}`, keys: { p256dh: "x", auth: "y" } });
 
 // ESPN simulada: Cruzeiro x Atlético-MG ao vivo

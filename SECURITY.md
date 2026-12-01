@@ -45,6 +45,13 @@ A lista abaixo descreve **o que** é garantido, não **como**. Os detalhes de co
 | 22 | **Sem IA para enganar:** o assistente de reforços é por regras fixas; texto do usuário só vira filtro, nunca comando | Site |
 | 23 | **Cabeçalhos fortes no site:** HSTS, política de conteúdo também no cabeçalho, isolamento de janela (COOP) e bloqueio de moldura | Site |
 | 24 | **App sem backup da sessão:** o armazenamento do app não vai para backup na nuvem nem para outro aparelho | App Android |
+| 25 | **Gravação do robô com duas provas:** além da chave, um token que o GitHub emite na hora só para os fluxos do repositório no ramo main; a chave vazada sozinha não grava nada | Worker e robô |
+| 26 | **Nomes oficiais travados:** nenhum dado pode dar outro nome a um dos 20 clubes da Série A, mesmo com credenciais válidas | Worker |
+| 27 | **Limites por rede:** IPv6 conta pela rede /64 e pedido sem IP não fica isento | Worker |
+| 28 | **Comprovante do Google de uso único e recente:** nada de replay de um comprovante capturado | Worker |
+| 29 | **Robô só busca https público:** nada de file://, rede interna ou metadados da nuvem, nem por redirecionamento; imagens e compressões gigantes recusadas | Robô |
+| 30 | **API local só responde ao próprio nome:** contra DNS rebinding | API local |
+| 31 | **Site de pé sem a API:** com a API esgotada, lenta ou fora do ar, o site segue pela cópia publicada | Site |
 
 ## Regras para funcionalidades novas
 

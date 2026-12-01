@@ -53,7 +53,10 @@ export async function confereGoogle(credential, clienteId, buscar = fetch, agora
   if (!clienteId || dados.aud !== clienteId) throw new Error("comprovante de outro site");
   if (!(dados.exp * 1000 > agora)) throw new Error("comprovante vencido");
   if (!dados.sub) throw new Error("comprovante sem conta");
-  return { sub: String(dados.sub), nome: String(dados.given_name || dados.name || "").slice(0, 60), foto: String(dados.picture || "") };
+  // comprovante recente: emitido há no máximo 10 minutos (um roubado e guardado não serve depois)
+  if (!Number.isFinite(dados.iat) || dados.iat * 1000 < agora - 600e3 || dados.iat * 1000 > agora + 120e3) throw new Error("comprovante antigo");
+  return { sub: String(dados.sub), nome: String(dados.given_name || dados.name || "").slice(0, 60), foto: String(dados.picture || ""),
+    jti: String(dados.jti || `${dados.sub}|${dados.iat}|${partes[2].slice(-24)}`), exp: Number(dados.exp) };
 }
 
 export async function entrar(env, txt, buscar = fetch) {
@@ -66,6 +69,16 @@ export async function entrar(env, txt, buscar = fetch) {
     // o motivo exato fica só no registro: para quem tenta forjar o comprovante, a resposta é sempre a mesma
     console.warn("login recusado:", String(e?.message || e).slice(0, 80));
     return { status: 401, erro: "não deu para entrar com esta conta Google. Tente de novo." };
+  }
+  // uso único do comprovante (contra replay): o mesmo jti do Google não abre duas sessões
+  try {
+    await env.DB.prepare("INSERT INTO conta_jti (jti, expira) VALUES (?1, ?2)").bind(await sha256(`jti:${g.jti}`), g.exp * 1000).run();
+  } catch (e) {
+    if (/UNIQUE|constraint/i.test(String(e?.message || e))) {
+      console.warn("login recusado: comprovante do Google reusado");
+      return { status: 401, erro: "não deu para entrar com esta conta Google. Tente de novo." };
+    }
+    // sem a tabela (migração 012 não aplicada): segue sem a trava de uso único
   }
   const usuario = await sha256(`google:${g.sub}`);
   const token = b64url(crypto.getRandomValues(new Uint8Array(32)));
@@ -161,4 +174,5 @@ export async function apagarConta(env, usuario) {
 export async function limpaSessoes(env) {
   await env.DB.prepare("DELETE FROM sessoes WHERE expira < ?1").bind(Date.now()).run();
   await env.DB.prepare("DELETE FROM conta_trocas WHERE expira < ?1").bind(Date.now()).run().catch(() => {}); // códigos do app vencidos
+  await env.DB.prepare("DELETE FROM conta_jti WHERE expira < ?1").bind(Date.now()).run().catch(() => {}); // comprovantes já vencidos
 }

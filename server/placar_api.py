@@ -743,6 +743,7 @@ COMP.P = sys.modules[__name__]
 import escudos as ESC  # noqa: E402
 import mercado as MERC  # noqa: E402
 import fontes_elenco as FE  # noqa: E402
+import rede_segura  # noqa: E402,F401  (guarda de rede do robô: só https público, contra SSRF)
 import financas as FIN  # noqa: E402
 import artilharia as ART  # noqa: E402
 import escalacoes as ESCL  # noqa: E402
@@ -3042,6 +3043,7 @@ def narrate(eid):
 # ---------------------------------------------------------------------------
 # endereço em que o servidor escuta: só este computador, a não ser que HOST diga outro (ex.: HOST=0.0.0.0 num servidor)
 HOST = os.environ.get("HOST", "127.0.0.1")
+HOSTS_PERMITIDOS = {h.strip().lower() for h in os.environ.get("HOSTS_PERMITIDOS", "").split(",") if h.strip()}
 # sites que podem ler a API de outro endereço (a própria página do servidor sempre pode)
 ORIGENS = {o.strip().rstrip("/") for o in os.environ.get(
     "ORIGENS", "https://alansouzadev7.github.io,http://localhost:8000,http://127.0.0.1:8000").split(",") if o.strip()}
@@ -3146,10 +3148,21 @@ class Handler(SimpleHTTPRequestHandler):
             return False
         return bool(STATIC_OK.match(path))
 
+    def host_ok(self):
+        """Contra DNS rebinding: um site malicioso aberto no navegador de quem roda a API local troca o próprio DNS
+        para 127.0.0.1 e passa a ler a API como se fosse dele. O nome pedido (Host) tem de ser desta máquina, o HOST
+        configurado ou um dos HOSTS_PERMITIDOS (separados por vírgula, para quem publica a API com outro nome)."""
+        host = (self.headers.get("Host") or "").strip().lower() if self.headers else ""
+        nome = host.rsplit(":", 1)[0].strip("[]") if not host.startswith("[") else host[1:host.find("]")]
+        return nome in {"localhost", "127.0.0.1", "::1", HOST.lower()} | HOSTS_PERMITIDOS
+
     def guard(self):
-        """Comum a toda requisição: tamanho do endereço e limite de acessos. False = já respondeu."""
+        """Comum a toda requisição: tamanho do endereço, nome pedido e limite de acessos. False = já respondeu."""
         if len(self.path) > MAX_URL:
             self.send_error(414)
+            return False
+        if not self.host_ok():
+            self.send_error(421, "nome de servidor não reconhecido")
             return False
         api = self.path.startswith("/api/") or self.path == "/api"
         if not allow(self.ip_real(), "api" if api else "arq", LIMITE_API if api else LIMITE_ARQUIVOS):

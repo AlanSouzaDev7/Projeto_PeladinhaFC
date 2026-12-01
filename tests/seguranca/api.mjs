@@ -41,6 +41,17 @@ try {
   ok(/frame-ancestors 'none'/.test(H["content-security-policy"] || "") && H["x-frame-options"] === "DENY" && H["x-content-type-options"] === "nosniff" && H["referrer-policy"] && H["permissions-policy"] && H["cross-origin-opener-policy"] === "same-origin",
     "cabeçalhos de segurança em toda resposta (CSP, moldura proibida, nosniff, referência, permissões, isolamento)");
   ok(H.server === "PLACAR", `servidor não revela versão (Server: ${H.server})`);
+  // DNS rebinding: um site malicioso que aponta o próprio nome para 127.0.0.1 chega com outro Host
+  const comHost = (host) => new Promise((resolve) => {
+    const s = net.connect(PORT, HOST);
+    let buf = "";
+    s.on("data", (d) => (buf += d.toString("latin1")));
+    s.on("close", () => resolve(+(buf.split(" ")[1] || 0)));
+    s.on("error", () => resolve(0));
+    s.write(`GET /api/state HTTP/1.1\r\nHost: ${host}\r\nConnection: close\r\n\r\n`);
+  });
+  ok(await comHost("evil.example") === 421 && await comHost("127.0.0.1.evil.example:8799") === 421, "DNS rebinding: pedido com o nome de outro site é recusado (421)");
+  ok(await comHost(`localhost:${PORT}`) === 200, "o nome local continua funcionando");
   for (const f of ["/js/app.js", "/css/base.css", "/manifest.webmanifest", "/assets/marca/simbolo.svg"]) ok((await get(f)).status === 200, `arquivo do site liberado: ${f}`);
 
   // 2) arquivos que não são do site nunca saem

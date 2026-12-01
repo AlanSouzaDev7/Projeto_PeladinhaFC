@@ -65,7 +65,8 @@ export async function observa(env, req, resp) {
   const url = new URL(req.url), path = url.pathname, st = resp.status, met = req.method;
   if (path !== "/visita") somaMin("api");
   let tipo = null;
-  if (st === 404 && VARREDURA.test(path)) tipo = "varredura";
+  if (st === 404 && path === "/bolao/liga/entrar") tipo = "liga-inexistente"; // chute de código de liga privada
+  else if (st === 404 && VARREDURA.test(path)) tipo = "varredura";
   else if (st === 404) tipo = "rota-desconhecida";
   else if (st === 401 && path === "/conta/entrar") tipo = "login-invalido";
   else if (st === 401 && (path.startsWith("/dados") || path === "/jogos")) tipo = "chave-robo-invalida";
@@ -82,8 +83,20 @@ export async function observa(env, req, resp) {
   await gravaPendentes(env).catch(() => {});
 }
 /* código anônimo da origem: resumo do IP com o dia (muda todo dia; não dá para voltar ao IP) */
+/* IPv6: a origem é a rede /64 (cada casa ou celular recebe um /64 inteiro; contar endereço por endereço deixaria
+   qualquer um girar quintilhões de endereços e furar os limites) */
+export function redeDoIp(ip) {
+  ip = String(ip || "").trim().toLowerCase();
+  if (!ip.includes(":")) return ip;
+  if (/^::ffff:\d+\.\d+\.\d+\.\d+$/.test(ip)) return ip.slice(7); // IPv4 dentro de IPv6
+  const [a, b = ""] = ip.split("::");
+  const ini = a ? a.split(":") : [], fim = b ? b.split(":") : [];
+  const meio = Array(Math.max(0, 8 - ini.length - fim.length)).fill("0");
+  const g = (ip.includes("::") ? [...ini, ...meio, ...fim] : ini).slice(0, 4).map((x) => (x || "0").replace(/^0+(?=.)/, ""));
+  return `${g.join(":")}::/64`;
+}
 export async function origemDoIp(env, ip) {
-  return ip ? resumo(`${ip}|${dia()}|${env.SAL_PAINEL || "cazestats"}`) : "sem-ip";
+  return ip ? resumo(`${redeDoIp(ip)}|${dia()}|${env.SAL_PAINEL || "cazestats"}`) : "sem-ip";
 }
 async function resumo(t) {
   const b = new Uint8Array(await crypto.subtle.digest("SHA-256", new TextEncoder().encode(t)));

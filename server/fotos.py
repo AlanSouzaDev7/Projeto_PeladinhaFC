@@ -143,7 +143,13 @@ def guardar(cid, aid, dados, lado=None):
     except Exception as ex:
         P.log("fotos: OpenCV indisponível", ex)
         return None
-    img = cv2.imdecode(np.frombuffer(dados, np.uint8), cv2.IMREAD_UNCHANGED)
+    try:
+        # imagem de um site de fora: corrompida ou "bomba de pixels" (o OpenCV recusa acima de OPENCV_IO_MAX_IMAGE_PIXELS,
+        # definido em server/rede_segura.py) vira None, nunca derruba a rodada inteira do monitor
+        img = cv2.imdecode(np.frombuffer(dados or b"", np.uint8), cv2.IMREAD_UNCHANGED)
+    except cv2.error as ex:
+        P.log("fotos: imagem recusada", str(ex)[-80:])
+        return None
     if img is None or img.ndim < 2 or min(img.shape[:2]) < 60:
         return None
     if img.ndim == 2:
