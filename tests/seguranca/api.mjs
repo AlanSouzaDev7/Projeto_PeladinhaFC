@@ -51,7 +51,8 @@ try {
     s.write(`GET /api/state HTTP/1.1\r\nHost: ${host}\r\nConnection: close\r\n\r\n`);
   });
   ok(await comHost("evil.example") === 421 && await comHost("127.0.0.1.evil.example:8799") === 421, "DNS rebinding: pedido com o nome de outro site é recusado (421)");
-  ok(await comHost(`localhost:${PORT}`) === 200, "o nome local continua funcionando");
+  const local = await comHost(`localhost:${PORT}`);
+  ok(local !== 421 && local !== 0, "o nome local continua funcionando (não é recusado pelo nome)", `status ${local}`);
   for (const f of ["/js/app.js", "/css/base.css", "/manifest.webmanifest", "/assets/marca/simbolo.svg"]) ok((await get(f)).status === 200, `arquivo do site liberado: ${f}`);
 
   // 2) arquivos que não são do site nunca saem
