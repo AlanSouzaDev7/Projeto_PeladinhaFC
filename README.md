@@ -3,7 +3,7 @@
 
 ### ▶ [Acessar o site](https://cazestats.pages.dev) · 📱 app Android **433Fut 2.0**
 
-> O endereço antigo do GitHub Pages (alansouzadev7.github.io/Projeto_PeladinhaFC) leva sozinho para https://cazestats.pages.dev, com a mesma página: os dois links abrem sempre a última versão.
+> O endereço oficial é só https://cazestats.pages.dev. O antigo do GitHub Pages (alansouzadev7.github.io/Projeto_PeladinhaFC) foi desligado em 30/11/2026, na auditoria de segurança: uma segunda cópia do site no ar servia de isca para golpe.
 
 > Autor: **Alan Evangelista de Souza Martins**. Site e app compartilham o mesmo código (o app é montado a partir do site em `app/montar-www.mjs`).
 
