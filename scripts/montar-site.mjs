@@ -40,7 +40,9 @@ fs.writeFileSync(path.join(SAIDA, "widget", "clubes.json"), JSON.stringify(Objec
 // aceita): a mesma do index.html, para nunca divergirem
 const CSP_META = (/<meta http-equiv="Content-Security-Policy" content="([^"]+)"/.exec(html) || [])[1];
 if (!CSP_META) throw new Error("index.html sem a política de conteúdo (Content-Security-Policy)");
-const CSP = `${CSP_META}; frame-ancestors 'none'; upgrade-insecure-requests`;
+// base-uri 'self' no cabeçalho: as páginas para buscadores (/clube/..., /jogo/...) usam <base href="/">; base de outro
+// endereço continua proibida (a <meta> do index.html segue com 'none', que vale só depois do <base>)
+const CSP = `${CSP_META.replace("base-uri 'none'", "base-uri 'self'")}; frame-ancestors 'none'; upgrade-insecure-requests`;
 fs.writeFileSync(path.join(SAIDA, "_headers"), `/*
   X-Content-Type-Options: nosniff
   X-Frame-Options: DENY
