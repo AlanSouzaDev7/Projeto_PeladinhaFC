@@ -676,7 +676,8 @@
     const geral = artilhariaGeral(), list = geral.slice(0, limit);
     if (!list.length) return "";
     const max = geral[0][2];
-    return `<div class="card reveal" data-live="art"><div class="card-h">Artilharia <small>${geral.some((x) => x[4]) ? "ao vivo · " : ""}${SEG.esc(REAL.source)}</small></div>
+    const validada = (window.PLAYER_STATS?.artilhariaValidacao?.ge || 0) > 0;
+    return `<div class="card reveal" data-live="art"><div class="card-h">Artilharia <small>${geral.some((x) => x[4]) ? "ao vivo · " : ""}${validada ? "súmulas da ESPN, conferida com o ge" : SEG.esc(REAL.source)}</small></div>
       <ul class="squad-list">${list.map(([name, cid, g, vivo, rolando], k) => {
         const ficha = scorerOf(name, cid);
         return `<li${scorerAttrs(name, cid)}><span class="n">${k + 1}º</span>${crest(byId[cid], 36)}<div style="flex:1;min-width:0"><b>${SEG.esc(name)}</b>${golHoje(vivo, rolando)}<div class="bar" style="height:5px;margin-top:5px"><i data-w="${(g / max) * 100}" style="background:${display(byId[cid])}"></i></div></div><b class="goals">${g}</b>${ficha ? `<span class="sc-more" aria-hidden="true">›</span>` : ""}</li>`;

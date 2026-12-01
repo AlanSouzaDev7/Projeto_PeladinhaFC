@@ -62,6 +62,7 @@ CACHE_FILE = os.path.join(HERE, "cache", "state.json")
 MATCHES_FILE = os.path.join(HERE, "cache", "partidas.json")   # súmula resumida de cada jogo encerrado
 CONFIG = json.load(open(os.path.join(HERE, "config.json"), encoding="utf-8"))
 CLUBS = CONFIG["clubes"]
+ARTILHARIA_VALIDACAO = {}  # última conferência da artilharia com o ge (server/artilharia.py)
 BY_ESPN = {v["espn"]: k for k, v in CLUBS.items()}
 ESPN = "https://site.api.espn.com/apis"
 LEAGUES = ["bra.1", "bra.copa_do_brazil", "conmebol.libertadores", "conmebol.sudamericana"]
@@ -351,7 +352,7 @@ def update_standings_and_fixtures():
         log("próximas rodadas", ex)
     rnd = current_round(fixtures)
     with lock:
-        state.update(standings=table, fixtures=fixtures, round=rnd, scorers=real["scorers"], updated=time.strftime("%d/%m/%Y às %H:%M"))
+        state.update(standings=table, fixtures=fixtures, round=rnd, scorers=state.get("scorersValidados") or real["scorers"], updated=time.strftime("%d/%m/%Y às %H:%M"))
     log("tabela e jogos atualizados")
 
 
@@ -743,6 +744,7 @@ import escudos as ESC  # noqa: E402
 import mercado as MERC  # noqa: E402
 import fontes_elenco as FE  # noqa: E402
 import financas as FIN  # noqa: E402
+import artilharia as ART  # noqa: E402
 import escalacoes as ESCL  # noqa: E402
 import dados_json as DJ  # noqa: E402
 import escalacoes_jogos as EJ  # noqa: E402
@@ -1086,8 +1088,9 @@ def live_scorers():
         games = [g for gs in (state["fixtures"] or {}).values() for g in gs]
     contados, base = set(pl.get("sumulas") or []), {}
     for cid, rows in (pl.get("golsClubes") or {}).items():
-        for aid, name, g in rows:
-            base.setdefault(aid, {"id": aid, "name": name, "club": cid, "gols": 0, "aoVivo": 0, "clubes": {}, "adversarios": {}})
+        for aid, name, g, *resto in rows:
+            base.setdefault(aid, {"id": aid, "name": name, "club": cid, "gols": 0, "aoVivo": 0, "clubes": {}, "adversarios": {}, "extra": 0})
+            base[aid]["extra"] = base[aid].get("extra", 0) + (resto[0] if resto else 0)
             base[aid]["gols"] += g
             base[aid]["clubes"][cid] = base[aid]["clubes"].get(cid, 0) + g
     fichas = {f["id"]: f for f in pl.get("artilheiros") or [] if f.get("id")}
@@ -1107,12 +1110,18 @@ def live_scorers():
             key = aid or name
             q = base.setdefault(key, {"id": aid, "name": name, "club": cid, "gols": 0, "aoVivo": 0, "clubes": {}, "adversarios": {}})
             op = g[1] if cid == g[0] else g[0]
+            if q.get("extra"):  # o ge já contou este gol (o número validado já o inclui): não soma de novo
+                q["extra"] -= 1
+                q["aoVivo"] += 1
+                q.setdefault("jogosAoVivo", {})[g[7] or f"{g[0]}|{g[1]}"] = st
+                continue
             q["gols"] += 1; q["aoVivo"] += 1
             q["clubes"][cid] = q["clubes"].get(cid, 0) + 1
             q["adversarios"][op] = q["adversarios"].get(op, 0) + 1
             q.setdefault("jogosAoVivo", {})[g[7] or f"{g[0]}|{g[1]}"] = st
     rows = sorted(base.values(), key=lambda q: -q["gols"])
     for q in rows:
+        q.pop("extra", None)
         q["club"] = max(q["clubes"].items(), key=lambda x: x[1])[0] if q["clubes"] else q["club"]
         q["adversarios"] = sorted(([k, v] for k, v in q["adversarios"].items()), key=lambda x: -x[1])
         q["clubes"] = sorted(([k, v] for k, v in q["clubes"].items()), key=lambda x: -x[1])
@@ -1513,14 +1522,44 @@ def scorer_profiles(matches, scorers, squads):
                 return max(hit, key=lambda x: (x[1]["clubes"][cid][1], x[1]["min"]))[0]
         return None
 
-    out, oficial = [], {}
+    oficial = {}
     for pos, (name, cid, goals) in enumerate(scorers, 1):
         pid = match(name, cid)
-        if not pid:
-            out.append({"pos": pos, "name": name, "club": cid, "gols": goals})
-            continue
-        oficial[(pid, cid)] = (name, goals, pos)
-        out.append(ficha(pid, name, cid, goals, pos))
+        if pid:
+            oficial[(pid, cid)] = (name, goals, pos)
+
+    # API da artilharia (server/artilharia.py): súmulas + ESPN + ge; vale o ge quando ele confirma o jogador,
+    # senão o maior entre súmulas e ESPN (a artilharia "oficial" da ESPN atrasa rodadas e não pode rebaixar o certo)
+    try:
+        ge = ART.ler_ge(lambda u: _get(u, timeout=20), CLUBS, log=log)
+    except Exception as ex:
+        log("artilharia do ge", ex)
+        ge = []
+    def casa_ge(name, cid, gols):
+        # nome curto do ge ("Danilo", "Gabriel"): entre os que batem pelo nome no clube, quem tem gols e o total mais
+        # perto do número do ge (o "Danilo" de 0 gols não pega os gols do Danilo Santos)
+        w = words(name)
+        pool = [(pid, q) for pid, q in P.items() if cid in q["clubes"]]
+        hits = [(pid, q) for pid, q in pool if (v := words(q["name"])) == w or " ".join(w) in " ".join(v) or " ".join(v) in " ".join(w) or set(w) & set(v)]
+        if not hits:
+            return None
+        return max(hits, key=lambda x: (x[1]["clubes"][cid][1] > 0, -abs(x[1]["clubes"][cid][1] - gols), words(x[1]["name"]) == w, x[1]["min"]))[0]
+
+    validado, divergencias = ART.reconcilia(P, oficial, ge, casa_ge)
+    global ARTILHARIA_VALIDACAO
+    ARTILHARIA_VALIDACAO = {"quando": time.strftime("%d/%m/%Y às %H:%M"), "ge": len(ge), "divergencias": divergencias[:50],
+                            "fonte": "ge (artilharia da página do Brasileirão), conferida com as súmulas e a ESPN" if ge else "súmulas e ESPN (ge indisponível nesta rodada)"}
+
+    # artilharia geral: todos os jogadores, pelo total validado; aparece pelo clube onde mais marcou
+    totais = {}
+    for (pid, cid), (name, g, _f) in validado.items():
+        t = totais.setdefault(pid, {"g": 0, "cid": cid, "name": name, "top": 0})
+        t["g"] += g
+        if g > t["top"]:
+            t.update(top=g, cid=cid, name=name)
+    ordem = sorted(totais.items(), key=lambda kv: (-kv[1]["g"], P[kv[0]]["min"]))[:20]
+    out = [ficha(pid, t["name"], t["cid"], t["g"], pos) for pos, (pid, t) in enumerate(ordem, 1)]
+    oficial = {(pid, t["cid"]): (t["name"], t["g"], pos) for pos, (pid, t) in enumerate(ordem, 1)}
 
     # Top 5 de cada clube pelos gols marcados com a camisa dele (súmulas); quem está na artilharia
     # oficial fica com o número oficial. Empate: menos minutos em campo vem antes.
@@ -1528,8 +1567,8 @@ def scorer_profiles(matches, scorers, squads):
     for cid in CLUBS:
         rows = []
         for pid, q in P.items():
-            g = q["clubes"].get(cid, [0, 0])[1]
-            name, goals, pos = oficial.get((pid, cid), (q["name"], g, None))
+            name, goals, _f = validado.get((pid, cid), (q["name"], 0, None))
+            pos = oficial.get((pid, cid), (None, None, None))[2]
             if goals:
                 rows.append((goals, -q["min"], pid, name, pos))
         rows.sort(reverse=True)
@@ -1537,11 +1576,12 @@ def scorer_profiles(matches, scorers, squads):
     # todos os que marcaram, por clube: [id ESPN, nome, gols pelo clube] (base da artilharia ao vivo do site)
     gols = {}
     for pid, q in P.items():
-        for cid, (j, g) in q["clubes"].items():
-            if g:
-                name, goals, _ = oficial.get((pid, cid), (q["name"], g, None))
-                gols.setdefault(cid, []).append([pid, name, goals, q["min"]])
-    gols = {cid: [r[:3] for r in sorted(rows, key=lambda r: (-r[2], r[3]))] for cid, rows in gols.items()}
+        for cid in q["clubes"]:
+            name, goals, _f = validado.get((pid, cid), (q["name"], 0, None))
+            if goals:
+                extra = max(0, goals - q["clubes"][cid][1])  # já no ge, ainda fora das súmulas gravadas
+                gols.setdefault(cid, []).append([pid, name, goals, q["min"], extra])
+    gols = {cid: [r[:3] + ([r[4]] if r[4] else []) for r in sorted(rows, key=lambda r: (-r[2], r[3]))] for cid, rows in gols.items()}
     sumulas = sorted(k for k, m in matches.items() if m.get("v", 1) >= MATCH_VERSION)
     return out, clubes, gols, sumulas
 
@@ -2455,7 +2495,12 @@ def update_players():
         posicoes = {}
     with lock:
         state["players"] = {"updated": time.strftime("%d/%m/%Y às %H:%M"), "clubs": out, "artilheiros": artilheiros, "artilhariaClubes": art_clubes,
-                            "golsClubes": gols_clubes, "sumulas": sumulas}
+                            "golsClubes": gols_clubes, "sumulas": sumulas, "artilhariaValidacao": ARTILHARIA_VALIDACAO}
+        # a artilharia simples do site (live-data: quando as estatísticas dos jogadores ainda não carregaram) também
+        # passa a ser a validada, não a "oficial" atrasada da ESPN
+        if artilheiros:
+            state["scorersValidados"] = [[x["name"], x["club"], x["gols"]] for x in artilheiros[:10]]
+            state["scorers"] = state["scorersValidados"]
         state["positions"] = {"updated": time.strftime("%d/%m/%Y às %H:%M"), "players": posicoes}
     log("estatísticas de jogadores atualizadas")
 

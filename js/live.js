@@ -310,7 +310,8 @@
     const S = window.PLAYER_STATS;
     if (!S || !S.golsClubes) return null;
     const contados = new Set(S.sumulas || []), clubs = {};
-    for (const [cid, rows] of Object.entries(S.golsClubes)) clubs[cid] = rows.map(([aid, name, g]) => ({ aid, name, g, vivo: 0, cid }));
+    // 4ª coluna (quando há): gols que a artilharia do ge já conta e as súmulas ainda não (server/artilharia.py)
+    for (const [cid, rows] of Object.entries(S.golsClubes)) clubs[cid] = rows.map(([aid, name, g, extra]) => ({ aid, name, g, vivo: 0, cid, extra: extra || 0 }));
     for (const g of allGames()) {
       const st = g[8] && g[8].state;
       if (!(st === "in" || st === "post") || !g[8].gols || contados.has(g[7])) continue;
@@ -319,7 +320,8 @@
         const L = (clubs[cid] = clubs[cid] || []), w = palavras(nome);
         let p = (aid && L.find((x) => x.aid === aid)) || (w && L.find((x) => { const v = palavras(x.name); return v === w || v.includes(w) || w.includes(v); }));
         if (!p) L.push((p = { aid: aid || nome, name: nome, g: 0, vivo: 0, cid }));
-        p.g++; p.vivo++;
+        if (p.extra > 0) p.extra--; else p.g++; // gol que o ge já contou não entra duas vezes
+        p.vivo++;
         if (st === "in") p.rolando = true;
         // contra quem marcou e em que jogos (a ficha soma isso às súmulas gravadas)
         const op = cid === g[0] ? g[1] : g[0];

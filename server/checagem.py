@@ -74,6 +74,14 @@ def tabela(live):
     return out
 
 
+def artilharia(ps):
+    """Avisos da API da artilharia (server/artilharia.py): jogador com número diferente entre súmulas, ESPN e ge."""
+    v = (ps or {}).get("artilhariaValidacao") or {}
+    return [{"tipo": "artilharia", "clube": d.get("clube"), "nome": d.get("nome"),
+             "motivo": f"gols: ge {d.get('ge')}, súmulas {d.get('sumulas')}" + (f", ESPN {d['espn']}" if d.get("espn") is not None else "") + " (vale o do ge)"}
+            for d in v.get("divergencias") or []]
+
+
 def carreiras(cid, d, ano):
     out = []
     for aid, lista in (d or {}).items():
@@ -92,6 +100,7 @@ def verifica(raiz=RAIZ):
     for arq in sorted((dados / "jogadores").glob("*.json")):
         avisos += jogadores(arq.stem, _ler(arq, {}))
     avisos += tabela(_ler(dados / "live-data.json", {}))
+    avisos += artilharia(_ler(dados / "player-stats.json", {}))
     ano = int(time.strftime("%Y"))
     for arq in sorted((dados / "carreiras").glob("*.json")):
         avisos += carreiras(arq.stem, _ler(arq, {}), ano)
