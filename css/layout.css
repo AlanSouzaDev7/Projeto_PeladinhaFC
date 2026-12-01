@@ -237,6 +237,12 @@ img.crest { object-fit: contain; }
 .pos.pre { background: #13786f; color: #fff; }
 .pos.sul { background: #6646e6; color: #fff; }
 .pos.z4 { background: #d12a3c; color: #fff; }
+/* vaga que depende de outro resultado (ex.: 8º vai à Libertadores se o Grêmio cair): listrada Libertadores/Sul-Americana */
+:root { --zona-lib: #1f63d6; --zona-pre: #13786f; --zona-sul: #6646e6; --zona-z4: #d12a3c; }
+.pos.pre.cond, .ident .pos.pre.cond, .app-nativo .pos.pre.cond { background: repeating-linear-gradient(135deg, var(--zona-pre) 0 4px, var(--zona-sul) 4px 8px); }
+.legend-nota { margin: 6px 14px 12px; font-size: 12px; line-height: 1.45; color: var(--text-3); max-width: 80ch; }
+.legend-nota a { color: inherit; text-decoration: underline; }
+.vaga-chip { margin-left: 6px; padding: 1px 6px; border-radius: 6px; font-size: 10.5px; font-weight: 800; letter-spacing: .02em; background: color-mix(in srgb, #1f6feb 16%, transparent); color: var(--text-2); vertical-align: middle; cursor: help; }
 .legend { display: flex; flex-wrap: wrap; gap: 14px; padding: 12px 16px; font-size: 12px; color: var(--text-2); }
 .legend i { display: inline-block; width: 10px; height: 10px; border-radius: 3px; margin-right: 6px; vertical-align: -1px; }
 

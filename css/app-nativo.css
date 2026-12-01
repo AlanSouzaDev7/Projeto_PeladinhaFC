@@ -647,3 +647,6 @@
   position: absolute;
   inset: 0;
 }
+
+/* cores das zonas para a legenda das vagas (js/vagas.js), as mesmas das posições */
+.app-nativo { --zona-lib: var(--f-azul); --zona-pre: var(--f-ceu); --zona-sul: var(--f-gramado); --zona-z4: var(--f-vermelho); }

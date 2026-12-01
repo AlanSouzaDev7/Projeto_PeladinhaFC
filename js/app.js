@@ -73,6 +73,9 @@
   const statusText = (m) =>
     m.status === "ft" ? "Encerrado" : m.status === "progress" ? `Ao vivo${m.clock ? ` · ${SEG.esc(m.clock)}` : ""}` : m.status === "pending" ? "Aguardando resultado" : m.time ? `${dayName(m.date)} · ${m.time}` : m.date ? `${dayName(m.date)} · horário a definir` : "A definir";
   const posClass = (p) => (p <= 4 ? "lib" : p <= 6 ? "pre" : p <= 12 ? "sul" : p >= 17 ? "z4" : "");
+  // vagas que mudam com os títulos (js/vagas.js): G-7 com o Palmeiras campeão da Libertadores, 8º se o Grêmio cair
+  const vagasDe = (rows) => (window.VAGAS ? VAGAS.situacao(rows) : null);
+  const legendaDe = (rows) => vagasDe(rows)?.legenda(SEG.esc) || legend;
   /* ==========================================================================
      Tema do clube (cores aplicadas no :root)
      ========================================================================== */
@@ -131,14 +134,15 @@
 
   function standingsTable(rows, highlight = null, compact = false) {
     const hs = (t) => `<th class="hide-sm">${t}</th>`;
+    const Z = vagasDe(rows), condAberta = new Map((Z?.cond || []).filter((c) => c.estado === "aberta").map((c) => [c.clube, c]));
     return `<table class="table">
       <thead><tr><th>#</th><th>Clube</th><th>P</th><th>J</th>${compact ? "" : ["V", "E", "D", "GP", "GC"].map(hs).join("")}<th>SG</th>${compact ? "" : ["%", "CA", "CV", "Próx."].map(hs).join("")}</tr></thead>
       <tbody>${rows.map((r, i) => {
         const c = byId[r.id], nx = byId[nextOf(r.id)];
         const hd = (v) => `<td class="hide-sm">${v}</td>`;
         return `<tr class="${r.id === highlight ? "me" : ""}" style="--i:${i}">
-          <td><span class="pos ${posClass(r.pos)}">${r.pos}</span>${r.mov ? `<span class="mov ${r.mov > 0 ? "up" : "down"}" title="${r.mov > 0 ? "Subiu" : "Caiu"} ${Math.abs(r.mov)} ${Math.abs(r.mov) > 1 ? "posições" : "posição"} com os jogos de agora">${r.mov > 0 ? "▲" : "▼"}${Math.abs(r.mov)}</span>` : ""}</td>
-          <td class="club"><a href="#/clube/${c.id}">${crest(c, compact ? 28 : 30)}${compact ? `<span>${c.abbr}</span>` : `<span class="nm-l">${c.name}</span><span class="nm-s">${c.abbr}</span>`}${r.vivo ? vivoChip(r.vivo, compact) : ""}</a></td>
+          <td><span class="pos ${Z ? Z.zona(r.pos) : posClass(r.pos)}"${Z && /cond/.test(Z.zona(r.pos)) ? ` title="${SEG.esc(Z.nome(r.pos))}"` : ""}>${r.pos}</span>${r.mov ? `<span class="mov ${r.mov > 0 ? "up" : "down"}" title="${r.mov > 0 ? "Subiu" : "Caiu"} ${Math.abs(r.mov)} ${Math.abs(r.mov) > 1 ? "posições" : "posição"} com os jogos de agora">${r.mov > 0 ? "▲" : "▼"}${Math.abs(r.mov)}</span>` : ""}</td>
+          <td class="club"><a href="#/clube/${c.id}">${crest(c, compact ? 28 : 30)}${compact ? `<span>${c.abbr}</span>` : `<span class="nm-l">${c.name}</span><span class="nm-s">${c.abbr}</span>`}${r.vivo ? vivoChip(r.vivo, compact) : ""}${condAberta.has(r.id) ? `<span class="vaga-chip" title="${SEG.esc(`O ${condAberta.get(r.id).nome} ${condAberta.get(r.id).motivo}.`)}">CdB</span>` : ""}</a></td>
           <td class="pts">${r.p}</td><td>${r.j}</td>
           ${compact ? "" : [r.w, r.d, r.l, r.gf, r.ga].map(hd).join("")}
           <td>${r.sg > 0 ? "+" : ""}${r.sg}</td>
@@ -1013,7 +1017,7 @@
 
     if (tab === "geral") {
       body = `<div class="kpis" data-live="kpis">
-          <div class="kpi" style="--i:0"><small>Posição</small><b data-count="${r.pos}">0</b><em>${r.pos <= 4 ? "Zona de Libertadores" : r.pos <= 6 ? "Pré-Libertadores" : r.pos <= 12 ? "Zona de Sul-Americana" : r.pos >= 17 ? "Zona de rebaixamento" : "Meio da tabela"}</em></div>
+          <div class="kpi" style="--i:0"><small>Posição</small><b data-count="${r.pos}">0</b><em>${vagasDe(state.standings)?.nome(r.pos) || (r.pos <= 4 ? "Zona de Libertadores" : r.pos <= 6 ? "Pré-Libertadores" : r.pos <= 12 ? "Zona de Sul-Americana" : r.pos >= 17 ? "Zona de rebaixamento" : "Meio da tabela")}</em></div>
           <div class="kpi" style="--i:1"><small>Pontos</small><b data-count="${r.p}">0</b><em>${r.pct}% de aproveitamento</em></div>
           <div class="kpi" style="--i:2"><small>Vitórias</small><b data-count="${r.w}">0</b><em>${r.d} empates · ${r.l} derrotas</em></div>
           <div class="kpi" style="--i:3"><small>Saldo</small><b data-count="${r.sg}" data-sign>0</b><em>${r.gf} marcados · ${r.ga} sofridos</em></div>
@@ -1082,7 +1086,7 @@
     if (tab === "estatisticas") body = `<div data-raiox="${id}">${raioxHTML(id)}</div>${playerStatsHTML(id, true)}`;
 
     if (tab === "tabela") {
-      body = `<div class="card">${standingsTable(state.standings, id)}${legend}</div>`;
+      body = `<div class="card">${standingsTable(state.standings, id)}${legendaDe(state.standings)}</div>`;
     }
     if (tab === "comparar") body = `<div data-comparar="${id}|${byId[extra] && extra !== id ? extra : c.rival}">${compararClubes(id, byId[extra] && extra !== id ? extra : c.rival)}</div>`;
 
@@ -1413,7 +1417,7 @@
     return `${COPA.barra("brasileirao")}<div class="page-head"><div><div class="eyebrow">Brasileirão Série A · ${ROUND}ª rodada</div><h1>Classificação</h1><p data-live="aviso">${temAoVivo() ? `<span class="pill">Ao vivo</span> Com os placares dos jogos em andamento; a tabela oficial é de ${SEG.esc(REAL.updated)}.` : `Classificação oficial, atualizada em ${SEG.esc(REAL.updated)}.`}</p></div></div>
       ${leagueStats()}
       <div class="grid-2" style="margin-top:16px">
-        <div class="card">${standingsTable(state.standings)}${legend}${sourceNote}</div>
+        <div class="card">${standingsTable(state.standings)}${legendaDe(state.standings)}${sourceNote}</div>
         <div>${scorersCard()}</div>
       </div>`;
   }
@@ -1465,7 +1469,7 @@
   }
   function simTabelaHTML(jogos, palp) {
     const { rows, n } = simTabela(jogos, palp);
-    return { n, html: standingsTable(rows).replace(/com os jogos de agora/g, "com os placares simulados") };
+    return { n, rows, html: standingsTable(rows).replace(/com os jogos de agora/g, "com os placares simulados") };
   }
   // jogos que entram na tabela de uma rodada: os dela e os das rodadas anteriores (o palpite de antes continua valendo)
   const simAte = (jogos, rd) => (rd == null ? jogos : jogos.filter((j) => j.rd <= rd));
@@ -1530,7 +1534,7 @@
         </div>
         <div class="card sim-tab-card">
           <div class="card-h">Classificação simulada<small data-sim-n>${simContagem(jogos, palp, todas ? null : rd)}</small></div>
-          <div class="sim-tab" data-sim-tabela>${t.html}</div>${legend}
+          <div class="sim-tab" data-sim-tabela>${t.html}</div>${legendaDe(t.rows || state.standings)}
         </div>
       </div>`;
   }

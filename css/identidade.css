@@ -613,3 +613,6 @@
 .ident[data-theme="light"] .l433-tv {
   color: var(--f-azul);
 }
+
+/* cores das zonas para a legenda das vagas (js/vagas.js), as mesmas das posições */
+.ident { --zona-lib: var(--f-azul); --zona-pre: var(--f-ceu); --zona-sul: var(--f-gramado); --zona-z4: var(--f-vermelho); }

@@ -1,0 +1,75 @@
+/* © 2026 Alan Evangelista de Souza Martins (AlanSouzaDev7). Todos os direitos reservados. Autor: Alan Evangelista de Souza Martins. Uso, cópia ou redistribuição só com autorização do autor (veja LICENSE). */
+/* ==========================================================================
+   CazéStats.TV — vagas do Brasileirão (Libertadores, Sul-Americana e rebaixamento) que mudam com os títulos
+   As regras (com fonte e data) ficam aqui; a tabela decide sozinha, a cada atualização, o que já está garantido:
+     · base: G-6 (1º a 4º fase de grupos, 5º e 6º pré-Libertadores), Sul-Americana nas 6 posições seguintes, Z-4;
+     · vaga extra: campeão da Libertadores já classificado pelo Brasileirão (Palmeiras, 2026) abre o G-7;
+     · vaga condicional: o Grêmio tem vaga na fase de grupos por ser finalista da Copa do Brasil, mas time rebaixado não
+       disputa a Libertadores (regulamento da Conmebol). Enquanto ele puder cair, o 8º aparece como "Libertadores se o
+       Grêmio cair"; se cair (matematicamente), a vaga desce para o 8º; se se salvar, o 8º vai para a Sul-Americana.
+   Uso: VAGAS.situacao(linhas) -> { nLib, cond, zona(pos), nome(pos), legenda() }   (linhas: classificação ordenada)
+   ========================================================================== */
+(function () {
+  "use strict";
+  const GE = "https://ge.globo.com/futebol/noticia/2026/11/28/com-titulo-do-palmeiras-brasileirao-tera-mais-uma-vaga-para-a-libertadores-2027.ghtml";
+  const REGRAS = Object.freeze({
+    temporada: 2026, rodadas: 38, times: 20,
+    grupos: 4, base: 6, sul: 6, queda: 4,
+    extras: Object.freeze([
+      Object.freeze({ vagas: 1, motivo: "Palmeiras, já classificado pelo Brasileirão, é o campeão da Libertadores 2026", fonte: "ge", data: "28/11/2026", url: GE }),
+    ]),
+    condicionais: Object.freeze([
+      Object.freeze({ clube: "gremio", nome: "Grêmio", motivo: "tem vaga na fase de grupos por chegar à final da Copa do Brasil, mas time rebaixado não pode disputar a Libertadores", fonte: "ge", data: "24/11/2026", url: "https://ge.globo.com/mg/futebol/libertadores/noticia/2026/11/24/libertadores-2027-veja-os-classificados-e-quem-pode-ainda-garantir-vaga.ghtml" }),
+    ]),
+  });
+
+  // pontos máximos que um time ainda pode fazer
+  const maximo = (r) => (r.p || 0) + 3 * Math.max(0, REGRAS.rodadas - (r.j || 0));
+  /* situação do clube quanto ao rebaixamento: "caiu" (garantido no Z-4), "salvo" (garantido fora) ou "aberto" */
+  function rebaixamento(linhas, id) {
+    const eu = linhas.find((r) => r.id === id);
+    if (!eu) return "salvo";
+    const outros = linhas.filter((r) => r.id !== id);
+    const acimaCerto = outros.filter((r) => r.p > maximo(eu)).length; // já não alcança nenhum destes
+    const abaixoCerto = outros.filter((r) => maximo(r) < eu.p).length; // nenhum destes o alcança
+    if (acimaCerto >= REGRAS.times - REGRAS.queda) return "caiu";
+    if (abaixoCerto >= REGRAS.queda) return "salvo";
+    return "aberto";
+  }
+
+  function situacao(linhas) {
+    const L = (linhas || []).slice().sort((a, b) => (a.pos || 0) - (b.pos || 0));
+    let nLib = REGRAS.base + REGRAS.extras.reduce((s, e) => s + e.vagas, 0);
+    const cond = [];
+    for (const c of REGRAS.condicionais) {
+      const st = rebaixamento(L, c.clube);
+      if (st === "caiu") { nLib += 1; cond.push({ ...c, estado: "confirmada" }); }
+      else if (st === "aberto") cond.push({ ...c, estado: "aberta" });
+    }
+    const abertas = cond.filter((c) => c.estado === "aberta").length;
+    const condDe = nLib + 1, condAte = nLib + abertas; // posições que dependem do rebaixamento
+    const sulDe = nLib + 1, sulAte = nLib + REGRAS.sul;
+    const quedaDe = REGRAS.times - REGRAS.queda + 1;
+    const zona = (p) => (p <= REGRAS.grupos ? "lib" : p <= nLib ? "pre" : abertas && p >= condDe && p <= condAte ? "pre cond" : p >= sulDe && p <= sulAte ? "sul" : p >= quedaDe ? "z4" : "");
+    const nome = (p) => (p <= REGRAS.grupos ? "Zona de Libertadores" : p <= nLib ? "Pré-Libertadores" : abertas && p >= condDe && p <= condAte ? `Pré-Libertadores se o ${cond.find((c) => c.estado === "aberta").nome} cair` : p >= sulDe && p <= sulAte ? "Zona de Sul-Americana" : p >= quedaDe ? "Zona de rebaixamento" : "Meio da tabela");
+    const faixa = (a, b) => (a === b ? `${a}º` : `${a}º a ${b}º`);
+    function legenda(esc = (s) => String(s)) {
+      const itens = [
+        [`background:var(--zona-lib)`, `${faixa(1, REGRAS.grupos)} Libertadores`],
+        [`background:var(--zona-pre)`, `${faixa(REGRAS.grupos + 1, nLib)} Pré-Libertadores`],
+        ...(abertas ? [[`background:repeating-linear-gradient(135deg,var(--zona-pre) 0 4px,var(--zona-sul) 4px 8px)`, `${faixa(condDe, condAte)} Pré-Libertadores se o ${cond.find((c) => c.estado === "aberta").nome} cair (senão Sul-Americana)`]] : []),
+        [`background:var(--zona-sul)`, `${faixa(abertas ? condAte + 1 : sulDe, sulAte)} Sul-Americana`],
+        [`background:var(--zona-z4)`, `${faixa(quedaDe, REGRAS.times)} Rebaixamento`],
+      ];
+      const notas = [
+        ...REGRAS.extras.map((e) => `G-${nLib - cond.filter((c) => c.estado === "confirmada").length}: ${e.motivo}.`),
+        ...cond.map((c) => (c.estado === "confirmada" ? `G-${nLib}: o ${c.nome} foi rebaixado e perdeu a vaga da Copa do Brasil.` : `O ${c.nome} ${c.motivo}: se cair, o ${condDe}º vai à Libertadores.`)),
+      ];
+      const fontes = [...new Map([...REGRAS.extras, ...cond].map((x) => [x.url, x])).values()];
+      return `<div class="legend">${itens.map(([cor, t]) => `<span><i style="${cor}"></i>${esc(t)}</span>`).join("")}</div>`
+        + `<p class="legend-nota">${notas.map(esc).join(" ")} Fonte: ${fontes.map((f) => `<a href="${esc(f.url)}" target="_blank" rel="noopener noreferrer">${esc(f.fonte)} (${esc(f.data)})</a>`).join(", ")}.</p>`;
+    }
+    return { nLib, cond, zona, nome, legenda, regras: REGRAS };
+  }
+  window.VAGAS = Object.freeze({ situacao, rebaixamento, REGRAS });
+})();
