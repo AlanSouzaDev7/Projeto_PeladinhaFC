@@ -935,6 +935,7 @@ def gravar_elenco():
             j = d[aid]
             rows.append([j.get("num"), j.get("n"), j.get("pos") or "M", j.get("idade"), aid]); ids.add(aid)
         out[cid] = rows
+    camisas_unicas(out)  # um número por clube também no que volta do arquivo antigo e de quem jogou há pouco
     for cid in CLUBS:
         if cid not in last and cid in last_antigo:
             last[cid] = last_antigo[cid]
@@ -2005,6 +2006,10 @@ def dm_classify(t, span):
     return "duvida" if DM_DUV.search(t) else "ausencia"
 
 
+DM_NA_PARTIDA = re.compile(r"sai[ru]? (lesionad|machucad|de maca|carregad|mancando|com dores)|deix(a|ou) (o campo|o gramado|a partida|o jogo)|sent(e|iu)|machuc(a|ou)-se|se machucou|les[ãa]o (no|durante o|na) (jogo|partida|final|cl[áa]ssico)|substitu[íi]d\w* (por|ap[óo]s) (les|dor)|preocupa|exame|ressonância", re.I)
+DM_PASSADO = re.compile(r"revela|escondid|deveria ter|no passado|na época|quando estava no|relembra|conta como|hist[óo]ria", re.I)
+
+
 def club_dm(cid, matches, squad, old, news_extra, extra_base=None):
     c = CLUBS[cid]
     espn = c["espn"]
@@ -2120,11 +2125,17 @@ def club_dm(cid, matches, squad, old, news_extra, extra_base=None):
         base = disp.get(pid, "")   # última vez em campo ou no banco
         dmy = lambda d: f"{d[8:10]}/{d[5:7]}"
         # já estava no DM e depois entrou em campo ou foi relacionado: está à disposição, sai
-        if prev and base and base > prev["desde"]:
+        # (jogar no próprio dia da "lesão" também tira: se ele se machucou nesse jogo, a notícia da partida o põe de volta)
+        if prev and base and (base > prev["desde"] or (base == prev["desde"] and jogou.get(pid) == base)):
             saidas.append(dict(prev, ate=base, motivo=f"voltou a jogar em {dmy(base)}" if jogou.get(pid) == base else f"relacionado para o jogo de {dmy(base)}"))
             prev = None
         # notícias depois da última vez à disposição (a do próprio dia do jogo conta se citar o jogador: lesão na partida)
-        les = [x for x in ev if x["tipo"] != "volta" and (x["data"] >= base if x["nomeado"] and x["tipo"] == "lesao" else x["data"] > base)]
+        # notícia do próprio dia do jogo só conta se falar de lesão NA partida (saiu machucado, sentiu, deixou o campo);
+        # entrevista sobre lesão antiga no dia em que ele jogou ("revela lesão escondida no Barça") não o põe no DM
+        def do_dia_vale(x):
+            t = x["manchete"]
+            return bool(DM_NA_PARTIDA.search(t)) and not DM_PASSADO.search(t)
+        les = [x for x in ev if x["tipo"] != "volta" and (x["data"] > base or (x["data"] == base and x["nomeado"] and x["tipo"] == "lesao" and do_dia_vale(x)))]
         fortes = [x for x in les if x["nomeado"] and x["tipo"] in ("lesao", "duvida", "evol")]
         medias = [x for x in les if x not in fortes]
         dentro = (bool(fortes) or (len({fold(x["fonte"]) for x in medias}) >= 2 and any(DM_MED.search(x["manchete"]) for x in medias))

@@ -54,4 +54,10 @@ caso("número repetido fica com quem jogou (Kauan, 10 min); os outros ficam sem 
 c = CA.anos_coerentes([{"c": "Dansoman Wise", "i": None, "f": 2025}, {"c": "Internacional", "i": 2028, "f": None}], 2026)
 assert c[1]["i"] == 2025
 caso("chegada em 2028 vira a saída do clube anterior (2025)")
+# departamento médico: no dia do jogo, só lesão NA partida conta; entrevista sobre lesão antiga, não
+vale = lambda t: bool(P.DM_NA_PARTIDA.search(t)) and not P.DM_PASSADO.search(t)  # noqa: E731
+assert not vale("Vitor Roque revela lesão escondida no Barça e se diz em casa no Palmeiras")
+assert not vale("Antes da final, Vitor Roque revela cirurgia que deveria ter feito no Athletico")
+assert vale("Vitor Roque sai lesionado da final da Libertadores") and vale("Piquerez sente a coxa e deixa o campo na final")
+caso("departamento médico: entrevista sobre lesão antiga no dia do jogo não põe ninguém no DM")
 print(f"{casos} casos de coerência passaram")
