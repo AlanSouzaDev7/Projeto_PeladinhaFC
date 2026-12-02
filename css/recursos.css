@@ -345,7 +345,7 @@ main.view { min-height: calc(100vh - var(--header-h)); min-height: calc(100dvh -
 .gb-bar { position: relative; height: 4.75em; border-radius: 0.5em; box-shadow: 0 1.2em 2em -0.4em rgb(0 0 0 / 0.45); }
 .gb-neutral, .gb-art, .gb-team, .gb-wipe { position: absolute; inset: 0; border-radius: 0.5em; overflow: hidden; }
 .gb-neutral { display: flex; align-items: center; justify-content: center; gap: 1.1em; padding-left: 5em;
-  background: linear-gradient(90deg, #fff 0%, #fff 14%, #c9d2ff 34%, var(--brand) 62%, #2f47d6 100%); }
+  background: linear-gradient(90deg, #f1ede1 0%, #f1ede1 14%, #c9cefa 34%, #3b4eea 62%, #2633a8 100%); }
 .gb-d { position: relative; font: 900 3.3em/1 var(--font-display); font-stretch: 80%; color: #fff; text-shadow: 0 0.04em 0.12em rgb(10 20 80 / 0.45); width: 0.62em; text-align: center; }
 .gb-h i { font-style: normal; display: block; }
 .gb-h .one { position: absolute; inset: 0; opacity: 0; }
@@ -356,14 +356,15 @@ main.view { min-height: calc(100vh - var(--header-h)); min-height: calc(100dvh -
 .gb-word text { font: 900 64px var(--font-display); font-stretch: 78%; letter-spacing: -1px; }
 .gb-word .gb-l { letter-spacing: -2px; }
 .gb-g, .gb-l, .gb-sym-in, .gb-art .dk, .gb .spin, .gb .flap, .gb .rays, .gb .spin-in, .gb .glint, .gb .halo, .gb .arrow, .gb .tier, .gb .sway, .gb .tail { transform-box: fill-box; transform-origin: center; }
-.gb-team { right: auto; width: 15em; background: var(--band); color: var(--bink); border-radius: 0.5em 0 0 0.5em;
+.gb-team { right: auto; width: 15em; color: var(--bink); border-radius: 0.5em 0 0 0.5em;
   clip-path: polygon(0 0, 100% 0, 66% 50%, 100% 100%, 0 100%); }
-.gb-team::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, transparent 40%, color-mix(in srgb, var(--base) 55%, transparent) 100%); }
+.gb-team-in { position: absolute; inset: 0; background: var(--band); }
+.gb-team-in::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, transparent 40%, color-mix(in srgb, var(--base) 55%, transparent) 100%); }
 .gb-team span { position: absolute; left: 0.55em; top: 50%; transform: translateY(-50%); font: 900 2.55em/1 var(--font-display); font-stretch: 85%; letter-spacing: 0.01em; z-index: 1; }
 .gb-crest { will-change: transform, opacity; position: absolute; left: 7.9em; top: 50%; width: 5.9em; height: 5.9em; margin-top: -2.95em; display: grid; place-items: center; z-index: 2; }
 .gb-crest img, .gb-crest svg { width: 100%; height: 100%; object-fit: contain; filter: drop-shadow(0 0.25em 0.45em rgb(0 0 0 / 0.4)); }
 .gb-wipe { z-index: 5; transform: translateX(-104%); clip-path: polygon(0 0, 92% 0, 100% 100%, 0 100%);
-  background: linear-gradient(90deg, #fff 0%, #fff 30%, var(--brand) 80%, #ff3b4f 100%); }
+  background: linear-gradient(90deg, #f1ede1 0%, #f1ede1 30%, #3b4eea 80%, #c6f432 100%); }
 .gb-wipe-box { position: absolute; inset: 0; overflow: hidden; border-radius: 0.5em; z-index: 5; pointer-events: none; }
 .gb-clock { box-shadow: 0 0.6em 1em -0.4em rgb(0 0 0 / 0.35); position: absolute; left: 14.2em; top: 4.75em; width: 6.4em; height: 2em; display: grid; place-items: center; border-radius: 0 0 0.6em 0.6em; background: #fff; color: #0b1020; }
 .gb-clock span { font: 900 1.3em/1 var(--font-display); font-variant-numeric: tabular-nums; letter-spacing: 0.02em; }
@@ -377,8 +378,10 @@ main.view { min-height: calc(100vh - var(--header-h)); min-height: calc(100dvh -
 /* entrada da faixa: recorta só para os lados e não fica valendo depois (o escudo pode vazar da faixa) */
 .gb.play .gb-bar { animation: gbBar 0.4s cubic-bezier(0.2, 0.9, 0.3, 1) backwards; }
 .gb.play .gb-team { animation: gbTeam 6.4s linear both; }
+.gb.play .gb-team-in { animation: gbTeamIn 6.4s linear both; }
 .gb.play .gb-crest { animation: gbCrest 6.4s linear both; }
 .gb.play .gb-art { animation: gbArt 6.4s linear both; }
+.gb.play .gb-art > svg { animation: gbArtIn 6.4s linear both; }
 .gb.play .gb-wipe { animation: gbWipe 6.4s linear both; }
 .gb.play .gb-h i:first-child { animation: gbZero 6.4s linear both; }
 .gb.play .gb-h .one { animation: gbOne 6.4s linear both; }
@@ -407,7 +410,8 @@ main.view { min-height: calc(100vh - var(--header-h)); min-height: calc(100dvh -
 .gb.still .gb-wipe { display: none; }
 
 @keyframes gbBar { from { clip-path: inset(-60% 100% -60% -10%); } to { clip-path: inset(-60% -10% -60% -10%); } }
-@keyframes gbTeam { 0%, 8.6% { clip-path: polygon(0 0, 0 0, 0 50%, 0 100%, 0 100%); } 13.3%, 100% { clip-path: polygon(0 0, 100% 0, 66% 50%, 100% 100%, 0 100%); } }
+@keyframes gbTeam { 0%, 8.6% { transform: translateX(-100%); } 13.3%, 100% { transform: none; } }
+@keyframes gbTeamIn { 0%, 8.6% { transform: translateX(100%); } 13.3%, 100% { transform: none; } }
 @keyframes gbCrest {
   0%, 10.9% { opacity: 0; transform: scale(0.2) rotate(-25deg); }
   15.6% { opacity: 1; transform: scale(1.16) rotate(5deg); }
@@ -416,7 +420,8 @@ main.view { min-height: calc(100vh - var(--header-h)); min-height: calc(100dvh -
   94.5% { opacity: 1; transform: scale(1.12); }
   96.9%, 100% { opacity: 1; transform: none; }
 }
-@keyframes gbArt { 0%, 11.7% { clip-path: inset(0 100% 0 0); } 17.2%, 65.6% { clip-path: inset(0 0 0 0); } 65.7%, 90.6% { clip-path: inset(0 100% 0 0); } 96.9%, 100% { clip-path: inset(0 0 0 0); } }
+@keyframes gbArt { 0%, 11.7% { transform: translateX(-100%); } 17.2%, 65.6% { transform: none; } 65.7%, 90.6% { transform: translateX(-100%); } 96.9%, 100% { transform: none; } }
+@keyframes gbArtIn { 0%, 11.7% { transform: translateX(100%); } 17.2%, 65.6% { transform: none; } 65.7%, 90.6% { transform: translateX(100%); } 96.9%, 100% { transform: none; } }
 @keyframes gbWipe { 0%, 60.9% { transform: translateX(-104%); } 65.6% { transform: translateX(0); } 71%, 100% { transform: translateX(104%); } }
 @keyframes gbZero { 0%, 65.6% { opacity: 1; } 65.7%, 100% { opacity: 0; } }
 @keyframes gbOne { 0%, 65.6% { opacity: 0; transform: scale(0.4); } 68% { opacity: 1; transform: scale(1.45); } 71%, 100% { opacity: 1; transform: none; } }
@@ -796,3 +801,17 @@ main.view { min-height: calc(100vh - var(--header-h)); min-height: calc(100dvh -
 @media (prefers-reduced-motion: reduce) { .gb-feito { transition: none; } .gb.feito .gb-clock span { animation: none; } }
 .gb-feito b { color: #fff; filter: none; }
 .gb-feito::before { content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 0.28em; background: linear-gradient(var(--band), var(--base)); }
+
+/* papel picado nas cores do clube, no instante do GOL! (65,6% dos 6,4 s); js/goal-bug.js › confete() */
+.gb-confete { position: absolute; left: 21em; top: 2.4em; width: 0; height: 0; z-index: 6; pointer-events: none; }
+.gb-confete i { position: absolute; width: 0.55em; height: 0.3em; border-radius: 0.08em; background: var(--c); opacity: 0; will-change: transform, opacity; }
+.gb-confete i:nth-child(3n) { width: 0.36em; height: 0.36em; border-radius: 50%; }
+.gb.play .gb-confete i { animation: gbConfete 1.25s cubic-bezier(0.15, 0.7, 0.3, 1) calc(4.2s + var(--d)) both; }
+@keyframes gbConfete {
+  0% { opacity: 0; transform: translate(0, 0) rotate(0) scale(0.4); }
+  8% { opacity: 1; }
+  70% { opacity: 1; transform: translate(var(--x), var(--y)) rotate(var(--r)) scale(1); }
+  100% { opacity: 0; transform: translate(calc(var(--x) * 1.08), calc(var(--y) + 2.4em)) rotate(calc(var(--r) * 1.4)) scale(0.9); }
+}
+@media (prefers-reduced-motion: reduce) { .gb-confete { display: none; } }
+html.motion-leve .gb-confete i:nth-child(n + 9) { display: none; }

@@ -547,20 +547,29 @@
 .cbar-crest img { width: 100%; height: 100%; object-fit: contain; filter: drop-shadow(0 0.25em 0.45em rgb(0 0 0 / 0.4)); }
 .curtain .cbar-team, .curtain .cbar-name, .curtain .cbar-crest { opacity: 0; }
 .curtain.in .cbar-team { opacity: 1; animation: cbWipe 0.28s cubic-bezier(0.2, 0.9, 0.3, 1) 0.2s both; }
+.curtain.in .cbar-team .gb-team-in { animation: cbWipeIn 0.28s cubic-bezier(0.2, 0.9, 0.3, 1) 0.2s both; }
 .curtain.in .cbar-name { opacity: 1; animation: cbName 0.32s cubic-bezier(0.2, 0.9, 0.3, 1) 0.36s both; }
 .curtain.in .cbar-name b { animation: gbSlide 0.4s cubic-bezier(0.3, 1.4, 0.5, 1) 0.42s both; }
 .curtain.in .cbar-crest { opacity: 1; animation: gbPop 0.45s cubic-bezier(0.3, 1.5, 0.5, 1) 0.3s both; }
 .curtain.out .cbar-team, .curtain.out .cbar-name, .curtain.out .cbar-crest { opacity: 1; animation: cbOut 0.22s ease-in both; }
-@keyframes cbWipe { from { clip-path: polygon(0 0, 0 0, 0 50%, 0 100%, 0 100%); } to { clip-path: polygon(0 0, 100% 0, 66% 50%, 100% 100%, 0 100%); } }
+@keyframes cbWipe { from { transform: translateX(-100%); } }
+@keyframes cbWipeIn { from { transform: translateX(100%); } }
 @keyframes cbName { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0 0 0 0); } }
 @keyframes cbOut { to { opacity: 0; transform: translateX(3em); } }
 
-/* View Transitions API (Chrome/Edge/Safari 18+) */
-::view-transition-old(page) { animation: vtOut 0.28s var(--ease) both; }
-::view-transition-new(page) { animation: vtIn 0.45s var(--ease) both; }
-::view-transition-old(root),
-::view-transition-new(root) { animation-duration: 0.35s; }
+/* View Transitions API (Chrome/Edge/Safari 18+)
+   Leve de propósito: a raiz não é fotografada (só o conteúdo e o cabeçalho), o cabeçalho não anima (é o mesmo nas
+   duas páginas) e o grupo da página não anima largura e altura (redesenharia a cada quadro); as duas fotos ficam
+   presas no topo e só cruzam com transform e opacity. */
+:root { view-transition-name: none; }
+::view-transition-group(header) { animation: none; }
+::view-transition-group(page) { animation: none; }
+::view-transition-old(page), ::view-transition-new(page) { height: auto; width: 100%; object-fit: none; object-position: top; }
+::view-transition-old(page) { animation: vtOut 0.24s var(--ease) both; }
+::view-transition-new(page) { animation: vtIn 0.42s var(--ease) both; }
 ::view-transition-group(*) { animation-duration: 0.5s; animation-timing-function: var(--ease); }
+/* barras de estatística: crescem com transform (GPU), não com width; js/app.js › largura() põe o valor */
+[data-w] { transform-origin: left center; transform: scaleX(0); transition: transform 1s var(--ease) !important; }
 
 /* revelar ao rolar */
 .reveal { opacity: 0; transform: translateY(24px); transition: opacity 0.7s var(--ease), transform 0.7s var(--ease); }

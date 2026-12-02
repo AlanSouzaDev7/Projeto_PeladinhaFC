@@ -169,6 +169,11 @@ img, svg { display: block; }
   transform-origin: left;
   transform: scaleX(var(--scroll, 0));
 }
+/* com suporte, a barra acompanha a rolagem sozinha, no compositor (sem JavaScript nem recálculo de estilo) */
+@supports (animation-timeline: scroll()) {
+  .header::after { transform: scaleX(0); animation: barraRolagem linear both; animation-timeline: scroll(root block); }
+  @keyframes barraRolagem { to { transform: scaleX(1); } }
+}
 
 .logo {
   display: flex;

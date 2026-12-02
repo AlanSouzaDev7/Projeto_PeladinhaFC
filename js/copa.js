@@ -1,8 +1,8 @@
 /* © 2026 Alan Evangelista de Souza Martins (AlanSouzaDev7). Autor: Alan Evangelista de Souza Martins. Todos os direitos reservados. Uso, cópia ou redistribuição só com autorização do autor (veja LICENSE). */
 /* ==========================================================================
-   PLACAR — outras competições (#/copa/<id>[/aba][/extra])
+   Entre Linhas — outras competições (#/copa/<id>[/aba][/extra])
    Libertadores, Sul-Americana, Copa do Brasil e estaduais, no mesmo desenho do Brasileirão, com a cara de cada
-   torneio: cores, emblema e uma abertura animada próprios (criados para o site; nada de logo ou vinheta oficial).
+   torneio: cores, a miniatura da taça oficial (js/tacas.js) e uma abertura animada própria.
    Abas: visão geral, classificação, mata-mata, jogos, rankings, clubes, simulador e Bora pro jogo.
    Dados: js/competicoes/<id>.js (ou /api/competicao/<id>), gravados pelo robô; no dia de jogo, o placar é
    atualizado direto da ESPN a cada 30 s.
@@ -55,13 +55,15 @@
     estaduais: `<path d="M20 8 34 4l10 6 10-2-2 14 4 10-8 6-4 12-12 4-10-8-8 0 2-12-6-8 6-8z" fill="var(--e1,currentColor)" stroke-linejoin="round"/><circle cx="32" cy="28" r="5" fill="var(--e3,#fff)"/>`,
   };
   const corDe = (id) => (C[id]?.cores || (id === "estaduais" ? C.paulistao.cores : BRASILEIRAO.cores));
+  /* emblema = a miniatura vetorial da taça oficial de cada competição (js/tacas.js); na família do Brasileirão, uma
+     plaqueta com a letra da série no canto (A, B, C, D) para distinguir as quatro de longe */
   const emblema = (id, n = 44) => {
-    const f = familia(id), uf = C[id]?.uf, serie = C[id]?.serie || (f === "brasileirao" ? "A" : null), [e1, e2, e3] = corDe(id);
-    const desenho = EMB[C[id]?.tipo === "estadual" ? "estadual" : f] || EMB.brasileirao;
-    // a letra da série fica numa plaqueta sobre a base da taça (A, B, C, D)
-    const placa = serie ? `<g class="cp-emb-serie"><rect x="38" y="38" width="20" height="20" rx="6" fill="var(--e2)" stroke="var(--e3)" stroke-width="2"/><text x="48" y="53" text-anchor="middle" font-family="var(--font-label)" font-weight="800" font-size="15" fill="var(--e3)">${serie}</text></g>` : "";
-    const sigla = uf ? `<text x="32" y="34" text-anchor="middle" font-family="var(--font-label)" font-weight="800" font-size="15" fill="var(--e2)">${uf}</text>` : "";
-    return `<svg class="cp-emb" width="${n}" height="${n}" viewBox="0 0 64 60" aria-hidden="true" style="--e1:${e1};--e2:${e2};--e3:${e3}">${desenho}${sigla}${placa}</svg>`;
+    const f = familia(id), serie = C[id]?.serie || (f === "brasileirao" ? "A" : null), [e1, e2, e3] = corDe(id);
+    const taca = C[id] || id === "estaduais" ? id : "brasileirao";
+    const placa = serie ? `<g class="cp-emb-serie"><rect x="45" y="45" width="17" height="17" rx="5" fill="${e2}" stroke="${e3}" stroke-width="1.6"/><text x="53.5" y="58" text-anchor="middle" font-family="var(--font-label)" font-weight="800" font-size="12.5" fill="${e3}">${serie}</text></g>` : "";
+    if (window.TACAS) return TACAS.svg(taca, n, { classe: "cp-emb", extra: placa }).replace("<svg ", `<svg style="--e1:${e1};--e2:${e2};--e3:${e3}" `);
+    const desenho = EMB[C[id]?.tipo === "estadual" ? "estadual" : f] || EMB.brasileirao; // reserva, se js/tacas.js faltar
+    return `<svg class="cp-emb" width="${n}" height="${n}" viewBox="0 0 64 60" aria-hidden="true" style="--e1:${e1};--e2:${e2};--e3:${e3}">${desenho}</svg>`;
   };
 
   /* ---------- trilho de competições (Brasileirão e as outras, no mesmo lugar) ----------
@@ -525,6 +527,16 @@
     el.innerHTML = `<ul class="cl-serie">${L.map((t, i) => `<li style="--i:${Math.min(i, 30)}"><a href="${linkT(id, t)}">${escudo(t, 56)}<b>${nomeT(t)}</b><small>${esc(t.uf || "")}${t.cidade ? ` · ${esc(t.cidade)}` : ""}</small></a></li>`).join("")}</ul>
       <p class="source">${L.length} clubes · ${fonteDe(D)}. Escudos: ESPN e Wikimedia Commons (só imagens livres); sem imagem livre, o escudo é desenhado pelo site com as iniciais.</p>`;
   }
+  // a abertura em tela cheia cobre a página: o conteúdo pesado (tabelas, chave, jogos) espera ela sair, para a
+  // animação não disputar a CPU com a montagem (no máximo 1,8 s; sem abertura, segue na hora)
+  const introLivre = () => new Promise((ok) => {
+    const livre = () => !document.querySelector(".cpx-intro:not(.sai)");
+    if (livre()) return ok();
+    const mo = new MutationObserver(() => { if (livre()) { mo.disconnect(); clearTimeout(t); ok(); } });
+    const t = setTimeout(() => { mo.disconnect(); ok(); }, 1800);
+    mo.observe(document.body, { childList: true, subtree: false, attributes: true, attributeFilter: ["class"], attributeOldValue: false });
+    document.querySelectorAll(".cpx-intro").forEach((el) => mo.observe(el, { attributes: true, attributeFilter: ["class"] }));
+  });
   async function mount(root) {
     ajustaBarras(root);
     root.querySelectorAll("[data-clubes-serie]").forEach(clubesSerie);
@@ -540,6 +552,7 @@
       return;
     }
     const D = await carrega(id);
+    await introLivre();
     if (!el.isConnected) return;
     const corpo = el.querySelector("[data-cp-corpo]");
     if (!D) { corpo.innerHTML = `<div class="card"><div class="empty" style="padding:40px">Dados da competição indisponíveis agora.</div></div>`; return; }

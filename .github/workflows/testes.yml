@@ -136,6 +136,8 @@ jobs:
         run: node tests/pressao.mjs
       - name: Proteção contra abuso
         run: node tests/protecao.mjs
+      - name: Tráfego alto no Worker (dia de clássico, ataque no meio e efeito manada na ESPN)
+        run: node tests/trafego-alto.mjs
       - name: APIs de segurança (validação dos dados e cotas contra o esgotamento do banco)
         run: node tests/seguranca-apis.mjs
       - name: Ataque de um invasor (renomear clubes, derrubar, tomar contas) numa cópia local

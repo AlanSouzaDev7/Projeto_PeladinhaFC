@@ -53,17 +53,31 @@ export function rotaEspn(pathname, search) {
   // caminhos e responde normal (conferido em 18/11/2026)
   return { url: `https://site.api.espn.com${m[2]}${search || ""}`, ttl };
 }
+// consultas à ESPN em andamento, por endereço: no começo de um jogo milhares de torcedores pedem o mesmo placar no
+// mesmo instante, com o cache ainda vazio. Sem isso, cada um virava uma consulta à ESPN ("efeito manada", que pode
+// fazer a ESPN limitar o site); com isso, o primeiro consulta e os outros esperam a mesma resposta.
+const emVoo = new Map();
+function consultaEspn(alvo) {
+  if (emVoo.has(alvo.url)) return emVoo.get(alvo.url);
+  const p = (async () => {
+    const r = await fetch(alvo.url, { headers: { accept: "application/json", "user-agent": "CazeStats/1.0 (+https://alansouzadev7.github.io/Projeto_PeladinhaFC/)" }, cf: { cacheTtl: alvo.ttl } });
+    const corpo = await r.text();
+    return { corpo, ok: r.ok, status: r.status };
+  })().finally(() => emVoo.delete(alvo.url));
+  emVoo.set(alvo.url, p);
+  return p;
+}
 export async function repassaEspn(alvo, cors) {
   const cache = typeof caches !== "undefined" ? caches.default : null;
   if (cache) {
     const hit = await cache.match(alvo.url);
     if (hit) return new Response(hit.body, { status: hit.status, headers: { ...cors, "cache-control": `public, max-age=${alvo.ttl}`, "x-cache": "HIT" } });
   }
-  const r = await fetch(alvo.url, { headers: { accept: "application/json", "user-agent": "CazeStats/1.0 (+https://alansouzadev7.github.io/Projeto_PeladinhaFC/)" }, cf: { cacheTtl: alvo.ttl } });
-  const corpo = await r.text();
+  const primeiro = !emVoo.has(alvo.url);
+  const { corpo, ok, status } = await consultaEspn(alvo);
   if (corpo.length > 3e6) return new Response(JSON.stringify({ erro: "resposta grande demais" }), { status: 502, headers: cors });
-  const resp = new Response(corpo, { status: r.ok ? 200 : 502, headers: { ...cors, "cache-control": r.ok ? `public, max-age=${alvo.ttl}` : "no-store", "x-cache": "MISS", "x-origem": String(r.status) } });
-  if (cache && r.ok) await cache.put(alvo.url, new Response(corpo, { headers: { "cache-control": `public, max-age=${alvo.ttl}`, "content-type": "application/json" } }));
+  const resp = new Response(corpo, { status: ok ? 200 : 502, headers: { ...cors, "cache-control": ok ? `public, max-age=${alvo.ttl}` : "no-store", "x-cache": primeiro ? "MISS" : "JUNTO", "x-origem": String(status) } });
+  if (cache && ok && primeiro) await cache.put(alvo.url, new Response(corpo, { headers: { "cache-control": `public, max-age=${alvo.ttl}`, "content-type": "application/json" } }));
   return resp;
 }
 

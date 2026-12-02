@@ -204,8 +204,16 @@
     vitoria: [7, 1, "Bahia", 1948, "maior goleada rubro-negra no Ba-Vi"],
   };
   const dois = (n) => String(n).padStart(2, "0");
+  /* papel picado no GOL!: 16 pedaços nas cores do clube (faixa, base e tinta), em leque para cima; ângulo, distância e
+     giro saem de uma conta fixa (o mesmo gol sempre igual, sem sorteio), e o CSS só mexe em transform e opacity */
+  const confete = (cores) => `<div class="gb-confete" aria-hidden="true">${Array.from({ length: 16 }, (_, i) => {
+    const ang = -160 + (i * 140) / 15 + ((i * 37) % 11) - 5, dist = 3.2 + ((i * 53) % 7) * 0.55, giro = ((i * 97) % 540) - 270;
+    const rad = (ang * Math.PI) / 180;
+    return `<i style="--x:${(Math.cos(rad) * dist).toFixed(2)}em;--y:${(Math.sin(rad) * dist).toFixed(2)}em;--r:${giro}deg;--c:${cores[i % cores.length]};--d:${(i % 4) * 0.03}s"></i>`;
+  }).join("")}</div>`;
 
-  const BRAND_P = `<svg viewBox="0 0 40 40" aria-hidden="true"><rect x="2" y="2" width="36" height="36" rx="9" fill="#fff"/><path d="M14 10 H22.5 C28 10 31 13.2 31 17.8 C31 22.4 28 25.6 22.5 25.6 H19.6 V31 H14 Z M19.6 15 V20.6 H22.2 C24.2 20.6 25.3 19.5 25.3 17.8 C25.3 16.1 24.2 15 22.2 15 Z" fill="#2f47d6"/><circle cx="33" cy="33" r="3.6" fill="#ff3b4f"/></svg>`;
+  // selo do meio do placar neutro: o símbolo Entre Linhas (a formação 4-3-3 com a bola entre linhas; scripts/marca.mjs)
+  const BRAND_P = `<svg viewBox="0 0 100 100" aria-hidden="true"><rect width="100" height="100" rx="26" fill="#3B4EEA"/><rect x="25.5" y="15" width="9" height="9" rx="3" fill="#F1EDE1"/><rect x="45.5" y="15" width="9" height="9" rx="3" fill="#F1EDE1"/><rect x="65.5" y="15" width="9" height="9" rx="3" fill="#F1EDE1"/><rect x="25.5" y="43" width="9" height="9" rx="3" fill="#F1EDE1"/><rect x="45.5" y="43" width="9" height="9" rx="3" fill="#F1EDE1"/><rect x="65.5" y="43" width="9" height="9" rx="3" fill="#F1EDE1"/><rect x="18.5" y="60" width="9" height="9" rx="3" fill="#F1EDE1"/><rect x="36.5" y="60" width="9" height="9" rx="3" fill="#F1EDE1"/><rect x="54.5" y="60" width="9" height="9" rx="3" fill="#F1EDE1"/><rect x="72.5" y="60" width="9" height="9" rx="3" fill="#F1EDE1"/><rect x="45.5" y="77" width="9" height="9" rx="3" fill="#F1EDE1"/><circle cx="60" cy="33.5" r="5.5" fill="#C6F432"/></svg>`;
 
   // opts (gol ao vivo): { de, para, outro, relogio } = placar do clube antes e depois, do adversário e o minuto
   function html(club, motto, opts = {}) {
@@ -224,9 +232,10 @@
           <g>${deco}</g><rect width="360" height="76" fill="url(#gbf-${id})"/>
           <g class="gb-word" fill="${ink}"><text class="gb-g" x="73" y="61" text-anchor="end">G</text><g class="gb-sym" transform="translate(104 37) scale(1.2)"><g class="gb-sym-in">${sym}</g></g><text class="gb-l" x="135" y="61">L!</text></g>
         </svg></div>
-        <div class="gb-team"><span>${club.short}</span></div>
+        <div class="gb-team"><div class="gb-team-in"><span>${club.short}</span></div></div>
         <div class="gb-crest">${src ? `<img src="${src}" alt="" decoding="async"/>` : (window.GFX?.svgCrest ? GFX.svgCrest(club, 96) : "")}</div>
         <div class="gb-wipe-box"><div class="gb-wipe"></div></div>
+        ${confete([band, base, ink, bink])}
       </div>
       <div class="gb-clock" aria-hidden="true"${opts.relogio ? ` data-fixo="${opts.relogio}"` : ""}><span>${opts.relogio || "00:00"}</span></div>
       ${f ? `<div class="gb-feito" aria-hidden="true" title="${f[4]}"><b>${f[0]} × ${f[1]}</b><span>no ${f[2]} · ${f[3]}</span></div>` : ""}
@@ -280,7 +289,7 @@
     const [band, bink, base, ink] = PAL[club.id] || [club.colors[0], "#fff", club.colors[0], "#fff"];
     return `<div class="cbar" style="--band:${band};--bink:${bink};--base:${base};--ink:${ink}">
       <div class="cbar-name"><b>${club.abbr}</b></div>
-      <div class="gb-team cbar-team"><span>${club.short}</span></div>
+      <div class="gb-team cbar-team"><div class="gb-team-in"><span>${club.short}</span></div></div>
       <div class="cbar-crest">${club.logo ? `<img src="${SEG.esc(SEG.url(club.logo))}" alt="" decoding="async"/>` : ""}</div>
     </div>`;
   }

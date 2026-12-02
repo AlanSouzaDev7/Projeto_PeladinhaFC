@@ -1280,7 +1280,7 @@
     if (vote) vote.outerHTML = voteCard(list[i]);
     const fresh = $("[data-feature]");
     if (!reduced && dir) fresh.querySelector(".feat-link").animate([{ opacity: 0, transform: `translateX(${dir * 28}px)` }, { opacity: 1, transform: "none" }], { duration: 320, easing: "cubic-bezier(.2,.8,.2,1)" });
-    requestAnimationFrame(() => $$(".bar i[data-w]", fresh).forEach((x) => (x.style.width = x.dataset.w + "%")));
+    requestAnimationFrame(() => $$(".bar i[data-w]", fresh).forEach((x) => largura(x, x.dataset.w)));
     featSwipe(fresh);
   }
   // celular: arrastar o cartão para o lado também passa o jogo
@@ -1765,7 +1765,7 @@
     if (fam === "brasileirao" && !serie) delete root.dataset.comp; else root.dataset.comp = serie ? comp : COPA.C[comp]?.tipo === "estadual" ? `est-${COPA.C[comp].uf.toLowerCase()}` : fam;
     const antes = compAtual;
     compAtual = COPA.C[comp]?.tipo === "estadual" || serie ? comp : fam;
-    if (antes !== compAtual) COPA.intro(comp === "brasileirao" ? "brasileirao" : comp);
+    if (antes !== compAtual && !semIntro) COPA.intro(comp === "brasileirao" ? "brasileirao" : comp);
     view.innerHTML = pageHTML(r);
     // a cor da nova competição varre a faixa uma vez (a classe sai no fim, para a animação não se repetir)
     if (antes !== compAtual) { const fx = view.querySelector(".cpx-faixa"); if (fx) { fx.classList.add("varre"); setTimeout(() => fx.classList.remove("varre"), 700); } }
@@ -1804,7 +1804,7 @@
         B.forEach((c) => live.classList.add(c));
       } else if (vb == null) live.removeAttribute(name);
       else live.setAttribute(name, vb);
-      if (name === "data-w" && live.style.width) live.style.width = vb + "%"; // a barra desliza até o valor novo
+      if (name === "data-w" && live.style.transform) largura(live, vb); // a barra desliza até o valor novo
       if (name === "data-count") { live.textContent = (live.hasAttribute("data-sign") && +vb > 0 ? "+" : "") + vb; bump(live); }
     }
     for (let i = 0; i < a.childNodes.length; i++) {
@@ -1820,7 +1820,7 @@
     if (n.nodeType !== 1) return;
     n.classList.add("patched");
     [n, ...n.querySelectorAll(".reveal")].forEach((e) => e.classList.contains("reveal") && e.classList.add("seen"));
-    [...(n.matches("[data-w]") ? [n] : []), ...n.querySelectorAll("[data-w]")].forEach((i) => (i.style.width = i.dataset.w + "%"));
+    [...(n.matches("[data-w]") ? [n] : []), ...n.querySelectorAll("[data-w]")].forEach((i) => largura(i, i.dataset.w));
     n.querySelectorAll("[data-count]").forEach((e) => (e.textContent = (e.hasAttribute("data-sign") && +e.dataset.count > 0 ? "+" : "") + e.dataset.count));
     scorerCards(n.parentElement || view);
   }
@@ -1859,6 +1859,8 @@
   }
 
   const sleep = (ms) => new Promise((res) => setTimeout(res, ms));
+  // barra de estatística: largura cheia e o valor como escala (anima na GPU; css/paginas.css)
+  function largura(el, v) { const n = Math.max(0, Math.min(100, Number(v) || 0)); el.style.width = "100%"; el.style.transform = `scaleX(${n / 100})`; }
   // "?estatico" na URL mostra os números já no valor final (útil para prints)
   const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches || new URLSearchParams(location.search).has("estatico");
   // faixa da partida: os escudos entram (cada um do seu lado) quando as imagens estão prontas;
@@ -1880,17 +1882,37 @@
     setTimeout(vai, 1200);   // internet lenta: entra assim mesmo
   }
   let prev = parse();
+  // série do Brasileirão na tela: a faixa (A na página inicial, B/C/D em #/copa/serie-x) ou as abas de #/clubes[/serie-x];
+  // null fora delas. Trocar entre duas da mesma família usa a transição com direção (A → D desliza para a direita)
+  const serieDe = (r) => (r.page === "" ? "faixa:A" : r.page === "copa" && COPA.SERIES.includes(r.id) ? `faixa:${r.id.slice(-1).toUpperCase()}`
+    : r.page === "clubes" ? (COPA.SERIES.includes(r.id) ? `clubes:${r.id.slice(-1).toUpperCase()}` : r.id ? null : "clubes:A") : null);
+  let semIntro = false; // troca de série: a transição da faixa substitui a abertura em tela cheia
 
   async function onRoute() {
     const next = parse();
     const sameClub = prev.page === "clube" && next.page === "clube" && prev.id === next.id;
     const samePage = prev.page === next.page && prev.id === next.id;
     const enteringClub = next.page === "clube" && byId[next.id] && !sameClub && prev.page !== "clubes";
+    const antesR = prev;
     prev = next;
 
-    if (enteringClub && !reduced) {
+    const sDe = serieDe(antesR), sPara = serieDe(next);
+    // vai abrir outra competição (Libertadores, Copa do Brasil, estadual...): a abertura em tela cheia já cobre a
+    // página, então a transição de página (foto da tela + cruzamento) seria trabalho dobrado no mesmo instante
+    const compDe = (r) => { const c = competicaoDa(r), f = COPA.familia(c === "brasileirao" ? "" : c); return COPA.C[c]?.tipo === "estadual" || COPA.SERIES.includes(c) ? c : f; };
+    const vaiAbertura = !(sDe && sPara) && compDe(next) !== compAtual;
+    if (sDe && sPara && sDe !== sPara && sDe.split(":")[0] === sPara.split(":")[0] && document.startViewTransition && !reduced && !document.documentElement.classList.contains("motion-leve")) {
+      // troca entre Séries A, B, C e D: a faixa muda de cor no lugar, a taça gira e dá lugar à outra e o título desliza
+      // no sentido da troca (descer de série vai para a direita); o resto da página entra junto, sem tela cheia
+      const html = document.documentElement;
+      html.dataset.vtSerie = sPara > sDe ? "desce" : "sobe";
+      semIntro = true;
+      const vt = document.startViewTransition(() => { render(); window.scrollTo({ top: Math.min(scrollY, view.offsetTop), behavior: "instant" }); });
+      vt.ready.catch(() => {});
+      vt.finished.catch(() => {}).finally(() => { delete html.dataset.vtSerie; semIntro = false; });
+    } else if (enteringClub && !reduced) {
       await curtain(byId[next.id]);
-    } else if (document.startViewTransition && !reduced && !document.documentElement.classList.contains("motion-leve")) {
+    } else if (!vaiAbertura && document.startViewTransition && !reduced && !document.documentElement.classList.contains("motion-leve")) {
       // a página nova já entra no topo: a rolagem acontece dentro da transição (antes era depois, com um salto no fim)
       const vt = document.startViewTransition(() => { render(); if (!samePage) window.scrollTo({ top: 0, behavior: "instant" }); });
       vt.ready.catch(() => {}); vt.finished.catch(() => {});
@@ -1934,33 +1956,55 @@
       if (faixa.scrollWidth > faixa.clientWidth && !faixa.dataset.centrou) { faixa.scrollLeft = on.offsetLeft - (faixa.clientWidth - on.offsetWidth) / 2; faixa.dataset.centrou = "1"; }
     });
   }
-  new ResizeObserver(() => requestAnimationFrame(placeInk)).observe(document.documentElement);
+  // só quando a LARGURA muda (girar o celular, redimensionar): a altura muda a cada imagem que carrega e cada leitura
+  // de offsetWidth aqui obrigava um layout inteiro no meio das animações
+  let largAbas = 0;
+  new ResizeObserver(([e]) => { const w = Math.round(e.contentRect.width); if (w === largAbas) return; largAbas = w; requestAnimationFrame(placeInk); }).observe(document.documentElement);
 
   /* ---------- comportamentos após renderizar ---------- */
+  /* montagem em etapas: uma função por vez, cedendo a vez ao navegador entre elas (scheduler.yield quando existe;
+     senão, uma tarefa nova). "vez" é o número da montagem: trocou de página, as etapas que sobraram não rodam. */
+  let montagem = 0;
+  const cede = () => (globalThis.scheduler?.yield ? scheduler.yield() : new Promise((r) => setTimeout(r, 0)));
+  async function etapas(vez, lista) {
+    for (const f of lista) {
+      await cede();
+      if (vez !== montagem) return;
+      try { f(); } catch (e) { console.error(e); }
+    }
+  }
   function enhance() {
     SCENES.mount(view);
     HERO_SCENES.mount(view);
     GOALBUG.mount(view);
     LINEUP.mount(view);
-    window.DRONE?.mount(view);
     escudosEntram(view);
     if (state.route.page === "simulador") simBind(view);
     if (state.route.page === "jogador") JOGADOR.mount(view);
-    JOGADOR.montaNotas?.(view); // notas da partida (página do jogo)
-    window.TATICA?.mount(view); // campinho tático da partida e aba Escalações do clube
-    window.CONFRONTO?.mount(view); // confronto direto da partida (histórico do banco)
-    window.BOLAO?.mount(view); // bolão: palpite na partida e página #/bolao
-    window.TORCIDA?.mount(view); // voz da torcida: quem vence e Craque do jogo
-    window.PRESSAO?.mount(view); // gráfico de pressão da partida
-    window.CHUTES?.mount(view); // mapa de chutes da partida
-    window.REPLAY?.mount(view); // replay animado dos gols
-    window.XG?.mount(view); // xG na temporada (#/xg)
-    window.PREVISAO?.mount(view); // previsão da tabela final (#/previsao)
-    window.RODADA?.mount(view); // resumo da rodada (#/rodada/<n>)
-    window.PERGUNTE?.mount(view); // Pergunte ao Entre Linhas (#/pergunte)
-    window.STATUS?.mount(view); // página de status do sistema
-    window.PAINEL?.mount(view); // administração
-    window.WIDGETS?.mount(view); // gerador de widgets
+    COPA.mount(view); // página de competição; nas outras, só centraliza a barra de competições
+    // o resto monta em etapas, devolvendo a CPU ao navegador entre um e outro: a entrada da página (cortina, escudos,
+    // troca de série, abertura) continua fluida mesmo em celular fraco. Se a pessoa trocar de página no meio, para.
+    const vez = ++montagem;
+    etapas(vez, [
+      () => window.DRONE?.mount(view), // drone do estádio: enquadrar a foto pede layout, fica para o quadro seguinte
+      () => JOGADOR.montaNotas?.(view), // notas da partida (página do jogo)
+      () => window.TATICA?.mount(view), // campinho tático da partida e aba Escalações do clube
+      () => window.CONFRONTO?.mount(view), // confronto direto da partida (histórico do banco)
+      () => window.BOLAO?.mount(view), // bolão: palpite na partida e página #/bolao
+      () => window.TORCIDA?.mount(view), // voz da torcida: quem vence e Craque do jogo
+      () => window.PRESSAO?.mount(view), // gráfico de pressão da partida
+      () => window.CHUTES?.mount(view), // mapa de chutes da partida
+      () => window.REPLAY?.mount(view), // replay animado dos gols
+      () => window.XG?.mount(view), // xG na temporada (#/xg)
+      () => window.PREVISAO?.mount(view), // previsão da tabela final (#/previsao)
+      () => window.RODADA?.mount(view), // resumo da rodada (#/rodada/<n>)
+      () => window.PERGUNTE?.mount(view), // Pergunte ao Entre Linhas (#/pergunte)
+      () => window.STATUS?.mount(view), // página de status do sistema
+      () => window.PAINEL?.mount(view), // administração
+      () => window.WIDGETS?.mount(view), // gerador de widgets
+      () => window.HISTORICO?.mount(view), // aba Histórico do clube (todos os jogos desde 2023)
+      () => MERCADO_UI.mount(view), // janela de transferências (aba "Janela" do clube)
+    ]);
     window.PAINEL?.visita(state.route); // contagem anônima: só o tipo da página
     window.COMPARTILHAR?.origem("partida", findMatch); // card para compartilhar: o jogo com o placar da hora
     // chance de vitória: precisa dos jogos da temporada dos clubes (js/club-form.js, baixado sob demanda)
@@ -1968,9 +2012,6 @@
       const el = $("[data-chance-vazio]", view), m = findMatch(state.route.id);
       if (el && m && window.CLUB_FORM) el.outerHTML = CHANCE.card(m, { casa: display(byId[m.home]), fora: display(byId[m.away]) });
     });
-    window.HISTORICO?.mount(view); // aba Histórico do clube (todos os jogos desde 2023)
-    COPA.mount(view); // página de competição; nas outras, só centraliza a barra de competições
-    MERCADO_UI.mount(view); // janela de transferências (aba "Janela" do clube)
     // fotos dos jogadores (licença livre, Wikimedia Commons) nas listas de estatísticas; o nome abre a página do jogador
     if (state.route.page === "clube" && $("[data-pid]", view)) HEATMAP.carregaClube(state.route.id).then((D) => {
       $$("[data-pid]", view).forEach((el) => {
@@ -1989,7 +2030,8 @@
     // contadores
     $$("[data-count]").forEach((el) => {
       const to = +el.dataset.count, sign = el.hasAttribute("data-sign");
-      if (reduced) { el.textContent = (sign && to > 0 ? "+" : "") + to; return; }
+      const r = el.getBoundingClientRect(), naTela = r.bottom > 0 && r.top < innerHeight;
+      if (reduced || !naTela) { el.textContent = (sign && to > 0 ? "+" : "") + to; return; }
       const t0 = performance.now(), dur = 1100;
       const step = () => {
         if (+el.dataset.count !== to) return; // o número mudou ao vivo no meio da contagem
@@ -2003,11 +2045,11 @@
     const io = new IntersectionObserver((es) => es.forEach((e) => {
       if (!e.isIntersecting) return;
       e.target.classList.add("seen");
-      $$(".bar i[data-w]", e.target).forEach((i) => (i.style.width = i.dataset.w + "%"));
+      $$(".bar i[data-w]", e.target).forEach((i) => largura(i, i.dataset.w));
       io.unobserve(e.target);
     }), { threshold: 0.12 });
     $$(".reveal").forEach((el) => io.observe(el));
-    requestAnimationFrame(() => $$(".bar i[data-w], .rk-bar i[data-w], .ps-bar i[data-w]").forEach((i) => { if (!i.closest(".reveal")) i.style.width = i.dataset.w + "%"; }));
+    requestAnimationFrame(() => $$(".bar i[data-w], .rk-bar i[data-w], .ps-bar i[data-w]").forEach((i) => { if (!i.closest(".reveal")) largura(i, i.dataset.w); }));
     // inclinação 3D nos cartões
     $$("[data-tilt]").forEach((el) => {
       el.addEventListener("pointermove", (e) => {
@@ -2349,11 +2391,21 @@
     if (e.key === "/" && document.activeElement !== input) { e.preventDefault(); input.focus(); }
   });
 
-  /* ---------- barra de progresso de rolagem ---------- */
-  addEventListener("scroll", () => {
-    const max = document.documentElement.scrollHeight - innerHeight;
-    root.style.setProperty("--scroll", max > 0 ? (scrollY / max).toFixed(3) : 0);
-  }, { passive: true });
+  /* ---------- barra de progresso de rolagem ----------
+     Com animation-timeline (css/base.css) o navegador faz tudo. Sem ela: no máximo uma vez por quadro e só no
+     cabeçalho. Gravar a variável no <html> fazia o navegador recalcular o estilo da página inteira a cada rolada. */
+  if (!CSS.supports?.("animation-timeline: scroll()")) {
+    const cab = $(".header");
+    let pedido = 0, ultimo = "";
+    addEventListener("scroll", () => {
+      if (pedido || !cab) return;
+      pedido = requestAnimationFrame(() => {
+        pedido = 0;
+        const max = document.documentElement.scrollHeight - innerHeight, v = max > 0 ? (scrollY / max).toFixed(3) : "0";
+        if (v !== ultimo) { ultimo = v; cab.style.setProperty("--scroll", v); }
+      });
+    }, { passive: true });
+  }
 
   /* ==========================================================================
      Status pelo relógio: a cada minuto, jogos que começaram mudam de situação
