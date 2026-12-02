@@ -8,7 +8,8 @@
     "test:worker": "node tests/worker.mjs",
     "test:simulacao": "node tests/mobile/simulacao.mjs",
     "lint": "eslint . && python -m ruff check server tests",
-    "test:seguranca": "node tests/seguranca/api.mjs && node tests/seguranca/site.mjs"
+    "test:seguranca": "node tests/seguranca/api.mjs && node tests/seguranca/site.mjs",
+    "verificar": "node scripts/verificar.mjs"
   },
   "devDependencies": {
     "@eslint/js": "^9.39.1",

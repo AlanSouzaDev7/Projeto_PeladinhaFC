@@ -576,6 +576,7 @@ def jogos_espn(cid):
 
 # resultados finais confirmados pelo ge para as competições sem placar da ESPN (Séries C e D vêm da Wikipédia, que só
 # traz classificação e artilharia): encerram a competição e dão o campeão, com a fonte. Valem só para o ano indicado.
+SECUNDARIA = re.compile(r"^(taca-rio|trofeu|taca-farroupilha|taca-fpf|taca-independencia|copa-paulista|recopa)", re.I)
 CONFIRMADOS = {
     ("serie-c", "2026"): {"campeao": "Maringá", "data": "2026-10-24", "detalhe": "venceu a Ferroviária por 2 a 1 na final",
                           "fonte": "ge", "url": "https://ge.globo.com/pr/futebol/brasileirao-serie-c/noticia/2026/10/24/maringa-conquista-o-titulo-da-serie-c-pela-primeira-vez-veja-todos-os-campeoes.ghtml"},
@@ -638,7 +639,9 @@ def montar_espn(cid):
     if not final:
         # sem uma fase chamada "Final" (ESPN: "Taça Guanabara - Final" no Carioca, "playoffs - final" no Mineiro): vale a
         # ÚLTIMA final disputada; as finais de troféus secundários (Taça Rio, Troféu Inconfidência) vêm antes da decisão
-        finais = [j for j in jogos if re.search(r"(^|[-\s])finals?$", str(j.get("fase") or "")) and not re.search(r"semi", str(j.get("fase") or ""))]
+        # troféus secundários (Taça Rio, Troféu Inconfidência, Taça Farroupilha...) nunca coroam o campeão
+        finais = [j for j in jogos if re.search(r"(^|[-\s])finals?$", str(j.get("fase") or "")) and not re.search(r"semi", str(j.get("fase") or ""))
+                  and not SECUNDARIA.search(str(j.get("fase") or ""))]
         if finais:
             final = next((c for c in reversed(ch) if c["fase"] == finais[-1]["faseNome"] and c["confrontos"]), None)
     if encerrado and final:

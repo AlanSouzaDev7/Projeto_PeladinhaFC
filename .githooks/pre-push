@@ -1,0 +1,5 @@
+#!/bin/sh
+# CazéStats.TV — antes de enviar, roda os mesmos testes do GitHub (lint e testes rápidos do testes.yml).
+# Se algum falhar, o envio é cancelado: nada de "Run failed" no celular. Ligado com: git config core.hooksPath .githooks
+echo "Verificando antes de enviar (os mesmos testes do GitHub)..."
+node scripts/verificar.mjs || { echo ""; echo "Envio cancelado: corrija os testes acima e tente de novo."; exit 1; }
