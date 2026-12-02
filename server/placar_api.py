@@ -1174,6 +1174,28 @@ def live_loop():
             time.sleep(60)
 
 
+def camisas_unicas(squads, matches=None):
+    """Um número por clube: o cadastro da ESPN repete números (jogadores da base inscritos com o mesmo número de outro).
+    O número fica com quem mais jogou no ano (minutos nas súmulas); os outros aparecem sem número."""
+    minutos = {}
+    for m in (matches if matches is not None else load_matches()).values():
+        for rows in m.get("teams", {}).values():
+            for r in rows:
+                minutos[r[0]] = minutos.get(r[0], 0) + (r[3] or 0)
+    for rows in squads.values():
+        por_num = {}
+        for r in rows:
+            if r[0] is not None:
+                por_num.setdefault(r[0], []).append(r)
+        for rs in por_num.values():
+            if len(rs) > 1:
+                dono = max(rs, key=lambda r: (minutos.get(r[4], 0), r[3] or 0))
+                for r in rs:
+                    if r is not dono:
+                        r[0] = None
+    return squads
+
+
 def update_squads():
     squads, last = {}, {}
     order = {"G": 0, "D": 1, "M": 2, "F": 3}
@@ -1226,6 +1248,7 @@ def update_squads():
                     squads[cid].append([int(n) if n and n.isdigit() else None, x["athlete"]["displayName"], "M", None, x["athlete"]["id"]])
         except Exception as ex:
             log("última escalação", cid, ex)
+    camisas_unicas(squads)
     with lock:
         state.update(squads=squads, last=last)
     log("elencos e últimas escalações atualizados")
@@ -2167,6 +2190,13 @@ def update_dm():
         src = open(os.path.join(ROOT, "js", "squads.js"), encoding="utf-8").read()
         squads = json.loads(src[src.index("window.SQUADS = ") + 16:src.index("window.SQUADS_LAST")].strip().rstrip(";"))
     matches = load_matches()
+    # quem jogou em QUALQUER competição (Libertadores, Copa do Brasil...) está à disposição: só com o Brasileirão, quem
+    # jogou a final da Libertadores continuava "no departamento médico"
+    try:
+        todas = {**json.load(open(os.path.join(ROOT, "server", "cache", "partidas-outras.json"), encoding="utf-8")), **matches}
+    except Exception as ex:
+        silencioso("dm:outras", ex)
+        todas = matches
     out = {}
     for cid in CLUBS:
         squad = {row[4]: row[1] for row in squads.get(cid, []) if row[4]}
@@ -2178,7 +2208,7 @@ def update_dm():
         squad.update(sumula)
         try:
             extra = [dict(x, source=x.get("source", "")) for x in club_news.get(cid, [])]
-            out[cid] = club_dm(cid, matches, squad, (old.get("clubs") or {}).get(cid), extra, set(sumula))
+            out[cid] = club_dm(cid, todas, squad, (old.get("clubs") or {}).get(cid), extra, set(sumula))
         except Exception as ex:
             log("DM", cid, ex)
             if (old.get("clubs") or {}).get(cid):

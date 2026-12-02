@@ -377,7 +377,27 @@ def _ler_json(caminho, padrao=None):
         return padrao
 
 
+def anos_coerentes(lista, ano=None):
+    """Nenhum ano no futuro: uma fonte que dá o fim do contrato (2028) como ano de chegada faria o jogador "chegar"
+    daqui a dois anos. Chegada no futuro vira a saída do clube anterior (ou fica sem ano); saída no futuro, aberta."""
+    ano = ano or int(time.strftime("%Y"))
+    out = []
+    for k, x in enumerate(lista or []):
+        x = dict(x)
+        if isinstance(x.get("i"), int) and x["i"] > ano:
+            ant = out[-1].get("f") if out else None
+            x["i"] = ant if isinstance(ant, int) and ant <= ano else None
+        if isinstance(x.get("f"), int) and x["f"] > ano + 1:
+            x["f"] = None
+        out.append(x)
+    return out
+
+
 def melhor_com_tm(lista, tm, cid, nome_atual, escudos=None, nomes_site=None):
+    return anos_coerentes(_melhor_com_tm(lista, tm, cid, nome_atual, escudos, nomes_site))
+
+
+def _melhor_com_tm(lista, tm, cid, nome_atual, escudos=None, nomes_site=None):
     """A carreira mais completa: a das transferências do Transfermarkt (com nomes/escudos herdados) quando ela tem clubes
     que `lista` não tem; senão `lista` como está. tm = carreira validada de carreiras_tm.carreiras_tm (ou None)."""
     import carreiras_tm as T

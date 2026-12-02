@@ -505,8 +505,10 @@ def montar_wiki(cid):
         fases = [{"rotulo": "1ª fase (16 grupos)", "ini": "", "fim": "", "detalhe": "", "jogos": 0, "mata": False, "idaVolta": False},
                  {"rotulo": "Mata-mata", "ini": "", "fim": "", "detalhe": "", "jogos": 0, "mata": True, "idaVolta": True}]
     fonte = w.get("fonte") or {}
+    fim = CONFIRMADOS.get((cid, ano))
+    campeao = {"id": tid(fim["campeao"]), "clube": None, "nome": fim["campeao"], "logo": None, "fonte": fim["fonte"], "url": fim["url"], "data": fim["data"], "detalhe": fim["detalhe"]} if fim else None
     return {"id": cid, "nome": c["nome"], "tipo": c["tipo"], "uf": None, "lg": c["lg"], "temporada": ano, "updated": time.strftime("%d/%m/%Y às %H:%M"),
-            "fases": fases, "faseAtual": fases[-1]["rotulo"] if fases else None, "encerrado": False, "campeao": None, "jogos": jogos, "grupos": grupos,
+            "fases": fases, "faseAtual": "Encerrado" if fim else (fases[-1]["rotulo"] if fases else None), "encerrado": bool(fim), "campeao": campeao, "jogos": jogos, "grupos": grupos,
             "chave": chave(jogos, fases) if jogos else [], "geral": geral, "artilharia": artilheiros, "participantes": participantes, "zonas": c.get("zonas"),
             "noticias": noticias(f"Brasileirão {c['nome']}"), "aoVivo": bool(jogos),
             "fonte": "Wikipédia (classificação, participantes e artilharia; CC BY-SA 4.0)" + (" · API-Football (jogos)" if jogos else ""),
@@ -572,9 +574,24 @@ def jogos_espn(cid):
         return False
 
 
+# resultados finais confirmados pelo ge para as competições sem placar da ESPN (Séries C e D vêm da Wikipédia, que só
+# traz classificação e artilharia): encerram a competição e dão o campeão, com a fonte. Valem só para o ano indicado.
+CONFIRMADOS = {
+    ("serie-c", "2026"): {"campeao": "Maringá", "data": "2026-10-24", "detalhe": "venceu a Ferroviária por 2 a 1 na final",
+                          "fonte": "ge", "url": "https://ge.globo.com/pr/futebol/brasileirao-serie-c/noticia/2026/10/24/maringa-conquista-o-titulo-da-serie-c-pela-primeira-vez-veja-todos-os-campeoes.ghtml"},
+    ("serie-d", "2026"): {"campeao": "Uberlândia", "data": "2026-09-13", "detalhe": "campeão da Série D",
+                          "fonte": "ge", "url": "https://ge.globo.com/mg/triangulo-mineiro/futebol/brasileirao-serie-d/noticia/2026/09/13/minas-gerais-iguala-ceara-e-se-torna-estado-com-mais-titulos-da-serie-d-veja-todos-os-campeoes.ghtml"},
+}
+
+
 def montar_espn(cid):
     c = COMPETICOES[cid]
     jogos, fases = jogos_temporada(cid, c["lg"])
+    # só a temporada do ano: no fim do ano a ESPN já publica o calendário e os jogos da edição seguinte (estaduais de
+    # janeiro); misturados, o "Carioca 2026" aparecia na Taça Guanabara de 2027 e nunca como encerrado
+    ano = time.strftime("%Y")
+    jogos = [j for j in jogos if str(j.get("data", ""))[:4] == ano]
+    fases = [f for f in fases if str(f.get("ini", ""))[:4] in ("", ano)]
     jogos = [j for j in jogos if not any(re.match(r"^TBD( |$)", j[k]["nome"] or "") for k in ("casa", "fora"))]
     for j in jogos:  # o nome da fase é traduzido aqui (o cache guarda o jogo como veio)
         j["faseNome"] = fase_pt(j["fase"])
@@ -618,10 +635,19 @@ def montar_espn(cid):
     campeao = None
     # campeão só pela fase chamada exatamente "Final" (os estaduais têm finais de taças e troféus secundários)
     final = next((c for c in reversed(ch) if c["fase"] == "Final" and c["confrontos"]), None)
+    if not final:
+        # sem uma fase chamada "Final" (ESPN: "Taça Guanabara - Final" no Carioca, "playoffs - final" no Mineiro): vale a
+        # ÚLTIMA final disputada; as finais de troféus secundários (Taça Rio, Troféu Inconfidência) vêm antes da decisão
+        finais = [j for j in jogos if re.search(r"(^|[-\s])finals?$", str(j.get("fase") or "")) and not re.search(r"semi", str(j.get("fase") or ""))]
+        if finais:
+            final = next((c for c in reversed(ch) if c["fase"] == finais[-1]["faseNome"] and c["confrontos"]), None)
     if encerrado and final:
         fin = final["confrontos"][-1]
         v = fin.get("vencedor")
         campeao = next(({k: t[k] for k in ("id", "clube", "nome", "logo")} for t in (fin["a"], fin["b"]) if t["id"] == v), None)
+    geral = classificar(jogos)
+    if c["tipo"] == "liga" and encerrado and geral:  # pontos corridos: campeão é o 1º colocado no fim
+        campeao = {k: geral[0].get(k) for k in ("id", "clube", "nome", "logo")}
     if c["tipo"] == "liga":
         rodadas([j for j in jogos if j["faseNome"] == "Pontos corridos"])
         for j in jogos:
@@ -633,7 +659,7 @@ def montar_espn(cid):
         ch = []
     return {"id": cid, "nome": c["nome"], "tipo": c["tipo"], "uf": c.get("uf"), "lg": c["lg"], "temporada": time.strftime("%Y"), "zonas": c.get("zonas"), "aoVivo": True,
             "updated": time.strftime("%d/%m/%Y às %H:%M"), "fases": fases, "faseAtual": "Encerrado" if encerrado else fase_atual(fases, jogos),
-            "encerrado": encerrado, "campeao": campeao, "jogos": jogos, "grupos": grupos, "chave": ch, "geral": classificar(jogos), "artilharia": artilharia(jogos),
+            "encerrado": encerrado, "campeao": campeao, "jogos": jogos, "grupos": grupos, "chave": ch, "geral": geral, "artilharia": artilharia(jogos),
             "noticias": noticias({"libertadores": "Libertadores", "sul-americana": "Sul-Americana", "copa-do-brasil": "Copa do Brasil", "serie-b": "Brasileirão Série B"}.get(cid, c["nome"])),
             "fonte": "ESPN (jogos, tabelas, gols e cartões) · Google Notícias (manchetes)"}
 

@@ -102,6 +102,7 @@ def reconcilia(P, oficial, ge, casa):
             if g:
                 val[(pid, cid)] = (nome, g, fonte)
             vals = {"sumulas": g_sum, "espn": espn[1] if espn else None, "ge": noge[1] if noge else None}
-            if noge and (noge[1] != g_sum + sum(v[1] for c2, v in q["clubes"].items() if c2 != cid) or (espn and espn[1] != noge[1])):
+            # aviso só quando o ge e as súmulas discordam (a ESPN atrasada é defeito conhecido da fonte, não incoerência)
+            if noge and noge[1] != g_sum + sum(v[1] for c2, v in q["clubes"].items() if c2 != cid):
                 div.append({"nome": nome, "clube": cid, **vals})
     return val, div

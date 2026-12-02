@@ -101,6 +101,9 @@ def verifica(raiz=RAIZ):
         avisos += jogadores(arq.stem, _ler(arq, {}))
     avisos += tabela(_ler(dados / "live-data.json", {}))
     avisos += artilharia(_ler(dados / "player-stats.json", {}))
+    # coerência entre os conjuntos de dados (tabela x jogos, rodadas, elencos, departamento médico, competições)
+    import coerencia
+    avisos += coerencia.verifica(raiz)
     ano = int(time.strftime("%Y"))
     for arq in sorted((dados / "carreiras").glob("*.json")):
         avisos += carreiras(arq.stem, _ler(arq, {}), ano)
