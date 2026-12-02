@@ -2,7 +2,7 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
-<title>Relatório de segurança — CazéStats.TV</title>
+<title>Relatório de segurança — Entre Linhas</title>
 <style>
   @page { size: A4; margin: 18mm 16mm 20mm; }
   :root { --noite: #11141B; --violeta: #4B55E6; --texto: #2B3040; --suave: #5A6075; --linha: #E2E4EC; --critica: #C62828; --media: #A86400; --leve: #1E7A4C; }
@@ -38,9 +38,9 @@
 
 <section class="capa">
   <div class="olho">AUDITORIA DE SEGURANÇA · 30 DE NOVEMBRO DE 2026</div>
-  <h1>Como o CazéStats.TV se defende</h1>
+  <h1>Como o Entre Linhas se defende</h1>
   <p class="sub">Relatório da auditoria completa do site, da API, do banco, do robô de dados e do app Android: o que foi testado, as falhas encontradas, as correções, as APIs de segurança criadas e o que ainda depende do dono.</p>
-  <p class="meta">Projeto: CazéStats.TV (cazestats.pages.dev) · Autor do projeto: Alan Evangelista de Souza Martins · Referência de ameaças: OWASP Top 10:2025 e relatórios de ameaças de 2026</p>
+  <p class="meta">Projeto: Entre Linhas (cazestats.pages.dev) · Autor do projeto: Alan Evangelista de Souza Martins · Referência de ameaças: OWASP Top 10:2025 e relatórios de ameaças de 2026</p>
 </section>
 
 <h2>1. Resumo</h2>
@@ -69,7 +69,7 @@
 <h2>3. Ameaças pesquisadas</h2>
 <p>A lista de referência foi o <b>OWASP Top 10:2025</b> (A01 Controle de acesso quebrado, A02 Configuração insegura, A03 Falhas na cadeia de fornecimento, A04 Falhas de criptografia, A05 Injeção, A06 Desenho inseguro, A07 Falhas de autenticação, A08 Falhas de integridade de software e dados, A09 Falhas de registro e alerta, A10 Condições excepcionais mal tratadas). Os relatórios de ameaças de 2026 apontam como caminhos mais comuns de sequestro de sites: roubo de segredos e da cadeia de publicação, roubo de sessão por XSS ou malware, e envenenamento de dados vindos de fontes externas.</p>
 <table>
-  <tr><th style="width:34%">Método</th><th>Defesa no CazéStats.TV</th></tr>
+  <tr><th style="width:34%">Método</th><th>Defesa no Entre Linhas</th></tr>
   <tr><td>Roubo de sessão (XSS)</td><td>Política de conteúdo só com o código do site e o login do Google; todo texto de fora passa pelo SEG; sessão em cabeçalho, nunca em cookie.</td></tr>
   <tr><td>Login forjado</td><td>Comprovante do Google conferido por assinatura RS256, emissor, público e validade; app Android com PKCE.</td></tr>
   <tr><td>Injeção de SQL</td><td>Todas as consultas parametrizadas; parâmetros conferidos contra listas fechadas.</td></tr>
@@ -185,6 +185,6 @@ npx wrangler deploy</pre>
   <li>Domínio próprio na Cloudflare com uma regra de limite de pedidos, para a cota diária da API não ser esgotada.</li>
 </ul>
 
-<p class="rodape">CazéStats.TV · Relatório de segurança de 30/11/2026 · Os detalhes de configuração ficam no código e nos testes do repositório (tests/seguranca/, tests/seguranca-apis.mjs). Política de relato de falhas: SECURITY.md.</p>
+<p class="rodape">Entre Linhas · Relatório de segurança de 30/11/2026 · Os detalhes de configuração ficam no código e nos testes do repositório (tests/seguranca/, tests/seguranca-apis.mjs). Política de relato de falhas: SECURITY.md.</p>
 </body>
 </html>

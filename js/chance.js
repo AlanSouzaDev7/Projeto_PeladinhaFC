@@ -1,12 +1,12 @@
 /* © 2026 Alan Evangelista de Souza Martins (AlanSouzaDev7). Todos os direitos reservados. Autor: Alan Evangelista de Souza Martins. Uso, cópia ou redistribuição só com autorização do autor (veja LICENSE). */
 /* ==========================================================================
-   CazéStats.TV — chance de vitória, empate e derrota (página da partida)
+   Entre Linhas — chance de vitória, empate e derrota (página da partida)
    Modelo de Poisson com os jogos do Brasileirão de cada clube (window.CLUB_FORM, fonte ESPN):
      · força de ataque e de defesa em casa e fora, comparadas à média da liga (mandante x visitante)
      · amostra pequena puxada para a média (cada clube começa com 5 jogos "médios")
      · forma recente: os últimos 6 jogos valem 30% da conta
    Durante o jogo: parte do placar atual e conta só os gols esperados no tempo que falta.
-   É uma estimativa estatística do CazéStats.TV, não um palpite de aposta.
+   É uma estimativa estatística do Entre Linhas, não um palpite de aposta.
    ========================================================================== */
 (() => {
   "use strict";
@@ -92,7 +92,7 @@
         <div class="ch-nums"><div><b>${pc}%</b><span>${esc(h.abbr)}</span></div><div><b>${pe}%</b><span>Empate</span></div><div><b>${pf}%</b><span>${esc(a.abbr)}</span></div></div>
         <div class="ch-barra" role="img" aria-label="${esc(h.name)} ${pc}%, empate ${pe}%, ${esc(a.name)} ${pf}%">${seg(pc, cores.casa || "var(--accent)", h.name)}${seg(pe, "var(--text-3)", "Empate")}${seg(pf, cores.fora || "var(--text-2)", a.name)}</div>
         <p class="ch-nota">Placar mais provável: <b>${esc(h.abbr)} ${c.provavel.casa} x ${c.provavel.fora} ${esc(a.abbr)}</b> · gols esperados ${c.xg.casa.toFixed(1).replace(".", ",")} x ${c.xg.fora.toFixed(1).replace(".", ",")}${c.vivo ? " (jogo inteiro)" : ""}</p>
-        <p class="ch-nota">Estimativa do CazéStats.TV com os gols em casa e fora no Brasileirão e a forma recente. Não é palpite de aposta.</p>
+        <p class="ch-nota">Estimativa do Entre Linhas com os gols em casa e fora no Brasileirão e a forma recente. Não é palpite de aposta.</p>
       </div></div>`;
   }
 

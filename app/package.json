@@ -1,8 +1,8 @@
 {
   "name": "cazestats-tv-app",
   "private": true,
-  "version": "3.0.0",
-  "description": "CazéStats.TV — app Android (Capacitor) que abre o site publicado com a camada nativa. Autor: Alan Evangelista de Souza Martins.",
+  "version": "3.1.0",
+  "description": "Entre Linhas — app Android (Capacitor) que abre o site publicado com a camada nativa. Autor: Alan Evangelista de Souza Martins.",
   "author": "Alan Evangelista de Souza Martins",
   "scripts": {
     "montar": "node montar-www.mjs",

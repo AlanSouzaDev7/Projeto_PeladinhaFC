@@ -1,6 +1,6 @@
 /* © 2026 Alan Evangelista de Souza Martins (AlanSouzaDev7). Todos os direitos reservados. Autor: Alan Evangelista de Souza Martins. Uso, cópia ou redistribuição só com autorização do autor (veja LICENSE). */
 /* ==========================================================================
-   CazéStats.TV — resumo automático da partida, escrito por regras (sem IA paga, texto próprio do CazéStats.TV)
+   Entre Linhas — resumo automático da partida, escrito por regras (sem IA paga, texto próprio do Entre Linhas)
      · antes do jogo: prévia com data, estádio, posição, pontos e a sequência recente de cada um
      · ao vivo: placar, minuto e gols até agora
      · depois: quem venceu, os gols e a situação na tabela

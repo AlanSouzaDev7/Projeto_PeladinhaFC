@@ -1,4 +1,4 @@
--- CazéStats.TV — bolão pronto para crescer: totais de cada torcedor guardados quando o jogo acaba (worker/bolao.mjs).
+-- Entre Linhas — bolão pronto para crescer: totais de cada torcedor guardados quando o jogo acaba (worker/bolao.mjs).
 -- O ranking geral e o das ligas leem esta tabela em vez de somar todos os palpites a cada consulta.
 -- Mesmo texto do fim do worker/schema.sql. Para o banco que já existe, uma vez (antes de publicar o Worker):
 --   npx wrangler d1 execute cazestats --remote --file worker/migracoes/009-bolao-totais.sql

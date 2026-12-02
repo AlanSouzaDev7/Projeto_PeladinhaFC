@@ -1,5 +1,5 @@
 # © 2026 Alan Evangelista de Souza Martins (AlanSouzaDev7). Todos os direitos reservados. Autor: Alan Evangelista de Souza Martins.
-"""CazéStats.TV — carreira de um jogador pelas transferências do Transfermarkt (usado por server/carreiras.py).
+"""Entre Linhas — carreira de um jogador pelas transferências do Transfermarkt (usado por server/carreiras.py).
 
 Fonte: o conjunto aberto transfermarkt-datasets (licença CC0), arquivo transfers.csv.gz (o mesmo endereço que
 server/valores_tm.py já usa para os valores de mercado). Cada linha é uma transferência: jogador, data, clube de origem,

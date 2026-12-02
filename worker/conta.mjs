@@ -1,8 +1,8 @@
 /* © 2026 Alan Evangelista de Souza Martins (AlanSouzaDev7). Todos os direitos reservados. Autor: Alan Evangelista de Souza Martins. Uso, cópia ou redistribuição só com autorização do autor (veja LICENSE). */
 /* ==========================================================================
-   CazéStats.TV — conta opcional com "Entrar com Google" e sincronização do que o torcedor salva
+   Entre Linhas — conta opcional com "Entrar com Google" e sincronização do que o torcedor salva
 
-   POST   /conta/entrar   { credential }  -> confere o comprovante do Google e devolve uma sessão do CazéStats.TV
+   POST   /conta/entrar   { credential }  -> confere o comprovante do Google e devolve uma sessão do Entre Linhas
    GET    /conta/dados                     -> tudo que a conta salvou (favoritos, escalações, janela, palpites...)
    PUT    /conta/dados    { itens: [{ chave, dados, atualizado }] }  -> grava; em cada item vale o mais recente
    POST   /conta/sair                      -> encerra a sessão deste aparelho

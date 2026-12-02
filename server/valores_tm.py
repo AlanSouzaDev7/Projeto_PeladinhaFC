@@ -1,5 +1,5 @@
 # © 2026 Alan Evangelista de Souza Martins (AlanSouzaDev7). Todos os direitos reservados. Autor: Alan Evangelista de Souza Martins.
-"""CazéStats.TV — monitor de valores de mercado, transferências, contratos, posições e fotos do Transfermarkt.
+"""Entre Linhas — monitor de valores de mercado, transferências, contratos, posições e fotos do Transfermarkt.
 
 Fonte: transfermarkt-datasets (github.com/dcaribou/transfermarkt-datasets), dados do Transfermarkt publicados em domínio
 público (CC0-1.0), com download aberto. Por que não o site do Transfermarkt direto: ele recusa robôs (403 / desafio

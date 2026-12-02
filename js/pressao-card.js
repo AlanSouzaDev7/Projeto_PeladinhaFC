@@ -1,6 +1,6 @@
 /* © 2026 Alan Evangelista de Souza Martins (AlanSouzaDev7). Todos os direitos reservados. Autor: Alan Evangelista de Souza Martins. Uso, cópia ou redistribuição só com autorização do autor (veja LICENSE). */
 /* ==========================================================================
-   CazéStats.TV — cartão "Pressão no jogo" da página da partida (cálculo: js/pressao.js)
+   Entre Linhas — cartão "Pressão no jogo" da página da partida (cálculo: js/pressao.js)
    Busca os lances no resumo da ESPN e redesenha a cada minuto enquanto o jogo rola. Fora da região ao vivo da página
    (o próprio cartão cuida da atualização).
    ========================================================================== */
@@ -35,7 +35,7 @@
     corpo.innerHTML = `<div class="pr-leg"><span><i style="background:${cor(H)}"></i>${esc(H.abbr)}</span><b>${esc(lider + momento)}</b><span>${esc(A.abbr)}<i style="background:${cor(A)}"></i></span></div>
       <div class="pr-graf">${window.PRESSAO_CALC.svg(r, cor(H), cor(A), H.abbr, A.abbr)}</div>
       <div class="pr-eixo"><span>1'</span><span>45'</span><span>${Math.max(90, r.minutos)}'</span></div>
-      <p class="tc-txt">Cálculo do CazéStats.TV com os lances do jogo (chutes, escanteios, impedimentos e faltas no ataque).</p>`;
+      <p class="tc-txt">Cálculo do Entre Linhas com os lances do jogo (chutes, escanteios, impedimentos e faltas no ataque).</p>`;
   }
   function mount(view) {
     (view || document).querySelectorAll("[data-pressao]:not([data-pr-ok])").forEach((el) => {

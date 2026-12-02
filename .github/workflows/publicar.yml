@@ -1,5 +1,5 @@
 # © 2026 Alan Evangelista de Souza Martins (AlanSouzaDev7). Todos os direitos reservados. Autor: Alan Evangelista de Souza Martins. Uso, cópia ou redistribuição só com autorização do autor (veja LICENSE).
-# CazéStats.TV — publica o site montado (scripts/montar-site.mjs: versão nos arquivos, cache, robots e sitemap).
+# Entre Linhas — publica o site montado (scripts/montar-site.mjs: versão nos arquivos, cache, robots e sitemap).
 #   Cloudflare Pages: quando existirem os segredos CLOUDFLARE_API_TOKEN e CLOUDFLARE_ACCOUNT_ID (passo a passo em
 #   docs/HOSPEDAGEM.md). Endereço gratuito: https://<projeto>.pages.dev
 #   GitHub Pages por Actions: quando a variável PAGES_POR_ACTIONS = 1 (e, em Settings > Pages, a fonte "GitHub Actions").

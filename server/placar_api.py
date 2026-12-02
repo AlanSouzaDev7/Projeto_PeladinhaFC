@@ -2552,7 +2552,7 @@ LIVE_DATA_FILE = os.path.join(ROOT, "js", "live-data.js")
 
 def write_js(name, var, data, comment):
     path = os.path.join(ROOT, "js", name)
-    open(path, "w", encoding="utf-8").write(f"/* CazéStats.TV · autor: Alan Evangelista de Souza Martins — {comment} (gerado por: python server/placar_api.py --snapshot) */\n"
+    open(path, "w", encoding="utf-8").write(f"/* Entre Linhas · autor: Alan Evangelista de Souza Martins — {comment} (gerado por: python server/placar_api.py --snapshot) */\n"
                                             f"window.{var} = " + json.dumps(clean_deep(data), ensure_ascii=False) + ";\n")
     log("gravado", path)
 
@@ -2635,7 +2635,7 @@ def write_snapshot():
         CAR.gravar()
     except Exception as ex:
         log("falha ao gravar as carreiras", ex)
-    # cópia em JSON de todos os arquivos de dados (carregador único do site e app 433Fut)
+    # cópia em JSON de todos os arquivos de dados (carregador único do site e app Entre Linhas)
     try:
         DJ.exportar()
     except Exception as ex:

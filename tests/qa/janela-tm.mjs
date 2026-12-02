@@ -1,6 +1,6 @@
 /* © 2026 Alan Evangelista de Souza Martins (AlanSouzaDev7). Todos os direitos reservados. Autor: Alan Evangelista de Souza Martins. */
 /* ==========================================================================
-   CazéStats.TV — QA dos contratáveis que vêm só do Transfermarkt (jogadores dos elencos lidos que a ESPN não cadastra)
+   Entre Linhas — QA dos contratáveis que vêm só do Transfermarkt (jogadores dos elencos lidos que a ESPN não cadastra)
    - aparecem nos reforços com o valor do Transfermarkt e a foto, a ficha abre sem erro (e explica que não há estatística
      da ESPN), dá para contratar e o link de compartilhar reabre o elenco com ele;
    - o valor de hoje (páginas de elenco) aparece no lugar do de julho (Otávio, do Cruzeiro: € 10 mi).

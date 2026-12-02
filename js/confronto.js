@@ -1,6 +1,6 @@
 /* © 2026 Alan Evangelista de Souza Martins (AlanSouzaDev7). Todos os direitos reservados. Autor: Alan Evangelista de Souza Martins. Uso, cópia ou redistribuição só com autorização do autor (veja LICENSE). */
 /* ==========================================================================
-   CazéStats.TV — confronto direto na página da partida
+   Entre Linhas — confronto direto na página da partida
    Os jogos entre os dois clubes em todas as competições e temporadas guardadas no histórico do banco
    (GET <Worker>/jogos?clube=&contra=, tabela jogos do D1), com o resumo de vitórias, empates e gols.
    Se o banco não responder, usa os jogos da temporada que o site já tem (club-form), para o card nunca ficar vazio.
@@ -74,7 +74,7 @@
     const r = resumo(lista, h);
     const anos = lista.map((x) => x.data.slice(0, 4)).sort();
     const nota = fonte === "banco"
-      ? `Histórico do CazéStats.TV${anos.length ? `, desde ${anos[0]}` : ""}: cresce a cada temporada`
+      ? `Histórico do Entre Linhas${anos.length ? `, desde ${anos[0]}` : ""}: cresce a cada temporada`
       : "Temporada atual, pelo calendário dos dois clubes";
     if (!r.j) return `<div class="empty" style="padding:18px">${H.name} e ${A.name} ainda não se enfrentaram ${fonte === "banco" ? "no período guardado" : "nesta temporada"}.</div><div class="source">${nota}</div>`;
     // cores dos dois na barra; se forem iguais (Flamengo x Vasco: os dois vermelhos), o visitante fica neutro

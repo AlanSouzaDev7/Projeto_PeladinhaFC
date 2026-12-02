@@ -1,12 +1,12 @@
 /* © 2026 Alan Evangelista de Souza Martins (AlanSouzaDev7). Todos os direitos reservados. Autor: Alan Evangelista de Souza Martins. Uso, cópia ou redistribuição só com autorização do autor (veja LICENSE). */
 /* ==========================================================================
-   CazéStats.TV — widget para outros sites (blogs, rádios, sites de torcida colarem com <iframe>)
+   Entre Linhas — widget para outros sites (blogs, rádios, sites de torcida colarem com <iframe>)
    Endereço: /widget/?tipo=tabela|clube|jogo&clube=<id>&jogo=<id>&tema=escuro|claro&linhas=<n>
      · tabela: classificação do Brasileirão (as N primeiras linhas, padrão 20)
      · clube: posição, último resultado e próximos jogos de um clube
      · jogo: placar de um jogo (ao vivo, com o minuto)
-   Dados: banco do CazéStats.TV (Worker) e, se ele não responder, o arquivo do próprio site. Atualiza a cada minuto.
-   Sem cookie e sem rastreio. A marca CazéStats.TV e o link de volta ficam sempre no rodapé.
+   Dados: banco do Entre Linhas (Worker) e, se ele não responder, o arquivo do próprio site. Atualiza a cada minuto.
+   Sem cookie e sem rastreio. A marca Entre Linhas e o link de volta ficam sempre no rodapé.
    ========================================================================== */
 (() => {
   "use strict";

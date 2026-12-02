@@ -1,4 +1,4 @@
-# CazéStats.TV — análise de produto e roteiro de funcionalidades (19/11/2026)
+# Entre Linhas — análise de produto e roteiro de funcionalidades (19/11/2026)
 
 Análise do projeto inteiro e pesquisa do mercado de sites e apps esportivos (FotMob, Sofascore, Flashscore, 365Scores,
 OneFootball, ESPN, ge), com cada funcionalidade avaliada por três pilares:
@@ -32,7 +32,7 @@ enquetes e ranking, e notificação relevante (a irrelevante faz desinstalar).
 **Posicionamento que sai disso**: *o placar do futebol brasileiro sem paywall, sem spam e sem anúncio na cara*, com
 interação de torcida (bolão, ligas, avisos) que os gigantes cobram ou não têm.
 
-## 2. Inventário do que já existe (CazéStats.TV hoje)
+## 2. Inventário do que já existe (Entre Linhas hoje)
 
 - **Jogo**: placar ao vivo, minuto a minuto, notas da partida, campinho tático, confronto direto, chance de vitória,
   palpite 1x2, bolão, card para compartilhar.
@@ -42,7 +42,7 @@ interação de torcida (bolão, ligas, avisos) que os gigantes cobram ou não t�
 - **Campeonato**: tabela ao vivo, simulador, rankings, artilharia, Libertadores, Sul-Americana, Copa do Brasil e estaduais.
 - **Torcedor**: conta com Google sem guardar e-mail, sincronização, bolão com ligas, alertas por tipo, Bora pro jogo.
 - **Plataforma**: site estático (Cloudflare Pages + reserva no GitHub Pages), Worker + banco D1, robô a cada 5 min,
-  68 testes do Worker + testes de dados + ~55 roteiros de teste de tela, app Android (433Fut).
+  68 testes do Worker + testes de dados + ~55 roteiros de teste de tela, app Android (Entre Linhas).
 
 ## 3. Riscos que um investidor vai perguntar (e o que fazer)
 

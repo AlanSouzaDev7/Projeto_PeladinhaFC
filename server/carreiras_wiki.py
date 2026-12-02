@@ -1,5 +1,5 @@
 # © 2026 Alan Evangelista de Souza Martins (AlanSouzaDev7). Todos os direitos reservados. Autor: Alan Evangelista de Souza Martins.
-"""CazéStats.TV — carreira de UM jogador, pesquisada individualmente (usado por server/carreiras.py).
+"""Entre Linhas — carreira de UM jogador, pesquisada individualmente (usado por server/carreiras.py).
 
 Fontes, todas por API oficial ou endereço público já usado pelo site:
   1. Wikipédia (português; sem artigo, inglês): a caixa de informações do jogador lista todos os clubes com os anos,

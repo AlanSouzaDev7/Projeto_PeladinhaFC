@@ -1,6 +1,6 @@
 /* © 2026 Alan Evangelista de Souza Martins (AlanSouzaDev7). Todos os direitos reservados. Autor: Alan Evangelista de Souza Martins. */
 /* ==========================================================================
-   CazéStats.TV — ataque de um invasor experiente, numa cópia local fiel (o mesmo código do Worker, banco simulado
+   Entre Linhas — ataque de um invasor experiente, numa cópia local fiel (o mesmo código do Worker, banco simulado
    com o esquema real, sem rede). Cada tentativa termina em FUNCIONOU (o sistema está vulnerável) ou BLOQUEADO.
    Objetivos do atacante: trocar o nome de 5 clubes para todo mundo, derrubar o site e tomar contas.
    Uso: node tests/seguranca/ataque-hacker.mjs   (sai com 1 se algum ataque funcionar)

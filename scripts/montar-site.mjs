@@ -1,6 +1,6 @@
 /* © 2026 Alan Evangelista de Souza Martins (AlanSouzaDev7). Todos os direitos reservados. Autor: Alan Evangelista de Souza Martins. Uso, cópia ou redistribuição só com autorização do autor (veja LICENSE). */
 /* ==========================================================================
-   CazéStats.TV — monta a versão publicada do site em _site/ (Cloudflare Pages), sem framework e sem dependências.
+   Entre Linhas — monta a versão publicada do site em _site/ (Cloudflare Pages), sem framework e sem dependências.
      · versão em cada CSS e JS (E3): index.html passa a pedir css/base.css?v=<hash do conteúdo>. Depois de publicar,
        ninguém fica com código antigo em cache misturado a dados novos;
      · _headers (Cloudflare Pages): cache longo para fontes, marca e fotos; curto para dados; cabeçalhos de segurança;
@@ -92,7 +92,7 @@ fs.appendFileSync(path.join(SAIDA, "_headers"), "/js/jogadores/*\n  Cache-Contro
 fs.writeFileSync(path.join(SAIDA, "robots.txt"), `User-agent: *\nAllow: /\nDisallow: /dados/\nSitemap: ${SITE}sitemap.xml\n`);
 const hoje = new Date().toISOString().slice(0, 10);
 fs.writeFileSync(path.join(SAIDA, "sitemap.xml"), `<?xml version="1.0" encoding="UTF-8"?>
-<!-- CazéStats.TV · autor: Alan Evangelista de Souza Martins. Página inicial + uma página por jogo, clube e jogador (scripts/paginas-busca.mjs). -->
+<!-- Entre Linhas · autor: Alan Evangelista de Souza Martins. Página inicial + uma página por jogo, clube e jogador (scripts/paginas-busca.mjs). -->
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>${SITE}</loc><lastmod>${hoje}</lastmod><changefreq>hourly</changefreq></url>
 ${PAGINAS.map((u) => `  <url><loc>${u}</loc><lastmod>${hoje}</lastmod><changefreq>${u.includes("/jogo/") ? "hourly" : "daily"}</changefreq></url>`).join("\n")}

@@ -1,6 +1,6 @@
 /* © 2026 Alan Evangelista de Souza Martins (AlanSouzaDev7). Todos os direitos reservados. Autor: Alan Evangelista de Souza Martins. Uso, cópia ou redistribuição só com autorização do autor (veja LICENSE). */
 /* ==========================================================================
-   CazéStats.TV — agenda do favorito: calendário de jogos de cada clube (iCalendar, RFC 5545)
+   Entre Linhas — agenda do favorito: calendário de jogos de cada clube (iCalendar, RFC 5545)
 
    GET /agenda/<clube>.ics  -> todos os jogos do clube que estão na tabela jogos do D1 (de 30 dias atrás em diante)
    O torcedor ASSINA o endereço (Google Agenda, iPhone, Outlook): o aplicativo de calendário busca de novo sozinho a cada
@@ -51,14 +51,14 @@ export function evento(j, clube, agora = new Date()) {
   }
   linhas.push(`SUMMARY:${txt(`${titulo}${comp ? ` (${comp})` : ""}`)}`);
   if (j.local) linhas.push(`LOCATION:${txt(j.local)}`);
-  const desc = [comp, h ? `${j.hora} (horário de Brasília)` : "Horário a definir", `Estatísticas no CazéStats.TV: ${SITE}/#/clube/${clube}`].filter(Boolean).join("\n");
+  const desc = [comp, h ? `${j.hora} (horário de Brasília)` : "Horário a definir", `Estatísticas no Entre Linhas: ${SITE}/#/clube/${clube}`].filter(Boolean).join("\n");
   linhas.push(`DESCRIPTION:${txt(desc)}`, `URL:${SITE}/#/clube/${clube}`, "STATUS:CONFIRMED", "TRANSP:TRANSPARENT", "END:VEVENT");
   return linhas;
 }
 
 export function calendario(clube, nome, jogos, agora = new Date()) {
-  const linhas = ["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//CazeStats.TV//Agenda do favorito//PT-BR", "CALSCALE:GREGORIAN", "METHOD:PUBLISH",
-    `X-WR-CALNAME:${txt(`${nome} · CazéStats.TV`)}`, `X-WR-CALDESC:${txt(`Jogos do ${nome}, atualizados sozinhos pelo CazéStats.TV`)}`,
+  const linhas = ["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//Entre Linhas//Agenda do favorito//PT-BR", "CALSCALE:GREGORIAN", "METHOD:PUBLISH",
+    `X-WR-CALNAME:${txt(`${nome} · Entre Linhas`)}`, `X-WR-CALDESC:${txt(`Jogos do ${nome}, atualizados sozinhos pelo Entre Linhas`)}`,
     "X-WR-TIMEZONE:America/Sao_Paulo", "REFRESH-INTERVAL;VALUE=DURATION:PT6H", "X-PUBLISHED-TTL:PT6H"];
   for (const j of jogos) linhas.push(...evento(j, clube, agora));
   linhas.push("END:VCALENDAR");

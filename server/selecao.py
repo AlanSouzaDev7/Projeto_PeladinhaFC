@@ -1,7 +1,7 @@
 # © 2026 Alan Evangelista de Souza Martins (AlanSouzaDev7). Todos os direitos reservados. Autor: Alan Evangelista de Souza Martins.
-"""CazéStats.TV — candidatos à seleção da rodada: os melhores de cada jogo do Brasileirão, por posição.
+"""Entre Linhas — candidatos à seleção da rodada: os melhores de cada jogo do Brasileirão, por posição.
 
-Lê dados/jogadores/*.json (notas do CazéStats.TV) e grava dados/notas-jogos.json, pequeno o bastante para o site
+Lê dados/jogadores/*.json (notas do Entre Linhas) e grava dados/notas-jogos.json, pequeno o bastante para o site
 baixar inteiro: para cada jogo, os melhores por posição (1 goleiro, 4 defensores, 3 meias e 3 atacantes, somando
 os dois times), que é tudo o que a seleção da rodada (4-3-3) pode usar. Quem jogou menos de 30 minutos fica de fora.
 O site escolhe o time com js/rodada.js (selecao), com os jogos de cada rodada.

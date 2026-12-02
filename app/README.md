@@ -1,4 +1,4 @@
-# CazéStats.TV — app Android
+# Entre Linhas — app Android
 
 Autor: Alan Evangelista de Souza Martins. O app tem o mesmo nome do site e todas as funções dele.
 

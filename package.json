@@ -1,7 +1,7 @@
 {
   "name": "cazestats-tv",
   "private": true,
-  "description": "CazéStats.TV (site) e 433Fut (app Android) — autor: Alan Evangelista de Souza Martins",
+  "description": "Entre Linhas (site e app Android) — autor: Alan Evangelista de Souza Martins",
   "scripts": {
     "api": "python -X utf8 server/placar_api.py",
     "test:mobile": "node tests/mobile/run.mjs",

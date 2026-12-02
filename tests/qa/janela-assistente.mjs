@@ -1,6 +1,6 @@
 /* © 2026 Alan Evangelista de Souza Martins (AlanSouzaDev7). Todos os direitos reservados. Autor: Alan Evangelista de Souza Martins. */
 /* ==========================================================================
-   CazéStats.TV — QA do assistente de reforços e do filtro por continente (aba Janela → Reforços), nos 20 clubes
+   Entre Linhas — QA do assistente de reforços e do filtro por continente (aba Janela → Reforços), nos 20 clubes
    Para cada clube: pergunta ao assistente e confere que TODO jogador da resposta cumpre a pergunta (liga, idade,
    posição, valor, etiqueta tática, continente), que o clube não oferece os próprios jogadores, e o filtro por
    continente da lista (pela liga e pela nacionalidade). No Cruzeiro (celular e computador): Contratar pela resposta

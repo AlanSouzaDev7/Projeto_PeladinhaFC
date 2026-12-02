@@ -1,4 +1,4 @@
--- CazéStats.TV — voz da torcida (worker/torcida.mjs) e saúde do sistema (worker/status.mjs).
+-- Entre Linhas — voz da torcida (worker/torcida.mjs) e saúde do sistema (worker/status.mjs).
 -- Mesmo texto do fim do worker/schema.sql. Para o banco que já existe, uma vez:
 --   npx wrangler d1 execute cazestats --remote --file worker/migracoes/005-torcida.sql
 CREATE TABLE IF NOT EXISTS torcida_votos (

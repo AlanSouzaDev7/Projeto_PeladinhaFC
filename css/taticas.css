@@ -1,5 +1,5 @@
 /* © 2026 Alan Evangelista de Souza Martins (AlanSouzaDev7). Todos os direitos reservados. Autor: Alan Evangelista de Souza Martins. Uso, cópia ou redistribuição só com autorização do autor (veja LICENSE). */
-/* CazéStats.TV — campinho tático da partida e aba Escalações do clube (js/taticas.js) */
+/* Entre Linhas — campinho tático da partida e aba Escalações do clube (js/taticas.js) */
 
 /* ---------- página da partida ---------- */
 .tat-card { margin-top: 16px; }
@@ -647,7 +647,7 @@
 .rp-play::after { content: ""; position: absolute; left: 10px; top: 8px; border: 5px solid transparent; border-left: 8px solid #fff; border-right: 0; }
 .rp-nota { margin: 10px 0 0; font-size: 12px; color: var(--text-3); }
 
-/* ---------- Pergunte ao CazéStats (js/pergunte.js) ---------- */
+/* ---------- Pergunte ao Entre Linhas (js/pergunte.js) ---------- */
 .pg-caixa { max-width: 760px; }
 .pg-form { display: grid; grid-template-columns: 1fr auto; gap: 8px; }
 .pg-form input { height: 48px; padding: 0 16px; border-radius: 999px; border: 1px solid var(--line); background: var(--surface); color: var(--text); font: 500 16px var(--font); }

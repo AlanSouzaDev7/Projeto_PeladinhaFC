@@ -1,6 +1,6 @@
 # Auditoria de QA multidispositivo, segurança e desempenho (20/11/2026)
 
-Escopo: site CazéStats.TV (Cloudflare Pages), API (Cloudflare Worker + D1) e preparação para app.
+Escopo: site Entre Linhas (Cloudflare Pages), API (Cloudflare Worker + D1) e preparação para app.
 
 **Como foi testado:** emulação de navegador com Playwright em três motores: Chrome e Edge (Chromium) e WebKit (o motor do
 Safari), com tamanho de tela, densidade de pixels, toque e user agent de cada aparelho. **Nenhum teste foi feito em

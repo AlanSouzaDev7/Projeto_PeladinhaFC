@@ -1,6 +1,6 @@
 /* © 2026 Alan Evangelista de Souza Martins (AlanSouzaDev7). Todos os direitos reservados. Autor: Alan Evangelista de Souza Martins. Uso, cópia ou redistribuição só com autorização do autor (veja LICENSE). */
 /* ==========================================================================
-   CazéStats.TV — alertas do clube favorito: gol, início, intervalo, escalação e fim de jogo (Web Push, grátis)
+   Entre Linhas — alertas do clube favorito: gol, início, intervalo, escalação e fim de jogo (Web Push, grátis)
 
    1) O site inscreve o navegador (POST /alerta: inscrição do Push + lista de clubes). Fica na tabela alertas do D1.
    2) A cada minuto (cron "* * * * *"), verificaGols() lê os placares da ESPN dos campeonatos dos 20 clubes. Placar que

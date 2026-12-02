@@ -1,6 +1,6 @@
 /* © 2026 Alan Evangelista de Souza Martins (AlanSouzaDev7). Todos os direitos reservados. Autor: Alan Evangelista de Souza Martins. Uso, cópia ou redistribuição só com autorização do autor (veja LICENSE). */
 /* ==========================================================================
-   CazéStats.TV — site instalável e modo offline
+   Entre Linhas — site instalável e modo offline
      · registra o service worker (sw.js) ao abrir o site, no mesmo endereço que o alerta usa (um só registro)
      · aviso discreto quando a internet cai: o site continua com os últimos dados guardados
      · botão "Instalar o app" no rodapé quando o navegador oferece a instalação
@@ -21,7 +21,7 @@
     const el = document.createElement("div");
     el.className = "offline-aviso versao-nova";
     el.setAttribute("role", "status");
-    el.innerHTML = 'Versão nova do CazéStats.TV publicada. <button type="button">Atualizar</button>';
+    el.innerHTML = 'Versão nova do Entre Linhas publicada. <button type="button">Atualizar</button>';
     el.querySelector("button").addEventListener("click", () => location.reload());
     document.body.appendChild(el);
   });

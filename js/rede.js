@@ -1,6 +1,6 @@
 /* © 2026 Alan Evangelista de Souza Martins (AlanSouzaDev7). Todos os direitos reservados. Autor: Alan Evangelista de Souza Martins. Uso, cópia ou redistribuição só com autorização do autor (veja LICENSE). */
 /* ==========================================================================
-   CazéStats.TV — rede: escala e observabilidade pelo Worker da Cloudflare (worker/ao-vivo.mjs)
+   Entre Linhas — rede: escala e observabilidade pelo Worker da Cloudflare (worker/ao-vivo.mjs)
    Liga só quando PLACAR_CONFIG.api (ou aoVivo) tem o endereço do Worker (vazio: o site funciona como antes).
      1) Escala (E1 do relatório): toda consulta do site à ESPN vai para <Worker>/espn/<host>/<caminho>, que guarda a
         resposta na borda por 1 a 2 s. Mil visitantes num jogo = uma consulta por segundo à ESPN. Se o Worker falhar,

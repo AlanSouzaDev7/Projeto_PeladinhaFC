@@ -1,11 +1,11 @@
 /* © 2026 Alan Evangelista de Souza Martins (AlanSouzaDev7). Todos os direitos reservados. Autor: Alan Evangelista de Souza Martins. Uso, cópia ou redistribuição só com autorização do autor (veja LICENSE). */
 /* ==========================================================================
-   CazéStats.TV — mapa de chutes da partida e xG estimado (cálculo próprio)
+   Entre Linhas — mapa de chutes da partida e xG estimado (cálculo próprio)
    Fonte: os lances de finalização do resumo da ESPN, que trazem onde o chute saiu (fieldPositionX/Y) e onde terminou
    (fieldPosition2X/Y), de 0 a 100, sempre com o time que chuta atacando para o 100.
    No desenho, o mandante ataca para a direita e o visitante para a esquerda (posições espelhadas).
    xG estimado: chance de um chute daquele lugar virar gol, por um modelo logístico simples de distância e ângulo
-   para o gol (campo de 105 x 68 m); cabeceio vale 60%. É uma estimativa do CazéStats.TV, não um dado oficial.
+   para o gol (campo de 105 x 68 m); cabeceio vale 60%. É uma estimativa do Entre Linhas, não um dado oficial.
    Roda no navegador e no Node (testes): exporta calcula(), xg() e svg().
    ========================================================================== */
 (function (raiz) {

@@ -1,10 +1,10 @@
 # © 2026 Alan Evangelista de Souza Martins (AlanSouzaDev7). Todos os direitos reservados.
 # Autor: Alan Evangelista de Souza Martins. Uso, cópia ou redistribuição só com autorização do autor (veja LICENSE).
-"""CazéStats.TV — cópia em JSON dos arquivos de dados, para o carregador único do site e do app (js/dados.js).
+"""Entre Linhas — cópia em JSON dos arquivos de dados, para o carregador único do site e do app (js/dados.js).
 
 Os arquivos js/<nome>.js gravados pelo robô continuam (transição); ao fim de cada rodada, cada um vira
 dados/<nome>.json, que o navegador lê com fetch e limpa antes de usar (nenhum código baixado é executado).
-O app Android 433Fut lê os mesmos JSON pelo endereço publicado, então fica atualizado sem nova versão do APK.
+O app Android Entre Linhas lê os mesmos JSON pelo endereço publicado, então fica atualizado sem nova versão do APK.
 dados/meta.json traz a hora da gravação (aviso de dados velhos, E5).
 """
 import glob

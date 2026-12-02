@@ -1,4 +1,4 @@
--- CazéStats.TV — administração: tráfego por minuto e eventos de segurança (worker/painel.mjs).
+-- Entre Linhas — administração: tráfego por minuto e eventos de segurança (worker/painel.mjs).
 -- Mesmo texto do fim do worker/schema.sql. Para o banco que já existe, uma vez:
 --   npx wrangler d1 execute cazestats --remote --file worker/migracoes/007-administracao.sql
 CREATE TABLE IF NOT EXISTS trafego (

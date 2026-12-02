@@ -1,6 +1,6 @@
 /* © 2026 Alan Evangelista de Souza Martins (AlanSouzaDev7). Todos os direitos reservados. Autor: Alan Evangelista de Souza Martins. */
 /* ==========================================================================
-   CazéStats.TV — auditoria de animações e travamentos (Chrome, protocolo DevTools)
+   Entre Linhas — auditoria de animações e travamentos (Chrome, protocolo DevTools)
    Celular 390x844 com a CPU 4x mais lenta (um Android intermediário) e, com "fraco", 6x (um aparelho de entrada).
    Em cada página: abre, rola para baixo e para cima com o dedo, troca de página pelo menu e mede
      · quadros: quantos passaram de 50 ms (o olho vê como tranco), o pior e o p95;

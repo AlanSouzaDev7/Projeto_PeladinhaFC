@@ -1,8 +1,8 @@
 /* © 2026 Alan Evangelista de Souza Martins (AlanSouzaDev7). Todos os direitos reservados. Autor: Alan Evangelista de Souza Martins. Uso, cópia ou redistribuição só com autorização do autor (veja LICENSE). */
 /* ==========================================================================
-   CazéStats.TV — conta opcional ("Entrar com Google") e sincronização entre aparelhos
+   Entre Linhas — conta opcional ("Entrar com Google") e sincronização entre aparelhos
    · Botão "Entrar" no cabeçalho: abre o botão oficial do Google (script carregado só quando a pessoa abre o menu).
-     O comprovante do Google vai para o Worker (POST <api>/conta/entrar), que devolve uma sessão do CazéStats.TV.
+     O comprovante do Google vai para o Worker (POST <api>/conta/entrar), que devolve uma sessão do Entre Linhas.
    · Sincronização: o que o torcedor cria no aparelho (favoritos, simulador, votos, tema, janela, escalações, simulações
      de copa — as mesmas chaves que o Worker aceita) sobe para a conta e desce nos outros aparelhos. A hora de cada
      mudança é anotada quando o site grava (Storage.setItem); em cada item vale a versão mais recente.

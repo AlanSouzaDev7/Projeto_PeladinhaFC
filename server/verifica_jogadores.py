@@ -1,5 +1,5 @@
 # © 2026 Alan Evangelista de Souza Martins (AlanSouzaDev7). Todos os direitos reservados. Autor: Alan Evangelista de Souza Martins.
-"""CazéStats.TV — verificação dos jogadores e das fotos (roda em toda rodada do robô, a cada ~10 min).
+"""Entre Linhas — verificação dos jogadores e das fotos (roda em toda rodada do robô, a cada ~10 min).
 
 Responde três perguntas sobre cada jogador do elenco da janela de transferências:
   1) Ele está mesmo no clube? Cruza o cadastro da ESPN, o elenco atual do ogol.com.br e as súmulas (jogou pelo clube

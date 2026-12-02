@@ -1,6 +1,6 @@
 /* © 2026 Alan Evangelista de Souza Martins (AlanSouzaDev7). Todos os direitos reservados. Autor: Alan Evangelista de Souza Martins. Uso, cópia ou redistribuição só com autorização do autor (veja LICENSE). */
 /* ==========================================================================
-   CazéStats.TV — página de status (#/status) e página de fontes e créditos (#/creditos)
+   Entre Linhas — página de status (#/status) e página de fontes e créditos (#/creditos)
      · status: quando cada parte do sistema trabalhou pela última vez (GET <api>/status, worker/status.mjs)
      · créditos: de onde vem cada dado e a licença de cada fonte (exigência da Wikipédia, CC BY-SA)
    ========================================================================== */
@@ -17,7 +17,7 @@
   };
 
   function pageStatus() {
-    return `<div class="page-head"><div><h1>Status do sistema</h1><p>Quando cada parte do CazéStats.TV trabalhou pela última vez. A página se atualiza sozinha a cada minuto.</p></div></div>
+    return `<div class="page-head"><div><h1>Status do sistema</h1><p>Quando cada parte do Entre Linhas trabalhou pela última vez. A página se atualiza sozinha a cada minuto.</p></div></div>
       <section class="card st-card" data-status><div class="card-b"><p class="st-txt">Consultando…</p></div></section>`;
   }
   async function preencheStatus(el) {
@@ -46,12 +46,12 @@
     ["ogol.com.br", "carreira de jogadores sem artigo na Wikipédia", "dados factuais, com link para a fonte"],
     ["Wikimedia Commons e Flickr", "fotos livres de jogadores e escudos (autor e licença na própria foto)", "licença de cada arquivo (CC BY, CC BY-SA ou domínio público)"],
     ["Google Notícias", "manchetes (título, veículo, data e link): arbitragem, onde assistir, mercado", "só o título e o link; a matéria abre no site do veículo"],
-    ["Torcida do CazéStats.TV", "Craque do jogo, quem vence, bolão e palpites", "dados próprios do CazéStats.TV"],
+    ["Torcida do Entre Linhas", "Craque do jogo, quem vence, bolão e palpites", "dados próprios do Entre Linhas"],
   ];
   function pageCreditos() {
-    return `<div class="page-head"><div><h1>Fontes e créditos</h1><p>De onde vem cada informação do CazéStats.TV e a licença de cada fonte.</p></div></div>
+    return `<div class="page-head"><div><h1>Fontes e créditos</h1><p>De onde vem cada informação do Entre Linhas e a licença de cada fonte.</p></div></div>
       <section class="card"><div class="card-b"><ul class="cr-lista">${FONTES.map(([n, o, l, u]) => `<li><b>${esc(n)}</b><span>${esc(o)}</span><small>${u ? `<a href="${esc(u)}" target="_blank" rel="noopener noreferrer">${esc(l)} ↗</a>` : esc(l)}</small></li>`).join("")}</ul>
-        <p class="st-txt">As carreiras tiradas da Wikipédia são uma adaptação (só clubes e anos) do conteúdo dos artigos de cada jogador e seguem a mesma licença CC BY-SA 4.0. Estatísticas próprias (notas, chance de vitória, mapa de calor, resumo) são cálculos do CazéStats.TV sobre esses dados.</p>
+        <p class="st-txt">As carreiras tiradas da Wikipédia são uma adaptação (só clubes e anos) do conteúdo dos artigos de cada jogador e seguem a mesma licença CC BY-SA 4.0. Estatísticas próprias (notas, chance de vitória, mapa de calor, resumo) são cálculos do Entre Linhas sobre esses dados.</p>
         <p class="st-txt">Nomes e marcas de clubes e competições pertencem aos seus donos. Encontrou um erro? Fale com o autor pela <a href="https://github.com/AlanSouzaDev7" target="_blank" rel="noopener noreferrer">página no GitHub ↗</a>.</p></div></section>`;
   }
 

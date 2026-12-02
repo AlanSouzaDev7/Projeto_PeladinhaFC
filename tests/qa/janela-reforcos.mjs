@@ -1,6 +1,6 @@
 /* © 2026 Alan Evangelista de Souza Martins (AlanSouzaDev7). Todos os direitos reservados. Autor: Alan Evangelista de Souza Martins. */
 /* ==========================================================================
-   CazéStats.TV — QA dos reforços da Janela e das fotos (celular 390x844 e computador 1366x900)
+   Entre Linhas — QA dos reforços da Janela e das fotos (celular 390x844 e computador 1366x900)
    - fotos: as linhas do mercado global e a busca do topo mostram foto de verdade (imagem carregada, não quebrada);
    - valores: o Marquinhos do PSG com o valor do Transfermarkt (€ 28 mi), não a estimativa antiga (€ 16,1 mi);
    - posições: o filtro "Pontas" só traz pontas; "1º volante" e "2º volante" só trazem volantes daquele tipo; o filtro de

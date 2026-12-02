@@ -1,6 +1,6 @@
 /* © 2026 Alan Evangelista de Souza Martins (AlanSouzaDev7). Todos os direitos reservados. Autor: Alan Evangelista de Souza Martins. Uso, cópia ou redistribuição só com autorização do autor (veja LICENSE). */
 /* ==========================================================================
-   CazéStats.TV — previsão da tabela final (#/previsao): o resto do Brasileirão simulado 10.000 vezes
+   Entre Linhas — previsão da tabela final (#/previsao): o resto do Brasileirão simulado 10.000 vezes
    Cada jogo que falta: gols de cada time sorteados pelos gols esperados do modelo da "Chance de vitória" (js/chance.js).
    Desempate como no Brasileirão: pontos, vitórias, saldo de gols, gols pró.
    Resultado: % de título, Libertadores, Sul-Americana e Z4 (rebaixamento), pontos médios e a chance de cada posição.
@@ -172,7 +172,7 @@
           <td>${atual.get(c.id)}º</td><td>${Math.round(c.pontos)}</td><td class="pv-p">${pct(c.titulo)}</td><td class="pv-p">${pct(c.g6)}</td><td class="pv-p">${pct(c.sula)}</td><td class="pv-p z">${pct(c.z4)}</td>
           ${c.posicoes.map(celula).join("")}</tr>`; }).join("")}
       </tbody></table></div></section>
-      <p class="source">${jogos.length} jogos restantes · 10.000 simulações em ${ms} ms · modelo de Poisson do CazéStats.TV (gols em casa e fora no Brasileirão e forma recente). ${textoVagas({ vagas: vg })}. Vagas pelas regras de hoje, com fonte na tabela (js/vagas.js). Não é palpite de aposta.</p>`;
+      <p class="source">${jogos.length} jogos restantes · 10.000 simulações em ${ms} ms · modelo de Poisson do Entre Linhas (gols em casa e fora no Brasileirão e forma recente). ${textoVagas({ vagas: vg })}. Vagas pelas regras de hoje, com fonte na tabela (js/vagas.js). Não é palpite de aposta.</p>`;
   }
   function mount(view) {
     const raizV = view || document;
@@ -181,5 +181,5 @@
     raizV.querySelectorAll("[data-pv-clube]:not([data-pv-ok])").forEach((x) => { x.dataset.pvOk = "1"; preencheClube(x).catch(() => {}); });
     raizV.querySelectorAll("[data-pv-jogo]:not([data-pv-ok])").forEach((x) => { x.dataset.pvOk = "1"; preencheJogo(x).catch(() => {}); });
   }
-  raiz.PREVISAO = { page, mount, cardClube, cardJogo, chances: () => base().then((d) => d.res) }; // chances: usada pelo Pergunte ao CazéStats
+  raiz.PREVISAO = { page, mount, cardClube, cardJogo, chances: () => base().then((d) => d.res) }; // chances: usada pelo Pergunte ao Entre Linhas
 })(typeof window !== "undefined" ? window : globalThis);

@@ -1,6 +1,6 @@
 /* © 2026 Alan Evangelista de Souza Martins (AlanSouzaDev7). Todos os direitos reservados. Autor: Alan Evangelista de Souza Martins. Uso, cópia ou redistribuição só com autorização do autor (veja LICENSE). */
 /* ==========================================================================
-   CazéStats.TV — avisos do bolão (Web Push, os mesmos do alerta de gol)
+   Entre Linhas — avisos do bolão (Web Push, os mesmos do alerta de gol)
      · lembrete: cerca de 1 hora antes de cada jogo dos clubes favoritos (a estrela do site, sincronizada na conta),
        para quem ainda não deu palpite naquele jogo
      · pontos: quando o jogo termina, os pontos que o palpite fez

@@ -327,7 +327,7 @@ const app = {
       const sessao = await usuarioDa(env, req);
       if (!sessao) return json({ erro: "Entre com a conta Google do dono." }, 401);
       if (path === "/painel/eu") return json({ codigo: sessao.id, dono: ehDono(env, sessao.id) });
-      if (!ehDono(env, sessao.id)) return json({ erro: "Esta conta não é a do dono do CazéStats.TV." }, 403);
+      if (!ehDono(env, sessao.id)) return json({ erro: "Esta conta não é a do dono do Entre Linhas." }, 403);
       if (path === "/painel/desbloquear" && req.method === "POST") { const r = await desbloqueia(env, await req.text()); return r.erro ? json({ erro: r.erro }, r.status) : json({ ok: true, origem: r.origem }); }
       await gravaVisitas(env, true).catch(() => {});
       return json(await painel(env));

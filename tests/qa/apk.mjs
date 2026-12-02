@@ -1,6 +1,6 @@
 /* © 2026 Alan Evangelista de Souza Martins (AlanSouzaDev7). Todos os direitos reservados. Autor: Alan Evangelista de Souza Martins. */
 /* ==========================================================================
-   CazéStats.TV — QA do APK instalado num emulador Android (adb + uiautomator, sem depender de nada do app)
+   Entre Linhas — QA do APK instalado num emulador Android (adb + uiautomator, sem depender de nada do app)
    Liga o app do zero, mede o tempo até a primeira tela com dados, navega tocando nos textos da tela (como uma pessoa),
    usa o botão voltar, gira a tela, abre o login (que precisa ir para o navegador), testa sem internet e tira prints.
    No perfil TV, navega só com o controle remoto (setas e OK).
@@ -57,7 +57,7 @@ const marca = (adb("logcat", "-d", "-s", "Capacitor/Console:I").match(/primeira 
 ok(primeira, "abre do zero e mostra a página inicial com dados", `${marca ? `primeira tela com dados em ${(marca / 1000).toFixed(1)} s (medido pelo app)` : `${((Date.now() - t0) / 1000).toFixed(1)} s até o leitor de tela ver`}`);
 await espera(3000);
 print("1-inicio");
-ok(acha(/CazéStats/), "nome CazéStats.TV no topo");
+ok(acha(/Entre Linhas/), "nome Entre Linhas no topo");
 
 if (!TV) {
   // 2) navegar tocando
@@ -93,14 +93,14 @@ if (!TV) {
   const gira = (r) => { try { adb("shell", "settings", "put", "system", "accelerometer_rotation", "0"); adb("shell", "settings", "put", "system", "user_rotation", String(r)); } catch { /* o emulador às vezes recusa na primeira: tenta de novo */ try { adb("shell", "settings", "put", "system", "user_rotation", String(r)); } catch { /* segue */ } } };
   gira(1); await espera(3500);
   print("4-paisagem");
-  ok(acha(/CazéStats|Classificação|Brasileirão/i), "girar para paisagem mantém o app de pé");
+  ok(acha(/Entre Linhas|Classificação|Brasileirão/i), "girar para paisagem mantém o app de pé");
   gira(0); await espera(2500);
 } else {
   // TV: só controle remoto (setas e OK)
   for (let i = 0; i < 6; i++) { adb("shell", "input", "keyevent", "KEYCODE_DPAD_RIGHT"); await espera(400); }
   adb("shell", "input", "keyevent", "KEYCODE_DPAD_CENTER"); await espera(3000);
   print("2-controle");
-  ok(acha(/CazéStats|Brasileirão|Classificação|Clubes/i), "setas e OK do controle navegam sem travar");
+  ok(acha(/Entre Linhas|Brasileirão|Classificação|Clubes/i), "setas e OK do controle navegam sem travar");
   adb("shell", "input", "keyevent", "4"); await espera(2000);
 }
 

@@ -1,6 +1,6 @@
 /* © 2026 Alan Evangelista de Souza Martins (AlanSouzaDev7). Todos os direitos reservados. Autor: Alan Evangelista de Souza Martins. Uso, cópia ou redistribuição só com autorização do autor (veja LICENSE). */
 /* ==========================================================================
-   CazéStats.TV — QA com limite de tempo (um teste travado não segura a bateria por horas)
+   Entre Linhas — QA com limite de tempo (um teste travado não segura a bateria por horas)
    Roda cada teste em processo próprio, com tempo máximo por teste e um orçamento total. Quem passa do tempo é
    encerrado e conta como "tempo esgotado". No fim, um resumo e o código de saída (0 = tudo passou).
    Uso: BASE=http://127.0.0.1:5173 node tests/qa-final.mjs [--rapido]

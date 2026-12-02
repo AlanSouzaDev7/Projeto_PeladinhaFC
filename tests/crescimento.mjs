@@ -45,7 +45,7 @@ t("uma página por clube (20), por jogo da janela e por jogador do elenco", () =
 });
 t("cada página tem título, descrição, canônico, prévia (Open Graph), dados estruturados e texto inicial", () => {
   const p = fs.readFileSync(path.join(saida, "clube/cruzeiro.html"), "utf8");
-  assert.match(p, /<title>Cruzeiro: elenco, jogos e estatísticas no Brasileirão \| CazéStats.TV<\/title>/);
+  assert.match(p, /<title>Cruzeiro: elenco, jogos e estatísticas no Brasileirão \| Entre Linhas<\/title>/);
   assert.match(p, /<link rel="canonical" href="https:\/\/exemplo.test\/clube\/cruzeiro" \/>/);
   assert.match(p, /<meta property="og:url" content="https:\/\/exemplo.test\/clube\/cruzeiro" \/>/);
   assert.match(p, /<base href="\/" \/>/);

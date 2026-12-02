@@ -36,7 +36,7 @@ for (let i = 0; i < 60; i++) { if ((await get("/index.html")).status) break; awa
 try {
   // 1) site normal + cabeçalhos de segurança
   const home = await get("/");
-  ok(home.status === 200 && /Stats\.TV/.test(home.body), "página inicial servida");
+  ok(home.status === 200 && /Entre Linhas/.test(home.body), "página inicial servida");
   const H = home.headers;
   ok(/frame-ancestors 'none'/.test(H["content-security-policy"] || "") && H["x-frame-options"] === "DENY" && H["x-content-type-options"] === "nosniff" && H["referrer-policy"] && H["permissions-policy"] && H["cross-origin-opener-policy"] === "same-origin",
     "cabeçalhos de segurança em toda resposta (CSP, moldura proibida, nosniff, referência, permissões, isolamento)");

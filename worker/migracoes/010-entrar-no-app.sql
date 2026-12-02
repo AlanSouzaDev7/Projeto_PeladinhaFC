@@ -1,4 +1,4 @@
--- CazéStats.TV — entrar com Google no app Android (worker/conta.mjs: entrarApp e troca).
+-- Entre Linhas — entrar com Google no app Android (worker/conta.mjs: entrarApp e troca).
 -- O Google não deixa entrar dentro do app (WebView); o app abre o navegador, a pessoa entra no site e volta para o app
 -- com um código de uso único. O código só vira sessão com o verificador que ficou no app (o mesmo esquema PKCE dos apps
 -- oficiais): outro app que pegue o código no caminho não consegue usá-lo. Vale 5 minutos.

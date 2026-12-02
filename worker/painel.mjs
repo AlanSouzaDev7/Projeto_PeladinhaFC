@@ -1,6 +1,6 @@
 /* © 2026 Alan Evangelista de Souza Martins (AlanSouzaDev7). Todos os direitos reservados. Autor: Alan Evangelista de Souza Martins. Uso, cópia ou redistribuição só com autorização do autor (veja LICENSE). */
 /* ==========================================================================
-   CazéStats.TV — administração: métricas anônimas, tráfego em tempo real e eventos de segurança
+   Entre Linhas — administração: métricas anônimas, tráfego em tempo real e eventos de segurança
    POST /visita  o site manda o tipo da página (ou o uso de uma função) — sem cookie, sem IP guardado
    GET  /painel  números somados para as contas em DONOS (conta Google do dono, conferida aqui)
    Observador: cada resposta do Worker passa por observa(); 401/403/404 de varredura/413/429 viram eventos de

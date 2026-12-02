@@ -1,6 +1,6 @@
 /* © 2026 Alan Evangelista de Souza Martins (AlanSouzaDev7). Todos os direitos reservados. Autor: Alan Evangelista de Souza Martins. Uso, cópia ou redistribuição só com autorização do autor (veja LICENSE). */
 /* ==========================================================================
-   CazéStats.TV — card para compartilhar (imagem 1080 x 1350, retrato do Instagram)
+   Entre Linhas — card para compartilhar (imagem 1080 x 1350, retrato do Instagram)
      · partida: escudos, placar (ou data e hora) e a chance de vitória antes do jogo
      · jogador: nome, clube e os números da temporada
      · bolão: apelido, pontos e posição no ranking
@@ -55,7 +55,7 @@
     ctx.fillText(t, x, y);
   }
   function moldura(ctx, subtitulo) {
-    texto(ctx, "CazéStats.TV", 70, 120, { px: 52, tipo: "titulo", alinha: "left" });
+    texto(ctx, "Entre Linhas", 70, 120, { px: 52, tipo: "titulo", alinha: "left" });
     if (subtitulo) texto(ctx, subtitulo, L - 70, 118, { peso: 700, px: 30, cor: "rgba(255,255,255,0.75)", alinha: "right", max: 520 });
     ctx.fillStyle = "rgba(255,255,255,0.18)"; ctx.fillRect(70, A - 150, L - 140, 2);
     texto(ctx, SITE, L / 2, A - 85, { peso: 700, px: 34, cor: "rgba(255,255,255,0.85)" });
@@ -329,7 +329,7 @@
   }
   async function compartilhaArquivo(file) {
     if (navigator.canShare?.({ files: [file] })) {
-      try { await navigator.share({ files: [file], title: "CazéStats.TV" }); return "Imagem enviada."; } catch (e) { if (e?.name === "AbortError") return ""; }
+      try { await navigator.share({ files: [file], title: "Entre Linhas" }); return "Imagem enviada."; } catch (e) { if (e?.name === "AbortError") return ""; }
     }
     return baixaArquivo(file);
   }

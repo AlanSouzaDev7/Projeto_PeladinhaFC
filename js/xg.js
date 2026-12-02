@@ -1,6 +1,6 @@
 /* © 2026 Alan Evangelista de Souza Martins (AlanSouzaDev7). Todos os direitos reservados. Autor: Alan Evangelista de Souza Martins. Uso, cópia ou redistribuição só com autorização do autor (veja LICENSE). */
 /* ==========================================================================
-   CazéStats.TV — xG na temporada (#/xg): quem cria mais chances, quem sofre menos e quem finaliza acima do esperado
+   Entre Linhas — xG na temporada (#/xg): quem cria mais chances, quem sofre menos e quem finaliza acima do esperado
    Dados: dados/xg.json (server/xg.py), montado pelo robô a partir do xG de cada chute (o mesmo modelo de js/chutes.js).
    ========================================================================== */
 (() => {
@@ -48,7 +48,7 @@
           ${jogadores([...js].sort((a, b) => a.dif - b.dif).slice(0, 8), "Finalizam abaixo do esperado", "gols − xG", (j) => sinal(j.dif))}
         </div>
       </div>
-      <p class="source">Modelo do CazéStats.TV: ${esc(d.modelo || "")}. Lances da ESPN com a posição de cada chute; jogadores com pelo menos 8 chutes no Brasileirão.</p>`;
+      <p class="source">Modelo do Entre Linhas: ${esc(d.modelo || "")}. Lances da ESPN com a posição de cada chute; jogadores com pelo menos 8 chutes no Brasileirão.</p>`;
     el.querySelector("[data-xg-tabela]").addEventListener("click", (e) => {
       const b = e.target.closest("[data-xg-ordem]");
       if (!b) return;

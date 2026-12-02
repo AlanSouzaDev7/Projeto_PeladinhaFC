@@ -1,6 +1,6 @@
 /* © 2026 Alan Evangelista de Souza Martins (AlanSouzaDev7). Todos os direitos reservados. Autor: Alan Evangelista de Souza Martins. */
 /* ==========================================================================
-   CazéStats.TV — desempenho no site publicado, em condições de rede e aparelho simuladas (Chrome, protocolo DevTools):
+   Entre Linhas — desempenho no site publicado, em condições de rede e aparelho simuladas (Chrome, protocolo DevTools):
    TTFB, FCP, LCP, CLS, bytes transferidos, número de pedidos e memória do JavaScript; repete a visita (cache e
    service worker) e testa a perda de conexão (offline) depois da primeira visita.
    É SIMULAÇÃO (limite de banda, latência e CPU mais lenta), não medição em aparelho físico.

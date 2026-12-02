@@ -1,9 +1,9 @@
 /* © 2026 Alan Evangelista de Souza Martins (AlanSouzaDev7). Todos os direitos reservados. Autor: Alan Evangelista de Souza Martins. Uso, cópia ou redistribuição só com autorização do autor (veja LICENSE). */
-/* CazéStats.TV (app Android) — confere o app antes de compilar o APK.
+/* Entre Linhas (app Android) — confere o app antes de compilar o APK.
    Desde a versão 3 o APK só leva a casca (app/www: index.html, página de "sem conexão" e versao.json) e abre o site
    publicado; a camada nativa do site liga pelo user agent "CazeStatsApp/<versão>" (js/app-nativo.js). Aqui:
    1. app/www montado por app/montar-www.mjs: os arquivos da casca, a versão igual à do package.json e o endereço do site;
-   2. o site num Android emulado com o user agent do app: camada nativa ligada, marca CazéStats.TV, dados carregados e as
+   2. o site num Android emulado com o user agent do app: camada nativa ligada, marca Entre Linhas, dados carregados e as
       páginas principais (inclusive campinho tático e escalações) sem erro de JavaScript nem rolagem para o lado.
    Uso: (cd app && node montar-www.mjs) && BASE=http://127.0.0.1:5173 node tests/app-www.mjs
         (BASE = o site servido localmente; sem BASE, o site publicado) */
@@ -37,9 +37,9 @@ const dados = [];
 p.on("response", (r) => { if (/\/dados\/[a-z0-9/-]+\.json/.test(r.url())) dados.push(r.status()); });
 await p.goto(`${BASE}/#/`, { waitUntil: "load" });
 await p.waitForTimeout(4000);
-const marca = await p.evaluate(() => ({ app: document.documentElement.classList.contains("app-nativo"), titulo: document.title, logo: document.querySelector(".l433-word")?.textContent?.trim(), nativo: !!window.PLACAR_APP }));
+const marca = await p.evaluate(() => ({ app: document.documentElement.classList.contains("app-nativo"), titulo: document.title, logo: document.querySelector(".l433-word")?.textContent?.trim().replace("ı", "i"), nativo: !!window.PLACAR_APP }));
 ok(marca.app && marca.nativo, "camada nativa ligada (classe app-nativo, PLACAR_APP)");
-ok(/CazéStats/.test(marca.titulo) && /CazéStats\.TV/.test(marca.logo || ""), `marca CazéStats.TV no app (${marca.logo})`);
+ok(/Entre Linhas/.test(marca.titulo) && /^Entre Linhas$/.test(marca.logo || ""), `marca Entre Linhas no app (${marca.logo})`);
 ok(dados.length > 0 && dados.some((s) => s === 200), `dados carregados (${dados.length} pedidos, ${[...new Set(dados)].join("/")})`);
 for (const rota of ["#/clubes", "#/tabela", "#/clube/cruzeiro", "#/clube/cruzeiro/escalacoes", "#/jogador/216098-cruzeiro", "#/clube/flamengo/mercado/elenco", "#/simulador", "#/copa/libertadores", "#/rodada", "#/privacidade"]) {
   await p.evaluate((r) => (location.hash = r), rota);
@@ -51,4 +51,4 @@ for (const rota of ["#/clubes", "#/tabela", "#/clube/cruzeiro", "#/clube/cruzeir
 ok(!js.length, `sem erros de JavaScript${js.length ? `: ${js[0]}` : ""}`);
 await b.close();
 if (erros.length) { console.log(`\n${erros.length} falha(s):\n- ${erros.join("\n- ")}`); process.exit(1); }
-console.log(`\nApp CazéStats.TV ${versao} conferido.`);
+console.log(`\nApp Entre Linhas ${versao} conferido.`);

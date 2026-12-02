@@ -1,6 +1,6 @@
 /* © 2026 Alan Evangelista de Souza Martins (AlanSouzaDev7). Todos os direitos reservados. Autor: Alan Evangelista de Souza Martins. */
 /* ==========================================================================
-   CazéStats.TV — QA da troca entre o banco e os demais do elenco (aba Janela → Escalação), no celular e no computador
+   Entre Linhas — QA da troca entre o banco e os demais do elenco (aba Janela → Escalação), no celular e no computador
    Trocar pelo botão (escolhe um, depois o outro), arrastar um dos demais para cima de alguém do banco, a escolha fica
    depois de recarregar, o reserva que entra no campo deixa a vaga no banco para o titular que saiu, "Escalar sozinho"
    refaz o banco, sem rolagem para os lados e sem erros.

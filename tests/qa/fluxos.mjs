@@ -1,6 +1,6 @@
 /* © 2026 Alan Evangelista de Souza Martins (AlanSouzaDev7). Todos os direitos reservados. Autor: Alan Evangelista de Souza Martins. */
 /* ==========================================================================
-   CazéStats.TV — fluxos de uso em vários aparelhos (emulação Playwright: Chrome e WebKit)
+   Entre Linhas — fluxos de uso em vários aparelhos (emulação Playwright: Chrome e WebKit)
    · teclado / controle remoto de TV: Tab percorre o topo com foco visível, Enter abre a página;
    · busca: digitar um clube, escolher o resultado e cair na página dele (desktop e celular);
    · menu de baixo no celular: tocar em "Tabela" abre a tabela;

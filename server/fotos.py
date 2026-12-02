@@ -598,7 +598,7 @@ def gravar_js():
     c = _ler()
     dados = {cid: do_clube(cid, c) for cid in P.CLUBS}
     open(os.path.join(P.ROOT, "js", "fotos.js"), "w", encoding="utf-8", newline="\n").write(
-        "/* CazéStats.TV · autor: Alan Evangelista de Souza Martins — fotos dos jogadores, conferidas e guardadas pelo monitor de fotos (server/fotos.py). As fotos dos sites dos "
+        "/* Entre Linhas · autor: Alan Evangelista de Souza Martins — fotos dos jogadores, conferidas e guardadas pelo monitor de fotos (server/fotos.py). As fotos dos sites dos "
         "clubes, TheSportsDB, ESPN, API-Football e Flickr são privadas do dono (sem licença comercial); o comando de retirada "
         "(MODO_VENDA=1) apaga todas. Gerado por: python server/placar_api.py --snapshot */\nwindow.FOTOS = "
         + json.dumps(P.clean_deep(dados), ensure_ascii=False, separators=(",", ":")) + ";\n")

@@ -1,6 +1,6 @@
 /* © 2026 Alan Evangelista de Souza Martins (AlanSouzaDev7). Todos os direitos reservados. Autor: Alan Evangelista de Souza Martins. */
 /* ==========================================================================
-   CazéStats.TV — "Pergunte ao CazéStats" (#/pergunte)
+   Entre Linhas — "Pergunte ao Entre Linhas" (#/pergunte)
    Perguntas em português respondidas com os dados do próprio site, por regras (sem IA paga, sem custo por pergunta):
    artilharia, posição e pontos, líder, lanterna, G4/G6/Z4, próximo jogo, último resultado, quem ganha um jogo,
    chance de título e de rebaixamento, xG, melhor ataque e defesa, campanha em casa e fora, forma recente.
@@ -159,7 +159,7 @@
       const m = D.jogos.find((j) => j.status !== "ft" && ((j.home === h.id && j.away === a.id) || (j.home === a.id && j.away === h.id)));
       const [ca, cb] = m && m.home === a.id ? [a, h] : [h, a];
       const cc = m && m.home === a.id ? D.chance(a.id, h.id) : c;
-      return resposta(`${m ? `No próximo ${ca.abbr} x ${cb.abbr}` : `Num ${ca.abbr} x ${cb.abbr} com mando do ${ca.abbr}`}, o modelo do CazéStats.TV dá ${pct(cc.casa)} para o ${ca.name}, ${pct(cc.empate)} de empate e ${pct(cc.fora)} para o ${cb.name}.${cc.provavel ? ` Placar mais provável: ${cc.provavel.casa} x ${cc.provavel.fora}.` : ""}`,
+      return resposta(`${m ? `No próximo ${ca.abbr} x ${cb.abbr}` : `Num ${ca.abbr} x ${cb.abbr} com mando do ${ca.abbr}`}, o modelo do Entre Linhas dá ${pct(cc.casa)} para o ${ca.name}, ${pct(cc.empate)} de empate e ${pct(cc.fora)} para o ${cb.name}.${cc.provavel ? ` Placar mais provável: ${cc.provavel.casa} x ${cc.provavel.fora}.` : ""}`,
         m ? [["Ver o jogo", `#/partida/${m.id}`]] : [["Comparar no Bora pro jogo", `#/bora-pro-jogo/${ca.id}/${cb.id}`]]);
     },
     "chance-titulo"(D, cs) {
@@ -235,14 +235,14 @@
     return dadosP;
   }
   function page() {
-    return `<div class="page-head"><div><h1>Pergunte ao CazéStats</h1><p>Pergunte em português sobre o Brasileirão. A resposta sai dos dados do site, com o link de onde ela vem.</p></div></div>
+    return `<div class="page-head"><div><h1>Pergunte ao Entre Linhas</h1><p>Pergunte em português sobre o Brasileirão. A resposta sai dos dados do site, com o link de onde ela vem.</p></div></div>
       <section class="pg-caixa" data-pergunte>
         <form class="pg-form" data-pg-form><label for="pg-q" class="sr-only">Sua pergunta</label>
           <input id="pg-q" name="q" type="text" maxlength="200" autocomplete="off" enterkeyhint="send" placeholder="Ex.: quando o Cruzeiro joga?" />
           <button class="pg-enviar" type="submit">Perguntar</button></form>
         <div class="pg-sug" aria-label="Sugestões">${SUGESTOES.map((s) => `<button type="button" data-pg-sug>${esc(s)}</button>`).join("")}</div>
         <ol class="pg-conversa" aria-live="polite"></ol>
-        <p class="pg-nota">Respostas por regras do CazéStats.TV, sem inteligência artificial paga: o que ele não entende, ele diz que não sabe.</p>
+        <p class="pg-nota">Respostas por regras do Entre Linhas, sem inteligência artificial paga: o que ele não entende, ele diz que não sabe.</p>
       </section>`;
   }
   async function pergunta(box, q) {
@@ -269,8 +269,8 @@
   }
   /* atalho da página inicial: uma linha para perguntar, que abre #/pergunte com a resposta */
   function atalho() {
-    return `<form class="pg-atalho" data-pg-atalho role="search" aria-label="Pergunte ao CazéStats"><span class="sr-pg-ic" aria-hidden="true">?</span>
-      <input name="q" type="text" maxlength="200" autocomplete="off" enterkeyhint="send" aria-label="Pergunte ao CazéStats" placeholder="Pergunte: quem é o artilheiro? quando o seu time joga?" />
+    return `<form class="pg-atalho" data-pg-atalho role="search" aria-label="Pergunte ao Entre Linhas"><span class="sr-pg-ic" aria-hidden="true">?</span>
+      <input name="q" type="text" maxlength="200" autocomplete="off" enterkeyhint="send" aria-label="Pergunte ao Entre Linhas" placeholder="Pergunte: quem é o artilheiro? quando o seu time joga?" />
       <button type="submit">Perguntar</button></form>`;
   }
   document.addEventListener("submit", (e) => {

@@ -1,6 +1,6 @@
 /* © 2026 Alan Evangelista de Souza Martins (AlanSouzaDev7). Todos os direitos reservados. Autor: Alan Evangelista de Souza Martins. */
 /* ==========================================================================
-   CazéStats.TV — entrar com Google para o app Android (entrar-app.html, aberta no navegador do sistema pelo app)
+   Entre Linhas — entrar com Google para o app Android (entrar-app.html, aberta no navegador do sistema pelo app)
    O app manda o desafio (SHA-256 de um verificador que fica guardado nele). Aqui a pessoa entra com Google; o Worker
    cria a sessão e devolve só um código de uso único (POST /conta/entrar-app), que volta para o app por
    cazestats://entrar?codigo=... O app troca código + verificador pela sessão (POST /conta/troca).

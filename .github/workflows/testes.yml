@@ -1,5 +1,5 @@
 # © 2026 Alan Evangelista de Souza Martins (AlanSouzaDev7). Todos os direitos reservados. Autor: Alan Evangelista de Souza Martins. Uso, cópia ou redistribuição só com autorização do autor (veja LICENSE).
-# CazéStats.TV — testes automáticos a cada mudança de código (ponto 4 do relatório de pontos fracos).
+# Entre Linhas — testes automáticos a cada mudança de código (ponto 4 do relatório de pontos fracos).
 # Três etapas independentes, cada uma com limite de tempo (um teste travado não segura a fila por horas):
 #   lint      ESLint (JavaScript) e Ruff (Python): erros de verdade, sem mexer no estilo;
 #   rapidos   testes de regra e de API em Python, Worker e testes de invasão da API (sem navegador);
@@ -158,7 +158,7 @@ jobs:
         run: node tests/nota.mjs
       - name: Replay do gol (13 gols reais)
         run: node tests/replay.mjs
-      - name: Pergunte ao CazéStats (perguntas e respostas com dados reais)
+      - name: Pergunte ao Entre Linhas (perguntas e respostas com dados reais)
         run: node tests/pergunte.mjs
       - name: Assistente de reforços (a pergunta vira filtros; continentes)
         run: node tests/assistente-reforcos.mjs

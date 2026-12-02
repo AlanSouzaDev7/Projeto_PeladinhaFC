@@ -1,5 +1,5 @@
 # © 2026 Alan Evangelista de Souza Martins (AlanSouzaDev7). Todos os direitos reservados. Autor: Alan Evangelista de Souza Martins.
-"""CazéStats.TV — ficha técnica de cada jogador pelas escalações (transfermarkt-datasets, CC0).
+"""Entre Linhas — ficha técnica de cada jogador pelas escalações (transfermarkt-datasets, CC0).
 
 Para cada jogador: em que posição ele foi escalado como titular nas duas últimas temporadas (game_lineups) e os minutos,
 gols, assistências e cartões (appearances). É com isso que o site separa o 1º do 2º volante e diz se um lateral ou um ponta

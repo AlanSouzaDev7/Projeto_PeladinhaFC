@@ -1,5 +1,5 @@
 # © 2026 Alan Evangelista de Souza Martins (AlanSouzaDev7). Todos os direitos reservados. Autor: Alan Evangelista de Souza Martins.
-"""CazéStats.TV — elencos completos do Transfermarkt, uma vez por janela de transferências (janeiro e julho).
+"""Entre Linhas — elencos completos do Transfermarkt, uma vez por janela de transferências (janeiro e julho).
 
 O que lê: a página de cada competição (os clubes) e a página de elenco detalhada de cada clube
 (/<clube>/kader/verein/<id>/plus/1), que traz de todos os jogadores do elenco profissional: número, posição, nascimento,

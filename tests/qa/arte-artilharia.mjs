@@ -1,6 +1,6 @@
 /* © 2026 Alan Evangelista de Souza Martins (AlanSouzaDev7). Todos os direitos reservados. Autor: Alan Evangelista de Souza Martins. */
 /* ==========================================================================
-   CazéStats.TV — QA da arte da artilharia (js/arte-artilharia.js)
+   Entre Linhas — QA da arte da artilharia (js/arte-artilharia.js)
    Para o Brasileirão, a Libertadores, a Sul-Americana e a Copa do Brasil: o botão aparece no card da artilharia, a
    imagem sai em 1080 x 1400 sem erro (canvas exportável = nenhuma imagem bloqueada), com as 5 faixas e todos com foto. Grava os PNGs.
    Uso: BASE=http://localhost:5173 node tests/qa/arte-artilharia.mjs

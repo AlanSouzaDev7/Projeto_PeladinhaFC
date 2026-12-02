@@ -1,6 +1,6 @@
 /* © 2026 Alan Evangelista de Souza Martins (AlanSouzaDev7). Todos os direitos reservados. Autor: Alan Evangelista de Souza Martins. */
 /* ==========================================================================
-   CazéStats.TV — matriz de compatibilidade (QA multidispositivo)
+   Entre Linhas — matriz de compatibilidade (QA multidispositivo)
    Rotas x perfis de tela em três motores: Chrome (Chromium), Edge (Chromium) e WebKit (o motor do Safari).
    É EMULAÇÃO de navegador (tamanho de tela, toque, densidade de pixels, user agent), não aparelho físico.
    Para cada página: erros de JavaScript, rolagem para os lados, alvos de toque menores que 24x24 (WCAG 2.2, 2.5.8),

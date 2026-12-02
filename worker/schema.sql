@@ -1,5 +1,5 @@
 -- © 2026 Alan Evangelista de Souza Martins (AlanSouzaDev7). Todos os direitos reservados. Autor: Alan Evangelista de Souza Martins.
--- CazéStats.TV — banco D1 (SQLite da Cloudflare, plano gratuito) para dados NÃO essenciais.
+-- Entre Linhas — banco D1 (SQLite da Cloudflare, plano gratuito) para dados NÃO essenciais.
 -- Criar:   npx wrangler d1 create cazestats      (cole o database_id em worker/wrangler.toml)
 -- Tabelas: npx wrangler d1 execute cazestats --remote --file=worker/schema.sql
 -- Nada aqui identifica pessoas: só contagens, mensagens de erro do navegador e escalações montadas.
@@ -225,7 +225,7 @@ CREATE TABLE IF NOT EXISTS bloqueios (
   criado INTEGER NOT NULL
 );
 
--- CazéStats.TV — bolão pronto para crescer: totais de cada torcedor guardados quando o jogo acaba (worker/bolao.mjs).
+-- Entre Linhas — bolão pronto para crescer: totais de cada torcedor guardados quando o jogo acaba (worker/bolao.mjs).
 -- O ranking geral e o das ligas leem esta tabela em vez de somar todos os palpites a cada consulta.
 -- Migração: worker/migracoes/009-bolao-totais.sql
 CREATE TABLE IF NOT EXISTS bolao_totais (
@@ -246,7 +246,7 @@ CREATE TABLE IF NOT EXISTS bolao_contados (
 -- jogos por data (busca dos jogos encerrados nos últimos dias e lembretes do bolão)
 CREATE INDEX IF NOT EXISTS jogos_data ON jogos (data);
 
--- CazéStats.TV — entrar com Google no app Android (worker/conta.mjs: entrarApp e troca).
+-- Entre Linhas — entrar com Google no app Android (worker/conta.mjs: entrarApp e troca).
 -- O Google não deixa entrar dentro do app (WebView); o app abre o navegador, a pessoa entra no site e volta para o app
 -- com um código de uso único. O código só vira sessão com o verificador que ficou no app (o mesmo esquema PKCE dos apps
 -- oficiais): outro app que pegue o código no caminho não consegue usá-lo. Vale 5 minutos.

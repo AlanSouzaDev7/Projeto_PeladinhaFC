@@ -1,6 +1,6 @@
 /* © 2026 Alan Evangelista de Souza Martins (AlanSouzaDev7). Todos os direitos reservados. Autor: Alan Evangelista de Souza Martins. Uso, cópia ou redistribuição só com autorização do autor (veja LICENSE). */
 /* ==========================================================================
-   CazéStats.TV — página #/widgets: monta o código do widget para outros sites colarem (widget/index.html)
+   Entre Linhas — página #/widgets: monta o código do widget para outros sites colarem (widget/index.html)
    Escolhe o tipo (tabela, clube ou jogo), o clube ou jogo e o tema; mostra a prévia e o <iframe> para copiar.
    ========================================================================== */
 (() => {
@@ -11,7 +11,7 @@
 
   function page() {
     const clubes = typeof byId !== "undefined" ? Object.values(byId).sort((a, b) => a.name.localeCompare(b.name, "pt-BR")) : [];
-    return `<div class="page-head"><div><h1>Widgets do CazéStats.TV</h1>
+    return `<div class="page-head"><div><h1>Widgets do Entre Linhas</h1>
       <p>Tabela, jogos do seu clube ou placar de um jogo para colar no seu site, blog ou portal. Grátis, atualiza sozinho a cada minuto e não usa cookies.</p></div></div>
       <div class="wg-grade" data-widgets>
         <section class="card"><div class="card-b wg-form">
@@ -23,7 +23,7 @@
           <label>Código para colar<textarea data-wg="codigo" rows="5" readonly></textarea></label>
           <button type="button" class="bl-btn" data-wg-copiar>Copiar código</button>
           <p class="st-txt wg-msg" role="status" aria-live="polite"></p>
-          <p class="st-txt">Use à vontade, mantendo o rodapé com a marca e o link do CazéStats.TV.</p>
+          <p class="st-txt">Use à vontade, mantendo o rodapé com a marca e o link do Entre Linhas.</p>
         </div></section>
         <section class="card wg-previa"><div class="card-h">Prévia</div><div class="card-b"><iframe data-wg="previa" title="Prévia do widget" loading="lazy"></iframe></div></section>
       </div>`;
@@ -43,7 +43,7 @@
     if (v("tema") === "claro") p.set("tema", "claro");
     const altura = tipo === "tabela" ? Math.round(ALTURA.tabela * (Number(v("linhas")) / 20)) + 90 : ALTURA[tipo];
     const local = `widget/?${p}`, publico = `${SITE}widget/?${p}`;
-    root.querySelector('[data-wg="codigo"]').value = `<iframe src="${publico}" title="CazéStats.TV" width="100%" height="${altura}" style="border:0;max-width:480px" loading="lazy"></iframe>`;
+    root.querySelector('[data-wg="codigo"]').value = `<iframe src="${publico}" title="Entre Linhas" width="100%" height="${altura}" style="border:0;max-width:480px" loading="lazy"></iframe>`;
     const f = root.querySelector('[data-wg="previa"]');
     f.style.height = `${altura}px`;
     if (f.getAttribute("src") !== local) f.setAttribute("src", local);

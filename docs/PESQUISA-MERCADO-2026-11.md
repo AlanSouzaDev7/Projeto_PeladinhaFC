@@ -1,6 +1,6 @@
-# CazéStats.TV — pesquisa de mercado e próximas funções (20/11/2026)
+# Entre Linhas — pesquisa de mercado e próximas funções (20/11/2026)
 
-Objetivo: comparar o CazéStats.TV com SofaScore, FlashScore, FotMob, 365Scores, OneFootball e ge, ler as tendências de
+Objetivo: comparar o Entre Linhas com SofaScore, FlashScore, FotMob, 365Scores, OneFootball e ge, ler as tendências de
 2026 e escolher o que mais chama a atenção de um investidor e o que pode ser o nosso diferencial. Continua o estudo de
 19/11 ([ROADMAP-FUNCIONALIDADES.md](ROADMAP-FUNCIONALIDADES.md)), cujos itens A1–A8 e D1, D4–D6 já foram feitos.
 
@@ -36,7 +36,7 @@ foco em tabela e alertas).
 
 ## 3. Onde já estamos (e onde já estamos à frente)
 
-| Função dos líderes | CazéStats.TV |
+| Função dos líderes | Entre Linhas |
 |---|---|
 | Momento do ataque (SofaScore) | Gráfico de pressão ao vivo ✔ |
 | xG, mapa de chutes, mapa de calor | ✔ (xG próprio, calibrado com os gols do Brasileirão) |
@@ -64,14 +64,14 @@ Valor para investidor: ★★★ alto, ★★ médio, ★ baixo. Custo: P (dias)
 | N1 | **Campeonato da várzea / pelada**: qualquer pessoa cria o próprio campeonato (times, tabela, jogos, artilharia, página pública com link) usando a mesma tela e a mesma identidade do site | ★★★ | G | Autoria (dado 100% nosso), Escala (cada campeonato traz jogadores, família e amigos) | É o Torneo do SofaScore aplicado ao maior futebol amador do mundo. Cria uma base de dados que nenhuma fonte tem e um motor de crescimento por convite. O nome do repositório (Peladinha FC) já aponta para isso |
 | N2 | **Futebol feminino** (Brasileirão Feminino A1 e A2): tabela, jogos, notas, bolão | ★★★ | M + fonte de dados | Escala, Autoria | Público de 56 mi e crescendo, prioridade de patrocinadores, pouca cobertura estatística. A ESPN não traz essa liga (testado: o código `bra.w.1` não existe); precisa de outra fonte, provavelmente a API-Football (paga, US$ 20 a 40 por mês, a confirmar a cobertura) |
 | N3 | **Replay animado do gol** desenhado a partir dos lances, no nosso campinho | ★★★ | M | Autoria (sem vídeo de terceiros, sem direito de imagem) | Feito em 20/11 (js/replay.js): local do chute, lado e altura no gol, autor e tipo de passe são reais; o caminho do passe é aproximado (a ESPN não o informa) e a tela avisa |
-| N4 | **"Pergunte ao CazéStats"** (feito em 20/11, versão por regras, `#/pergunte`): perguntas em português ("quem fez mais gols de cabeça?", "o Cruzeiro vence em casa?") respondidas com os nossos dados | ★★★ | M | Autoria (resposta sai do nosso banco) | É a tendência número 1 (IA como fonte principal). Começar sem custo, com respostas montadas por regras para as 30 perguntas mais comuns; depois um modelo de IA com cache. A versão com IA tem custo por pergunta, a documentar antes de ligar |
+| N4 | **"Pergunte ao Entre Linhas"** (feito em 20/11, versão por regras, `#/pergunte`): perguntas em português ("quem fez mais gols de cabeça?", "o Cruzeiro vence em casa?") respondidas com os nossos dados | ★★★ | M | Autoria (resposta sai do nosso banco) | É a tendência número 1 (IA como fonte principal). Começar sem custo, com respostas montadas por regras para as 30 perguntas mais comuns; depois um modelo de IA com cache. A versão com IA tem custo por pergunta, a documentar antes de ligar |
 | N5 | **Vídeo vertical automático da rodada** (15 s: placares, seleção da rodada, craque), pronto para Instagram, TikTok e Status do WhatsApp | ★★ | M | Escala (cada post é anúncio grátis), Autoria | Usa os cards que já existem; gravado no próprio navegador, sem servidor de vídeo |
 
 ### Grupo 2 — o que os líderes têm e ainda nos falta
 
 | # | Função | Valor | Custo | Pilares | Observação |
 |---|---|---|---|---|---|
-| L1 | **Início personalizado ("Meu CazéStats")**: jogos dos favoritos primeiro, "Em alta agora" e atalhos | ★★ | P | Escala | A nova tela inicial do SofaScore; já temos favoritos e "Em alta" na busca |
+| L1 | **Início personalizado ("Meu Entre Linhas")**: jogos dos favoritos primeiro, "Em alta agora" e atalhos | ★★ | P | Escala | A nova tela inicial do SofaScore; já temos favoritos e "Em alta" na busca |
 | L2 | **Torcida x modelo**: a enquete "quem vence?" já existia (Voz da torcida); faltava pôr a nossa chance calculada ao lado e dizer quem acertou | ★★ | P | Autoria | Feito em 20/11: "a torcida aposta no empate (60%); o modelo vê o Mirassol (39%)" e, no fim, quem acertou |
 | L3 | **Por que essa nota?** Ao tocar na nota, os números que pesaram (gols, passes, desarmes, erros) | ★★ | P | Autoria, confiança | Feito em 20/11 (js/nota.js): a conta bate com as 15.753 notas gravadas pelo robô |
 | L4 | **Placar na tela de bloqueio** (Live Activities no iPhone e notificação contínua no Android) | ★★ | M | Escala | Só no app (Capacitor); no Android dá para começar já |
@@ -82,7 +82,7 @@ Valor para investidor: ★★★ alto, ★★ médio, ★ baixo. Custo: P (dias)
 
 | # | Item | Por quê |
 |---|---|---|
-| B1 | **CazéStats Plus** (temas do clube, avisos extras, cards sem marca d'água, estatísticas avançadas) | Mostra receita recorrente possível sem colocar anúncio; todos os concorrentes vendem algo parecido entre R$ 6,99 e R$ 149,90 |
+| B1 | **Entre Linhas Plus** (temas do clube, avisos extras, cards sem marca d'água, estatísticas avançadas) | Mostra receita recorrente possível sem colocar anúncio; todos os concorrentes vendem algo parecido entre R$ 6,99 e R$ 149,90 |
 | B2 | **Tabela de preços dos widgets** e uma página para veículos e rádios | Transforma o B2B que já existe em linha de receita |
 | B3 | **Painel de métricas para apresentação** (usuários por mês, retenção da rodada, palpites, compartilhamentos) | A administração já tem quase tudo; falta a visão de 30/90 dias que o investidor pede |
 | B4 | **Modo evento** (final de Libertadores, clássicos, Copa): página especial, alerta e card | O FlashScore ganha 16 a 27 milhões de usuários em Copa; picos são o melhor momento para crescer |
@@ -101,7 +101,7 @@ Valor para investidor: ★★★ alto, ★★ médio, ★ baixo. Custo: P (dias)
 
 1. **L3 "Por que essa nota?" e L2 enquete "quem vence?"**: poucos dias cada, dado próprio, visível em todo jogo.
 2. **N3 replay animado do gol**: o recurso mais "uau" da lista, 100% nosso.
-3. **N4 "Pergunte ao CazéStats" (versão por regras)**: a tendência que todo investidor vai perguntar.
+3. **N4 "Pergunte ao Entre Linhas" (versão por regras)**: a tendência que todo investidor vai perguntar.
 4. **N1 campeonato da várzea**: o maior diferencial e o maior projeto; começar com um campeonato simples.
 5. **N2 futebol feminino**: assim que houver fonte de dados com a liga.
 

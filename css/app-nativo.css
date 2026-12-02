@@ -1,6 +1,6 @@
 /* © 2026 Alan Evangelista de Souza Martins (AlanSouzaDev7). Autor: Alan Evangelista de Souza Martins. Todos os direitos reservados. Uso, cópia ou redistribuição só com autorização do autor (veja LICENSE). */
 /* ==========================================================================
-   CazéStats.TV — identidade visual do app Android (Manual de Identidade Visual v1.0, nov. 2026).
+   Entre Linhas — identidade visual do app Android (Manual de Identidade Visual v1.0, nov. 2026).
    Faz parte do site, mas só vale dentro do app (classe .app-nativo, ligada por js/app-nativo.js): troca as variáveis de tema e veste
    os componentes com as regras do manual. As páginas de clube continuam com as cores de cada clube (conteúdo).
      · Paleta (seção 06): Azul Camisa, Noite de Estádio e Cal (primárias); Gramado, Gramado Escuro, Refletor e
@@ -553,6 +553,9 @@
   background: var(--f-cal);
 }
 .i433-mod.lima {
+  width: 11%;
+  height: 11%;
+  border-radius: 50%;
   background: var(--f-refletor);
 }
 
@@ -606,7 +609,7 @@
   }
 }
 
-/* nome na abertura (js/app-nativo.js, intro): "CazéStats.TV" letra por letra sob o símbolo; só transform e opacity */
+/* nome na abertura (js/app-nativo.js, intro): "Entre Linhas" letra por letra sob o símbolo; só transform e opacity */
 .i433-nome {
   position: absolute;
   left: 0;
@@ -625,8 +628,20 @@
   display: inline-block;
   opacity: 0;
 }
-.i433-nome span.tv {
-  color: #7c8cff;
+/* a bola da marca no pingo do "i" (o caractere é o "ı" sem pingo) */
+.i433-nome span.pingo {
+  position: relative;
+}
+.i433-nome span.pingo::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 0.03em;
+  width: 0.22em;
+  height: 0.22em;
+  margin-left: -0.11em;
+  border-radius: 50%;
+  background: var(--f-refletor);
 }
 .i433-som {
   position: absolute;

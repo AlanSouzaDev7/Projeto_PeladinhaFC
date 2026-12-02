@@ -1,5 +1,5 @@
 # © 2026 Alan Evangelista de Souza Martins (AlanSouzaDev7). Todos os direitos reservados. Autor: Alan Evangelista de Souza Martins.
-# CazéStats.TV — elencos completos do Transfermarkt (valor de mercado, posição, contrato, chegada e foto de todos os
+# Entre Linhas — elencos completos do Transfermarkt (valor de mercado, posição, contrato, chegada e foto de todos os
 # jogadores de cada clube), uma vez por janela de transferências: 2 de janeiro e 2 de julho, e quando o dono mandar
 # (botão "Run workflow"). Lê uma página a cada 3 s e para no primeiro bloqueio (server/tm_elencos.py); o que não couber
 # no tempo continua na próxima execução. O robô de dados (dados.yml) usa o arquivo em toda rodada.

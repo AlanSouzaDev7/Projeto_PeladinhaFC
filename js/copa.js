@@ -587,11 +587,11 @@
     });
   }
   const titulo = (id, aba, extra) => {
-    if (id === "estaduais") return "Estaduais — CazéStats.TV";
+    if (id === "estaduais") return "Estaduais — Entre Linhas";
     const c = C[id];
-    if (!c) return "Competição — CazéStats.TV";
+    if (!c) return "Competição — Entre Linhas";
     const D = window.COMPETICOES?.[id], t = aba === "clube" && D ? D.geral.find((r) => r.id === decodeURIComponent(extra || "")) : null;
-    return `${t ? `${t.nome} na ` : ""}${c.longo} — CazéStats.TV`;
+    return `${t ? `${t.nome} na ` : ""}${c.longo} — Entre Linhas`;
   };
 
   window.COPA = { C, ESTADUAIS, SERIES, page, mount, barra, faixa, tema, intro, familia, titulo, carrega, emblema };

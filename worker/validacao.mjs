@@ -1,6 +1,6 @@
 /* © 2026 Alan Evangelista de Souza Martins (AlanSouzaDev7). Todos os direitos reservados. Autor: Alan Evangelista de Souza Martins. Uso, cópia ou redistribuição só com autorização do autor (veja LICENSE). */
 /* ==========================================================================
-   CazéStats.TV — API de validação dos dados que entram no banco (defesa em profundidade)
+   Entre Linhas — API de validação dos dados que entram no banco (defesa em profundidade)
    Mesmo com a chave do robô, um arquivo de dados só é gravado se:
      1) o nome está na lista fechada (DADOS_NOME, plataforma.mjs) e o tamanho cabe;
      2) é JSON de verdade (objeto ou lista), com profundidade e número de itens limitados (sem "bomba" de JSON);

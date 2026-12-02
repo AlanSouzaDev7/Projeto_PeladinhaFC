@@ -1,6 +1,6 @@
 /* © 2026 Alan Evangelista de Souza Martins (AlanSouzaDev7). Todos os direitos reservados. Autor: Alan Evangelista de Souza Martins. Uso, cópia ou redistribuição só com autorização do autor (veja LICENSE). */
 /* ==========================================================================
-   CazéStats.TV — escalações dos jogos e campinho tático da partida
+   Entre Linhas — escalações dos jogos e campinho tático da partida
      · Página da partida: "Campinho tático" editável dos dois times. Parte da escalação anunciada daquele jogo (ESPN,
        X, Instagram) ou, com o jogo encerrado, da escalação que entrou em campo; sem nenhuma das duas, da escalação do
        último jogo do técnico. Dá para pôr QUALQUER jogador do elenco: titular, reserva ou não relacionado (lista

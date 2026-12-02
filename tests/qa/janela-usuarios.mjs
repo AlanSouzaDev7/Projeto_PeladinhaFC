@@ -1,6 +1,6 @@
 /* © 2026 Alan Evangelista de Souza Martins (AlanSouzaDev7). Todos os direitos reservados. Autor: Alan Evangelista de Souza Martins. */
 /* ==========================================================================
-   CazéStats.TV — QA: o elenco que uma pessoa monta na Janela não aparece para outra, e a busca dos reforços acha
+   Entre Linhas — QA: o elenco que uma pessoa monta na Janela não aparece para outra, e a busca dos reforços acha
    jogadores com grafias diferentes.
    - Usuário A (um navegador) monta o Cruzeiro: vende, contrata o Marquinhos do PSG, muda o caixa.
    - Usuário B (outro navegador, ao mesmo tempo) abre a Janela do Cruzeiro: tem de começar do zero (escolha de modo,

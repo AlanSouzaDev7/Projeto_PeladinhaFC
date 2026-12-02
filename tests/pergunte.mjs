@@ -1,5 +1,5 @@
 /* © 2026 Alan Evangelista de Souza Martins (AlanSouzaDev7). Todos os direitos reservados. Autor: Alan Evangelista de Souza Martins. */
-/* "Pergunte ao CazéStats" (js/pergunte.js) sem rede: jeitos diferentes de perguntar, apelidos de torcida e respostas
+/* "Pergunte ao Entre Linhas" (js/pergunte.js) sem rede: jeitos diferentes de perguntar, apelidos de torcida e respostas
    calculadas com os dados reais (dados/live-data.json e dados/xg.json). Uso: node tests/pergunte.mjs */
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
@@ -100,4 +100,4 @@ t("o que não entende, diz que não sabe e sugere perguntas", () => {
   const s = P.responde("<img src=x onerror=alert(1)>", D);
   assert.equal(s.ok, false, "texto estranho não quebra nada");
 });
-console.log(`\n${ok} testes do Pergunte ao CazéStats passaram`);
+console.log(`\n${ok} testes do Pergunte ao Entre Linhas passaram`);

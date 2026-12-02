@@ -1,4 +1,4 @@
--- CazéStats.TV — avisos do bolão: lembrete antes do jogo e pontos ganhos (worker/bolao-avisos.mjs).
+-- Entre Linhas — avisos do bolão: lembrete antes do jogo e pontos ganhos (worker/bolao-avisos.mjs).
 -- Mesmo texto do fim do worker/schema.sql. Para o banco que já existe, uma vez:
 --   npx wrangler d1 execute cazestats --remote --file worker/migracoes/004-avisos-do-bolao.sql
 CREATE TABLE IF NOT EXISTS bolao_push (

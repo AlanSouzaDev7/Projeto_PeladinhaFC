@@ -1,5 +1,5 @@
 <!-- © 2026 Alan Evangelista de Souza Martins (AlanSouzaDev7). Todos os direitos reservados. Autor: Alan Evangelista de Souza Martins. -->
-# CazéStats.TV / 433Fut — riscos para lembrar ao apresentar a uma empresa
+# Entre Linhas — riscos para lembrar ao apresentar a uma empresa
 
 > **Para que serve:** lista de lembrete antes de apresentar o site ou o app. **Nenhum item aqui impede de construir
 > uma função** (decisão do dono, 17/11/2026). Cada função nova que traga risco entra nesta lista.
@@ -10,13 +10,14 @@
 
 1. Rodar o robô com `MODO_VENDA=1` se a empresa vai ver o site publicado (tira fotos sem licença comercial).
 2. Avaliar desligar os escudos oficiais em `js/config.js` (`escudosOficiais: false`) — o site passa a desenhar escudos próprios.
-3. Ter pronta a resposta sobre o nome (item N1) e sobre a fonte de dados (item J4/E1).
+3. Ter pronta a resposta sobre o nome (item N2) e sobre a fonte de dados (item J4/E1).
 
 ## Riscos de marca e nome
 
 | # | Risco | Situação hoje | O que dizer / fazer |
 |---|---|---|---|
-| N1 | **"CazéStats.TV" usa "Cazé", marca da CazéTV** (canal real). Quem vê pode achar que é da CazéTV. | Nome escolhido pelo dono em 17/11/2026, avisado do risco. | Consultar INPI e advogado de marcas antes de divulgar. Alternativa pronta: usar "433Fut" (mesma identidade do app). |
+| N1 | Nome antigo "CazéStats.TV" usava "Cazé", marca da CazéTV. | Resolvido em 01/12/2026: o site e o app passaram a se chamar **Entre Linhas**. | — |
+| N2 | **"Entre Linhas" é termo tático comum e já é usado na mídia de futebol**: série "Entrelinhas" do The Players' Tribune Brasil, podcast "Entrelinhas" do Footure, programa "Entrelinhas" da TV Cultura, canal "Entre Linhas Futebol Debate" no YouTube, app "EntreLinhas EE" no Google Play e o livro "Entre Linhas" de Michael Cox. No INPI há pelo menos um "Projeto Entre Linhas" na classe 41. Os domínios entrelinhas.com.br, .com, .app e .tv estão ocupados (livres em 01/12/2026: entrelinhasfc.com.br, entrelinhasfutebol.com.br, jogoentrelinhas.com.br). | Nome escolhido pelo dono em 01/12/2026, avisado do risco. | Buscar em busca.inpi.gov.br e pedir **marca mista** (nome + símbolo da bola entre linhas), mais fácil de aceitar que só a palavra. Na busca e nas lojas, o nome divide resultado com os projetos acima. |
 | J1 | Nome antigo "PLACAR." conflitava com a Revista PLACAR. | Resolvido: o nome mudou. | — |
 | J3 | **Escudos dos clubes são marcas registradas.** | Escudos oficiais ligados no site (`escudosOficiais: true`). O app já usa escudos desenhados. | Desligar antes de apresentar ou negociar licença/pacote de imagens. |
 
@@ -56,6 +57,7 @@
 | Data | Função | Risco a lembrar |
 |---|---|---|
 | 17/11/2026 | Identidade 433 no site e nome CazéStats.TV | N1 (marca CazéTV). |
+| 01/12/2026 | Nome Entre Linhas no site e no app, símbolo com a bola entre linhas | N2 (nome de uso comum, já usado na mídia de futebol). |
 | 17/11/2026 | Campinho tático editável da partida e aba Escalações | Usa escalações da ESPN (J4). |
 | 17/11/2026 | Banco de dados (Cloudflare D1) para dados não essenciais | Guarda contagens de busca e palpites anônimos: citar na política de privacidade (J7). |
 | 25/11/2026 | Arte da artilharia para compartilhar (Brasileirão, Libertadores, Sul-Americana, Copa do Brasil) | Layout inspirado num post de terceiros (faixas com bandeira, foto, número e escudo): cores, fontes e marca próprias, sem logotipo de terceiros, mas a composição lembra a original. Usa escudos oficiais (marcas dos clubes), fotos da ESPN, dos sites dos clubes e do Transfermarkt (J10) e bandeiras da ESPN. Para produto: licença de imagem dos atletas e dos escudos. |

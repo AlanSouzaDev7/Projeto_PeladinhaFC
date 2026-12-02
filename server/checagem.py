@@ -1,5 +1,5 @@
 # © 2026 Alan Evangelista de Souza Martins (AlanSouzaDev7). Todos os direitos reservados. Autor: Alan Evangelista de Souza Martins.
-"""CazéStats.TV — checagem automática dos dados: números que não fazem sentido.
+"""Entre Linhas — checagem automática dos dados: números que não fazem sentido.
 
 Roda no robô depois de gravar os arquivos e grava dados/checagem.json, que a administração mostra.
 Nada é corrigido sozinho: a checagem só aponta, com o clube, o jogador e o motivo.

@@ -1,6 +1,6 @@
 /* © 2026 Alan Evangelista de Souza Martins (AlanSouzaDev7). Todos os direitos reservados. Autor: Alan Evangelista de Souza Martins. */
 /* ==========================================================================
-   CazéStats.TV — replay animado do gol (desenho próprio, sem vídeo de terceiros)
+   Entre Linhas — replay animado do gol (desenho próprio, sem vídeo de terceiros)
    Fonte: o lance do gol no resumo da ESPN: onde saiu o chute (fieldPositionX/Y), onde cruzou a linha
    (fieldPosition2Y), autor, assistência e a narração ("with a cross", "headed pass", "through ball", "following a
    fast break", canto do gol, pé ou cabeça).
@@ -127,7 +127,7 @@
   function card(m) {
     if (!m.espn || (m.status !== "ft" && m.status !== "progress") || !((m.hs || 0) + (m.as || 0))) return "";
     return `<div class="card replay" data-replay="${esc(String(m.espn))}" data-h="${esc(m.home)}" data-a="${esc(m.away)}">
-      <div class="card-h">Replay dos gols <small>desenho do CazéStats.TV a partir dos lances</small></div><div class="card-b"><p class="tc-txt">Carregando os gols…</p></div></div>`;
+      <div class="card-h">Replay dos gols <small>desenho do Entre Linhas a partir dos lances</small></div><div class="card-b"><p class="tc-txt">Carregando os gols…</p></div></div>`;
   }
   // campo 105 x 68; o mandante ataca para a direita, o visitante para a esquerda (como no mapa de chutes)
   const X = (x, lado) => (lado === "fora" ? 100 - x : x) * 1.05, Y = (y, lado) => (lado === "fora" ? 100 - y : y) * 0.68;

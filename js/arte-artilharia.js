@@ -1,6 +1,6 @@
 /* © 2026 Alan Evangelista de Souza Martins (AlanSouzaDev7). Todos os direitos reservados. Autor: Alan Evangelista de Souza Martins. Uso, cópia ou redistribuição só com autorização do autor (veja LICENSE). */
 /* ==========================================================================
-   CazéStats.TV — arte da artilharia (imagem 1080 x 1400 para compartilhar)
+   Entre Linhas — arte da artilharia (imagem 1080 x 1400 para compartilhar)
    Os 5 primeiros da artilharia (Brasileirão, Libertadores, Sul-Americana, Copa do Brasil), um por faixa:
    sobrenome na vertical, bandeira do país, foto, gols em letra grande, idade e o escudo do clube, na cor do clube.
    País, idade e foto recortada: perfil do atleta na ESPN (site.web.api.espn.com, aberto ao navegador); sem a foto da
@@ -324,7 +324,7 @@
   }
   function rodape(ctx) {
     ctx.save(); ctx.shadowColor = "rgba(0,0,0,0.5)"; ctx.shadowBlur = 8; ctx.shadowOffsetY = 3;
-    const t = "CazéStats", px = 50;
+    const t = "Entre Linhas", px = 50;
     texto(ctx, t, 30, A - 30, { px, alinha: "left", largura: "normal", espaco: 0.01 });
     ctx.font = fonte("normal", 900, px); ctx.fontStretch = "normal"; ctx.letterSpacing = `${0.5}px`;
     const w = ctx.measureText(t).width;

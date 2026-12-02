@@ -1,6 +1,6 @@
 /* © 2026 Alan Evangelista de Souza Martins (AlanSouzaDev7). Todos os direitos reservados. Autor: Alan Evangelista de Souza Martins. */
 /* ==========================================================================
-   CazéStats.TV — teste de invasão do Worker (a API de produção), pelas categorias do OWASP Top 10:2025
+   Entre Linhas — teste de invasão do Worker (a API de produção), pelas categorias do OWASP Top 10:2025
    Tenta, como um atacante faria: entrar na administração sem ser o dono, forjar o login do Google, gravar dados sem a
    chave do robô, injeção de SQL, travessia de pastas, SSRF pelo repasse da ESPN e pelos avisos, métodos estranhos,
    corpo e endereço gigantes, CORS, e confere que nenhum erro vaza detalhe interno. Pouco tráfego de propósito: não

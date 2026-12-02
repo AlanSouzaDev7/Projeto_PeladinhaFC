@@ -1,6 +1,6 @@
 /* © 2026 Alan Evangelista de Souza Martins (AlanSouzaDev7). Todos os direitos reservados. Autor: Alan Evangelista de Souza Martins. Uso, cópia ou redistribuição só com autorização do autor (veja LICENSE). */
 /* ==========================================================================
-   CazéStats.TV — saúde do sistema (GET /status, página #/status do site)
+   Entre Linhas — saúde do sistema (GET /status, página #/status do site)
    Cada parte diz quando trabalhou pela última vez; passou do limite, fica em atenção; muito além, fora do ar.
      · robô de dados: quando o meta.json chegou ao banco (o robô regrava a cada rodada, ~5 min)
      · agendador do Worker: batimento gravado a cada 5 minutos pelo cron de minuto (alertas e bolão)

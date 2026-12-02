@@ -1,6 +1,6 @@
 /* © 2026 Alan Evangelista de Souza Martins (AlanSouzaDev7). Todos os direitos reservados. Autor: Alan Evangelista de Souza Martins. Uso, cópia ou redistribuição só com autorização do autor (veja LICENSE). */
 /* ==========================================================================
-   CazéStats.TV — peças de escala do Worker da Cloudflare (todas no plano gratuito)
+   Entre Linhas — peças de escala do Worker da Cloudflare (todas no plano gratuito)
 
    1) Cache compartilhado (E7 do relatório): guardaCompartilhado() usa a Cache API da Cloudflare, comum a todas as
       instâncias do Worker num mesmo data center, no lugar de uma variável em memória (uma por instância).

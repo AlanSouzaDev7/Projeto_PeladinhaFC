@@ -1,6 +1,6 @@
 /* © 2026 Alan Evangelista de Souza Martins (AlanSouzaDev7). Todos os direitos reservados. Autor: Alan Evangelista de Souza Martins. Uso, cópia ou redistribuição só com autorização do autor (veja LICENSE). */
 /* ==========================================================================
-   CazéStats.TV — voz da torcida: "quem vence?" e Craque do jogo (dados 100% do CazéStats.TV)
+   Entre Linhas — voz da torcida: "quem vence?" e Craque do jogo (dados 100% do Entre Linhas)
 
    POST /torcida/voto {jogo, tipo: "vencedor"|"craque", escolha, dispositivo}
      vencedor: escolha "1" | "X" | "2", até o jogo começar

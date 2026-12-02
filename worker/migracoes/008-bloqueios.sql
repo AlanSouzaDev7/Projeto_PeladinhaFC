@@ -1,4 +1,4 @@
--- CazéStats.TV — proteção contra abuso: origens bloqueadas por 24 h (worker/protecao.mjs).
+-- Entre Linhas — proteção contra abuso: origens bloqueadas por 24 h (worker/protecao.mjs).
 -- Mesmo texto do fim do worker/schema.sql. Para o banco que já existe, uma vez:
 --   npx wrangler d1 execute cazestats --remote --file worker/migracoes/008-bloqueios.sql
 CREATE TABLE IF NOT EXISTS bloqueios (

@@ -49,7 +49,7 @@ for (const [motion, gap] of [["reduce", 120], ["no-preference", 150], ["no-prefe
   if (!erros.length && tabela && !s.carregando) ok(`troca rápida (${motion}, ${gap} ms): 20 rotas sem erro, termina na tabela`);
   // título da aba coerente com a rota
   const tt = await p.title();
-  if (!/Classificação|CazéStats/.test(tt)) aviso(`troca rápida: título da aba "${tt}"`);
+  if (!/Classificação|Entre Linhas/.test(tt)) aviso(`troca rápida: título da aba "${tt}"`);
   R.erros.push(...erros);
   await ctx.close();
 }

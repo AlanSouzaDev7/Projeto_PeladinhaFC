@@ -656,7 +656,7 @@ def gravar_js(clubes, glob=None):
             d = enriquecer(cid, d)
         except Exception as ex:
             P.log("mercado: enriquecer", cid, ex)
-        txt = (f"/* CazéStats.TV · autor: Alan Evangelista de Souza Martins — janela de transferências do {cid}: elenco, emprestados e folha. Fontes: ESPN, TheSportsDB, Wikipédia, ge, Banco Central; valores de mercado são estimativas. "
+        txt = (f"/* Entre Linhas · autor: Alan Evangelista de Souza Martins — janela de transferências do {cid}: elenco, emprestados e folha. Fontes: ESPN, TheSportsDB, Wikipédia, ge, Banco Central; valores de mercado são estimativas. "
                f"Gerado por: python server/placar_api.py --snapshot */\nwindow.MERCADO = window.MERCADO || {{}};\nwindow.MERCADO[{json.dumps(cid)}] = "
                + json.dumps(P.clean_deep(d), ensure_ascii=False, separators=(",", ":")) + ";\n")
         open(os.path.join(pasta, f"{cid}.js"), "w", encoding="utf-8", newline="\n").write(txt)
@@ -667,7 +667,7 @@ def gravar_js(clubes, glob=None):
                 comp = P.VAL.global_real(comp)
             except Exception as ex:
                 P.log("mercado: valores do Transfermarkt", ex)
-        txt = ("/* CazéStats.TV · autor: Alan Evangelista de Souza Martins — mercado global: elencos das principais ligas (ESPN). Valores: Transfermarkt (CC0) ou estimativa do PLACAR. Gerado por: python server/placar_api.py --snapshot */\n"
+        txt = ("/* Entre Linhas · autor: Alan Evangelista de Souza Martins — mercado global: elencos das principais ligas (ESPN). Valores: Transfermarkt (CC0) ou estimativa do PLACAR. Gerado por: python server/placar_api.py --snapshot */\n"
                "window.MERCADO_GLOBAL = " + json.dumps(P.clean_deep(comp), ensure_ascii=False, separators=(",", ":")) + ";\n")
         open(os.path.join(pasta, "global.js"), "w", encoding="utf-8", newline="\n").write(txt)
     P.log("mercado gravado em js/mercado/")

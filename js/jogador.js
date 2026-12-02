@@ -254,7 +254,7 @@
   const CAB = ["Nota", "Min", "G", "A", "Fin.", "Alvo", "Ações", "Passes", "Desarm.", "Interc.", "Dribles", "CA", "CV"];
   /* nota de 3 a 10 com a cor dos apps de placar: vermelho (abaixo de 6), laranja, amarelo, verde, azul (8+) */
   const corNota = (n) => (n == null ? "" : n >= 8 ? "n-top" : n >= 7 ? "n-boa" : n >= 6.5 ? "n-ok" : n >= 6 ? "n-med" : "n-ruim");
-  const notaHTML = (n, vivo) => (n == null ? `<span class="nota n-sem" title="Menos de 10 minutos em campo">–</span>` : `<span class="nota ${corNota(n)}${vivo ? " vivo" : ""}" title="${vivo ? "Ao vivo: muda durante o jogo" : "Nota do CazéStats.TV"}">${n.toFixed(1).replace(".", ",")}</span>`);
+  const notaHTML = (n, vivo) => (n == null ? `<span class="nota n-sem" title="Menos de 10 minutos em campo">–</span>` : `<span class="nota ${corNota(n)}${vivo ? " vivo" : ""}" title="${vivo ? "Ao vivo: muda durante o jogo" : "Nota do Entre Linhas"}">${n.toFixed(1).replace(".", ",")}</span>`);
   /* "Por que essa nota?" (js/nota.js): a nota vira botão; ao tocar, abre logo abaixo a conta parte por parte */
   const CAMPOS_NOTA = ["min", "g", "a", "ch", "alvo", "dribles", "cruz", "toques", "desarmes", "intercept", "cortes", "aereos", "defesas", "bloq", "ga", "gf", "perdas", "ca", "cv"];
   const notaBotao = (x, pos) => (x.nota == null || !window.NOTA ? notaHTML(x.nota, x.vivo)
@@ -268,7 +268,7 @@
     const linha = (i) => `<li class="${i.valor > 0 ? "mais" : "menos"}"><span>${esc(i.rotulo)}</span><i style="--w:${Math.round((Math.abs(i.valor) / max) * 100)}%"></i><b>${v1(i.valor)}</b></li>`;
     return `<p class="ne-topo">Parte de <b>6,0</b>${r.itens.length ? " e muda com o que o jogador fez:" : "; nada mudou a nota neste jogo."}</p>
       <ul class="ne-lista">${mostra.map(linha).join("")}${resto.length ? `<li class="ne-resto"><span>Mais ${resto.length} detalhe${resto.length > 1 ? "s" : ""} pequeno${resto.length > 1 ? "s" : ""}</span><i></i><b>${v1(resto.reduce((t, i) => t + i.valor, 0))}</b></li>` : ""}</ul>
-      <p class="ne-fim">Nota ${String(r.nota).replace(".", ",")}${r.limite === "teto" ? " (a conta passou de 10; a nota vai até 10)" : r.limite === "piso" ? " (a conta ficou abaixo de 3; a nota vai de 3 a 10)" : ""} · critérios do CazéStats.TV, os mesmos para todos</p>`;
+      <p class="ne-fim">Nota ${String(r.nota).replace(".", ",")}${r.limite === "teto" ? " (a conta passou de 10; a nota vai até 10)" : r.limite === "piso" ? " (a conta ficou abaixo de 3; a nota vai de 3 a 10)" : ""} · critérios do Entre Linhas, os mesmos para todos</p>`;
   }
   document.addEventListener("click", (e) => {
     const b = e.target.closest(".nota-exp");

@@ -1,5 +1,5 @@
 # © 2026 Alan Evangelista de Souza Martins (AlanSouzaDev7). Todos os direitos reservados. Autor: Alan Evangelista de Souza Martins.
-"""CazéStats.TV — carga única das temporadas anteriores no histórico de jogos (tabela jogos do banco D1).
+"""Entre Linhas — carga única das temporadas anteriores no histórico de jogos (tabela jogos do banco D1).
 
 O robô de cada rodada só vê a temporada atual. Este script busca na ESPN (os mesmos endereços públicos que o robô já
 usa, com o mesmo identificador) os jogos encerrados de temporadas passadas e manda para o banco.

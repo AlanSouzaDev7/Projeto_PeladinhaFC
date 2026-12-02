@@ -1,5 +1,5 @@
 # © 2026 Alan Evangelista de Souza Martins (AlanSouzaDev7). Autor: Alan Evangelista de Souza Martins. Todos os direitos reservados. Uso, cópia ou redistribuição só com autorização do autor (veja LICENSE).
-"""CazéStats.TV — situação financeira de cada clube da Série A para a janela de transferências.
+"""Entre Linhas — situação financeira de cada clube da Série A para a janela de transferências.
 
 Fontes: só o ge (ge.globo.com) e a ESPN (espn.com.br), para o balancete ficar coerente entre os clubes.
 - folha salarial mensal: a base é o ranking do ge de 14/10/2026 (atualizado em 16/10 com os valores oficiais que
@@ -251,7 +251,7 @@ def do_clube(cid, folha_estimada_brl=None):
         g = gasto_janelas(cid)
         orc = {"valor": round(g["valor"] / 1e5) * 1e5, "fonte": "ge (balanços das janelas de 2026)", "obs": g["obs"], "link": g["link"], "data": None, "tipo": "ultima-janela"}
     else:
-        orc = {"valor": round(folha["valor"] * 2 / 1e5) * 1e5, "fonte": "estimativa do CazéStats.TV: duas folhas mensais", "link": None, "data": None, "tipo": "estimativa"}
+        orc = {"valor": round(folha["valor"] * 2 / 1e5) * 1e5, "fonte": "estimativa do Entre Linhas: duas folhas mensais", "link": None, "data": None, "tipo": "estimativa"}
     j = janela_atual_ou_proxima()
     return {"v": VERSAO, "folha": folha, "orcamento": orc, "cambio": cambio, "noticias": [x for x in reg.get("noticias", []) if fonte_ok(x.get("fonte"))],
             "janela": {k: j[k] for k in ("rotulo", "abre", "fecha", "fonte", "link")} if j else None,

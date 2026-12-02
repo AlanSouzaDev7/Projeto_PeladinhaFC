@@ -1,13 +1,13 @@
 /* © 2026 Alan Evangelista de Souza Martins (AlanSouzaDev7). Todos os direitos reservados. Autor: Alan Evangelista de Souza Martins. Uso, cópia ou redistribuição só com autorização do autor (veja LICENSE). */
 /* ==========================================================================
-   CazéStats.TV — botão "Ativar avisos" do clube (alertas do favorito, Web Push)
+   Entre Linhas — botão "Ativar avisos" do clube (alertas do favorito, Web Push)
    O torcedor escolhe o que quer receber: gols, início, intervalo, escalação confirmada e fim de jogo (a mesma escolha
    vale para todos os clubes que segue).
    Ao ligar: pede permissão de notificação, registra o service worker (sw.js), cria a inscrição de push com a chave
    pública VAPID do Worker e manda para o Worker a lista de clubes seguidos (POST <api>/alerta). Dá para seguir vários.
    A lista também fica no aparelho (localStorage e Cache Storage, para o service worker saber o que mostrar).
    No iPhone, o push da web só funciona com o site adicionado à tela de início (iOS 16.4 ou mais novo).
-   No app 433Fut o botão não aparece (a WebView do Android não recebe push da web).
+   No app Entre Linhas o botão não aparece (a WebView do Android não recebe push da web).
    ========================================================================== */
 (() => {
   "use strict";

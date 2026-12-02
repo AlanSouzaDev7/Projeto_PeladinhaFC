@@ -1,6 +1,6 @@
 /* © 2026 Alan Evangelista de Souza Martins (AlanSouzaDev7). Autor: Alan Evangelista de Souza Martins. Todos os direitos reservados. Uso, cópia ou redistribuição só com autorização do autor (veja LICENSE). */
 /* ==========================================================================
-   CazéStats.TV — Janela de transferências (#/clube/<id>/mercado[/etapa])
+   Entre Linhas — Janela de transferências (#/clube/<id>/mercado[/etapa])
    Mesa de transferências nas cores do clube, com a linguagem das páginas de notícia de mercado (cartão do negócio,
    carimbo de "negócio fechado", números grandes):
    1) Elenco: cartões por posição (goleiros, zagueiros, laterais, volantes, meias, pontas, centroavantes) com minutos
@@ -69,7 +69,7 @@
   /* salário de cada jogador: só em faixas e sempre com "estimativa" (o valor individual não é público; é a folha do clube
      dividida pelo elenco). A folha do clube continua com o número e a fonte. A conta do modo real usa o valor interno. */
   const FAIXAS_SAL = [[50e3, "até R$ 50 mil"], [150e3, "R$ 50 a 150 mil"], [400e3, "R$ 150 a 400 mil"], [1e6, "R$ 400 mil a 1 mi"], [Infinity, "acima de R$ 1 mi"]];
-  const salFaixa = (v) => (v > 0 ? `<small class="jt-sal" title="Estimativa do CazéStats.TV: a folha do clube dividida pelo elenco. O salário de cada jogador não é público.">${FAIXAS_SAL.find(([lim]) => v <= lim)[1]}/mês · <em>estimativa</em></small>` : "");
+  const salFaixa = (v) => (v > 0 ? `<small class="jt-sal" title="Estimativa do Entre Linhas: a folha do clube dividida pelo elenco. O salário de cada jogador não é público.">${FAIXAS_SAL.find(([lim]) => v <= lim)[1]}/mês · <em>estimativa</em></small>` : "");
   const brl = (v) => (Math.abs(v) >= 1e6 ? `R$ ${(v / 1e6).toFixed(1).replace(".", ",")} mi` : `R$ ${Math.round(v / 1e3)} mil`);
   const mil = (v) => Number(v || 0).toLocaleString("pt-BR");
   const data = (iso) => (iso ? iso.split("-").reverse().join("/") : "");
@@ -284,7 +284,7 @@
     // caixa: orçamento divulgado (ge/ESPN) ou o que o clube gastou na última janela (balanço do ge), com a observação
     const origemCaixa = k.real || e.caixa == null ? (fin.orcamento?.tipo === "noticia" ? `orçamento divulgado (${esc(fin.orcamento.fonte)}, ${data(fin.orcamento.data)})`
       : fin.orcamento?.tipo === "ultima-janela" ? `base: ${esc(fin.orcamento.obs)}` : "estimativa: duas folhas mensais") : "valor definido por você";
-    const origemFolha = fin.folha ? (fin.folha.tipo === "estimativa" ? "estimativa do CazéStats.TV" : `${esc(fin.folha.fonte)}, ${data(fin.folha.data)}`) : "estimativa do CazéStats.TV";
+    const origemFolha = fin.folha ? (fin.folha.tipo === "estimativa" ? "estimativa do Entre Linhas" : `${esc(fin.folha.fonte)}, ${data(fin.folha.data)}`) : "estimativa do Entre Linhas";
     return `<section class="jt-mesa" style="--c1:${c.colors[0]};--c2:${c.colors[1]};--c3:${c.colors[2] || c.colors[1]};--tom:${onColor(c.colors[0]) === "#111111" ? c.colors[1] : c.colors[0]}">
       <svg class="jt-globo" viewBox="0 0 200 200" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width=".8"><circle cx="100" cy="100" r="96"/><ellipse cx="100" cy="100" rx="40" ry="96"/><ellipse cx="100" cy="100" rx="72" ry="96"/><path d="M4 100h192M14 52h172M14 148h172"/></g></svg>
       <div class="jt-mesa-topo">
@@ -381,7 +381,7 @@
       </div>
       <div class="jt-seguir"><a class="jt-btn" href="#/clube/${cid}/mercado/reforcos">Ir aos reforços</a></div>
       <p class="source">Elenco: cadastro da ESPN e do TheSportsDB, conferido com as súmulas (quem jogou nos últimos 45 dias entra mesmo fora do cadastro). Minutos: todas as competições da temporada, pelas súmulas. Situação: súmulas dos últimos 5 jogos, último jogo e manchetes de escalação. Emprestados: Wikipédia em inglês (CC BY-SA 4.0) conferida com os elencos da ESPN.
-        Folha: ${fin?.folha ? `${esc(fin.folha.fonte)}${fin.folha.data ? ` (${data(fin.folha.data)})` : ""}` : "estimativa"}, dividida entre os jogadores pelo tempo de carreira, pelos minutos e pelo valor (o salário de cada um não é público). Câmbio: ${fin?.cambio ? `${esc(fin.cambio.fonte)}, € 1 = R$ ${String(fin.cambio.valor).replace(".", ",")}` : "referência"}. Valor de mercado: estimativa do CazéStats.TV. Atualizado em ${esc(D.updated)}.</p>`;
+        Folha: ${fin?.folha ? `${esc(fin.folha.fonte)}${fin.folha.data ? ` (${data(fin.folha.data)})` : ""}` : "estimativa"}, dividida entre os jogadores pelo tempo de carreira, pelos minutos e pelo valor (o salário de cada um não é público). Câmbio: ${fin?.cambio ? `${esc(fin.cambio.fonte)}, € 1 = R$ ${String(fin.cambio.valor).replace(".", ",")}` : "referência"}. Valor de mercado: estimativa do Entre Linhas. Atualizado em ${esc(D.updated)}.</p>`;
   }
 
   /* ---------- 2) reforços ---------- */
@@ -533,7 +533,7 @@
         + (z ? `<em class="jt-zona" title="${z.real ? "Onde mais age, pelos lances reais no Brasileirão" : "Estimado pela posição"}">${TERCO[z.t]} ${LADO[z.l]}${z.real ? "" : "*"}</em>` : "");
       return `<tr class="${ja ? "jt-ja" : ""}${aberta ? " jt-aberta" : ""}"><td class="jt-quem">${avatar(j, c, 34)}<div><b>${esc(j.nome)}</b><small>${j.timeLogo ? crestOutro(j.timeNome, j.timeLogo, 14) : ""} ${esc(j.timeNome)} · ${esc(G.ligas[j.lg]?.[0] || "")}</small>${perfil ? `<span class="jt-perfil">${perfil}</span>` : ""}</div></td>
         <td class="jt-pos"><span class="jt-pos-t p-${setor}" title="${esc(SUB_NOME[j.sub] || "")}">${j.sub || POS_CURTO[j.pos]}</span></td><td class="hide-sm">${j.idade ?? "—"}</td><td class="hide-sm">${BANDEIRA(j.pais)}</td>
-        <td class="jt-v">${eur(j.valor)}${j.real ? `<small class="jt-real" title="Valor de mercado do Transfermarkt">Transfermarkt</small>` : `<small class="jt-est" title="Sem o jogador no Transfermarkt: estimativa do CazéStats.TV, calibrada pelos valores reais da mesma liga">estimativa</small>`}${salFaixa(j.salario)}</td>
+        <td class="jt-v">${eur(j.valor)}${j.real ? `<small class="jt-real" title="Valor de mercado do Transfermarkt">Transfermarkt</small>` : `<small class="jt-est" title="Sem o jogador no Transfermarkt: estimativa do Entre Linhas, calibrada pelos valores reais da mesma liga">estimativa</small>`}${salFaixa(j.salario)}</td>
         <td class="jt-acao"><button type="button" class="jt-contratar ${ja ? "ja" : ""}" data-jt-add="${esc(j.id)}" ${semDinheiro ? `disabled title="Sem caixa no modo real"` : ""}>${ja ? "Contratado" : semDinheiro ? "Sem caixa" : "Contratar"}</button>
           <button type="button" class="jt-ver" data-jt-ficha="${esc(j.id)}" aria-expanded="${aberta}" aria-controls="jt-mini-${esc(j.id)}">${aberta ? "Fechar" : "Ficha"}</button></td></tr>
         ${aberta ? `<tr class="jt-mini-tr"><td colspan="6"><div class="jt-mini" id="jt-mini-${esc(j.id)}" data-jt-mini="${esc(j.id)}"><div class="empty" style="padding:16px">Abrindo a ficha…</div></div></td></tr>` : ""}`;
@@ -773,7 +773,7 @@
     const iw = im.naturalWidth || im.width, ih = im.naturalHeight || im.height, k = Math.min(bw / iw, bh / ih), w = iw * k, h = ih * k;
     x.drawImage(im, bx + (bw - w) / 2, by + (bh - h) / 2, w, h);
   }
-  /* cartaz do elenco (1080 x 1350), com a cara do CazéStats.TV: escudo e título condensado no alto, etiquetas da
+  /* cartaz do elenco (1080 x 1350), com a cara do Entre Linhas: escudo e título condensado no alto, etiquetas da
      formação e do modo, meio campo de cantos arredondados com o gramado cortado na cor do clube, cada titular num
      cartão (foto de cantos arredondados, pílula da nota média ou do valor, nome), faixa de chegadas e saídas e a marca */
   async function desenhaCartaz(cv, cid, D, e, k) {
@@ -988,7 +988,7 @@
     box.innerHTML = `<div class="jt-mini-topo">${avatar(j, byId[cid], 64)}<div><b>${esc(j.nome)}</b><small>${esc(SUB_NOME[j.sub] || POS_CURTO[j.pos] || "")} · ${j.idade ?? "—"} anos${x.pe ? ` · pé ${PE_NOME[x.pe]}` : ""}${x.al ? ` · ${(x.al / 100).toFixed(2).replace(".", ",")} m` : ""}</small><small>${j.timeLogo ? crestOutro(j.timeNome, j.timeLogo, 14) : ""} ${esc(j.timeNome)}</small></div></div>
       <div class="jt-mini-g">
         <section><h4>Valor e contrato</h4>
-          ${linhaDado("Valor de mercado", eur(j.valor), j.real ? `Transfermarkt${x.vd ? `, avaliação de ${data(x.vd)}` : ""}` : "estimativa do CazéStats.TV (sem o jogador no Transfermarkt)")}
+          ${linhaDado("Valor de mercado", eur(j.valor), j.real ? `Transfermarkt${x.vd ? `, avaliação de ${data(x.vd)}` : ""}` : "estimativa do Entre Linhas (sem o jogador no Transfermarkt)")}
           ${x.vm ? linhaDado("Maior valor da carreira", eur(x.vm), "Transfermarkt") : ""}
           ${x.ct ? linhaDado("Contrato até", data(x.ct)) : ""}
           ${t ? linhaDado("Última transferência", pago, `${esc(/^without club$/i.test(t[1]) ? "Sem clube" : t[1])} → ${esc(t[2])}, ${data(t[0])}`) : ""}
@@ -1190,7 +1190,7 @@
       if ("jtLink" in d) {
         // no app o endereço da página é https://localhost: o link para os amigos aponta sempre para o site publicado
         const url = `${window.SITE_URL || location.origin + location.pathname}#/clube/${cid}/mercado/${codifica(D, e, contas(cid, D, e, G))}`;
-        const texto = `Montei o ${byId[cid].name} de 2027 na janela de transferências do CazéStats.TV. Monte o seu!`;
+        const texto = `Montei o ${byId[cid].name} de 2027 na janela de transferências do Entre Linhas. Monte o seu!`;
         try {
           const b0 = window.APP_NATIVO && cv ? await new Promise((r) => cv.toBlob(r, "image/png")) : null;
           if (await window.APP_NATIVO?.compartilha({ title: "Meu elenco", text: texto, url, blob: b0, nome: `elenco-${cid}.png` })) return;

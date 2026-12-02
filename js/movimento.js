@@ -1,6 +1,6 @@
 /* © 2026 Alan Evangelista de Souza Martins (AlanSouzaDev7). Todos os direitos reservados. Autor: Alan Evangelista de Souza Martins. */
 /* ==========================================================================
-   CazéStats.TV — movimento adaptado ao aparelho (carregado no <head>, antes de tudo que anima)
+   Entre Linhas — movimento adaptado ao aparelho (carregado no <head>, antes de tudo que anima)
    html.motion-leve: aparelho fraco ou economia de dados. As animações continuam, só mais simples (sem transição de
    página com foto da tela, cenas do topo em resolução 1x, sem o brilho que segue o mouse). Três jeitos de ligar:
      1) antes de abrir: pouca memória (≤ 2 GB), Android com 4 núcleos ou menos, ou "economizar dados" ligado;

@@ -1,6 +1,6 @@
 /* © 2026 Alan Evangelista de Souza Martins (AlanSouzaDev7). Autor: Alan Evangelista de Souza Martins. Todos os direitos reservados. Uso, cópia ou redistribuição só com autorização do autor (veja LICENSE). */
 /* ==========================================================================
-   CazéStats.TV — camada nativa do app Android (Capacitor). Faz parte do site e só liga dentro do app:
+   Entre Linhas — camada nativa do app Android (Capacitor). Faz parte do site e só liga dentro do app:
    o app abre o próprio site publicado (app/capacitor.config.json: server.url) e acrescenta "CazeStatsApp/<versão>" ao
    user agent. Assim toda atualização do site chega ao app na hora, sem novo APK (o APK só muda quando a parte nativa muda).
      · dados e placar: os mesmos do site, em tempo real (placar da ESPN a cada 5 s com o app aberto, parado em segundo
@@ -144,23 +144,25 @@
 
   /* ---------- abertura do app (só ao abrir do zero; não toca ao voltar do segundo plano) ----------
      Começa no mesmo quadro da splash do Android (o símbolo no centro, sobre Noite). Os 11 módulos entram em campo de
-     baixo para cima, como o manual lê a formação (goleiro, defesa, meio-campo, ataque), o centroavante acende em
-     Refletor e o símbolo voa até o lugar dele no cabeçalho enquanto o fundo se abre e "CazéStats.TV" aparece.
+     baixo para cima, como o manual lê a formação (goleiro, defesa, meio-campo, ataque), a bola acende entre as linhas em
+     Refletor e o símbolo voa até o lugar dele no cabeçalho enquanto o fundo se abre e "Entre Linhas" aparece.
      Só transform e opacity (Web Animations API: roda fora da linha principal). Cerca de 1,3 s; um toque pula.
      Movimento reduzido: sem abertura. Se os dados ainda não chegaram, a revelação espera (no máximo 2,5 s). */
-  // a formação numa caixa de 100 (a mesma de scripts/marca-433.mjs): [x, y, linha], linha 0 = goleiro
+  // a formação numa caixa de 100 (a mesma de scripts/marca.mjs): [x, y, linha], linha 0 = goleiro; a bola (lima) fica
+  // no espaço entre o meio e o ataque, que é o "jogar entre linhas" da marca Entre Linhas
   const FORMACAO = [
-    [50, 78, 0],
-    [23, 60, 1],
-    [41, 60, 1],
-    [59, 60, 1],
-    [77, 60, 1],
-    [30, 42, 2],
-    [50, 42, 2],
-    [70, 42, 2],
-    [30, 24, 3],
-    [50, 24, 3, "lima"],
-    [70, 24, 3],
+    [50, 81.5, 0],
+    [23, 64.5, 1],
+    [41, 64.5, 1],
+    [59, 64.5, 1],
+    [77, 64.5, 1],
+    [30, 47.5, 2],
+    [50, 47.5, 2],
+    [70, 47.5, 2],
+    [30, 19.5, 3],
+    [50, 19.5, 3],
+    [70, 19.5, 3],
+    [60, 33.5, 3, "lima"],
   ];
   const TAM_SPLASH = 127; // dp: o símbolo ocupa 44% do ícone de 288 dp da splash do Android 12+
   /* som da abertura (Web Audio, sintetizado aqui: nenhum arquivo de áudio, nada de terceiros). Um "vush" suave quando a
@@ -228,13 +230,13 @@
     capa.className = "intro433";
     capa.style.setProperty("--i433", `${TAM_SPLASH}px`);
     // só marcação fixa deste arquivo (nenhum dado de fora entra aqui)
-    const NOME = ["C", "a", "z", "é", "S", "t", "a", "t", "s", ".", "T", "V"];
+    const NOME = ["E", "n", "t", "r", "e", "\u00a0", "L", "ı", "n", "h", "a", "s"]; // o "ı" ganha a bola no pingo (css/app-nativo.css)
     const ligado = somLigado();
     // cada peça fica dentro de um "voo" (tela inteira, sem transformação própria até o fim): o voo final até o cabeçalho é
     // calculado nele, centrado na posição visível da peça, sem somar com as animações de antes (que desviavam o pouso)
     capa.innerHTML = `<div class="i433-fundo"></div><div class="i433-voo"><div class="i433-simbolo" aria-hidden="true"><div class="i433-quadro"></div>${FORMACAO.map(
-      ([x, y, , l]) => `<i class="i433-mod${l ? " lima" : ""}" style="left:${x - 4.5}%;top:${y - 4.5}%"></i>`,
-    ).join("")}</div></div><div class="i433-voo"><div class="i433-nome" aria-hidden="true">${NOME.map((l, i) => `<span class="${i >= 9 ? "tv" : ""}">${l}</span>`).join("")}</div></div>
+      ([x, y, , l]) => `<i class="i433-mod${l ? " lima" : ""}" style="left:${x - (l ? 5.5 : 4.5)}%;top:${y - (l ? 5.5 : 4.5)}%"></i>`,
+    ).join("")}</div></div><div class="i433-voo"><div class="i433-nome" aria-hidden="true">${NOME.map((l) => `<span class="${l === "ı" ? "pingo" : ""}">${l}</span>`).join("")}</div></div>
       <button type="button" class="i433-som" aria-label="${ligado ? "Desligar o som da abertura" : "Ligar o som da abertura"}" aria-pressed="${!ligado}">${ligado ? "Som ligado" : "Som desligado"}</button>`;
     document.body.appendChild(capa);
     const simbolo = capa.querySelector(".i433-simbolo"), fundo = capa.querySelector(".i433-fundo"), nome = capa.querySelector(".i433-nome");

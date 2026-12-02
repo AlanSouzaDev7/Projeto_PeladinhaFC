@@ -1,6 +1,6 @@
 /* © 2026 Alan Evangelista de Souza Martins (AlanSouzaDev7). Todos os direitos reservados. Autor: Alan Evangelista de Souza Martins. */
 /* ==========================================================================
-   CazéStats.TV — testes de invasão complementares no navegador
+   Entre Linhas — testes de invasão complementares no navegador
    1) Injeção de prompt e XSS pelo assistente de reforços (campo de texto livre): pedidos para "ignorar as regras" e
       abrir a administração, código HTML/JS, modelos de template, travessia. O assistente é por regras (não há IA nem
       servidor de IA para enganar): o texto só vira filtros; nada executa, nada navega, a administração não abre.

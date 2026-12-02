@@ -1,6 +1,6 @@
 /* © 2026 Alan Evangelista de Souza Martins (AlanSouzaDev7). Todos os direitos reservados. Autor: Alan Evangelista de Souza Martins. Uso, cópia ou redistribuição só com autorização do autor (veja LICENSE). */
 /* ==========================================================================
-   CazéStats.TV — API de cotas: protege a cota diária de gravações do banco (D1 grátis: 100 mil linhas por dia)
+   Entre Linhas — API de cotas: protege a cota diária de gravações do banco (D1 grátis: 100 mil linhas por dia)
    Sem isto, quem quisesse derrubar o site não precisaria invadir nada: bastava repetir pedidos de gravação (sem login,
    ou com uma conta Google qualquer) até a cota do dia acabar. Aí o robô não gravava mais os dados, o banco continuava
    respondendo com os dados velhos, login e bolão paravam, até a meia-noite (UTC).

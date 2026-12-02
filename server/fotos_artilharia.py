@@ -1,5 +1,5 @@
 # © 2026 Alan Evangelista de Souza Martins (AlanSouzaDev7). Todos os direitos reservados. Autor: Alan Evangelista de Souza Martins.
-"""CazéStats.TV — foto garantida para cada artilheiro (arte da artilharia, js/arte-artilharia.js).
+"""Entre Linhas — foto garantida para cada artilheiro (arte da artilharia, js/arte-artilharia.js).
 
 Os 10 primeiros da artilharia do Brasileirão, da Libertadores, da Sul-Americana e da Copa do Brasil. A arte já tenta, no
 navegador, a foto guardada do site do clube, a da ESPN e a do Transfermarkt pelo mercado global; aqui o robô cobre quem

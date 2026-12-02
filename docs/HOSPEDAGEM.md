@@ -1,5 +1,5 @@
 <!-- © 2026 Alan Evangelista de Souza Martins (AlanSouzaDev7). Todos os direitos reservados. Autor: Alan Evangelista de Souza Martins. -->
-# CazéStats.TV — hospedagem gratuita, banco de dados e escala (sem domínio próprio)
+# Entre Linhas — hospedagem gratuita, banco de dados e escala (sem domínio próprio)
 
 > Premissa: **sem capital inicial**. Tudo abaixo é gratuito; o que for pago está marcado com 💲 e listado no fim.
 > Contas, senhas e chaves ficam com o dono do projeto. O código já está pronto: só falta criar as contas e colar as chaves.
@@ -117,7 +117,7 @@ node worker/gerar-vapid.mjs
 ```
 
 Limites: 35 avisos por minuto por gol (o resto sai no minuto seguinte; o plano grátis permite 50 pedidos externos por
-execução). No iPhone, o push só funciona com o site adicionado à tela de início (iOS 16.4+). No app 433Fut o botão não
+execução). No iPhone, o push só funciona com o site adicionado à tela de início (iOS 16.4+). No app Entre Linhas o botão não
 aparece (a WebView do Android não recebe push da web; no app seria preciso o Firebase Cloud Messaging).
 
 **Mais alertas (início, intervalo, escalação e fim de jogo, 19/11).** O torcedor escolhe o que recebe. O banco que já
@@ -178,7 +178,7 @@ na tabela `salvos` o que o torcedor cria (favoritos, escalações, janela, palpi
 (`worker/conta.mjs`). Para ligar, é preciso um **ID do cliente OAuth** do Google (gratuito; é público, vai no site):
 
 1. Em https://console.cloud.google.com crie um projeto (ex.: "CazeStats").
-2. "APIs e serviços" > "Tela de consentimento OAuth": tipo **Externo**, nome "CazéStats.TV", seu e-mail de suporte;
+2. "APIs e serviços" > "Tela de consentimento OAuth": tipo **Externo**, nome "Entre Linhas", seu e-mail de suporte;
    escopos padrão (e-mail, perfil, openid); publique o app (status "Em produção").
 3. "Credenciais" > "Criar credenciais" > "ID do cliente OAuth" > tipo **Aplicativo da Web**. Em "Origens JavaScript
    autorizadas" coloque: `https://cazestats.pages.dev`, `https://alansouzadev7.github.io` e `http://localhost:5173`.
@@ -186,7 +186,7 @@ na tabela `salvos` o que o torcedor cria (favoritos, escalações, janela, palpi
 4. Copie o ID do cliente (termina em `.apps.googleusercontent.com`) para `googleClientId` em `js/config.js` e para
    `GOOGLE_CLIENT_ID` em `worker/wrangler.toml`, e publique o Worker.
 
-No app 433Fut o botão não aparece (o Google não permite login dentro de WebView).
+No app Entre Linhas o botão não aparece (o Google não permite login dentro de WebView).
 
 ## Quanto aguenta (estimativa com o plano grátis)
 

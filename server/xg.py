@@ -1,9 +1,9 @@
 # © 2026 Alan Evangelista de Souza Martins (AlanSouzaDev7). Todos os direitos reservados. Autor: Alan Evangelista de Souza Martins.
-"""CazéStats.TV — xG estimado: chance de um chute virar gol pela posição (o mesmo modelo de js/chutes.js).
+"""Entre Linhas — xG estimado: chance de um chute virar gol pela posição (o mesmo modelo de js/chutes.js).
 
 Posição de 0 a 100 com o time atacando para x = 100; campo de 105 x 68 m. Modelo logístico de distância e ângulo
 que o gol "abre" visto da bola, calibrado (x1,25) para o total de xG bater com o total de gols do
-Brasileirão; cabeceio vale 60%; pênalti, 0,76. É uma estimativa do CazéStats.TV.
+Brasileirão; cabeceio vale 60%; pênalti, 0,76. É uma estimativa do Entre Linhas.
 Também monta dados/xg.json (ranking de clubes e jogadores no Brasileirão) a partir de dados/jogadores/*.json.
 Uso: python -X utf8 server/xg.py   (grava o resumo e imprime os primeiros)
 """

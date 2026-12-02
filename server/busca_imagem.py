@@ -1,5 +1,5 @@
 # © 2026 Alan Evangelista de Souza Martins (AlanSouzaDev7). Todos os direitos reservados. Autor: Alan Evangelista de Souza Martins.
-"""CazéStats.TV — busca de imagem pela API oficial do Brave Search, para jogador sem foto em nenhuma outra fonte.
+"""Entre Linhas — busca de imagem pela API oficial do Brave Search, para jogador sem foto em nenhuma outra fonte.
 
 Por que o Brave: a API de busca do Google (Custom Search JSON API) não aceita contas novas desde 20/01/2026 e acaba em
 01/01/2027; raspar a página de busca do Google seria furar bloqueio de robô. O Brave tem índice próprio e uma API

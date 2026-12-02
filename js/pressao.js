@@ -1,6 +1,6 @@
 /* © 2026 Alan Evangelista de Souza Martins (AlanSouzaDev7). Todos os direitos reservados. Autor: Alan Evangelista de Souza Martins. Uso, cópia ou redistribuição só com autorização do autor (veja LICENSE). */
 /* ==========================================================================
-   CazéStats.TV — gráfico de pressão: quem está melhor no jogo, minuto a minuto (cálculo próprio)
+   Entre Linhas — gráfico de pressão: quem está melhor no jogo, minuto a minuto (cálculo próprio)
    Fonte: os lances do resumo da ESPN (chutes, escanteios, impedimentos, faltas no ataque), cada um com um peso.
    O efeito de cada lance vai diminuindo ao longo de ~5 minutos; a pressão de cada minuto é
    (mandante − visitante) / (mandante + visitante + 1,5), de −1 (visitante sufocando) a +1 (mandante sufocando).

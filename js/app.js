@@ -367,7 +367,7 @@
     return `<div class="card rx" data-rx>
       <div class="card-h">Raio-X ${rxDo(club)}<small>Brasileirão · ${c.jogos} jogos · ${c.pontos} pontos (${rxN(c.aprov, 0)}%)</small></div>
       ${top}<div class="rx-grid">${faixas}${aneis}${liga}${placar}${seqs}${sabia}${indiv}</div>
-      <div class="source">Números calculados pelo CazéStats.TV a partir das ${SEG.esc(all.fonte || "súmulas da ESPN")} · posição entre os 20 clubes ao lado de cada número · atualizado em ${SEG.esc(all.updated)}</div></div>
+      <div class="source">Números calculados pelo Entre Linhas a partir das ${SEG.esc(all.fonte || "súmulas da ESPN")} · posição entre os 20 clubes ao lado de cada número · atualizado em ${SEG.esc(all.updated)}</div></div>
       ${torcidaHTML(id)}`;
   }
 
@@ -387,7 +387,7 @@
     return `<div class="card rx-torcida reveal"><div class="card-h">Estatística feita pela torcida<small>créditos</small></div>
       <div class="card-b">${lista}
         ${gerais.length ? `<h5 class="rx-sub">Cobrem todos os clubes</h5><ul class="rx-pages">${gerais.map((p) => perfil(p, true)).join("")}</ul>` : ""}
-        <p class="rx-credit">Torcedores que estudam o clube a fundo e publicam análises, recordes e curiosidades. O que eles publicam pertence a eles: aqui ficam o perfil, as reportagens que citaram a página e, quando a API oficial do X está ligada, as publicações com link para o original. Os números do Raio-X acima são calculados pelo CazéStats.TV, no mesmo espírito.</p></div></div>`;
+        <p class="rx-credit">Torcedores que estudam o clube a fundo e publicam análises, recordes e curiosidades. O que eles publicam pertence a eles: aqui ficam o perfil, as reportagens que citaram a página e, quando a API oficial do X está ligada, as publicações com link para o original. Os números do Raio-X acima são calculados pelo Entre Linhas, no mesmo espírito.</p></div></div>`;
   }
 
   // anima o Raio-X quando aparece na tela (contadores, barras, anéis); sem animação: já no valor final
@@ -1164,8 +1164,8 @@
           <div class="card"><div class="card-h">Informações</div><div class="card-b" style="display:grid;gap:10px">
             ${info.map(([k, v]) => `<div style="display:flex;justify-content:space-between;gap:12px"><span style="color:var(--text-2)">${k}</span><b style="text-align:right"${k === "Situação" ? " data-situacao" : ""}>${v}</b></div>`).join("")}
           </div>${arb ? arbitragemHTML(arb) : ""}${m.status === "pending" ? `<div class="source">O resultado deste jogo ainda não foi lançado no site.</div>` : ""}</div>
-          ${m.espn && m.status !== "pending" ? `<div class="card notas-partida" data-notas-partida="${m.espn}" data-h="${m.home}" data-a="${m.away}"><div class="card-h">Notas da partida <small>${m.status === "progress" ? "ao vivo, atualizadas durante o jogo" : "critérios do CazéStats.TV"}</small></div><div class="empty" style="padding:18px">Calculando as notas…</div></div>` : ""}
-          ${m.espn || (LIVE.proxy() && m.status !== "ft") ? `<div class="card mam" data-mam="${m.espn || ""}" data-h="${m.home}" data-a="${m.away}" data-kick="${m.kick || ""}"><div class="card-h">Minuto a minuto <small class="mam-src">lances: ${LIVE.proxy() ? "API-Football" : "ESPN"} · narração: CazéStats.TV</small></div>
+          ${m.espn && m.status !== "pending" ? `<div class="card notas-partida" data-notas-partida="${m.espn}" data-h="${m.home}" data-a="${m.away}"><div class="card-h">Notas da partida <small>${m.status === "progress" ? "ao vivo, atualizadas durante o jogo" : "critérios do Entre Linhas"}</small></div><div class="empty" style="padding:18px">Calculando as notas…</div></div>` : ""}
+          ${m.espn || (LIVE.proxy() && m.status !== "ft") ? `<div class="card mam" data-mam="${m.espn || ""}" data-h="${m.home}" data-a="${m.away}" data-kick="${m.kick || ""}"><div class="card-h">Minuto a minuto <small class="mam-src">lances: ${LIVE.proxy() ? "API-Football" : "ESPN"} · narração: Entre Linhas</small></div>
             <div class="mam-top"></div><ul class="mam-list"><li class="mam-empty">Carregando a narração…</li></ul></div>` : ""}
           ${resumoHTML(m)}
           ${window.PRESSAO ? PRESSAO.card(m) : ""}
@@ -1233,7 +1233,7 @@
     if (!window.RESUMO) return "";
     const gols = (m.gols || []).map((g) => ({ nome: g[1], clube: g[2], pen: !!g[3], contra: !!g[4] }));
     const r = RESUMO.partida({ ...m, venue: estadio(m.venue), gols }, contextoResumo());
-    return `<div data-live="resumo"><div class="card resumo-jogo"><div class="card-h">Resumo <small>texto automático do CazéStats.TV</small></div>
+    return `<div data-live="resumo"><div class="card resumo-jogo"><div class="card-h">Resumo <small>texto automático do Entre Linhas</small></div>
       <div class="card-b"><p>${SEG.esc(r.texto)}</p></div></div></div>`;
   }
 
@@ -1616,7 +1616,7 @@
       <div>
         <div class="eyebrow">Sobre o projeto</div>
         <h1 class="display">Placar, tabela e<br/>números do seu clube</h1>
-        <p style="color:var(--text-2);font-size:16px;max-width:640px">O CazéStats.TV mostra o futebol brasileiro como a arquibancada acompanha: o placar primeiro, a tabela logo depois e os números de cada jogador e de cada clube da Série A, com a cara de cada time. Feito por Alan Evangelista de Souza Martins.</p>
+        <p style="color:var(--text-2);font-size:16px;max-width:640px">O Entre Linhas mostra o futebol brasileiro como a arquibancada acompanha: o placar primeiro, a tabela logo depois e os números de cada jogador e de cada clube da Série A, com a cara de cada time. Feito por Alan Evangelista de Souza Martins.</p>
         <div class="card reveal" style="margin-top:22px"><div class="card-h">Habilidades em campo</div><div class="card-b">
           ${skills.map(([s, v]) => `<div class="skill"><header><span>${s}</span><span>${v}</span></header><div class="bar"><i data-w="${v}"></i></div></div>`).join("")}
         </div></div>
@@ -1678,7 +1678,7 @@
     const codigo = [["Interface (JS)", 3200, "var(--accent)"], ["Cenas e GOL! (JS)", 1570, "#e0182a"], ["Estilos (CSS)", 2370, "#13a37a"], ["Servidor (Python)", 1500, "#f0a020"]];
     const cTot = codigo.reduce((a, c) => a + c[1], 0);
     return `<section class="docs" aria-labelledby="docs-h">
-      <div class="docs-head"><div class="eyebrow">Por dentro do CazéStats.TV</div><h2 id="docs-h" class="docs-title">Como o site funciona</h2>
+      <div class="docs-head"><div class="eyebrow">Por dentro do Entre Linhas</div><h2 id="docs-h" class="docs-title">Como o site funciona</h2>
         <p>Um resumo do que foi construído, de onde vêm os dados e com que frequência eles chegam à tela.</p></div>
       <div class="docs-kpis">${kpis.map(([n, t, s], i) => `<div class="dk" style="--i:${i}"><b data-count="${n}">${n}</b><span>${t}</span><small>${s}</small></div>`).join("")}</div>
 
@@ -1772,7 +1772,7 @@
     stamp(view);
     const navKey = r.page === "" || r.page === "partida" || r.page === "copa" ? "home" : r.page === "clube" || r.page === "jogador" ? "clubes" : r.page;
     $$("[data-nav]").forEach((a) => a.classList.toggle("active", a.dataset.nav === navKey));
-    document.title = club ? `${club.name} — CazéStats.TV` : r.page === "tabela" && RANKINGS[r.id] ? `${RANKINGS[r.id].title} — CazéStats.TV` : r.page === "partida" ? (findMatch(r.id) ? `${byId[findMatch(r.id).home].abbr} x ${byId[findMatch(r.id).away].abbr} — CazéStats.TV` : "Partida — CazéStats.TV") : r.page === "bora-pro-jogo" ? "Bora pro jogo — CazéStats.TV" : r.page === "bolao" ? "Bolão — CazéStats.TV" : window.PAINEL && r.page === PAINEL.ROTA_ADMIN ? "Administração — CazéStats.TV" : r.page === "widgets" ? "Widgets — CazéStats.TV" : r.page === "xg" ? "xG no Brasileirão — CazéStats.TV" : r.page === "previsao" ? "Previsão da tabela final — CazéStats.TV" : r.page === "rodada" ? "Resumo da rodada — CazéStats.TV" : r.page === "pergunte" ? "Pergunte ao CazéStats — CazéStats.TV" : r.page === "status" ? "Status — CazéStats.TV" : r.page === "creditos" ? "Fontes e créditos — CazéStats.TV" : r.page === "simulador" ? "Simulador da tabela — CazéStats.TV" : r.page === "jogador" ? `${JOGADOR.get(r.id)?.nome || "Jogador"} — CazéStats.TV` : r.page === "copa" ? COPA.titulo(r.id || "libertadores", r.tab, r.extra) : "CazéStats.TV — Futebol Brasileiro";
+    document.title = club ? `${club.name} — Entre Linhas` : r.page === "tabela" && RANKINGS[r.id] ? `${RANKINGS[r.id].title} — Entre Linhas` : r.page === "partida" ? (findMatch(r.id) ? `${byId[findMatch(r.id).home].abbr} x ${byId[findMatch(r.id).away].abbr} — Entre Linhas` : "Partida — Entre Linhas") : r.page === "bora-pro-jogo" ? "Bora pro jogo — Entre Linhas" : r.page === "bolao" ? "Bolão — Entre Linhas" : window.PAINEL && r.page === PAINEL.ROTA_ADMIN ? "Administração — Entre Linhas" : r.page === "widgets" ? "Widgets — Entre Linhas" : r.page === "xg" ? "xG no Brasileirão — Entre Linhas" : r.page === "previsao" ? "Previsão da tabela final — Entre Linhas" : r.page === "rodada" ? "Resumo da rodada — Entre Linhas" : r.page === "pergunte" ? "Pergunte ao Entre Linhas — Entre Linhas" : r.page === "status" ? "Status — Entre Linhas" : r.page === "creditos" ? "Fontes e créditos — Entre Linhas" : r.page === "simulador" ? "Simulador da tabela — Entre Linhas" : r.page === "jogador" ? `${JOGADOR.get(r.id)?.nome || "Jogador"} — Entre Linhas` : r.page === "copa" ? COPA.titulo(r.id || "libertadores", r.tab, r.extra) : "Entre Linhas — Futebol Brasileiro";
     enhance();
   }
 
@@ -1957,7 +1957,7 @@
     window.XG?.mount(view); // xG na temporada (#/xg)
     window.PREVISAO?.mount(view); // previsão da tabela final (#/previsao)
     window.RODADA?.mount(view); // resumo da rodada (#/rodada/<n>)
-    window.PERGUNTE?.mount(view); // Pergunte ao CazéStats (#/pergunte)
+    window.PERGUNTE?.mount(view); // Pergunte ao Entre Linhas (#/pergunte)
     window.STATUS?.mount(view); // página de status do sistema
     window.PAINEL?.mount(view); // administração
     window.WIDGETS?.mount(view); // gerador de widgets
@@ -2310,9 +2310,9 @@
     const jogs = JOGADOR.busca(q, clubes.length ? 5 : 8);
     const html = (clubes.length ? `<div class="sr-sec"><span>Clubes</span></div>${clubes.map((c, i) => itemClube(c, i)).join("")}` : "") +
       (jogs.length ? `<div class="sr-sec"><span>Jogadores</span></div>${jogs.map((p, i) => itemJog(p, clubes.length ? 99 : i)).join("")}` : "");
-    // parece pergunta ("quem", "quando", "?"...): oferece o Pergunte ao CazéStats no topo
+    // parece pergunta ("quem", "quando", "?"...): oferece o Pergunte ao Entre Linhas no topo
     const pergunta = window.PERGUNTE && (/\?\s*$/.test(input.value) || /^(quem|quando|qual|quais|como|onde|quantos|quantas|o que|em que|chance|proximo|ultimo)\b/.test(q));
-    const pg = pergunta ? `<a href="#/pergunte?q=${encodeURIComponent(input.value.trim().slice(0, 200))}" class="sel sr-pergunte" role="option"><span class="sr-pg-ic" aria-hidden="true">?</span><b>Perguntar ao CazéStats</b><small>${SEG.esc(input.value.trim().slice(0, 60))}</small></a>` : "";
+    const pg = pergunta ? `<a href="#/pergunte?q=${encodeURIComponent(input.value.trim().slice(0, 200))}" class="sel sr-pergunte" role="option"><span class="sr-pg-ic" aria-hidden="true">?</span><b>Perguntar ao Entre Linhas</b><small>${SEG.esc(input.value.trim().slice(0, 60))}</small></a>` : "";
     mostrar(pg + html || `<div class="empty" style="padding:16px">Nenhum clube ou jogador encontrado. <a href="#/pergunte">Fazer uma pergunta ›</a></div>`);
   });
   // as fotos dos jogadores (dados/fotos.json) chegam ao abrir a busca; quando chegam, a lista aberta é redesenhada com elas

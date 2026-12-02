@@ -1,5 +1,5 @@
 # © 2026 Alan Evangelista de Souza Martins (AlanSouzaDev7). Todos os direitos reservados. Autor: Alan Evangelista de Souza Martins. Uso, cópia ou redistribuição só com autorização do autor (veja LICENSE).
-"""CazéStats.TV — escalação de cada jogo de cada clube (aba "Escalações" do clube e campinho tático da partida).
+"""Entre Linhas — escalação de cada jogo de cada clube (aba "Escalações" do clube e campinho tático da partida).
 
 Lê as súmulas já baixadas pelo robô (server/cache/partidas.json, do Brasileirão, e partidas-outras.json, das outras
 competições) e grava dados/escalacoes-jogos/<clube>.json:

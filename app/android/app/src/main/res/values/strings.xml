@@ -1,7 +1,7 @@
 <?xml version='1.0' encoding='utf-8'?>
 <resources>
-    <string name="app_name">CazéStats.TV</string>
-    <string name="title_activity_main">CazéStats.TV</string>
+    <string name="app_name">Entre Linhas</string>
+    <string name="title_activity_main">Entre Linhas</string>
     <string name="package_name">io.github.alansouzadev7.futebol</string>
     <string name="custom_url_scheme">cazestats</string>
 </resources>

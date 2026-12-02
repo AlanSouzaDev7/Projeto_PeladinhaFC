@@ -1,6 +1,6 @@
 /* © 2026 Alan Evangelista de Souza Martins (AlanSouzaDev7). Todos os direitos reservados. Autor: Alan Evangelista de Souza Martins. */
 /* ==========================================================================
-   CazéStats.TV — tentativas de derrubar o site, no navegador
+   Entre Linhas — tentativas de derrubar o site, no navegador
    1) A API (Worker) fora do ar: cota diária de 100 mil pedidos esgotada por uma botnet (a Cloudflare responde 429 com
       uma página HTML), erro 503, conexão recusada ou resposta lenta. O site tem de continuar mostrando tabela,
       clubes e jogos pela cópia publicada, sem erro de JavaScript.

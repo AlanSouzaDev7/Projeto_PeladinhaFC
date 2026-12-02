@@ -1,6 +1,6 @@
 /* © 2026 Alan Evangelista de Souza Martins (AlanSouzaDev7). Todos os direitos reservados. Autor: Alan Evangelista de Souza Martins. Uso, cópia ou redistribuição só com autorização do autor (veja LICENSE). */
 /* ==========================================================================
-   CazéStats.TV — voz da torcida (página da partida; servidor: worker/torcida.mjs)
+   Entre Linhas — voz da torcida (página da partida; servidor: worker/torcida.mjs)
      · quem vence, segundo a torcida: o palpite 1 x 2 do cartão "Quem vai vencer?" também conta aqui
      · Craque do jogo: abre quando a bola rola e fecha 8 horas depois; os candidatos são quem entrou em campo
    Sem conta: cada aparelho vota uma vez (código aleatório guardado no navegador) e pode trocar o voto.
@@ -46,7 +46,7 @@
   function card(m) {
     if (!API || !m.espn || m.status === "pending") return "";
     return `<div class="card torcida" data-torcida="${esc(String(m.espn))}" data-h="${esc(m.home)}" data-a="${esc(m.away)}" data-st="${esc(m.status)}" data-kick="${esc(String(m.kick || ""))}" data-hs="${esc(String(m.hs ?? ""))}" data-as="${esc(String(m.as ?? ""))}">
-      <div class="card-h">Voz da torcida <small>votos de quem usa o CazéStats.TV</small></div><div class="card-b"><p class="tc-txt">Carregando…</p></div></div>`;
+      <div class="card-h">Voz da torcida <small>votos de quem usa o Entre Linhas</small></div><div class="card-b"><p class="tc-txt">Carregando…</p></div></div>`;
   }
   const sigla = (id) => (typeof byId !== "undefined" && byId[id]?.abbr) || id;
   const cor = (id) => (typeof byId !== "undefined" && byId[id] ? window.GFX.display(byId[id]) : "var(--accent)");
@@ -61,7 +61,7 @@
       <div class="tc-leg"><span>${esc(sigla(h))} ${p1}%</span><span>Empate ${px}%</span><span>${esc(sigla(a))} ${p2}%</span></div>
       <small class="tc-txt">${t} voto${t === 1 ? "" : "s"}</small></div>${modeloHTML(el, [p1, px, p2])}`;
   }
-  /* torcida x modelo: a chance que o CazéStats.TV calcula antes do jogo (js/chance.js) ao lado do voto da torcida;
+  /* torcida x modelo: a chance que o Entre Linhas calcula antes do jogo (js/chance.js) ao lado do voto da torcida;
      com o jogo encerrado, quem acertou o favorito. Devolve [porcentagens do modelo, frases] ou null sem os dados */
   function comparaTorcida(tor, mod, nomes, final) {
     const fav = (ps) => { const i = ps.indexOf(Math.max(...ps)); return ps.filter((x) => x === ps[i]).length > 1 ? -1 : i; };
@@ -84,7 +84,7 @@
     const mod = window.CHANCE._cem([c.casa, c.empate, c.fora]), h = el.dataset.h, a = el.dataset.a;
     const final = el.dataset.st === "ft" && /^\d+$/.test(el.dataset.hs || "") && /^\d+$/.test(el.dataset.as || "") ? { casa: Number(el.dataset.hs), fora: Number(el.dataset.as) } : null;
     const frases = comparaTorcida(tor, mod, [sigla(h), sigla(a)], final);
-    return `<div class="tc-bloco tc-modelo"><b class="tc-h">E o modelo do CazéStats.TV <small>antes do jogo</small></b>
+    return `<div class="tc-bloco tc-modelo"><b class="tc-h">E o modelo do Entre Linhas <small>antes do jogo</small></b>
       <div class="ch-barra" role="img" aria-label="Modelo: ${esc(sigla(h))} ${mod[0]}%, empate ${mod[1]}%, ${esc(sigla(a))} ${mod[2]}%"><i style="width:${mod[0]}%;background:${cor(h)}"></i><i style="width:${mod[1]}%;background:var(--text-3)"></i><i style="width:${mod[2]}%;background:${cor(a)}"></i></div>
       <div class="tc-leg"><span>${esc(sigla(h))} ${mod[0]}%</span><span>Empate ${mod[1]}%</span><span>${esc(sigla(a))} ${mod[2]}%</span></div>
       ${frases.length ? `<p class="tc-compara">${frases.map(esc).join(" ")}</p>` : ""}</div>`;

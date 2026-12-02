@@ -1,6 +1,6 @@
 /* © 2026 Alan Evangelista de Souza Martins (AlanSouzaDev7). Todos os direitos reservados. Autor: Alan Evangelista de Souza Martins. Uso, cópia ou redistribuição só com autorização do autor (veja LICENSE). */
 /* ==========================================================================
-   CazéStats.TV — proteção contra abuso no Worker
+   Entre Linhas — proteção contra abuso no Worker
    1) Limite de pedidos por origem (por minuto): leitura 600, escrita 60, visitas 240. Números folgados de propósito:
       muita gente da mesma operadora de celular pode sair pelo mesmo IP. Usa o limitador da Cloudflare (bindings
       LIMITE_LEITURA, LIMITE_ESCRITA e LIMITE_VISITA no wrangler.toml) e, sem ele, um contador na memória da instância.

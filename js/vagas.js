@@ -1,6 +1,6 @@
 /* © 2026 Alan Evangelista de Souza Martins (AlanSouzaDev7). Todos os direitos reservados. Autor: Alan Evangelista de Souza Martins. Uso, cópia ou redistribuição só com autorização do autor (veja LICENSE). */
 /* ==========================================================================
-   CazéStats.TV — vagas do Brasileirão (Libertadores, Sul-Americana e rebaixamento) que mudam com os títulos
+   Entre Linhas — vagas do Brasileirão (Libertadores, Sul-Americana e rebaixamento) que mudam com os títulos
    As regras (com fonte e data) ficam aqui; a tabela decide sozinha, a cada atualização, o que já está garantido:
      · base: G-6 (1º a 4º fase de grupos, 5º e 6º pré-Libertadores), Sul-Americana nas 6 posições seguintes, Z-4;
      · vaga extra: campeão da Libertadores já classificado pelo Brasileirão (Palmeiras, 2026) abre o G-7;

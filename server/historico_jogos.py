@@ -1,5 +1,5 @@
 # © 2026 Alan Evangelista de Souza Martins (AlanSouzaDev7). Todos os direitos reservados. Autor: Alan Evangelista de Souza Martins.
-"""CazéStats.TV — junta os jogos dos arquivos de dados no formato da tabela `jogos` do banco D1 (histórico).
+"""Entre Linhas — junta os jogos dos arquivos de dados no formato da tabela `jogos` do banco D1 (histórico).
 
 Fontes (as mesmas que o site já usa, gravadas pelo robô a cada rodada):
   - dados/competicoes/*.json  jogos completos (os dois times) de Série B, C e D, copas e estaduais;

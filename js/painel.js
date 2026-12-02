@@ -1,6 +1,6 @@
 /* © 2026 Alan Evangelista de Souza Martins (AlanSouzaDev7). Todos os direitos reservados. Autor: Alan Evangelista de Souza Martins. Uso, cópia ou redistribuição só com autorização do autor (veja LICENSE). */
 /* ==========================================================================
-   CazéStats.TV — administração (servidor: worker/painel.mjs) e métricas anônimas de uso
+   Entre Linhas — administração (servidor: worker/painel.mjs) e métricas anônimas de uso
      · métricas: tipo da página aberta, uso das funções e abas, origem na primeira página da visita.
        Sem cookie, sem IP guardado, sem identificador do aparelho.
      · administração: endereço próprio (fora de menus); o acesso de verdade é a conta Google do dono, conferida no
@@ -42,7 +42,7 @@
 
   /* ---------- administração ---------- */
   function page() {
-    return `<div class="page-head adm-topo"><div><h1>Administração</h1><p>Números do CazéStats.TV. Nada aqui identifica uma pessoa.</p></div>
+    return `<div class="page-head adm-topo"><div><h1>Administração</h1><p>Números do Entre Linhas. Nada aqui identifica uma pessoa.</p></div>
       <span class="adm-vivo" data-adm-vivo><i></i>ao vivo</span></div><div data-admin><p class="st-txt">Carregando…</p></div>`;
   }
   async function pede(caminho) {
@@ -127,7 +127,7 @@
       </div>
       <div class="adm-tres">
         <section class="card adm-sec"><div class="card-h">De onde vêm <small>primeira página da visita</small></div><div class="card-b">${lista(d.publico.origens, (x) => ({ google: "Google", "outras-buscas": "Outras buscas", whatsapp: "WhatsApp", "redes-sociais": "Redes sociais", direto: "Direto (link ou digitado)", "outros-sites": "Outros sites" })[x.chave] || x.chave)}</div></section>
-        <section class="card adm-sec"><div class="card-h">Aparelhos</div><div class="card-b">${lista(d.publico.aparelhos, (x) => ({ celular: "Celular", computador: "Computador", app: "App 433Fut" })[x.chave] || x.chave)}</div></section>
+        <section class="card adm-sec"><div class="card-h">Aparelhos</div><div class="card-b">${lista(d.publico.aparelhos, (x) => ({ celular: "Celular", computador: "Computador", app: "App Entre Linhas" })[x.chave] || x.chave)}</div></section>
         <section class="card adm-sec"><div class="card-h">Países</div><div class="card-b">${lista(d.publico.paises, (x) => x.chave === "BR" ? "Brasil" : x.chave)}</div></section>
       </div>
       <section class="card adm-sec adm-seg"><div class="card-h">Segurança <small>o que o servidor recusou · origem = código anônimo que muda todo dia</small></div><div class="card-b">

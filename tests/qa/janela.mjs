@@ -1,6 +1,6 @@
 /* © 2026 Alan Evangelista de Souza Martins (AlanSouzaDev7). Todos os direitos reservados. Autor: Alan Evangelista de Souza Martins. */
 /* ==========================================================================
-   CazéStats.TV — QA só da aba Janela (janela de transferências), em celular 390x844 e computador 1366x900.
+   Entre Linhas — QA só da aba Janela (janela de transferências), em celular 390x844 e computador 1366x900.
    1) recarregar a página não perde nada: modo escolhido, etapa, decisões, filtros dos reforços e rolagem;
       entrar de novo pela aba Janela ainda pergunta o modo; depois de 12 h o recarregar volta à escolha de modo;
    2) fotos: os homônimos da ESPN (o mesmo id para duas pessoas) mostram cada um a foto baixada para o próprio clube;

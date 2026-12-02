@@ -1,6 +1,6 @@
 /* © 2026 Alan Evangelista de Souza Martins (AlanSouzaDev7). Todos os direitos reservados. Autor: Alan Evangelista de Souza Martins. Uso, cópia ou redistribuição só com autorização do autor (veja LICENSE). */
 /* ==========================================================================
-   CazéStats.TV — cartão "Mapa de chutes" da página da partida (cálculo e desenho: js/chutes.js)
+   Entre Linhas — cartão "Mapa de chutes" da página da partida (cálculo e desenho: js/chutes.js)
    Busca os lances no resumo da ESPN; com o jogo rolando, redesenha a cada minuto.
    ========================================================================== */
 (() => {
@@ -34,7 +34,7 @@
       <table class="ch-tab"><tbody>
         ${linha("Finalizações", r.casa.chutes, r.fora.chutes)}${linha("No alvo", r.casa.alvo, r.fora.alvo)}${linha("Gols", r.casa.gols, r.fora.gols)}
         ${linha("xG estimado", f2(r.casa.xg), f2(r.fora.xg))}</tbody></table>
-      <p class="tc-txt">xG: a chance de cada chute virar gol pela distância e pelo ângulo para o gol (cabeceio vale menos). Estimativa do CazéStats.TV com os lances da ESPN; passe o dedo ou o mouse num chute para ver quem chutou.</p>`;
+      <p class="tc-txt">xG: a chance de cada chute virar gol pela distância e pelo ângulo para o gol (cabeceio vale menos). Estimativa do Entre Linhas com os lances da ESPN; passe o dedo ou o mouse num chute para ver quem chutou.</p>`;
   }
   function mount(view) {
     (view || document).querySelectorAll("[data-chutes]:not([data-ch-ok])").forEach((el) => {

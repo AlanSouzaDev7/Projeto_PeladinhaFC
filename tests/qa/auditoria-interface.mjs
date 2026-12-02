@@ -1,5 +1,5 @@
 /* ==========================================================================
-   CazéStats.TV — auditoria visual automática (celular 390x844 e computador 1366x900).
+   Entre Linhas — auditoria visual automática (celular 390x844 e computador 1366x900).
    Por página e tamanho de tela procura: textos sobrepostos, texto cortado/estourando o card, contraste baixo,
    botões encostados na borda do card, rolagem para os lados, mistura de fontes (títulos de card fora do padrão),
    erros de JavaScript e pedidos que falharam. Recorta a região de cada defeito em tests/qa/out/auditoria/.

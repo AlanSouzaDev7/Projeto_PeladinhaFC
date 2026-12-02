@@ -107,7 +107,7 @@
   });
 
   // marca d'água de autoria em tempo de execução (não pode ser trocada por outro script da página)
-  const AUTORIA = Object.freeze({ autor: "Alan Evangelista de Souza Martins", usuario: "AlanSouzaDev7", ano: 2026, marcas: ["CazéStats.TV", "433Fut"] });
+  const AUTORIA = Object.freeze({ autor: "Alan Evangelista de Souza Martins", usuario: "AlanSouzaDev7", ano: 2026, marcas: ["Entre Linhas"] });
   // travado: outro script da página não consegue trocar o SEG nem as funções dele
   Object.defineProperty(window, "SEG", { value: Object.freeze({ esc, url, texto, limpa, json, le, AUTORIA }), writable: false, configurable: false, enumerable: true });
 })();

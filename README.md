@@ -1,7 +1,7 @@
 <!-- © 2026 Alan Evangelista de Souza Martins (AlanSouzaDev7). Todos os direitos reservados. Autor: Alan Evangelista de Souza Martins. -->
-# CazéStats.TV — futebol brasileiro em tempo real
+# Entre Linhas — futebol brasileiro em tempo real
 
-### ▶ [Acessar o site](https://cazestats.pages.dev) · 📱 app Android **433Fut 2.0**
+### ▶ [Acessar o site](https://cazestats.pages.dev) · 📱 app Android **Entre Linhas 3.1**
 
 > O endereço oficial é só https://cazestats.pages.dev. O antigo do GitHub Pages (alansouzadev7.github.io/Projeto_PeladinhaFC) foi desligado em 30/11/2026, na auditoria de segurança: uma segunda cópia do site no ar servia de isca para golpe.
 
@@ -15,7 +15,7 @@ Feito com **HTML, CSS e JavaScript puro** (sem frameworks) e uma **API em Python
 
 | O quê | Onde |
 |---|---|
-| **Identidade visual 433** (manual "433Fut — Identidade Visual") aplicada ao site, com o nome **CazéStats.TV**; fontes servidas pelo próprio site | `css/identidade.css`, `css/fontes-identidade.css`, `assets/marca/` |
+| **Identidade visual 433** (manual "Entre Linhas — Identidade Visual") aplicada ao site, com o nome **Entre Linhas**; fontes servidas pelo próprio site | `css/identidade.css`, `css/fontes-identidade.css`, `assets/marca/` |
 | Correções do app trazidas para o site: carregador único de dados (`js/dados.js`), escape no ponto de uso (`SEG.json`/`SEG.le`), privacidade e termos (`#/privacidade`), salário em faixa, aviso de dados velhos | `js/` |
 | **Campinho tático editável da partida** (qualquer jogador do elenco: titular, reserva ou não relacionado) e **aba Escalações** do clube (escalação de cada jogo) | `js/taticas.js`, `server/escalacoes_jogos.py` |
 | Pontos fracos resolvidos: CI com lint e testes, erros registrados, proxy confiável, CSS dividido por área, marca d'água de autoria | `.github/workflows/testes.yml`, `eslint.config.mjs`, `pyproject.toml` |
@@ -47,7 +47,7 @@ Feito com **HTML, CSS e JavaScript puro** (sem frameworks) e uma **API em Python
 | **Dados no banco D1** (18/11): o robô envia só o que mudou, o site lê do banco e usa a cópia estática se ele falhar; o site deixa de ser republicado a cada rodada | `server/enviar_d1.py`, `js/dados.js`, `worker/` |
 | Riscos para lembrar ao apresentar a uma empresa (nunca bloqueiam funções) | `docs/RISCOS-APRESENTACAO.md` |
 | Funcionalidades que precisam de capital inicial | `docs/FUNCIONALIDADES-PREMIUM.pdf` |
-| App **433Fut 2.0** (Capacitor 8, Android 16) com todas as funções do site e dados atualizados pela rede | `app/` |
+| App **Entre Linhas 3.1** (Capacitor 8, Android 16) com todas as funções do site e dados atualizados pela rede | `app/` |
 | QA com limite de tempo por teste e orçamento total | `node tests/qa-final.mjs` |
 
 ![Página do Cruzeiro](prints/14-aparicao-cruzeiro.png)
@@ -228,7 +228,7 @@ Aba **Janela** na página de cada clube da Série A (`#/clube/<id>/mercado`): o 
     milhões", "2º volantes argentinos sub-23", "zagueiros europeus experientes") e o assistente transforma a pergunta
     em busca (liga, continente, nacionalidade, posição, idade, valor, fim de contrato e as etiquetas táticas), diz o
     que entendeu e mostra os jogadores com Contratar, Ficha e "Ver todos na lista" (leva os filtros para a lista).
-    Por regras, como o Pergunte ao CazéStats: sem IA paga, sem custo por pergunta, nada sai do aparelho. Promessas:
+    Por regras, como o Pergunte ao Entre Linhas: sem IA paga, sem custo por pergunta, nada sai do aparelho. Promessas:
     até 21 anos, pelo valor de mercado com peso para os mais novos. Testes: `node tests/assistente-reforcos.mjs` e
     `BASE=http://localhost:5173 node tests/qa/janela-assistente.mjs` (os 20 clubes).
 - **3. Escalação no campo 3D**: o campo inclinado como na transmissão, com sombra e luz. **Arraste qualquer jogador para qualquer ponto do campo**: o campo identifica a posição nova pelo lugar (GOL, ZAG, LD, LE, ALD, ALE, VOL, MC, MD, ME, MEI, PD, PE, CA) e compara com a posição de origem do jogador. Mudou, aparece o selo em cima dele (por exemplo **MEI → PD**): azul se ele já jogou ali, laranja se **não está acostumado**. Tocar no jogador mostra a **prévia de como ele jogou em cada posição** (jogos, minutos, gols e assistências por posição, pelas súmulas do Brasileirão). Solte um reserva em cima de um titular para trocar. O banco tem os 12 mais usados e, embaixo, **todos os outros jogadores do elenco**. A escalação automática usa quem mais joga em cada posição (no Cruzeiro, o Otávio no gol). A mesma troca de posição com selo vale na escalação do clube (aba Elenco).

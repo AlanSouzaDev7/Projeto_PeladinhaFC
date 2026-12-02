@@ -1,6 +1,6 @@
 /* © 2026 Alan Evangelista de Souza Martins (AlanSouzaDev7). Todos os direitos reservados. Autor: Alan Evangelista de Souza Martins. Uso, cópia ou redistribuição só com autorização do autor (veja LICENSE). */
 /* ==========================================================================
-   CazéStats.TV — prova de que quem grava os dados é o robô deste repositório, rodando no GitHub (OIDC)
+   Entre Linhas — prova de que quem grava os dados é o robô deste repositório, rodando no GitHub (OIDC)
    A chave do robô (ROBO_CHAVE) é um segredo que dura para sempre: se vazar (um log, uma máquina, um descuido), quem
    a tiver consegue gravar dados no site, como trocar o nome de clubes. Por isso a gravação pede uma SEGUNDA prova,
    que não pode ser roubada de antemão: um token OIDC que o próprio GitHub emite na hora, só para um fluxo do

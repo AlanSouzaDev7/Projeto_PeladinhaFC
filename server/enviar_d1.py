@@ -1,5 +1,5 @@
 # © 2026 Alan Evangelista de Souza Martins (AlanSouzaDev7). Todos os direitos reservados. Autor: Alan Evangelista de Souza Martins.
-"""CazéStats.TV — envia os dados/*.json do robô para o banco D1 (pelo Worker da Cloudflare).
+"""Entre Linhas — envia os dados/*.json do robô para o banco D1 (pelo Worker da Cloudflare).
 
 Por que: o Cloudflare Pages grátis aceita 500 publicações por mês, e o robô roda cerca de 70 vezes por dia.
 Com os dados no banco, o site lê deles direto (js/dados.js) e só é republicado quando o código muda.

@@ -34,7 +34,7 @@ await t("GET /agenda/cruzeiro.ics devolve um calendário com os jogos do clube (
   ics = await r.text();
   assert.ok(ics.startsWith("BEGIN:VCALENDAR\r\n") && ics.endsWith("END:VCALENDAR\r\n"));
   assert.deepEqual([...ics.matchAll(/UID:(\d+)@/g)].map((m) => m[1]), ["702", "703", "704"]);
-  assert.match(ics, /X-WR-CALNAME:Cruzeiro · CazéStats.TV/);
+  assert.match(ics, /X-WR-CALNAME:Cruzeiro · Entre Linhas/);
   assert.match(ics, /REFRESH-INTERVAL;VALUE=DURATION:PT6H/);
 });
 await t("horário de Brasília vira UTC; sem horário, evento do dia inteiro", async () => {

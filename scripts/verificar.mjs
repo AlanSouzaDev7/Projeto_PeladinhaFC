@@ -1,6 +1,6 @@
 /* © 2026 Alan Evangelista de Souza Martins (AlanSouzaDev7). Todos os direitos reservados. Autor: Alan Evangelista de Souza Martins. */
 /* ==========================================================================
-   CazéStats.TV — roda, ANTES de enviar, os mesmos testes que o GitHub roda (jobs "lint" e "rapidos" do
+   Entre Linhas — roda, ANTES de enviar, os mesmos testes que o GitHub roda (jobs "lint" e "rapidos" do
    .github/workflows/testes.yml). Os comandos são lidos do próprio workflow: teste novo no CI entra aqui sozinho.
    Assim um teste quebrado não chega ao GitHub e não vira notificação de "Run failed" no celular.
    Uso: node scripts/verificar.mjs        (o gancho .githooks/pre-push chama antes de cada git push)

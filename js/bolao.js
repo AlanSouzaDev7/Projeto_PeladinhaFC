@@ -1,6 +1,6 @@
 /* © 2026 Alan Evangelista de Souza Martins (AlanSouzaDev7). Todos os direitos reservados. Autor: Alan Evangelista de Souza Martins. Uso, cópia ou redistribuição só com autorização do autor (veja LICENSE). */
 /* ==========================================================================
-   CazéStats.TV — bolão: palpite de placar, pontos, ranking geral e ligas entre amigos (servidor: worker/bolao.mjs)
+   Entre Linhas — bolão: palpite de placar, pontos, ranking geral e ligas entre amigos (servidor: worker/bolao.mjs)
      · cartão "Bolão" na página da partida: palpite até o jogo começar; depois, o palpite e os pontos ganhos
      · página #/bolao: ranking geral ou da liga, apelido, ligas (criar, entrar com código, convidar) e meus palpites
      · convite: #/bolao/entrar/<código> entra na liga (depois de entrar com Google e escolher o apelido)
@@ -202,7 +202,7 @@
       if (acao === "convidar") {
         const link = convite(b.dataset.cod);
         try {
-          if (navigator.share) await navigator.share({ title: "Bolão CazéStats.TV", text: "Entra na minha liga do bolão!", url: link });
+          if (navigator.share) await navigator.share({ title: "Bolão Entre Linhas", text: "Entra na minha liga do bolão!", url: link });
           else { await navigator.clipboard.writeText(link); msgDe(b, "Convite copiado. Mande para a galera."); }
         } catch { msgDe(b, link); }
       }

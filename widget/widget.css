@@ -1,4 +1,4 @@
-/* © 2026 Alan Evangelista de Souza Martins (AlanSouzaDev7). Todos os direitos reservados. Widget do CazéStats.TV. */
+/* © 2026 Alan Evangelista de Souza Martins (AlanSouzaDev7). Todos os direitos reservados. Widget do Entre Linhas. */
 :root { --bg: #0b0b0d; --card: #15151a; --linha: rgb(255 255 255 / 0.08); --txt: #f4f4f6; --txt2: #a8a8b3; --dest: #00a859; color-scheme: dark; }
 :root[data-tema="claro"] { --bg: #ffffff; --card: #f5f5f7; --linha: rgb(0 0 0 / 0.08); --txt: #111114; --txt2: #5d5d68; --dest: #00813f; color-scheme: light; }
 * { box-sizing: border-box; }

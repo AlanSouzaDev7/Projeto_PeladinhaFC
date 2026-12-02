@@ -1,6 +1,6 @@
 /* © 2026 Alan Evangelista de Souza Martins (AlanSouzaDev7). Todos os direitos reservados. Autor: Alan Evangelista de Souza Martins. */
 /* ==========================================================================
-   CazéStats.TV — "Por que essa nota?": a nota de um jogador num jogo, parte por parte
+   Entre Linhas — "Por que essa nota?": a nota de um jogador num jogo, parte por parte
    A mesma conta de server/jogadores.py (nota_jogo): parte de 6,0, de 3 a 10, pesando a posição. Aqui cada parte vira
    uma linha ("2 gols +2,0", "3 desarmes +0,4", "derrota −0,2"), para o torcedor ver o que pesou. O teste
    tests/nota.mjs confere que a soma bate com a nota gravada pelo robô em todos os jogos.

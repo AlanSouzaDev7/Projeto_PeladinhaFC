@@ -1,5 +1,5 @@
 /* © 2026 Alan Evangelista de Souza Martins (AlanSouzaDev7). Todos os direitos reservados. Autor: Alan Evangelista de Souza Martins. */
-/* CazéStats.TV — QA do cartaz de compartilhar da Janela: monta um elenco no Cruzeiro (venda, reforço do PSG escalado),
+/* Entre Linhas — QA do cartaz de compartilhar da Janela: monta um elenco no Cruzeiro (venda, reforço do PSG escalado),
    abre Compartilhar, exporta o canvas como PNG (falha se alguma foto travar o canvas) e grava a imagem.
    Uso: node tests/qa/cartaz.mjs <arquivo.png>   (com o site em http://localhost:5173) */
 import { chromium } from "playwright";

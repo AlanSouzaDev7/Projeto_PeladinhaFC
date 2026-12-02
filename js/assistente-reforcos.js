@@ -1,10 +1,10 @@
 /* © 2026 Alan Evangelista de Souza Martins (AlanSouzaDev7). Todos os direitos reservados. Autor: Alan Evangelista de Souza Martins. */
 /* ==========================================================================
-   CazéStats.TV — assistente de reforços (aba Janela → Reforços) e continentes
+   Entre Linhas — assistente de reforços (aba Janela → Reforços) e continentes
    O torcedor pergunta em português ("promessas da Série B", "pontas que recompõem até 5 milhões", "2º volantes
    argentinos sub-23") e o assistente transforma a pergunta numa busca no mercado global: liga, continente,
    nacionalidade, posição, idade, valor, contrato e as etiquetas táticas (marca bem, recompõe). Por regras, como o
-   "Pergunte ao CazéStats" (js/pergunte.js): sem IA paga, sem custo por pergunta e nada sai do aparelho.
+   "Pergunte ao Entre Linhas" (js/pergunte.js): sem IA paga, sem custo por pergunta e nada sai do aparelho.
    entende(pergunta, ctx) é pura (Node e navegador); quem busca e desenha é js/mercado.js.
    Continentes: o país de cada jogador (código da ESPN ou "x-<nome>" do Transfermarkt) e o país de cada liga. Para o
    futebol vale a confederação, exceto a Oceania, pedida à parte: Austrália e Nova Zelândia ficam na Oceania.

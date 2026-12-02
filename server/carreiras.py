@@ -1,5 +1,5 @@
 # © 2026 Alan Evangelista de Souza Martins (AlanSouzaDev7). Todos os direitos reservados. Autor: Alan Evangelista de Souza Martins.
-"""CazéStats.TV — carreira de cada jogador do elenco (clubes por onde passou), para a linha do tempo da página do jogador.
+"""Entre Linhas — carreira de cada jogador do elenco (clubes por onde passou), para a linha do tempo da página do jogador.
 
 Fonte: Wikidata (API oficial de consultas, dados CC0). A propriedade "jogou pelo time" (P54) traz cada clube com o ano
 de entrada (P580) e de saída (P582). Seleções e times de base (sub-17, sub-20...) ficam de fora: a linha é de clubes.

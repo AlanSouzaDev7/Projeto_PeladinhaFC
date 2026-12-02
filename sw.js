@@ -1,5 +1,5 @@
 /* © 2026 Alan Evangelista de Souza Martins (AlanSouzaDev7). Todos os direitos reservados. Autor: Alan Evangelista de Souza Martins. */
-/* CazéStats.TV — service worker (registrado por js/offline.js ao abrir o site e por js/alertas.js, mesmo endereço)
+/* Entre Linhas — service worker (registrado por js/offline.js ao abrir o site e por js/alertas.js, mesmo endereço)
    1) Modo offline e site instalável: guarda o site no aparelho e, sem internet, abre a última versão vista.
       · arquivos com versão (css/js ?v=<hash>), fontes e marca: do cache primeiro (o conteúdo nunca muda)
       · páginas e dados (dados/, js de dados): da rede primeiro; sem rede, a cópia guardada
@@ -94,7 +94,7 @@ async function avisa() {
   if (!novos.length && doBolao.length) return grava("/alertas/vistos.json", [...vistos].slice(-60));
   if (!novos.length) {
     // o navegador exige uma notificação por aviso recebido; sem gol novo na lista (atraso do cache), um aviso genérico
-    return self.registration.showNotification("CazéStats.TV", { body: "Novidade no CazéStats.TV. Toque para ver.", tag: "aviso", icon: "assets/marca/icone-192.png", data: { url: "./#/" } });
+    return self.registration.showNotification("Entre Linhas", { body: "Novidade no Entre Linhas. Toque para ver.", tag: "aviso", icon: "assets/marca/icone-192.png", data: { url: "./#/" } });
   }
   for (const g of novos) {
     vistos.add(g.id);

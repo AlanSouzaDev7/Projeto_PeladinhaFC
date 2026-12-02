@@ -1,6 +1,6 @@
 /* © 2026 Alan Evangelista de Souza Martins (AlanSouzaDev7). Todos os direitos reservados. Autor: Alan Evangelista de Souza Martins. Uso, cópia ou redistribuição só com autorização do autor (veja LICENSE). */
 /* ==========================================================================
-   CazéStats.TV — páginas para buscadores e prévia de link (chamado por scripts/montar-site.mjs)
+   Entre Linhas — páginas para buscadores e prévia de link (chamado por scripts/montar-site.mjs)
    Para cada jogo, clube e jogador, uma página estática com endereço próprio:
      /jogo/<id>   /clube/<id>   /jogador/<aid>-<clube>
    É o próprio index.html com título, descrição, prévia de link (Open Graph), endereço canônico, dados estruturados
@@ -79,7 +79,7 @@ export function geraPaginas({ raiz, saida, site, html }) {
     const H = byId[m.home], A = byId[m.away], r = RESUMO.partida(m, ctx);
     const url = `${site}jogo/${m.id}`;
     const placar = m.status === "ft" ? `${H.abbr} ${m.hs} x ${m.as} ${A.abbr}` : `${H.abbr} x ${A.abbr}`;
-    const titulo = `${placar} — ${m.round}ª rodada do Brasileirão | CazéStats.TV`;
+    const titulo = `${placar} — ${m.round}ª rodada do Brasileirão | Entre Linhas`;
     const descricao = `${r.texto} Placar ao vivo, escalações, chance de vitória, onde assistir e voz da torcida.`.slice(0, 300);
     const inicio = /^\d{4}-\d{2}-\d{2}$/.test(m.date || "") ? `${m.date}T${/^\d{2}:\d{2}$/.test(m.time || "") ? m.time : "00:00"}:00-03:00` : undefined;
     grava(`jogo/${m.id}`, pagina(html, {
@@ -99,7 +99,7 @@ export function geraPaginas({ raiz, saida, site, html }) {
     const campanha = t ? `${c.name} é ${t.pos}${c.id === "chapecoense" ? "ª" : "º"} no Brasileirão, com ${t.p} pontos em ${t.j} jogos (${t.v} vitórias, ${t.e} empates e ${t.d} derrotas; ${t.gp} gols marcados e ${t.gc} sofridos).` : "";
     const descricao = `${campanha} Elenco, jogos, tabela, estatísticas, histórico desde 2023 e janela de transferências do ${c.name}.`.trim().slice(0, 300);
     grava(`clube/${c.id}`, pagina(html, {
-      titulo: `${c.name}: elenco, jogos e estatísticas no Brasileirão | CazéStats.TV`, descricao, url, imagem,
+      titulo: `${c.name}: elenco, jogos e estatísticas no Brasileirão | Entre Linhas`, descricao, url, imagem,
       dados: { "@context": "https://schema.org", "@type": "SportsTeam", name: c.name, alternateName: c.nick, sport: "Futebol", url, foundingDate: String(c.founded),
         location: { "@type": "Place", name: `${c.city}, ${c.uf}` }, memberOf: { "@type": "SportsOrganization", name: "Campeonato Brasileiro Série A" } },
       corpo: `<p>${escH(campanha)}</p><p>${escH(`${c.nick} · ${c.city} (${c.uf}) · fundado em ${c.founded} · ${c.stadium}`)}</p>${prox.length ? `<h2>Próximos jogos</h2><ul>${prox.map((m) => `<li><a href="/jogo/${m.id}">${escH(`${byId[m.home].abbr} x ${byId[m.away].abbr}`)}</a> ${escH(RESUMO.quando(m.date, m.time))}</li>`).join("")}</ul>` : ""}`,
@@ -119,7 +119,7 @@ export function geraPaginas({ raiz, saida, site, html }) {
       const sobre = `${nome} é ${(POS[pos] || "jogador").toLowerCase()} do ${c.name}${num != null ? `, camisa ${num}` : ""}${idade ? `, ${idade} anos` : ""}.`;
       const carreira = unicos.length > 1 ? ` Carreira: ${unicos.join(", ")}.` : "";
       grava(`jogador/${chave}`, pagina(html, {
-        titulo: `${nome} (${c.abbr}): estatísticas, mapa de calor e carreira | CazéStats.TV`,
+        titulo: `${nome} (${c.abbr}): estatísticas, mapa de calor e carreira | Entre Linhas`,
         descricao: `${sobre}${carreira} Jogos, gols, assistências, notas e mapa de calor na temporada.`.slice(0, 300), url, imagem, tipoOg: "profile",
         dados: { "@context": "https://schema.org", "@type": "Person", name: nome, jobTitle: POS[pos] || "Jogador de futebol", url, memberOf: { "@type": "SportsTeam", name: c.name } },
         corpo: `<p>${escH(sobre + carreira)}</p><p><a href="/clube/${cid}">${escH(c.name)}</a></p>`,

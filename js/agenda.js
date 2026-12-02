@@ -1,6 +1,6 @@
 /* © 2026 Alan Evangelista de Souza Martins (AlanSouzaDev7). Todos os direitos reservados. Autor: Alan Evangelista de Souza Martins. Uso, cópia ou redistribuição só com autorização do autor (veja LICENSE). */
 /* ==========================================================================
-   CazéStats.TV — botão "Agenda no celular" da página do clube (agenda do favorito)
+   Entre Linhas — botão "Agenda no celular" da página do clube (agenda do favorito)
    O calendário vem do Worker (GET <api>/agenda/<clube>.ics). O torcedor ASSINA o endereço, não baixa um arquivo:
    o Google Agenda e o app Calendário do iPhone buscam de novo sozinhos, então mudança de data ou horário aparece no
    celular sem fazer nada.

@@ -1,6 +1,6 @@
 /* © 2026 Alan Evangelista de Souza Martins (AlanSouzaDev7). Todos os direitos reservados. Autor: Alan Evangelista de Souza Martins. Uso, cópia ou redistribuição só com autorização do autor (veja LICENSE). */
 /* ==========================================================================
-   CazéStats.TV — aba "Histórico" do clube
+   Entre Linhas — aba "Histórico" do clube
    Todos os jogos guardados no banco desde 2023 (GET <Worker>/jogos?clube=&temporada=, tabela jogos do D1), com:
      · resumo do período filtrado (jogos, V/E/D, gols, aproveitamento);
      · filtros por temporada e por competição;
@@ -125,7 +125,7 @@
         + `<span class="hs-adv">${escudoAdv(v.adv_id, v.adv, 24)}<b>${esc(byId[v.adv_id]?.name || v.adv)}</b><small>${v.casa ? "casa" : "fora"}</small></span>`
         + `<span class="hs-placar">${placar}</span>${v.res ? `<span class="fm-res ${v.res}">${v.res}</span>` : "<span></span>"}</li>`;
     };
-    const nota = dados.fonte === "banco" ? `Histórico do CazéStats.TV desde ${anos.at(-1) || PRIMEIRA}: cresce a cada rodada` : "Só a temporada atual: o histórico completo não respondeu agora";
+    const nota = dados.fonte === "banco" ? `Histórico do Entre Linhas desde ${anos.at(-1) || PRIMEIRA}: cresce a cada rodada` : "Só a temporada atual: o histórico completo não respondeu agora";
     el.innerHTML = `
       <div class="card hs-topo">
         <div class="card-h">Histórico <small>${esc(f.t === "todas" ? "todas as temporadas" : `temporada ${f.t}`)}${f.c !== "todas" ? ` · ${esc(f.c)}` : ""}</small></div>

@@ -6,7 +6,7 @@
    intervalo: de quantos em quantos segundos o site consulta o Worker durante os jogos
               (use o mesmo INTERVALO_SEGUNDOS do worker/wrangler.toml). */
 window.PLACAR_CONFIG = {
-  /* api: Worker da Cloudflare do CazéStats.TV (worker/): repasse da ESPN com cache de borda, "Em alta", banco D1
+  /* api: Worker da Cloudflare do Entre Linhas (worker/): repasse da ESPN com cache de borda, "Em alta", banco D1
      e registro de erros (js/rede.js). Vazio: o site consulta tudo direto. */
   api: "https://cazestats-api.alanmartinsdesouza07.workers.dev",
   aoVivo: "",
@@ -20,6 +20,6 @@ window.PLACAR_CONFIG = {
      Os escudos são marcas registradas dos clubes (risco J3 em docs/RISCOS-APRESENTACAO.md): ligado enquanto o site é do
      dono; antes de apresentar a uma empresa, avaliar desligar. */
   escudosOficiais: true,
-  /* marca: nome exibido (o app Android troca para "433Fut" ao empacotar, em app/montar-www.mjs) */
-  marca: "CazéStats.TV",
+  /* marca: nome exibido no site e no app Android */
+  marca: "Entre Linhas",
 };

@@ -1,6 +1,6 @@
 /* © 2026 Alan Evangelista de Souza Martins (AlanSouzaDev7). Todos os direitos reservados. Autor: Alan Evangelista de Souza Martins. Uso, cópia ou redistribuição só com autorização do autor (veja LICENSE). */
 /* ==========================================================================
-   CazéStats.TV (app Android) — monta app/www, a pequena parte que vai dentro do APK.
+   Entre Linhas (app Android) — monta app/www, a pequena parte que vai dentro do APK.
    O app abre o site publicado (capacitor.config.json: server.url = https://cazestats.pages.dev/), com a camada nativa
    do site (js/app-nativo.js e css/app-nativo.css, ligadas só dentro do app pelo user agent "CazeStatsApp/<versão>").
    Por isso o APK só leva a página de "sem conexão" e o index.html que o Capacitor exige: toda atualização do site chega
@@ -20,5 +20,5 @@ if (!cfg.android.appendUserAgent.endsWith(`/${versao}`)) throw new Error(`a vers
 
 fs.rmSync(WWW, { recursive: true, force: true });
 fs.cpSync(path.join(APP, "estatico"), WWW, { recursive: true });
-fs.writeFileSync(path.join(WWW, "versao.json"), JSON.stringify({ app: "CazéStats.TV", versao, site: cfg.server.url, montado: new Date().toISOString(), autor: "Alan Evangelista de Souza Martins" }));
+fs.writeFileSync(path.join(WWW, "versao.json"), JSON.stringify({ app: "Entre Linhas", versao, site: cfg.server.url, montado: new Date().toISOString(), autor: "Alan Evangelista de Souza Martins" }));
 console.log(`app/www montado (versão ${versao}, abre ${cfg.server.url})`);

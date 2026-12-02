@@ -1,4 +1,4 @@
--- CazéStats.TV — bolão: palpites de placar, apelidos do ranking e ligas entre amigos (worker/bolao.mjs).
+-- Entre Linhas — bolão: palpites de placar, apelidos do ranking e ligas entre amigos (worker/bolao.mjs).
 -- Mesmo texto do fim do worker/schema.sql. Para o banco que já existe, uma vez:
 --   npx wrangler d1 execute cazestats --remote --file worker/migracoes/003-bolao.sql
 CREATE TABLE IF NOT EXISTS palpites (

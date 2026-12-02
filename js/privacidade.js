@@ -36,7 +36,7 @@
         <p class="priv-aviso" role="note"><b>Rascunho a revisar por advogado.</b> Este texto ainda não foi revisado juridicamente e pode mudar.</p></div></div>
       <div class="priv">
         <section class="card"><div class="card-h">Resumo</div><div class="card-b">
-          <p>CazéStats.TV não exige cadastro, não usa cookies e não tem ferramenta de análise de audiência. Suas preferências ficam no seu aparelho.
+          <p>Entre Linhas não exige cadastro, não usa cookies e não tem ferramenta de análise de audiência. Suas preferências ficam no seu aparelho.
           Sem conta, o único dado enviado é a contagem anônima do que foi buscado. A conta (Entrar com Google), os alertas e o bolão são opcionais e estão explicados abaixo.</p></div></section>
         <section class="card"><div class="card-h">O que fica no seu aparelho</div><div class="card-b">
           <p>Guardado só no navegador ou no app, no seu aparelho. Não sai dele e você pode apagar limpando os dados do site ou do app.</p>
@@ -58,12 +58,12 @@
         <section class="card"><div class="card-h">Serviços de terceiros</div><div class="card-b">
           <p>Para mostrar dados e imagens, o seu aparelho se conecta a estes serviços. Como em qualquer acesso à internet, eles recebem o endereço IP da conexão e seguem as próprias políticas de privacidade.</p>
           <ul class="priv-lista">${li(TERCEIROS)}</ul>
-          <p>Links de notícias abrem o site do veículo, fora do CazéStats.TV.</p></div></section>
+          <p>Links de notícias abrem o site do veículo, fora do Entre Linhas.</p></div></section>
         <section class="card"><div class="card-h">Termos de uso</div><div class="card-b">
           <p>O conteúdo é informativo. Placares, tabelas, elencos e notícias vêm de fontes públicas e podem ter atraso ou erro; confira na fonte oficial antes de tomar qualquer decisão.</p>
-          <p>Valores de mercado e salários individuais são <b>estimativas</b> do CazéStats.TV, mostradas em faixas, e não números oficiais. As notas dos jogadores seguem critérios próprios.</p>
+          <p>Valores de mercado e salários individuais são <b>estimativas</b> do Entre Linhas, mostradas em faixas, e não números oficiais. As notas dos jogadores seguem critérios próprios.</p>
           <p>Nomes e marcas de clubes e competições pertencem aos seus donos. Os escudos e emblemas mostrados são desenhos do próprio site.</p>
-          <p>Código, design e marca do CazéStats.TV são protegidos (veja os direitos no rodapé).</p></div></section>
+          <p>Código, design e marca do Entre Linhas são protegidos (veja os direitos no rodapé).</p></div></section>
         <section class="card"><div class="card-h">Contato</div><div class="card-b">
           <p>Dúvidas e pedidos sobre privacidade: <a href="https://github.com/AlanSouzaDev7" target="_blank" rel="noopener noreferrer">página do autor no GitHub ↗</a>.</p></div></section>
       </div>`;

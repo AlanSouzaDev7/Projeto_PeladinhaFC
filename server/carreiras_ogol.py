@@ -1,5 +1,5 @@
 # © 2026 Alan Evangelista de Souza Martins (AlanSouzaDev7). Todos os direitos reservados. Autor: Alan Evangelista de Souza Martins.
-"""CazéStats.TV — carreira de um jogador pelo ogol.com.br (rede zerozero), usado por server/carreiras.py.
+"""Entre Linhas — carreira de um jogador pelo ogol.com.br (rede zerozero), usado por server/carreiras.py.
 
 Por que o ogol: tem a carreira de temporada em temporada de praticamente todo jogador profissional brasileiro, servida
 direto na página (sem API escondida), e o robots.txt dele permite as páginas de equipe e de jogador.

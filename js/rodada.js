@@ -1,6 +1,6 @@
 /* © 2026 Alan Evangelista de Souza Martins (AlanSouzaDev7). Todos os direitos reservados. Autor: Alan Evangelista de Souza Martins. Uso, cópia ou redistribuição só com autorização do autor (veja LICENSE). */
 /* ==========================================================================
-   CazéStats.TV — resumo da rodada (#/rodada/<n>): resultados e destaques automáticos
+   Entre Linhas — resumo da rodada (#/rodada/<n>): resultados e destaques automáticos
      · maior goleada, jogo com mais gols, viradas (pela ordem dos gols), zebra (quem venceu com menos chance),
        artilheiros da rodada, quem subiu e desceu na tabela, Craque do jogo mais votado e xG de cada jogo
    Tudo calculado no navegador com os dados que o site já tem; o cálculo dos destaques roda no Node (testes).
@@ -144,7 +144,7 @@
     D.artilheiros?.forEach((a) => itens.push(item(a.gols >= 3 ? "Hat-trick" : "Fez dois", `${esc(a.nome)} (${esc(ab(a.clube))}), ${a.gols} gols`)));
     if (D.lider) itens.push(item("Líder", esc(byId[D.lider]?.name || D.lider)));
     const mov = (l, seta) => l.map((x) => `<li>${escudo(x.id, 18)}<span>${esc(ab(x.id))}</span><b>${x.de}º → ${x.para}º ${seta}</b></li>`).join("");
-    el.innerHTML = `<section class="card rd-sel" data-rd-selecao><div class="card-h">Seleção da rodada <small>4-3-3 pelas notas do CazéStats.TV</small></div><div class="card-b"><p class="st-txt">Escalando…</p></div></section>
+    el.innerHTML = `<section class="card rd-sel" data-rd-selecao><div class="card-h">Seleção da rodada <small>4-3-3 pelas notas do Entre Linhas</small></div><div class="card-b"><p class="st-txt">Escalando…</p></div></section>
       <div class="grid-2">
       <section class="card"><div class="card-h">Resultados <small>${D.encerrados} de ${D.total} jogos encerrados${D.gols != null ? ` · ${D.gols} gols` : ""}</small></div><div class="card-b"><ul class="rd-jogos">${jogos.map(linhaJogo).join("")}</ul></div></section>
       <div>
@@ -189,7 +189,7 @@
         <div class="rd-gramado" aria-hidden="true">${gramado}</div>
         <div class="rd-jogadores">${linha("F")}${linha("M")}${linha("D")}${linha("G")}</div></div>
       <div class="rd-sel-lado"><a class="rd-craque" href="#/jogador/${esc(c.aid)}-${esc(c.clube)}">${foto(c, "rd-foto rd-foto-g")}<span class="rd-craque-txt"><span>Craque da rodada</span><b>${esc(c.nome)}</b>
-          <small>${esc(byId[c.clube]?.name || c.clube)}${c.g ? ` · ${c.g} gol${c.g > 1 ? "s" : ""}` : ""}${c.a ? ` · ${c.a} assist.` : ""}</small></span><em class="rd-craque-nota" title="Nota do CazéStats.TV">${notaTxt(c.nota)}</em></a>
+          <small>${esc(byId[c.clube]?.name || c.clube)}${c.g ? ` · ${c.g} gol${c.g > 1 ? "s" : ""}` : ""}${c.a ? ` · ${c.a} assist.` : ""}</small></span><em class="rd-craque-nota" title="Nota do Entre Linhas">${notaTxt(c.nota)}</em></a>
         <ul class="rd-dest"><li><span>Nota média</span><b>${notaTxt(S.media)}</b></li>${S.clubeMais ? `<li><span>Mais escalado</span><b>${esc(byId[S.clubeMais.id]?.name || S.clubeMais.id)}, ${S.clubeMais.n} jogadores</b></li>` : ""}
         ${S.completo ? "" : `<li><span>Time incompleto</span><b>faltam notas de alguns jogos</b></li>`}</ul>
         ${window.COMPARTILHAR ? `<div class="cp-wrap">${COMPARTILHAR.botao("selecao", String(rd))}</div>` : ""}
