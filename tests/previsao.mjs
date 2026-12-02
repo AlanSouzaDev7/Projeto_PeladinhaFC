@@ -52,4 +52,18 @@ t("simulação em fatias: probabilidades somam 1 e batem com a simulação diret
   for (const c of fat) { const d = dir.find((x) => x.id === c.id); assert.ok(Math.abs(c.titulo - d.titulo) < 0.03, `${c.id}: ${c.titulo} x ${d.titulo}`); }
   assert.deepEqual(fat.map((x) => x.provavel), dir.map((x) => x.provavel));
 });
+t("vagas reais: G-7 fixo e o 8º só nas simulações em que o Grêmio cai; Sul-Americana nas 6 seguintes", () => {
+  // 20 clubes, Grêmio em 18º, uma rodada para o fim
+  const ids = Array.from({ length: 20 }, (_, i) => (i === 17 ? "gremio" : `t${i}`));
+  const tabela = ids.map((id, i) => ({ id, p: i < 14 ? 80 - i * 3 : 44 - (i - 14), w: 20 - i, gf: 40, ga: 30 })); // briga aberta no fim da tabela
+  const jogos = Array.from({ length: 10 }, (_, k) => ({ home: ids[k], away: ids[19 - k], xh: 1.3, xa: 1.1 }));
+  const res = P.simula(tabela, jogos, 4000, 7, { lib: 7, sul: 6, cond: ["gremio"] });
+  const g = res.find((x) => x.id === "gremio");
+  const somaLib = res.reduce((s, x) => s + x.g6, 0), somaSul = res.reduce((s, x) => s + x.sula, 0);
+  assert.ok(Math.abs(somaLib - (7 + g.z4)) < 1e-9, `Libertadores ${somaLib} x 7 + ${g.z4}`);
+  assert.ok(Math.abs(somaSul - 6) < 1e-9);
+  assert.ok(g.z4 > 0.2 && g.z4 < 1, "o Grêmio pode cair nesta tabela");
+  const semVagas = P.simula(tabela, jogos, 2000, 7);
+  assert.ok(Math.abs(semVagas.reduce((s, x) => s + x.g6, 0) - 6) < 1e-9, "sem regras: G6 como antes");
+});
 console.log(`\n${ok} testes da previsão passaram`);

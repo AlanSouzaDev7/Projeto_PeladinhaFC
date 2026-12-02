@@ -37,8 +37,16 @@
     return "aberto";
   }
 
+  /* título decidido: o líder tem mais pontos do que qualquer outro ainda consegue fazer (id do campeão ou null) */
+  function campeaoDecidido(L) {
+    const [lider, ...resto] = L;
+    return lider && resto.length && resto.every((r) => maximo(r) < lider.p) ? lider.id : null;
+  }
+  const nomeDo = (id) => (typeof byId !== "undefined" && byId[id] ? byId[id].name : id);
+
   function situacao(linhas) {
     const L = (linhas || []).slice().sort((a, b) => (a.pos || 0) - (b.pos || 0));
+    const campeao = campeaoDecidido(L);
     let nLib = REGRAS.base + REGRAS.extras.reduce((s, e) => s + e.vagas, 0);
     const cond = [];
     for (const c of REGRAS.condicionais) {
@@ -51,7 +59,7 @@
     const sulDe = nLib + 1, sulAte = nLib + REGRAS.sul;
     const quedaDe = REGRAS.times - REGRAS.queda + 1;
     const zona = (p) => (p <= REGRAS.grupos ? "lib" : p <= nLib ? "pre" : abertas && p >= condDe && p <= condAte ? "pre cond" : p >= sulDe && p <= sulAte ? "sul" : p >= quedaDe ? "z4" : "");
-    const nome = (p) => (p <= REGRAS.grupos ? "Zona de Libertadores" : p <= nLib ? "Pré-Libertadores" : abertas && p >= condDe && p <= condAte ? `Pré-Libertadores se o ${cond.find((c) => c.estado === "aberta").nome} cair` : p >= sulDe && p <= sulAte ? "Zona de Sul-Americana" : p >= quedaDe ? "Zona de rebaixamento" : "Meio da tabela");
+    const nome = (p) => (p === 1 && campeao ? "Campeão brasileiro" : p <= REGRAS.grupos ? "Zona de Libertadores" : p <= nLib ? "Pré-Libertadores" : abertas && p >= condDe && p <= condAte ? `Pré-Libertadores se o ${cond.find((c) => c.estado === "aberta").nome} cair` : p >= sulDe && p <= sulAte ? "Zona de Sul-Americana" : p >= quedaDe ? "Zona de rebaixamento" : "Meio da tabela");
     const faixa = (a, b) => (a === b ? `${a}º` : `${a}º a ${b}º`);
     function legenda(esc = (s) => String(s)) {
       const itens = [
@@ -62,6 +70,7 @@
         [`background:var(--zona-z4)`, `${faixa(quedaDe, REGRAS.times)} Rebaixamento`],
       ];
       const notas = [
+        ...(campeao ? [`O ${nomeDo(campeao)} é o campeão brasileiro de ${REGRAS.temporada}: com ${L[0].p} pontos, ninguém mais o alcança.`] : []),
         ...REGRAS.extras.map((e) => `G-${nLib - cond.filter((c) => c.estado === "confirmada").length}: ${e.motivo}.`),
         ...cond.map((c) => (c.estado === "confirmada" ? `G-${nLib}: o ${c.nome} foi rebaixado e perdeu a vaga da Copa do Brasil.` : `O ${c.nome} ${c.motivo}: se cair, o ${condDe}º vai à Libertadores.`)),
       ];
@@ -69,7 +78,7 @@
       return `<div class="legend">${itens.map(([cor, t]) => `<span><i style="${cor}"></i>${esc(t)}</span>`).join("")}</div>`
         + `<p class="legend-nota">${notas.map(esc).join(" ")} Fonte: ${fontes.map((f) => `<a href="${esc(f.url)}" target="_blank" rel="noopener noreferrer">${esc(f.fonte)} (${esc(f.data)})</a>`).join(", ")}.</p>`;
     }
-    return { nLib, cond, zona, nome, legenda, regras: REGRAS };
+    return { nLib, cond, zona, nome, legenda, campeao, regras: REGRAS };
   }
-  window.VAGAS = Object.freeze({ situacao, rebaixamento, REGRAS });
+  window.VAGAS = Object.freeze({ situacao, rebaixamento, campeaoDecidido, REGRAS });
 })();

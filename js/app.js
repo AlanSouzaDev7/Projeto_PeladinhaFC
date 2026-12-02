@@ -142,7 +142,7 @@
         const hd = (v) => `<td class="hide-sm">${v}</td>`;
         return `<tr class="${r.id === highlight ? "me" : ""}" style="--i:${i}">
           <td><span class="pos ${Z ? Z.zona(r.pos) : posClass(r.pos)}"${Z && /cond/.test(Z.zona(r.pos)) ? ` title="${SEG.esc(Z.nome(r.pos))}"` : ""}>${r.pos}</span>${r.mov ? `<span class="mov ${r.mov > 0 ? "up" : "down"}" title="${r.mov > 0 ? "Subiu" : "Caiu"} ${Math.abs(r.mov)} ${Math.abs(r.mov) > 1 ? "posições" : "posição"} com os jogos de agora">${r.mov > 0 ? "▲" : "▼"}${Math.abs(r.mov)}</span>` : ""}</td>
-          <td class="club"><a href="#/clube/${c.id}">${crest(c, compact ? 28 : 30)}${compact ? `<span>${c.abbr}</span>` : `<span class="nm-l">${c.name}</span><span class="nm-s">${c.abbr}</span>`}${r.vivo ? vivoChip(r.vivo, compact) : ""}${condAberta.has(r.id) ? `<span class="vaga-chip" title="${SEG.esc(`O ${condAberta.get(r.id).nome} ${condAberta.get(r.id).motivo}.`)}">CdB</span>` : ""}</a></td>
+          <td class="club"><a href="#/clube/${c.id}">${crest(c, compact ? 28 : 30)}${compact ? `<span>${c.abbr}</span>` : `<span class="nm-l">${c.name}</span><span class="nm-s">${c.abbr}</span>`}${r.vivo ? vivoChip(r.vivo, compact) : ""}${condAberta.has(r.id) ? `<span class="vaga-chip" title="${SEG.esc(`O ${condAberta.get(r.id).nome} ${condAberta.get(r.id).motivo}.`)}">CdB</span>` : ""}${Z?.campeao === r.id ? `<span class="vaga-chip campeao" title="Campeão brasileiro de ${Z.regras.temporada}: ninguém mais alcança os seus pontos">Campeão</span>` : ""}</a></td>
           <td class="pts">${r.p}</td><td>${r.j}</td>
           ${compact ? "" : [r.w, r.d, r.l, r.gf, r.ga].map(hd).join("")}
           <td>${r.sg > 0 ? "+" : ""}${r.sg}</td>
@@ -844,10 +844,12 @@
     const rows = state.standings, w = 640, h = 220, pb = 26, pt = 14, bw = w / rows.length;
     const max = rows[0].p;
     const Y = (p) => pt + (1 - p / max) * (h - pt - pb);
+    // linha da zona de Libertadores pelas vagas reais (js/vagas.js: G-7 com o Palmeiras campeão da Libertadores)
+    const nL = Math.min(rows.length, vagasDe(rows)?.nLib || 4), lib = rows[nL - 1];
     return `<svg class="chart pts-chart" viewBox="0 0 ${w} ${h}" preserveAspectRatio="none">
-      <line x1="0" x2="${w}" y1="${Y(rows[3].p)}" y2="${Y(rows[3].p)}" stroke="#1f6feb" stroke-dasharray="4 4"/>
+      <line x1="0" x2="${w}" y1="${Y(lib.p)}" y2="${Y(lib.p)}" stroke="#1f6feb" stroke-dasharray="4 4"/>
       <line x1="0" x2="${w}" y1="${Y(rows[16].p)}" y2="${Y(rows[16].p)}" stroke="#ff4d5e" stroke-dasharray="4 4"/>
-      <text x="${w - 4}" y="${Y(rows[3].p) - 4}" text-anchor="end">G4 · ${rows[3].p}</text>
+      <text x="${w - 4}" y="${Y(lib.p) - 4}" text-anchor="end">G-${nL} · ${lib.p}</text>
       <text x="${w - 4}" y="${Y(rows[16].p) - 4}" text-anchor="end">Z4 · ${rows[16].p}</text>
       ${rows.map((r, i) => {
         const me = r.id === id, c = byId[r.id];
@@ -1364,7 +1366,7 @@
       ${tile(3, "amarelos", yel.ca, byId[yel.id].abbr, byId[yel.id])}
       ${tile(4, "vermelhos", red.cv, byId[red.id].abbr, byId[red.id])}
       <a class="kpi kpi-link" href="#/previsao" style="--i:5"><i class="kpi-sheet" aria-hidden="true"></i><i class="kpi-sheet" aria-hidden="true"></i>
-        <small>Previsão</small><b>Final</b><em>chance de título, G6 e Z4 de cada clube</em>
+        <small>Previsão</small><b>Final</b><em>chance de título, Libertadores e Z4 de cada clube</em>
         <span class="kpi-more">Ver previsão <svg viewBox="0 0 24 24" width="14" height="14"><path d="M9 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a>
       <a class="kpi kpi-link" href="#/xg" style="--i:6"><i class="kpi-sheet" aria-hidden="true"></i><i class="kpi-sheet" aria-hidden="true"></i>
         <small>xG</small><b>Chances</b><em>quem cria mais e quem finaliza melhor</em>
@@ -1643,14 +1645,14 @@
       [(S.sumulas || []).length || 336, "súmulas lidas", "cada jogo do Brasileirão, gol a gol"],
       [Object.values(sq).flat().length || 945, "jogadores", "elencos e escalações reais"],
       [13, "rotas de API", "servidor em Python, sem dependências"],
-      [34, "testes automáticos", "PC, iPhone e Android, com testes de invasão"],
+      [35, "testes automáticos", "PC, iPhone e Android, com testes de invasão"],
       [0, "frameworks", "HTML, CSS e JavaScript puros"],
     ];
     // fluxo: de onde vem cada dado até a tela
     const flow = [
       ["Fontes", "ESPN · CBF · Google Notícias · API-Football (opcional)", ["placar e lances", "tabela e súmulas", "manchetes"]],
       ["Coleta", "server/placar_api.py · robô do GitHub Actions", ["a cada 30 min", "filtra, cruza e confere", "nunca raspa site que proíbe"]],
-      ["Arquivos", "js/live-data.js · player-stats.js · heatmaps.js · raio-x.js", ["o site funciona sem servidor", "GitHub Pages"]],
+      ["Arquivos", "js/live-data.js · player-stats.js · heatmaps.js · raio-x.js", ["o site funciona sem servidor", "Cloudflare Pages e banco D1"]],
       ["Navegador", "js/live.js · ticker.js · app.js", ["placar ao vivo a cada 0,8 s", "tabela e artilharia ao vivo", "troca só o que mudou"]],
     ];
     // de quanto em quanto tempo cada coisa se atualiza (escala logarítmica: de segundos a horas)
@@ -1670,7 +1672,7 @@
       ["Departamento médico", "temporada inteira: imprensa nacional e local, setoristas, sites oficiais e relacionados de cada jogo"],
     ];
     // testes por área
-    const testes = [["Telas e alinhamento", 7], ["Ao vivo e dados", 9], ["Animações e escudos", 5], ["Bora pro jogo e elenco", 4], ["Notícias, arbitragem e DM", 5], ["Desempenho e acesso", 2], ["Segurança e invasão", 2]];
+    const testes = [["Telas e alinhamento", 7], ["Ao vivo e dados", 9], ["Animações e escudos", 5], ["Bora pro jogo e elenco", 4], ["Notícias, arbitragem e DM", 5], ["Desempenho e acesso", 2], ["Segurança e invasão", 3]];
     const tMax = Math.max(...testes.map((t) => t[1]));
     // de que é feito o código (linhas)
     const codigo = [["Interface (JS)", 3200, "var(--accent)"], ["Cenas e GOL! (JS)", 1570, "#e0182a"], ["Estilos (CSS)", 2370, "#13a37a"], ["Servidor (Python)", 1500, "#f0a020"]];

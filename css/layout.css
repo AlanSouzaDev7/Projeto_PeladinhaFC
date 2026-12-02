@@ -600,3 +600,5 @@ img.crest { object-fit: contain; }
   .bp-side.r .chips { justify-content: flex-start; }
   .bench-row { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
+
+.vaga-chip.campeao { background: color-mix(in srgb, #d4a514 26%, transparent); color: var(--text); }

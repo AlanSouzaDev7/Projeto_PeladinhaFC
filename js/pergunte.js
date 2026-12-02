@@ -108,8 +108,10 @@
       return resposta(`Hoje no Z4: ${z.map((r) => `${D.nome(r.id)} (${r.p})`).join(", ")}. O primeiro fora da zona é o ${D.nome(tab[n - 5].id)}, com ${tab[n - 5].p}.`, [["Ver a tabela", "#/tabela"], ["Chances na previsão", "#/previsao"]]);
     },
     g6(D) {
-      const tab = D.tabela.slice().sort(ordemTabela), g = tab.slice(0, 6);
-      return resposta(`Hoje no G6: ${g.map((r, i) => `${i + 1}º ${D.nome(r.id)} (${r.p})`).join(", ")}. O 7º é o ${D.nome(tab[6].id)}, com ${tab[6].p}.`, [["Ver a tabela", "#/tabela"], ["Chances na previsão", "#/previsao"]]);
+      // vagas reais (js/vagas.js): G-7 com o Palmeiras campeão da Libertadores; o 8º se o Grêmio cair
+      const tab = D.tabela.slice().sort(ordemTabela), S = globalThis.VAGAS?.situacao(tab.map((r, i) => ({ ...r, pos: i + 1 }))), n = S ? S.nLib : 6, g = tab.slice(0, n);
+      const cond = S?.cond.find((c) => c.estado === "aberta");
+      return resposta(`Hoje na zona de Libertadores (G-${n}): ${g.map((r, i) => `${i + 1}º ${D.nome(r.id)} (${r.p})`).join(", ")}.${cond ? ` O ${n + 1}º, ${D.nome(tab[n].id)} (${tab[n].p}), também vai se o ${cond.nome} cair.` : ` O ${n + 1}º é o ${D.nome(tab[n].id)}, com ${tab[n].p}.`}`, [["Ver a tabela", "#/tabela"], ["Chances na previsão", "#/previsao"]]);
     },
     artilheiro(D, cs) {
       const lista = cs.length ? D.artilheiros.filter((a) => a.clube === cs[0].id) : D.artilheiros;
@@ -161,6 +163,9 @@
         m ? [["Ver o jogo", `#/partida/${m.id}`]] : [["Comparar no Bora pro jogo", `#/bora-pro-jogo/${ca.id}/${cb.id}`]]);
     },
     "chance-titulo"(D, cs) {
+      // título já decidido na matemática: responde quem é o campeão, não porcentagens
+      const tab = D.tabela.slice().sort(ordemTabela), camp = globalThis.VAGAS?.campeaoDecidido(tab.map((r, i) => ({ ...r, pos: i + 1 })));
+      if (camp) return resposta(`O ${D.nome(camp)} já é o campeão brasileiro: com ${tab[0].p} pontos, ninguém mais o alcança.${cs.length && cs[0].id !== camp ? ` O ${cs[0].name} não tem mais chance de título.` : ""}`, [["Ver a tabela", "#/tabela"]]);
       if (!D.previsao) return null;
       if (cs.length) { const x = D.previsao.find((p) => p.id === cs[0].id); return x ? resposta(`Pelas simulações do resto do campeonato, o ${cs[0].name} tem ${pct(x.titulo)} de chance de título (e termina, mais provavelmente, em ${x.provavel}º).`, [["Ver a previsão", "#/previsao"]]) : null; }
       const top = D.previsao.slice().sort((a, b) => b.titulo - a.titulo).filter((x) => x.titulo > 0.005).slice(0, 3);
@@ -191,7 +196,7 @@
     empates(D) { const r = D.tabela.slice().sort((a, b) => b.e - a.e)[0]; return resposta(`Mais empates: ${D.nome(r.id)}, com ${r.e} em ${r.j} jogos.`, [["Ver a tabela", "#/tabela"]]); },
     derrotas(D) { const r = D.tabela.slice().sort((a, b) => b.d - a.d)[0]; return resposta(`Mais derrotas: ${D.nome(r.id)}, com ${r.d} em ${r.j} jogos.`, [["Ver a tabela", "#/tabela"]]); },
   };
-  const SUGESTOES = ["Quem é o artilheiro do Brasileirão?", "Em que posição está o Cruzeiro?", "Quando o Mengão joga?", "Flamengo x Palmeiras, quem ganha?", "Qual a chance do Palmeiras ser campeão?", "Quem está no Z4?", "Como o Galo vai em casa?", "Quem fez mais gols acima do xG?"];
+  const SUGESTOES = ["Quem é o artilheiro do Brasileirão?", "Em que posição está o Cruzeiro?", "Quando o Mengão joga?", "Flamengo x Palmeiras, quem ganha?", "Quem vai à Libertadores?", "Quem está no Z4?", "Como o Galo vai em casa?", "Quem fez mais gols acima do xG?"];
 
   function responde(pergunta, D) {
     const q = String(pergunta || "").trim().slice(0, 200);

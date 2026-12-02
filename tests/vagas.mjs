@@ -51,4 +51,10 @@ t("rebaixamento matemático antes do fim também conta (sem pontos para alcança
   assert.equal(VAGAS.rebaixamento(L, "flamengo"), "salvo");
   assert.equal(VAGAS.rebaixamento(L, "gremio"), "aberto");
 });
+t("título decidido: Flamengo com 81 e o Palmeiras no máximo 77 (1 rodada) já é campeão; com 3 rodadas, ainda não", () => {
+  assert.equal(VAGAS.situacao(tabela(GE, 37)).campeao, "flamengo");
+  assert.equal(VAGAS.situacao(tabela(GE, 37)).nome(1), "Campeão brasileiro");
+  assert.match(VAGAS.situacao(tabela(GE, 37)).legenda(), /é o campeão brasileiro de 2026/);
+  assert.equal(VAGAS.situacao(tabela(GE, 35)).campeao, null);
+});
 console.log(`${ok} testes das vagas passaram`);
