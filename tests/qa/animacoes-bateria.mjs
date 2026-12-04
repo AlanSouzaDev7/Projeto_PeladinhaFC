@@ -52,6 +52,8 @@ const medidor = () => {
 };
 const ctx = await novoCtx();
 await ctx.addInitScript(medidor);
+// CSSX="regras": CSS extra em todas as páginas (para achar qual efeito pesa, um por vez)
+if (process.env.CSSX) await ctx.addInitScript((c) => addEventListener("DOMContentLoaded", () => { const s = document.createElement("style"); s.textContent = c; document.head.appendChild(s); }), process.env.CSSX);
 // LEVE=1: já abre no modo leve (o que o site liga sozinho quando o aparelho engasga; js/movimento.js)
 if (process.env.LEVE) await ctx.addInitScript(() => document.documentElement.classList.add("motion-leve"));
 

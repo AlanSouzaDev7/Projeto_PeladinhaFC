@@ -48,7 +48,8 @@ export async function montaAvisos(env, agora = Date.now()) {
   const { results: quem } = await env.DB.prepare(`SELECT DISTINCT p.usuario, s.dados AS favs FROM bolao_push p
     LEFT JOIN salvos s ON s.usuario = p.usuario AND s.chave = 'placar:favs'`).all();
   if (!quem?.length) return 0;
-  const hoje = new Date(agora - 3 * 3600e3).toISOString().slice(0, 10), amanha = new Date(agora + 27 * 3600e3).toISOString().slice(0, 10);
+  // começa 6 horas antes de agora (hora de Brasília): o jogo das 21h30 termina perto da meia-noite e os pontos saem no dia seguinte
+  const hoje = new Date(agora - 9 * 3600e3).toISOString().slice(0, 10), amanha = new Date(agora + 27 * 3600e3).toISOString().slice(0, 10);
   const { results: jogos } = await env.DB.prepare(`SELECT id, data, hora, estado, casa_id, casa, fora_id, fora, gols_casa, gols_fora FROM jogos
     WHERE data BETWEEN ?1 AND ?2`).bind(hoje, amanha).all();
   const ops = [];

@@ -156,7 +156,6 @@ img, svg { display: block; }
   -webkit-backdrop-filter: blur(10px) saturate(1.3);
   backdrop-filter: blur(10px) saturate(1.3);
   border-bottom: 1px solid var(--line-soft);
-  view-transition-name: header;
 }
 .header::after {
   content: "";

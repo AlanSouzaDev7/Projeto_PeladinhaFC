@@ -57,7 +57,7 @@
 | Data | Função | Risco a lembrar |
 |---|---|---|
 | 17/11/2026 | Identidade 433 no site e nome CazéStats.TV | N1 (marca CazéTV). |
-| 02/12/2026 | Miniaturas das taças oficiais (Brasileirão A, B, C e D, Libertadores, Sul-Americana, Copa do Brasil, Paulistão, Carioca, Mineiro e Gauchão) como ícone de cada competição, em `js/tacas.js` | O desenho de cada taça é da CBF, da CONMEBOL ou da federação estadual. São redesenhos vetoriais feitos aqui (nenhuma foto copiada), mas reproduzem a forma da peça oficial. O dono disse em 02/12/2026 que é trabalho pessoal, sem fins lucrativos; se o site for vendido ou licenciado, revisar com advogado ou voltar aos emblemas próprios (`EMB` em `js/copa.js`, ainda guardados como reserva). |
+| 02/12/2026 | Miniaturas das taças oficiais (Brasileirão A, B, C e D, Libertadores, Sul-Americana, Copa do Brasil, Paulistão, Carioca, Mineiro e Gauchão) como ícone de cada competição, modelos 3D em `scripts/tacas-3d` | O desenho de cada taça é da CBF, da CONMEBOL ou da federação estadual. São modelos 3D feitos aqui (nenhuma foto copiada, sem marca de patrocinador), mas reproduzem a forma da peça oficial. O dono disse em 02/12/2026 que é trabalho pessoal, sem fins lucrativos; se o site for vendido ou licenciado, revisar com advogado ou voltar aos emblemas próprios (`EMB` em `js/copa.js`, ainda guardados como reserva). |
 | 01/12/2026 | Nome Entre Linhas no site e no app, símbolo com a bola entre linhas | N2 (nome de uso comum, já usado na mídia de futebol). |
 | 17/11/2026 | Campinho tático editável da partida e aba Escalações | Usa escalações da ESPN (J4). |
 | 17/11/2026 | Banco de dados (Cloudflare D1) para dados não essenciais | Guarda contagens de busca e palpites anônimos: citar na política de privacidade (J7). |

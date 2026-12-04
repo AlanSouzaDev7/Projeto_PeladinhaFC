@@ -1,0 +1,283 @@
+{
+ "temporada": "2026",
+ "arquivado": "03/12/2026 às 21:00",
+ "competicoes": {
+  "carioca": {
+   "nome": "Carioca",
+   "encerrado": true,
+   "campeao": "Flamengo"
+  },
+  "copa-do-brasil": {
+   "nome": "Copa do Brasil",
+   "encerrado": false,
+   "campeao": null
+  },
+  "gauchao": {
+   "nome": "Gauchão",
+   "encerrado": true,
+   "campeao": "Grêmio"
+  },
+  "libertadores": {
+   "nome": "Libertadores",
+   "encerrado": true,
+   "campeao": "Palmeiras"
+  },
+  "mineiro": {
+   "nome": "Mineiro",
+   "encerrado": true,
+   "campeao": "Cruzeiro"
+  },
+  "paulistao": {
+   "nome": "Paulistão",
+   "encerrado": true,
+   "campeao": "Palmeiras"
+  },
+  "serie-b": {
+   "nome": "Série B",
+   "encerrado": true,
+   "campeao": "Novorizontino"
+  },
+  "serie-c": {
+   "nome": "Série C",
+   "encerrado": true,
+   "campeao": "Maringá"
+  },
+  "serie-d": {
+   "nome": "Série D",
+   "encerrado": true,
+   "campeao": "Uberlândia"
+  },
+  "sul-americana": {
+   "nome": "Sul-Americana",
+   "encerrado": true,
+   "campeao": "Boca Juniors"
+  },
+  "serie-a": {
+   "nome": "Brasileirão Série A",
+   "encerrado": true,
+   "campeao": "flamengo"
+  }
+ },
+ "tabela": [
+  {
+   "pos": 1,
+   "clube": "flamengo",
+   "pts": 82,
+   "j": 38,
+   "v": 24,
+   "e": 10,
+   "d": 4,
+   "gp": 76,
+   "gc": 33
+  },
+  {
+   "pos": 2,
+   "clube": "palmeiras",
+   "pts": 75,
+   "j": 38,
+   "v": 21,
+   "e": 12,
+   "d": 5,
+   "gp": 65,
+   "gc": 30
+  },
+  {
+   "pos": 3,
+   "clube": "cruzeiro",
+   "pts": 72,
+   "j": 38,
+   "v": 22,
+   "e": 6,
+   "d": 10,
+   "gp": 63,
+   "gc": 52
+  },
+  {
+   "pos": 4,
+   "clube": "fluminense",
+   "pts": 63,
+   "j": 38,
+   "v": 18,
+   "e": 9,
+   "d": 11,
+   "gp": 58,
+   "gc": 45
+  },
+  {
+   "pos": 5,
+   "clube": "bahia",
+   "pts": 60,
+   "j": 38,
+   "v": 16,
+   "e": 12,
+   "d": 10,
+   "gp": 54,
+   "gc": 48
+  },
+  {
+   "pos": 6,
+   "clube": "athletico-pr",
+   "pts": 58,
+   "j": 38,
+   "v": 16,
+   "e": 10,
+   "d": 12,
+   "gp": 57,
+   "gc": 51
+  },
+  {
+   "pos": 7,
+   "clube": "santos",
+   "pts": 56,
+   "j": 38,
+   "v": 15,
+   "e": 11,
+   "d": 12,
+   "gp": 58,
+   "gc": 53
+  },
+  {
+   "pos": 8,
+   "clube": "bragantino",
+   "pts": 53,
+   "j": 38,
+   "v": 15,
+   "e": 8,
+   "d": 15,
+   "gp": 48,
+   "gc": 43
+  },
+  {
+   "pos": 9,
+   "clube": "vasco",
+   "pts": 53,
+   "j": 38,
+   "v": 15,
+   "e": 8,
+   "d": 15,
+   "gp": 52,
+   "gc": 52
+  },
+  {
+   "pos": 10,
+   "clube": "atletico-mg",
+   "pts": 52,
+   "j": 38,
+   "v": 14,
+   "e": 10,
+   "d": 14,
+   "gp": 46,
+   "gc": 45
+  },
+  {
+   "pos": 11,
+   "clube": "sao-paulo",
+   "pts": 49,
+   "j": 38,
+   "v": 13,
+   "e": 10,
+   "d": 15,
+   "gp": 44,
+   "gc": 43
+  },
+  {
+   "pos": 12,
+   "clube": "corinthians",
+   "pts": 47,
+   "j": 38,
+   "v": 12,
+   "e": 11,
+   "d": 15,
+   "gp": 47,
+   "gc": 44
+  },
+  {
+   "pos": 13,
+   "clube": "coritiba",
+   "pts": 47,
+   "j": 38,
+   "v": 12,
+   "e": 11,
+   "d": 15,
+   "gp": 44,
+   "gc": 55
+  },
+  {
+   "pos": 14,
+   "clube": "vitoria",
+   "pts": 44,
+   "j": 38,
+   "v": 12,
+   "e": 8,
+   "d": 18,
+   "gp": 44,
+   "gc": 60
+  },
+  {
+   "pos": 15,
+   "clube": "mirassol",
+   "pts": 44,
+   "j": 38,
+   "v": 11,
+   "e": 11,
+   "d": 16,
+   "gp": 42,
+   "gc": 50
+  },
+  {
+   "pos": 16,
+   "clube": "gremio",
+   "pts": 44,
+   "j": 38,
+   "v": 11,
+   "e": 11,
+   "d": 16,
+   "gp": 42,
+   "gc": 50
+  },
+  {
+   "pos": 17,
+   "clube": "botafogo",
+   "pts": 43,
+   "j": 38,
+   "v": 11,
+   "e": 10,
+   "d": 17,
+   "gp": 48,
+   "gc": 64
+  },
+  {
+   "pos": 18,
+   "clube": "internacional",
+   "pts": 41,
+   "j": 38,
+   "v": 10,
+   "e": 11,
+   "d": 17,
+   "gp": 44,
+   "gc": 52
+  },
+  {
+   "pos": 19,
+   "clube": "remo",
+   "pts": 32,
+   "j": 38,
+   "v": 7,
+   "e": 11,
+   "d": 20,
+   "gp": 42,
+   "gc": 67
+  },
+  {
+   "pos": 20,
+   "clube": "chapecoense",
+   "pts": 25,
+   "j": 38,
+   "v": 5,
+   "e": 10,
+   "d": 23,
+   "gp": 37,
+   "gc": 74
+  }
+ ]
+}

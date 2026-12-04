@@ -557,17 +557,8 @@
 @keyframes cbName { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0 0 0 0); } }
 @keyframes cbOut { to { opacity: 0; transform: translateX(3em); } }
 
-/* View Transitions API (Chrome/Edge/Safari 18+)
-   Leve de propósito: a raiz não é fotografada (só o conteúdo e o cabeçalho), o cabeçalho não anima (é o mesmo nas
-   duas páginas) e o grupo da página não anima largura e altura (redesenharia a cada quadro); as duas fotos ficam
-   presas no topo e só cruzam com transform e opacity. */
-:root { view-transition-name: none; }
-::view-transition-group(header) { animation: none; }
-::view-transition-group(page) { animation: none; }
-::view-transition-old(page), ::view-transition-new(page) { height: auto; width: 100%; object-fit: none; object-position: top; }
-::view-transition-old(page) { animation: vtOut 0.24s var(--ease) both; }
-::view-transition-new(page) { animation: vtIn 0.42s var(--ease) both; }
-::view-transition-group(*) { animation-duration: 0.5s; animation-timing-function: var(--ease); }
+/* View Transitions API: só na troca de tema claro/escuro (o círculo que abre a partir do botão) */
+::view-transition-old(root), ::view-transition-new(root) { animation: none; mix-blend-mode: normal; }
 /* barras de estatística: crescem com transform (GPU), não com width; js/app.js › largura() põe o valor */
 [data-w] { transform-origin: left center; transform: scaleX(0); transition: transform 1s var(--ease) !important; }
 
@@ -609,8 +600,6 @@
 @keyframes goal { 0%, 100% { transform: none; } 20% { transform: scale(1.6); color: var(--live); } 40% { transform: scale(1); } }
 @keyframes curtainIn { to { transform: scaleY(1); } }
 @keyframes curtainOut { to { transform: scaleY(0); } }
-@keyframes vtOut { to { opacity: 0; transform: translateY(-10px) scale(0.99); } }
-@keyframes vtIn { from { opacity: 0; transform: translateY(18px); } }
 @keyframes toastIn { from { opacity: 0; transform: translateY(30px) scale(0.9); } }
 @keyframes toastOut { to { opacity: 0; transform: translateX(120%); } }
 

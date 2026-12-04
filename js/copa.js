@@ -55,15 +55,14 @@
     estaduais: `<path d="M20 8 34 4l10 6 10-2-2 14 4 10-8 6-4 12-12 4-10-8-8 0 2-12-6-8 6-8z" fill="var(--e1,currentColor)" stroke-linejoin="round"/><circle cx="32" cy="28" r="5" fill="var(--e3,#fff)"/>`,
   };
   const corDe = (id) => (C[id]?.cores || (id === "estaduais" ? C.paulistao.cores : BRASILEIRAO.cores));
-  /* emblema = a miniatura vetorial da taça oficial de cada competição (js/tacas.js); na família do Brasileirão, uma
-     plaqueta com a letra da série no canto (A, B, C, D) para distinguir as quatro de longe */
+  // na faixa e na abertura o texto é branco: quem tem branco como 2ª cor (Mineiro, Carioca) usa a 3ª no fundo
+  const corFaixa = (id) => { const [a, b, c] = corDe(id); return b === "#ffffff" ? [a, c, b] : [a, b, c]; };
+  /* emblema = a taça real de cada competição, em 3D (js/tacas.js) */
   const emblema = (id, n = 44) => {
-    const f = familia(id), serie = C[id]?.serie || (f === "brasileirao" ? "A" : null), [e1, e2, e3] = corDe(id);
-    const taca = C[id] || id === "estaduais" ? id : "brasileirao";
-    const placa = serie ? `<g class="cp-emb-serie"><rect x="45" y="45" width="17" height="17" rx="5" fill="${e2}" stroke="${e3}" stroke-width="1.6"/><text x="53.5" y="58" text-anchor="middle" font-family="var(--font-label)" font-weight="800" font-size="12.5" fill="${e3}">${serie}</text></g>` : "";
-    if (window.TACAS) return TACAS.svg(taca, n, { classe: "cp-emb", extra: placa }).replace("<svg ", `<svg style="--e1:${e1};--e2:${e2};--e3:${e3}" `);
-    const desenho = EMB[C[id]?.tipo === "estadual" ? "estadual" : f] || EMB.brasileirao; // reserva, se js/tacas.js faltar
-    return `<svg class="cp-emb" width="${n}" height="${n}" viewBox="0 0 64 60" aria-hidden="true" style="--e1:${e1};--e2:${e2};--e3:${e3}">${desenho}</svg>`;
+    const [e1, e2, e3] = corDe(id), cores = `--e1:${e1};--e2:${e2};--e3:${e3}`;
+    if (window.TACAS) return TACAS.img(C[id] || id === "estaduais" ? id : "brasileirao", n, cores);
+    const desenho = EMB[C[id]?.tipo === "estadual" ? "estadual" : familia(id)] || EMB.brasileirao; // reserva, se js/tacas.js faltar
+    return `<svg class="cp-emb" width="${n}" height="${n}" viewBox="0 0 64 60" aria-hidden="true" style="${cores}">${desenho}</svg>`;
   };
 
   /* ---------- trilho de competições (Brasileirão e as outras, no mesmo lugar) ----------
@@ -82,14 +81,14 @@
   // faixa da competição: o emblema grande, o nome e a temporada sobre o campo de cor do torneio (estilo grafismo de TV)
   const SERIE_HREF = { A: "#/", B: "#/copa/serie-b", C: "#/copa/serie-c", D: "#/copa/serie-d" };
   function faixa(id, opts = {}) {
-    const f = familia(id), c = C[id], [e1, e2, e3] = corDe(id);
+    const f = familia(id), c = C[id], [e1, e2, e3] = corFaixa(id);
     const serie = c?.serie || (f === "brasileirao" ? "A" : null);
     const nome = f === "brasileirao" ? "Brasileirão" : id === "estaduais" ? "Estaduais" : c?.tipo === "estadual" ? c.nome : c?.longo || "";
     const sub = f === "brasileirao" ? `Série ${serie} · 2026` : opts.sub || (c?.tipo === "estadual" ? `${c.longo} · 2026` : "Temporada 2026");
     const series = f === "brasileirao" ? `<nav class="cpx-series" aria-label="Séries do Brasileirão">${["A", "B", "C", "D"].map((x) => `<a href="${SERIE_HREF[x]}" class="${x === serie ? "on" : ""}"${x === serie ? ' aria-current="page"' : ""}>Série ${x}</a>`).join("")}</nav>` : "";
     return `<section class="cpx-faixa cpx-${f === "brasileirao" ? `bra serie-${serie.toLowerCase()}` : f}${c?.uf ? ` uf-${c.uf.toLowerCase()}` : ""}" style="--e1:${e1};--e2:${e2};--e3:${e3}" data-cpx-faixa="${id}">
       <div class="cpx-campo" aria-hidden="true"><i></i><i></i><i></i></div>
-      <div class="cpx-emb">${emblema(id, 64)}</div>
+      <div class="cpx-emb" data-taca="${C[id] || id === "estaduais" ? id : "brasileirao"}">${emblema(id, 84)}</div>
       <div class="cpx-txt"><small data-cp-eyebrow>${esc(sub)}</small><h1>${esc(nome)}</h1>${opts.lema !== false && c?.lema ? `<p class="cp-lema">${esc(c.lema)}</p>` : ""}</div>
       <div class="cpx-lado"><div class="cp-topo-fase" data-cp-fase>${opts.fase || ""}</div>${series}</div>
     </section>`;
@@ -109,7 +108,7 @@
   let introEm = null;
   function intro(id) {
     if (reduzido()) return;
-    const f = ESTADUAIS.includes(id) || SERIES.includes(id) ? id : familia(id), c = C[id], [e1, e2, e3] = corDe(id);
+    const f = ESTADUAIS.includes(id) || SERIES.includes(id) ? id : familia(id), c = C[id], [e1, e2, e3] = corFaixa(id);
     const nome = f === "brasileirao" ? "Brasileirão" : id === "estaduais" ? "Estaduais" : c?.tipo === "estadual" ? c.nome : c?.nome || "";
     const sub = f === "brasileirao" ? "Série A · 2026" : SERIES.includes(id) ? `${c.longo.replace("Brasileirão ", "")} · 2026` : c?.lema || "Temporada 2026";
     document.querySelector(".cpx-intro")?.remove();
@@ -123,6 +122,8 @@
     el.innerHTML = `<div class="cpx-i-fundo"></div><div class="cpx-i-faixas"><i></i><i></i><i></i></div>
       <div class="cpx-i-centro"><div class="cpx-i-emb">${emblema(id, 120)}</div><div class="cpx-i-nome"><b>${esc(nome)}</b><small>${esc(sub)}</small></div></div>`;
     document.body.appendChild(el);
+    const taca = C[id] || id === "estaduais" ? id : "brasileirao";
+    if (!curta) requestAnimationFrame(() => window.TACAS?.gira(el.querySelector(".cpx-i-emb"), taca, { dura: 1150 })); // a taça entra girando
     clearTimeout(introEm);
     const sai = () => {
       // recolhe para a faixa da página (se ela já estiver na tela)
@@ -353,7 +354,7 @@
     const ult = D.jogos.filter((j) => j.estado === "post").slice(-8).reverse();
     const br = D.geral.filter((r) => r.clube && byId[r.clube]);
     const atual = D.chave.find((c) => c.fase === D.faseAtual) || D.chave[D.chave.length - 1];
-    const camp = D.campeao ? `<div class="card cp-camp"><div class="cp-camp-in">${escudo(D.campeao, 84)}<div><small>Campeão ${esc(D.temporada)}</small><b>${nomeT(D.campeao)}</b></div><span class="cp-taca" aria-hidden="true">🏆</span></div></div>` : "";
+    const camp = D.campeao ? `<div class="card cp-camp"><div class="cp-camp-in">${escudo(D.campeao, 84)}<div><small>Campeão ${esc(D.temporada)}</small><b>${nomeT(D.campeao)}</b></div><span class="cp-taca" aria-hidden="true">${emblema(D.id || "brasileirao", 84)}</span></div></div>` : "";
     return `<div class="grid-2 cp-grid">
       <div>
         ${camp}
@@ -375,7 +376,7 @@
     const L = D.artilharia.slice(0, n);
     if (!L.length) return `<div class="empty" style="padding:20px">Ainda sem gols.</div>`;
     const max = L[0].gols;
-    return `<ul class="squad-list cp-art">${L.map((a, i) => `<li><span class="n">${i + 1}º</span>${escudo({ clube: a.clube, nome: a.timeNome, logo: a.logo }, 30)}<div style="flex:1;min-width:0"><b>${esc(a.nome)}</b><small class="sl-sub">${esc(a.clube && byId[a.clube] ? byId[a.clube].abbr : a.timeNome || "")}${a.jogos ? ` · ${a.jogos} jogo${a.jogos > 1 ? "s" : ""} com gol` : ""}${a.pen ? ` · ${a.pen} de pênalti` : ""}</small><div class="bar" style="height:5px;margin-top:5px"><i data-w="${(a.gols / max) * 100}" style="width:${(a.gols / max) * 100}%;background:var(--accent)"></i></div></div><b class="goals">${a.gols}</b></li>`).join("")}</ul>${botaoArte(id)}`;
+    return `<ul class="squad-list cp-art">${L.map((a, i) => `<li><span class="n">${i + 1}º</span>${escudo({ clube: a.clube, nome: a.timeNome, logo: a.logo }, 30)}<div style="flex:1;min-width:0"><b>${esc(a.nome)}</b><small class="sl-sub">${esc(a.clube && byId[a.clube] ? byId[a.clube].abbr : a.timeNome || "")}${a.jogos ? ` · ${a.jogos} jogo${a.jogos > 1 ? "s" : ""} com gol` : ""}${a.pen ? ` · ${a.pen} de pênalti` : ""}</small><div class="bar" style="height:5px;margin-top:5px"><i style="width:100%;transform:scaleX(${(a.gols / max).toFixed(3)});transform-origin:left;background:var(--accent)"></i></div></div><b class="goals">${a.gols}</b></li>`).join("")}</ul>${botaoArte(id)}`;
   }
   function confronto(id, x) {
     const lado = (t, g, p) => `<a class="cp-c-t ${x.vencedor === t.id ? "ven" : x.vencedor ? "per" : ""}" href="${linkT(id, t)}">${escudo(t, 24)}<b>${nomeT(t)}</b><span>${g ?? ""}${p != null ? `<small>(${p})</small>` : ""}</span></a>`;
@@ -518,7 +519,7 @@
   // barra rolável: o item ativo (competição, fase atual) aparece no meio, sem mexer na rolagem da página
   const centraliza = (barra, item) => { if (barra && item) barra.scrollLeft = Math.max(0, item.offsetLeft - barra.clientWidth / 2 + item.clientWidth / 2); };
   // no quadro seguinte: ler offsetLeft logo depois de montar a página obrigava o navegador a fazer o layout inteiro na hora
-  function ajustaBarras(root) { requestAnimationFrame(() => root.querySelectorAll(".cp-bar").forEach((b) => centraliza(b, b.querySelector(".cp-bar-i.on")))); }
+  function ajustaBarras(root) { requestAnimationFrame(() => root.querySelectorAll(".cp-bar, .cl-series").forEach((b) => centraliza(b, b.querySelector(".cp-bar-i.on, a.on")))); }
   async function clubesSerie(el) {
     const id = el.dataset.clubesSerie, D = await carrega(id);
     if (!el.isConnected) return;
@@ -547,7 +548,7 @@
       for (const k of ESTADUAIS) carrega(k).then((D) => {
         const em = root.querySelector(`[data-est="${k}"]`);
         if (!em || !D) return;
-        em.innerHTML = D.campeao ? `🏆 Campeão: ${nomeT(D.campeao)}` : D.encerrado ? "Encerrado" : `Fase atual: ${esc(D.faseAtual || "—")}`;
+        em.innerHTML = D.campeao ? `Campeão: ${nomeT(D.campeao)}` : D.encerrado ? "Encerrado" : `Fase atual: ${esc(D.faseAtual || "—")}`;
       });
       return;
     }
@@ -557,7 +558,7 @@
     const corpo = el.querySelector("[data-cp-corpo]");
     if (!D) { corpo.innerHTML = `<div class="card"><div class="empty" style="padding:40px">Dados da competição indisponíveis agora.</div></div>`; return; }
     const nClubes = D.participantes?.length || D.geral.length;
-    el.querySelector("[data-cp-fase]").innerHTML = `<span class="cp-fase-pill${D.encerrado ? " fim" : ""}">${D.encerrado ? (D.campeao ? `🏆 ${nomeT(D.campeao)}` : "Encerrado") : `<i></i>${esc(C[id].tipo === "liga" && D.jogos.length ? `${rodadaAtual(D)}ª rodada` : D.faseAtual || "")}`}</span><small>${D.jogos.length ? `${D.jogos.length} jogos · ` : ""}${nClubes} clubes</small>`;
+    el.querySelector("[data-cp-fase]").innerHTML = `<span class="cp-fase-pill${D.encerrado ? " fim" : ""}">${D.encerrado ? (D.campeao ? `Campeão: ${nomeT(D.campeao)}` : "Encerrado") : `<i></i>${esc(C[id].tipo === "liga" && D.jogos.length ? `${rodadaAtual(D)}ª rodada` : D.faseAtual || "")}`}</span><small>${D.jogos.length ? `${D.jogos.length} jogos · ` : ""}${nClubes} clubes</small>`;
     const linha = el.querySelector("[data-cp-linha]");
     if (linha) linha.innerHTML = linhaDoTempo(D);
     if (linha) centraliza(linha, linha.querySelector(".cp-f.atual") || [...linha.querySelectorAll(".cp-f.feita")].pop());
@@ -607,5 +608,15 @@
     return `${t ? `${t.nome} na ` : ""}${c.longo} — Entre Linhas`;
   };
 
+  /* as outras séries chegam antes do toque: baixadas com a página parada (e na hora em que o dedo ou o mouse encosta no
+     link), para a troca já entrar com o conteúdo pronto */
+  const economia = () => navigator.connection?.saveData;
+  const antes = (e) => { const a = e.target instanceof Element && e.target.closest("a[href^='#/copa/']"), id = a && a.getAttribute("href").split("/")[2]; if (C[id]) carrega(id); };
+  document.addEventListener("pointerdown", antes, { passive: true });
+  document.addEventListener("mouseover", (e) => { if (!economia()) antes(e); }, { passive: true });
+  addEventListener("load", () => setTimeout(async () => {
+    if (economia()) return;
+    for (const id of SERIES) { await new Promise((r) => (window.requestIdleCallback ? requestIdleCallback(r, { timeout: 4000 }) : setTimeout(r, 400))); await carrega(id).catch(() => {}); }
+  }, 1500), { once: true });
   window.COPA = { C, ESTADUAIS, SERIES, page, mount, barra, faixa, tema, intro, familia, titulo, carrega, emblema };
 })();

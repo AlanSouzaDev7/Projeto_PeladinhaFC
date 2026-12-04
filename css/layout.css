@@ -7,7 +7,7 @@
   max-width: 1360px;
   margin: 0 auto;
   padding: 24px;
-  view-transition-name: page;
+  isolation: isolate;
 }
 .layout {
   display: grid;

@@ -1766,9 +1766,10 @@
     const antes = compAtual;
     compAtual = COPA.C[comp]?.tipo === "estadual" || serie ? comp : fam;
     if (antes !== compAtual && !semIntro) COPA.intro(comp === "brasileirao" ? "brasileirao" : comp);
+    view.getAnimations().forEach((a) => a.cancel()); // a saída da página anterior (troca) acaba aqui
     view.innerHTML = pageHTML(r);
     // a cor da nova competição varre a faixa uma vez (a classe sai no fim, para a animação não se repetir)
-    if (antes !== compAtual) { const fx = view.querySelector(".cpx-faixa"); if (fx) { fx.classList.add("varre"); setTimeout(() => fx.classList.remove("varre"), 700); } }
+    if (antes !== compAtual && !semIntro) { const fx = view.querySelector(".cpx-faixa"); if (fx) { fx.classList.add("varre"); setTimeout(() => fx.classList.remove("varre"), 700); } }
     stamp(view);
     const navKey = r.page === "" || r.page === "partida" || r.page === "copa" ? "home" : r.page === "clube" || r.page === "jogador" ? "clubes" : r.page;
     $$("[data-nav]").forEach((a) => a.classList.toggle("active", a.dataset.nav === navKey));
@@ -1886,7 +1887,7 @@
   // null fora delas. Trocar entre duas da mesma família usa a transição com direção (A → D desliza para a direita)
   const serieDe = (r) => (r.page === "" ? "faixa:A" : r.page === "copa" && COPA.SERIES.includes(r.id) ? `faixa:${r.id.slice(-1).toUpperCase()}`
     : r.page === "clubes" ? (COPA.SERIES.includes(r.id) ? `clubes:${r.id.slice(-1).toUpperCase()}` : r.id ? null : "clubes:A") : null);
-  let semIntro = false; // troca de série: a transição da faixa substitui a abertura em tela cheia
+  let semIntro = false; // troca de série: só a faixa se move, sem a abertura em tela cheia
 
   async function onRoute() {
     const next = parse();
@@ -1896,29 +1897,52 @@
     const antesR = prev;
     prev = next;
 
+    if (reduced) { render(); if (!samePage) scrollTo({ top: 0, behavior: "instant" }); return; }
+    if (enteringClub) { vezTroca++; return curtain(byId[next.id]); }
     const sDe = serieDe(antesR), sPara = serieDe(next);
-    // vai abrir outra competição (Libertadores, Copa do Brasil, estadual...): a abertura em tela cheia já cobre a
-    // página, então a transição de página (foto da tela + cruzamento) seria trabalho dobrado no mesmo instante
+    const serie = sDe && sPara && sDe !== sPara && sDe.split(":")[0] === sPara.split(":")[0] ? (sPara > sDe ? 1 : -1) : 0;
     const compDe = (r) => { const c = competicaoDa(r), f = COPA.familia(c === "brasileirao" ? "" : c); return COPA.C[c]?.tipo === "estadual" || COPA.SERIES.includes(c) ? c : f; };
-    const vaiAbertura = !(sDe && sPara) && compDe(next) !== compAtual;
-    if (sDe && sPara && sDe !== sPara && sDe.split(":")[0] === sPara.split(":")[0] && document.startViewTransition && !reduced && !document.documentElement.classList.contains("motion-leve")) {
-      // troca entre Séries A, B, C e D: a faixa muda de cor no lugar, a taça gira e dá lugar à outra e o título desliza
-      // no sentido da troca (descer de série vai para a direita); o resto da página entra junto, sem tela cheia
-      const html = document.documentElement;
-      html.dataset.vtSerie = sPara > sDe ? "desce" : "sobe";
-      semIntro = true;
-      const vt = document.startViewTransition(() => { render(); window.scrollTo({ top: Math.min(scrollY, view.offsetTop), behavior: "instant" }); });
-      vt.ready.catch(() => {});
-      vt.finished.catch(() => {}).finally(() => { delete html.dataset.vtSerie; semIntro = false; });
-    } else if (enteringClub && !reduced) {
-      await curtain(byId[next.id]);
-    } else if (!vaiAbertura && document.startViewTransition && !reduced && !document.documentElement.classList.contains("motion-leve")) {
-      // a página nova já entra no topo: a rolagem acontece dentro da transição (antes era depois, com um salto no fim)
-      const vt = document.startViewTransition(() => { render(); if (!samePage) window.scrollTo({ top: 0, behavior: "instant" }); });
-      vt.ready.catch(() => {}); vt.finished.catch(() => {});
-    } else {
-      render();
-      if (!samePage) window.scrollTo({ top: 0, behavior: "instant" });
+    // outra competição: a abertura em tela cheia já cobre a página, não precisa de saída
+    if (!serie && compDe(next) !== compAtual) { vezTroca++; render(); scrollTo({ top: 0, behavior: "instant" }); return; }
+    await troca(serie, samePage, next);
+  }
+
+  /* troca de página: o que está na tela sai na hora do toque (só transform e opacity, que a placa de vídeo anima mesmo
+     com o processador ocupado), a página nova é montada com a antiga já apagada e então entra. Antes o navegador tirava
+     uma foto da página inteira para cruzar as duas, e era isso que travava.
+     Entre Séries A, B, C e D (serie = 1 descendo, -1 subindo) a faixa do Brasileirão nem se mexe: trocam a taça, que
+     entra girando, os textos e o conteúdo, que desliza no sentido da troca. */
+  let vezTroca = 0;
+  const pecas = (serie) => {
+    const fx = serie && $(".cpx-faixa", view), abas = serie && !fx && $(".cl-series", view), marco = fx || abas;
+    if (!marco) return { corpo: [view] };
+    const corpo = []; for (let e = marco.nextElementSibling; e; e = e.nextElementSibling) corpo.push(e);
+    return fx ? { corpo, taca: $(".cpx-emb", fx), textos: [...fx.querySelectorAll(".cpx-txt small, .cp-lema, .cp-topo-fase")] } : { corpo };
+  };
+  async function troca(serie, mesma, r) {
+    const vez = ++vezTroca, x = serie * 22, anima = (el, q, o) => el?.animate(q, { fill: "both", ...o });
+    const sai = pecas(serie), fora = { duration: 90, easing: "ease-out" };
+    // a página antiga só esmaece e fica na tela até a nova estar pronta: nunca aparece um vazio entre as duas
+    sai.corpo.forEach((el) => anima(el, [{ opacity: 1 }, { opacity: 0.4 }], fora));
+    if (serie) { // a pílula responde antes de tudo
+      const a = [...view.querySelectorAll(".cpx-series a, .cl-series a")].find((l) => l.getAttribute("href") === (location.hash || "#/"));
+      if (a) { a.parentElement.querySelector(".on")?.classList.remove("on"); a.classList.add("on"); }
+    }
+    // os dados da série chegam antes da montagem (no máximo 350 ms): a página já entra completa, sem "carregando" no meio
+    const dados = r.page === "copa" && COPA.C[r.id] ? Promise.race([COPA.carrega(r.id), sleep(350)]) : null;
+    await Promise.all([sleep(60), dados]);
+    if (vez !== vezTroca) return; // outro toque no meio: só a última página é montada
+    semIntro = !!serie;
+    const y = scrollY;
+    render();
+    semIntro = false;
+    if (!mesma) scrollTo({ top: serie ? Math.min(y, 260) : 0, behavior: "instant" });
+    const entra = pecas(serie), dentro = { duration: 300, easing: "cubic-bezier(.16,1,.3,1)", fill: "backwards" };
+    entra.corpo.forEach((el) => anima(el, [{ opacity: 0.3, transform: serie ? `translate3d(${x}px,0,0)` : "translate3d(0,10px,0)" }, { opacity: 1, transform: "none" }], dentro));
+    entra.textos?.forEach((el) => anima(el, [{ opacity: 0, transform: `translate3d(${x * 0.7}px,0,0)` }, { opacity: 1, transform: "none" }], dentro));
+    if (entra.taca) {
+      anima(entra.taca, [{ transform: "scale(.8)" }, { transform: "none" }], { ...dentro, duration: 420 });
+      window.TACAS?.gira(entra.taca, entra.taca.dataset.taca, { sentido: serie, dura: 850 });
     }
   }
 
@@ -2260,8 +2284,8 @@
   });
   function soft() {
     const y = scrollY;
-    if (document.startViewTransition && !reduced) { const vt = document.startViewTransition(render); vt.ready.catch(() => {}); vt.finished.catch(() => {}); } else render();
-    requestAnimationFrame(() => scrollTo(0, y));
+    render();
+    scrollTo(0, y);
   }
 
   /* ---------- tema claro/escuro ---------- */
