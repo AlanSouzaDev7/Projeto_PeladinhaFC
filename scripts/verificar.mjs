@@ -26,6 +26,10 @@ for (let i = 0; i < yml.length; i++) {
 const bash = process.platform === "win32" ? "bash" : "/bin/bash";
 const env = { ...process.env, PYTHONUTF8: "1", PYTHONIOENCODING: "utf-8" };
 const falhas = [];
+// alguns testes ligam o robô e ele regrava arquivos de dados/; no fim, o que estava limpo volta a ser como era (senão o
+// próximo "git pull" entra em conflito com o robô de verdade). Alteração que já existia antes não é tocada.
+const sujos = () => spawnSync("git", ["diff", "--name-only", "--", "dados"], { encoding: "utf8" }).stdout.split(/[^ -~]+/).filter(Boolean);
+const jaSujos = new Set(sujos());
 const t0 = Date.now();
 for (const [i, p] of passos.entries()) {
   const ini = Date.now();
@@ -36,4 +40,6 @@ for (const [i, p] of passos.entries()) {
 }
 console.log(`\n${passos.length - falhas.length} de ${passos.length} passos do CI passaram em ${Math.round((Date.now() - t0) / 1000)} s`);
 for (const f of falhas) console.log(`\n--- ${f.nome}\n$ ${f.cmd}\n${f.saida}`);
+const devolve = sujos().filter((f) => !jaSujos.has(f));
+if (devolve.length) spawnSync("git", ["checkout", "--", ...devolve]);
 process.exitCode = falhas.length ? 1 : 0;
