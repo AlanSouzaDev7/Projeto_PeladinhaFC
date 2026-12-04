@@ -39,6 +39,8 @@
       campo.blur();
       return;
     }
+    const janela = document.querySelector("dialog[open]");
+    if (janela) return janela.close();
     if (document.querySelector("[data-cal-det]:not([hidden]), .scorer-card.open")) return esc(document);
     if (inicio()) return cap().App?.exitApp();
     if (history.length > 1) history.back();

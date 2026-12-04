@@ -20,6 +20,7 @@ const M = {
   vermelho: new THREE.MeshPhysicalMaterial({ color: "#b51f2a", roughness: 0.3, clearcoat: 1 }), azul: new THREE.MeshPhysicalMaterial({ color: "#1d4f86", roughness: 0.3, clearcoat: 1 }),
 };
 let fonte;
+export const usaFonte = (dados) => { fonte = new FontLoader().parse(dados); };
 export async function carregaFonte(url) { fonte = await new FontLoader().loadAsync(url); }
 
 /* ---------- peças básicas ---------- */

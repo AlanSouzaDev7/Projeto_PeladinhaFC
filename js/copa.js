@@ -88,7 +88,7 @@
     const series = f === "brasileirao" ? `<nav class="cpx-series" aria-label="Séries do Brasileirão">${["A", "B", "C", "D"].map((x) => `<a href="${SERIE_HREF[x]}" class="${x === serie ? "on" : ""}"${x === serie ? ' aria-current="page"' : ""}>Série ${x}</a>`).join("")}</nav>` : "";
     return `<section class="cpx-faixa cpx-${f === "brasileirao" ? `bra serie-${serie.toLowerCase()}` : f}${c?.uf ? ` uf-${c.uf.toLowerCase()}` : ""}" style="--e1:${e1};--e2:${e2};--e3:${e3}" data-cpx-faixa="${id}">
       <div class="cpx-campo" aria-hidden="true"><i></i><i></i><i></i></div>
-      <div class="cpx-emb" data-taca="${C[id] || id === "estaduais" ? id : "brasileirao"}">${emblema(id, 84)}</div>
+      <button type="button" class="cpx-emb" data-taca="${C[id] || id === "estaduais" ? id : "brasileirao"}" data-nome="${esc(c?.longo || (id === "estaduais" ? "Estaduais" : "Brasileirão Série A"))}" aria-label="Ver a taça em 3D" aria-haspopup="dialog">${emblema(id, 84)}<span class="taca-3d" aria-hidden="true">3D</span></button>
       <div class="cpx-txt"><small data-cp-eyebrow>${esc(sub)}</small><h1>${esc(nome)}</h1>${opts.lema !== false && c?.lema ? `<p class="cp-lema">${esc(c.lema)}</p>` : ""}</div>
       <div class="cpx-lado"><div class="cp-topo-fase" data-cp-fase>${opts.fase || ""}</div>${series}</div>
     </section>`;
@@ -354,7 +354,7 @@
     const ult = D.jogos.filter((j) => j.estado === "post").slice(-8).reverse();
     const br = D.geral.filter((r) => r.clube && byId[r.clube]);
     const atual = D.chave.find((c) => c.fase === D.faseAtual) || D.chave[D.chave.length - 1];
-    const camp = D.campeao ? `<div class="card cp-camp"><div class="cp-camp-in">${escudo(D.campeao, 84)}<div><small>Campeão ${esc(D.temporada)}</small><b>${nomeT(D.campeao)}</b></div><span class="cp-taca" aria-hidden="true">${emblema(D.id || "brasileirao", 84)}</span></div></div>` : "";
+    const camp = D.campeao ? `<div class="card cp-camp"><div class="cp-camp-in">${escudo(D.campeao, 84)}<div><small>Campeão ${esc(D.temporada)}</small><b>${nomeT(D.campeao)}</b></div><button type="button" class="cp-taca" data-taca="${esc(D.id)}" data-nome="${esc(C[D.id]?.longo || D.nome)}" aria-label="Ver a taça em 3D" aria-haspopup="dialog">${emblema(D.id, 84)}</button></div></div>` : "";
     return `<div class="grid-2 cp-grid">
       <div>
         ${camp}

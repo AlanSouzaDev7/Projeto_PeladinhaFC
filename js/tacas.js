@@ -5,6 +5,7 @@
    só imagens, então não há 3D para calcular no celular.
      TACAS.img(id, tamanho)   a taça parada (miniatura de 96 px até 40 px de tela; acima disso, a de 480 px)
      TACAS.gira(caixa, id)    uma volta de 360° dentro da caixa: uma fita de 24 quadros que só desliza (transform)
+     tocar numa taça          abre a janela com ela em 3D ao vivo (js/taca-viva.js, baixado só nessa hora)
      TACAS.prepara([ids])     baixa e decodifica as fitas com calma, para a volta começar sem engasgo
    ========================================================================== */
 (() => {
@@ -57,5 +58,52 @@
   document.addEventListener("mouseover", antecipa, { passive: true });
   // com a página parada: as quatro séries, que são as que mais se alternam
   addEventListener("load", () => setTimeout(() => prepara(IDS.slice(0, 4)), 2500), { once: true });
+  /* ---------- a taça em 3D, ao vivo ----------
+     A janela abre na hora com a imagem pronta; o 3D é baixado só aqui e entra por cima quando fica pronto. Sem suporte a
+     3D (ou sem rede), a imagem continua e gira a cada toque. */
+  let janela, visor, vez = 0, baixando;
+  const baixa = () => (baixando ||= new Promise((ok, erro) => {
+    const s = document.createElement("script"); s.src = "js/taca-viva.js?v=7151b32c";
+    s.onload = () => ok(window.TACA_VIVA); s.onerror = () => { baixando = null; s.remove(); erro(new Error("3D não baixou")); };
+    document.head.appendChild(s);
+  }));
+  function cria() {
+    const d = document.createElement("dialog");
+    d.className = "taca-janela"; d.setAttribute("aria-labelledby", "taca-nome");
+    d.innerHTML = `<button type="button" class="taca-fecha" aria-label="Fechar">✕</button><h2 id="taca-nome"></h2>
+      <div class="taca-palco"><div class="taca-foto"></div><canvas tabindex="0" role="img"></canvas></div><p aria-live="polite"></p>`;
+    document.body.appendChild(d);
+    d.addEventListener("click", (e) => { if (e.target === d || e.target.closest(".taca-fecha")) d.close(); });
+    d.addEventListener("close", () => { vez++; visor?.fecha(); visor = null; });
+    d.querySelector(".taca-foto").addEventListener("click", (e) => gira(e.currentTarget, d.dataset.id));
+    addEventListener("hashchange", () => { if (d.open) d.close(); });
+    return d;
+  }
+  async function mostra(id, nome) {
+    const d = (janela ||= cria()), meu = ++vez, msg = d.querySelector("p"), foto = d.querySelector(".taca-foto");
+    d.dataset.id = id; d.classList.remove("viva");
+    d.querySelector("h2").textContent = nome;
+    foto.innerHTML = img(id, 480);
+    msg.textContent = "Preparando o 3D…";
+    // tela nova a cada abertura: a anterior devolveu a placa de vídeo ao fechar
+    const tela = d.querySelector("canvas").cloneNode(); d.querySelector("canvas").replaceWith(tela);
+    tela.setAttribute("aria-label", `Taça em 3D: ${nome}. Use as setas para girar.`);
+    d.showModal();
+    try {
+      const V = await baixa();
+      await new Promise((r) => requestAnimationFrame(() => setTimeout(r, 60))); // a janela aparece antes da parte pesada
+      if (meu !== vez) return;
+      visor = V.abre(tela, id, { calmo: parado(), pronto: () => d.classList.add("viva") });
+      msg.textContent = matchMedia("(pointer: coarse)").matches ? "Arraste para girar. Afaste dois dedos para aproximar." : "Arraste para girar. Use a roda do mouse para aproximar.";
+      tela.focus({ preventScroll: true });
+    } catch {
+      if (meu !== vez) return;
+      d.classList.remove("viva"); fita(de(id)); msg.textContent = "O 3D ao vivo não abriu neste aparelho. Toque na taça para ver a volta completa.";
+    }
+  }
+  document.addEventListener("click", (e) => {
+    const b = e.target instanceof Element && e.target.closest("button[data-taca]");
+    if (b) mostra(de(b.dataset.taca), b.dataset.nome || "Taça");
+  });
   window.TACAS = { img, gira, prepara, ids: IDS };
 })();

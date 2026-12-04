@@ -395,3 +395,24 @@ img.cp-emb { object-fit: contain; }
 @media (max-width: 900px) { .cpx-emb { width: 68px; height: 68px; } .cpx-emb .cp-emb { width: 66px; height: 66px; } }
 .side-list a .cp-emb { width: 28px; height: 28px; }
 .cp-taca .cp-emb { display: block; width: 84px; height: 84px; }
+/* toque na taça: a janela com ela em 3D ao vivo (js/tacas.js › mostra) */
+button.cpx-emb, button.cp-taca { padding: 0; border: 0; background: none; color: inherit; font: inherit; cursor: pointer; border-radius: 16px; display: grid; place-items: center; }
+button.cpx-emb:focus-visible, button.cp-taca:focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
+.taca-3d { position: absolute; right: 0; bottom: 2px; padding: 2px 6px; border-radius: 99px; background: rgb(0 0 0 / .55); color: #fff; font: 700 11px/1.2 var(--font); pointer-events: none; }
+.taca-janela { width: min(560px, 100vw); height: min(780px, 100dvh); max-width: none; max-height: none; margin: auto; padding: 22px 20px calc(18px + env(safe-area-inset-bottom)); border: 0; border-radius: 24px; background: radial-gradient(circle at 50% 42%, #2a3040, #0f1116 70%); color: #f1ede1; overflow: hidden; }
+.taca-janela[open] { display: flex; flex-direction: column; gap: 8px; animation: tacaJanela .28s cubic-bezier(.16, 1, .3, 1); }
+.taca-janela::backdrop { background: rgb(5 6 9 / .78); }
+@keyframes tacaJanela { from { opacity: 0; transform: translateY(18px) scale(.97); } }
+.taca-janela h2 { margin: 0 52px; text-align: center; font: 700 22px/1.2 var(--font-display); }
+.taca-janela p { margin: 0; min-height: 2.8em; text-align: center; font-size: 14px; line-height: 1.4; color: #b9bcc6; }
+.taca-fecha { position: absolute; top: 12px; right: 12px; z-index: 2; width: 44px; height: 44px; border: 0; border-radius: 50%; background: rgb(255 255 255 / .1); color: #fff; font-size: 17px; cursor: pointer; }
+.taca-fecha:hover { background: rgb(255 255 255 / .2); }
+.taca-palco { position: relative; flex: 1; min-height: 0; }
+.taca-palco canvas { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; pointer-events: none; touch-action: none; cursor: grab; outline-offset: -4px; border-radius: 16px; transition: opacity .3s; }
+.taca-palco canvas:active { cursor: grabbing; }
+.taca-janela.viva canvas { opacity: 1; pointer-events: auto; }
+.taca-foto { position: absolute; inset: 0; margin: auto; width: min(100%, 420px); aspect-ratio: 1; display: grid; place-items: center; transition: opacity .3s; }
+.taca-foto .cp-emb { width: 100%; height: 100%; }
+.taca-janela.viva .taca-foto { opacity: 0; pointer-events: none; }
+@media (max-width: 600px) { .taca-janela { width: 100vw; height: 100dvh; border-radius: 0; padding-top: calc(22px + env(safe-area-inset-top)); } }
+@media (prefers-reduced-motion: reduce) { .taca-janela[open] { animation: none; } }

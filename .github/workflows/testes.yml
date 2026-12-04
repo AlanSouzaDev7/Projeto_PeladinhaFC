@@ -137,6 +137,7 @@ jobs:
       - name: Proteção contra abuso
         run: node tests/protecao.mjs
       - name: Tráfego alto no Worker (dia de clássico, ataque no meio e efeito manada na ESPN)
+        timeout-minutes: 3
         run: node tests/trafego-alto.mjs
       - name: APIs de segurança (validação dos dados e cotas contra o esgotamento do banco)
         run: node tests/seguranca-apis.mjs

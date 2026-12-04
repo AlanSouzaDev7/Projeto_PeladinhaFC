@@ -33,7 +33,7 @@ const ERROS = {
 
 export default [
   { ignores: ["node_modules/**", "js/jogadores/**", "js/mercado/**", "js/competicoes/**", "dados/**", "app/android/**", "app/www/**", "tests/mobile/out/**",
-    "js/live-data.js", "js/player-stats.js", "js/departamento-medico.js", "js/squads.js", "js/club-form.js", "js/heatmaps.js", "js/raio-x.js", "js/fotos.js", "js/escalacoes.js"] },
+    "js/live-data.js", "js/taca-viva.js", "js/player-stats.js", "js/departamento-medico.js", "js/squads.js", "js/club-form.js", "js/heatmaps.js", "js/raio-x.js", "js/fotos.js", "js/escalacoes.js"] },
   {
     files: ["js/**/*.js"],
     languageOptions: { ecmaVersion: 2023, sourceType: "script", globals: { ...globals.browser } },
