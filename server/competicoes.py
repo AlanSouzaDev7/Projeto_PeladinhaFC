@@ -632,7 +632,8 @@ def montar_espn(cid):
         g["nome"] = nome_grupo(g["nome"])
     ch = chave(jogos, fases)
     hoje = time.strftime("%Y-%m-%d", time.gmtime(time.time() - 3 * 3600))
-    encerrado = bool(jogos) and all(j["estado"] == "post" for j in jogos) and jogos[-1]["data"] < hoje
+    todos_post = bool(jogos) and all(j["estado"] == "post" for j in jogos)
+    encerrado = todos_post and jogos[-1]["data"] < hoje
     campeao = None
     # campeão só pela fase chamada exatamente "Final" (os estaduais têm finais de taças e troféus secundários)
     final = next((c for c in reversed(ch) if c["fase"] == "Final" and c["confrontos"]), None)
@@ -644,6 +645,11 @@ def montar_espn(cid):
                   and not SECUNDARIA.search(str(j.get("fase") or ""))]
         if finais:
             final = next((c for c in reversed(ch) if c["fase"] == finais[-1]["faseNome"] and c["confrontos"]), None)
+    # final decidida HOJE (Copa do Brasil 2026: final em 06/12): se o último jogo da competição é a própria decisão e ela
+    # já tem vencedor, o campeão aparece na hora — sem esperar a virada do dia exigida para as ligas
+    if todos_post and not encerrado and final and c["tipo"] != "liga":
+        fin = final["confrontos"][-1]
+        encerrado = bool(fin.get("vencedor")) and jogos[-1]["id"] in fin["jogos"]
     if encerrado and final:
         fin = final["confrontos"][-1]
         v = fin.get("vencedor")

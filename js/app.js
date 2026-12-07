@@ -1892,18 +1892,30 @@
   async function onRoute() {
     const next = parse();
     const sameClub = prev.page === "clube" && next.page === "clube" && prev.id === next.id;
-    const samePage = prev.page === next.page && prev.id === next.id;
+    // abrir (ou deixar) o jogo de uma competição conta como página nova: volta ao topo
+    const samePage = prev.page === next.page && prev.id === next.id && prev.tab !== "jogo" && next.tab !== "jogo";
     const enteringClub = next.page === "clube" && byId[next.id] && !sameClub && prev.page !== "clubes";
     const antesR = prev;
     prev = next;
 
     if (reduced) { render(); if (!samePage) scrollTo({ top: 0, behavior: "instant" }); return; }
-    if (enteringClub) { vezTroca++; return curtain(byId[next.id]); }
+    if (enteringClub) { vezTroca++; barraDesliga(); return curtain(byId[next.id]); }
     const sDe = serieDe(antesR), sPara = serieDe(next);
     const serie = sDe && sPara && sDe !== sPara && sDe.split(":")[0] === sPara.split(":")[0] ? (sPara > sDe ? 1 : -1) : 0;
     const compDe = (r) => { const c = competicaoDa(r), f = COPA.familia(c === "brasileirao" ? "" : c); return COPA.C[c]?.tipo === "estadual" || COPA.SERIES.includes(c) ? c : f; };
     // outra competição: a abertura em tela cheia já cobre a página, não precisa de saída
-    if (!serie && compDe(next) !== compAtual) { vezTroca++; render(); scrollTo({ top: 0, behavior: "instant" }); return; }
+    // A abertura entra ANTES da montagem: antes as duas rodavam na mesma tarefa e a abertura só começava depois de a
+    // página nova inteira ser desenhada (~0,3 s parada no celular). Agora ela pinta, a montagem acontece por baixo dela.
+    if (!serie && compDe(next) !== compAtual) {
+      const vez = ++vezTroca, c = competicaoDa(next);
+      COPA.intro(c);
+      const dados = next.page === "copa" && COPA.C[next.id] ? Promise.race([COPA.carrega(next.id), sleep(400)]) : null;
+      await Promise.all([new Promise((ok) => requestAnimationFrame(() => requestAnimationFrame(ok))), dados]);
+      if (vez !== vezTroca) return;
+      semIntro = true; render(); semIntro = false; barraDesliga();
+      scrollTo({ top: 0, behavior: "instant" });
+      return;
+    }
     await troca(serie, samePage, next);
   }
 
@@ -1919,8 +1931,25 @@
     const corpo = []; for (let e = marco.nextElementSibling; e; e = e.nextElementSibling) corpo.push(e);
     return fx ? { corpo, taca: $(".cpx-emb", fx), textos: [...fx.querySelectorAll(".cpx-txt small, .cp-lema, .cp-topo-fase")] } : { corpo };
   };
+  /* barra de progresso fina no topo durante a montagem: só transform (anda na placa de vídeo mesmo com a CPU presa
+     montando a página nova), então a tela nunca parece congelada entre o toque e a página nova */
+  const barra = document.body.appendChild(Object.assign(document.createElement("div"), { className: "troca-barra" }));
+  barra.setAttribute("aria-hidden", "true");
+  let barraAnim = null;
+  const barraLiga = () => {
+    barraAnim?.cancel();
+    barra.classList.add("on");
+    barraAnim = barra.animate([{ transform: "scaleX(0)" }, { transform: "scaleX(.35)", offset: 0.2 }, { transform: "scaleX(.85)" }], { duration: 1400, easing: "cubic-bezier(.1,.7,.3,1)", fill: "forwards" });
+  };
+  const barraDesliga = () => {
+    if (!barraAnim) return;
+    const a = barraAnim; barraAnim = null;
+    a.cancel();
+    barra.animate([{ transform: "scaleX(.85)", opacity: 1 }, { transform: "scaleX(1)", opacity: 0 }], { duration: 260, easing: "ease-out" }).finished.then(() => !barraAnim && barra.classList.remove("on"), () => {});
+  };
   async function troca(serie, mesma, r) {
     const vez = ++vezTroca, x = serie * 22, anima = (el, q, o) => el?.animate(q, { fill: "both", ...o });
+    barraLiga();
     const sai = pecas(serie), fora = { duration: 90, easing: "ease-out" };
     // a página antiga só esmaece e fica na tela até a nova estar pronta: nunca aparece um vazio entre as duas
     sai.corpo.forEach((el) => anima(el, [{ opacity: 1 }, { opacity: 0.4 }], fora));
@@ -1936,6 +1965,7 @@
     const y = scrollY;
     render();
     semIntro = false;
+    requestAnimationFrame(barraDesliga); // fecha quando a página nova já pintou
     if (!mesma) scrollTo({ top: serie ? Math.min(y, 260) : 0, behavior: "instant" });
     const entra = pecas(serie), dentro = { duration: 300, easing: "cubic-bezier(.16,1,.3,1)", fill: "backwards" };
     entra.corpo.forEach((el) => anima(el, [{ opacity: 0.3, transform: serie ? `translate3d(${x}px,0,0)` : "translate3d(0,10px,0)" }, { opacity: 1, transform: "none" }], dentro));

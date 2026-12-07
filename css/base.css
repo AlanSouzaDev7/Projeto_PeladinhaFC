@@ -121,6 +121,10 @@ img, svg { display: block; }
   background-repeat: no-repeat;
 }
 .backdrop.painted { background-color: transparent; }
+/* camadas desenhadas em js/backdrop.js: a nova esmaece por cima da antiga */
+.bd-camada { position: absolute; left: 0; top: 0; width: 100%; opacity: 0; transition: opacity 0.4s ease; }
+.bd-camada.on { opacity: 1; }
+@media (prefers-reduced-motion: reduce) { .bd-camada { transition: none; } }
 .backdrop-spot {
   --step: 22px;
   position: absolute;

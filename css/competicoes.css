@@ -416,3 +416,26 @@ button.cpx-emb:focus-visible, button.cp-taca:focus-visible { outline: 2px solid 
 .taca-janela.viva .taca-foto { opacity: 0; pointer-events: none; }
 @media (max-width: 600px) { .taca-janela { width: 100vw; height: 100dvh; border-radius: 0; padding-top: calc(22px + env(safe-area-inset-top)); } }
 @media (prefers-reduced-motion: reduce) { .taca-janela[open] { animation: none; } }
+
+/* ---------- página do jogo de uma competição (#/copa/<id>/jogo/<jogo>) ---------- */
+a.cp-meio { color: inherit; text-decoration: none; border-radius: 10px; transition: background 0.2s; }
+a.cp-meio:hover, a.cp-meio:focus-visible { background: color-mix(in srgb, var(--e1, var(--accent)) 16%, transparent); }
+.cpj-hero { margin: 0 0 24px; border-radius: 22px; padding: 34px 20px 26px; isolation: isolate; }
+.cpj-hero .scoreline { position: relative; z-index: 2; }
+.cpj-hero > div:not(.mh-drone):not(.cpj-arte), .cpj-local { position: relative; z-index: 2; }
+.cpj-hero .side span { text-align: center; }
+.cpj-local { text-align: center; color: var(--text-2); margin: 14px 0 0; font-weight: 600; }
+.cpj-hero.has-drone .cpj-local { color: #fff; text-shadow: 0 1px 8px rgb(0 0 0 / 0.6); }
+/* estádio fora do catálogo de fotos: um estádio desenhado, com os refletores acendendo */
+.cpj-arte { position: absolute; inset: 0; z-index: 0; opacity: 0.9; pointer-events: none; }
+.cpj-arte svg { position: absolute; left: 0; right: 0; bottom: 0; width: 100%; height: 100%; }
+.cpj-luz rect { opacity: 0.25; animation: cpjLuz 1.2s var(--ease) forwards; }
+.cpj-luz:nth-child(n) rect { animation-delay: calc(0.15s + var(--d, 0s)); }
+.cpj-luz:nth-of-type(2) rect { --d: 0.12s; } .cpj-luz:nth-of-type(3) rect { --d: 0.24s; } .cpj-luz:nth-of-type(4) rect { --d: 0.36s; }
+@keyframes cpjLuz { to { opacity: 1; } }
+.cpj-info { display: grid; gap: 10px; }
+.cpj-info > div { display: flex; justify-content: space-between; gap: 12px; }
+.cpj-info span { color: var(--text-2); }
+.cpj-info b { text-align: right; }
+@media (max-width: 560px) { .cpj-hero { border-radius: 16px; padding: 26px 12px 20px; } }
+@media (prefers-reduced-motion: reduce) { .cpj-luz rect { animation: none; opacity: 1; } }

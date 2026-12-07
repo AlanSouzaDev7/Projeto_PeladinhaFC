@@ -14,6 +14,9 @@
   if (!bd) return;
   const spot = document.createElement("div");
   spot.className = "backdrop-spot";
+  // duas camadas de canvas: uma na tela e outra para o próximo desenho (troca com esmaecimento)
+  const camadas = [0, 1].map(() => { const c = document.createElement("canvas"); c.className = "bd-camada"; bd.appendChild(c); return c; });
+  let vez = 1, apaga = 0;
   bd.appendChild(spot);
 
   const css = (v) => getComputedStyle(root).getPropertyValue(v).trim();
@@ -28,6 +31,8 @@
 
   let last = "", paints = 0;
   function paint() {
+    // fundo escondido (app Android, visual "identidade"): não desenha nada
+    if (getComputedStyle(bd).display === "none") return;
     // altura em faixas de 120 px: a barra de endereço do celular sobe e desce ao rolar e não deve redesenhar o fundo
     const w = innerWidth, h = Math.ceil(innerHeight / 120) * 120, light = root.dataset.theme === "light";
     const c1 = lift(rgb(css("--c1") || "#4f6bff"), light ? 0 : 70), c3 = lift(rgb(css("--c3") || "#8a9bff"), light ? 0 : 70), tx = rgb(css("--text") || "#e8edf6");
@@ -36,8 +41,11 @@
     last = key;
     // brilhos e pontinhos desfocados não pedem tela retina: 1x deixa a imagem 4x menor de gerar (e de guardar na GPU)
     const dpr = Math.min(devicePixelRatio || 1, innerWidth < 900 ? 1 : 1.5);
-    const cv = document.createElement("canvas");
+    // desenha direto na camada escondida (sem gerar JPEG: o toBlob codificava a imagem na thread principal e
+    // travava a entrada na página do clube por ~0,5 s no celular, bem no meio da cortina)
+    const cv = camadas[++vez % 2];
     cv.width = Math.round(w * dpr); cv.height = Math.round(h * dpr);
+    cv.style.height = h + "px";
     const g = cv.getContext("2d");
     g.scale(dpr, dpr);
     const R = Math.max(w, h);
@@ -68,16 +76,13 @@
         }
       }
     }
-    // a imagem é gerada em segundo plano: só vale o desenho mais recente (um antigo, de outro tema, não pode chegar depois)
-    const seq = ++paints;
-    cv.toBlob((blob) => {
-      if (!blob || seq !== paints) return;
-      const url = URL.createObjectURL(blob), old = bd.dataset.url;
-      bd.style.backgroundImage = `url(${url})`;
-      bd.dataset.url = url;
-      bd.classList.add("painted");
-      if (old) setTimeout(() => URL.revokeObjectURL(old), 1000);
-    }, "image/jpeg", 0.9);
+    // a camada nova aparece por cima da antiga (só opacidade, que a placa de vídeo anima sozinha)
+    const velha = camadas[(vez + 1) % 2];
+    cv.classList.add("on"); cv.style.zIndex = "1"; velha.style.zIndex = "0";
+    clearTimeout(apaga);
+    apaga = setTimeout(() => velha.classList.remove("on"), 450);
+    bd.classList.add("painted");
+    paints++;
     spot.style.setProperty("--step", step + "px");
   }
 
@@ -87,7 +92,7 @@
   paint();
   addEventListener("resize", () => later(200), { passive: true });
   // tema claro/escuro e cores do clube (aplicadas no :root pelo app)
-  new MutationObserver(() => later(60)).observe(root, { attributes: true, attributeFilter: ["style", "data-theme"] });
+  new MutationObserver(() => later(60)).observe(root, { attributes: true, attributeFilter: ["style", "data-theme", "class"] });
 
   // mouse: pontinhos acesos em volta do ponteiro (só computador com mouse, sem "reduzir movimento")
   const still = matchMedia("(prefers-reduced-motion: reduce)").matches || new URLSearchParams(location.search).has("estatico");

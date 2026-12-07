@@ -218,7 +218,7 @@
     return `<li class="cp-j ${j.estado}">
       <span class="cp-j-q">${opts.data ? `<b>${dm(j.data)}</b>` : ""}<small>${esc(j.faseNome)}${j.grupo ? ` · ${esc(j.grupo)}` : ""}</small></span>
       <a class="cp-t casa${ven(j.casa)}" href="${linkT(id, j.casa)}"><b>${nomeT(j.casa)}</b>${escudo(j.casa)}</a>
-      <span class="cp-meio">${meio}</span>
+      <a class="cp-meio" href="#/copa/${id}/jogo/${encodeURIComponent(j.id)}" aria-label="Ver o jogo ${esc(j.casa.nome)} x ${esc(j.fora.nome)}">${meio}</a>
       <a class="cp-t fora${ven(j.fora)}" href="${linkT(id, j.fora)}">${escudo(j.fora)}<b>${nomeT(j.fora)}</b></a>
       <span class="cp-j-l">${esc(j.local || "")}</span></li>`;
   }
@@ -230,6 +230,87 @@
       h += linhaJogo(id, j);
     }
     return `<ul class="cp-jogos">${h}</ul>`;
+  }
+
+  /* ---------- página do jogo (#/copa/<id>/jogo/<jogo>) ----------
+     No molde da partida do Brasileirão: faixa com a foto aérea do estádio (js/drone.js; fora do catálogo, um estádio
+     desenhado com o nome e a cidade), placar, informações do confronto (fase, ida e volta com o agregado, quem avançou),
+     lances, confronto direto (histórico do banco quando os dois são da Série A) e a campanha de cada um na competição. */
+  const corTime = (t, reserva) => (t.clube && byId[t.clube] ? display(byId[t.clube]) : reserva);
+  function estadioArte(j) {
+    return `<div class="cpj-arte" aria-hidden="true"><svg viewBox="0 0 400 200" preserveAspectRatio="xMidYMax slice">
+        <ellipse cx="200" cy="150" rx="190" ry="62" fill="rgb(255 255 255 / .05)"/><ellipse cx="200" cy="150" rx="160" ry="48" fill="rgb(255 255 255 / .07)"/>
+        <ellipse cx="200" cy="150" rx="122" ry="34" fill="color-mix(in srgb, var(--e1) 40%, #1f7a3a)"/>
+        <rect x="140" y="132" width="120" height="36" rx="3" fill="none" stroke="rgb(255 255 255 / .45)" stroke-width="1.4"/>
+        <line x1="200" y1="132" x2="200" y2="168" stroke="rgb(255 255 255 / .45)" stroke-width="1.4"/><circle cx="200" cy="150" r="8" fill="none" stroke="rgb(255 255 255 / .45)" stroke-width="1.4"/>
+        ${[70, 140, 260, 330].map((x) => `<g class="cpj-luz"><line x1="${x}" y1="40" x2="${x}" y2="110" stroke="rgb(255 255 255 / .25)" stroke-width="2"/><rect x="${x - 9}" y="32" width="18" height="9" rx="2" fill="#fff8d6"/></g>`).join("")}
+      </svg></div>`;
+  }
+  function paginaJogo(id, D, jid) {
+    const j = D.jogos.find((x) => String(x.id) === String(jid));
+    if (!j) return `<div class="card"><div class="empty" style="padding:40px">Jogo não encontrado nesta competição. <a href="#/copa/${id}/jogos" style="color:var(--ink)">Ver todos os jogos ›</a></div></div>`;
+    const c = C[id], [e1, e2, e3] = corFaixa(id), fim = j.estado === "post", vivo = j.estado === "in", comecou = fim || vivo;
+    const pc = j.casa.pen != null && j.fora.pen != null;
+    const drone = window.DRONE ? DRONE.html(j.local, j.local ? null : j.casa.clube) : "";
+    const situacao = fim ? "Encerrado" : vivo ? `Ao vivo · ${esc(j.relogio || "")}` : "Não começou";
+    // ida e volta: o confronto da chave que contém este jogo
+    const conf = (D.chave || []).flatMap((f) => f.confrontos.map((x) => ({ ...x, fase: f.fase }))).find((x) => x.jogos?.map(String).includes(String(j.id)));
+    const perna = conf && conf.pernas > 1 ? (conf.jogos.map(String).indexOf(String(j.id)) === 0 ? "Jogo de ida" : "Jogo de volta") : conf ? "Jogo único" : null;
+    const lado = (tid) => (tid === conf?.a.id ? conf.a : conf?.b);
+    const agregado = conf && conf.pernas > 1 && conf.ga != null ? `${nomeT(conf.a)} ${conf.ga} × ${conf.gb} ${nomeT(conf.b)}${conf.pen ? ` (pên. ${conf.pen[0]}–${conf.pen[1]})` : ""}` : null;
+    const avancou = conf?.vencedor ? lado(conf.vencedor) : null;
+    const decisao = avancou && /^final$/i.test(conf.fase) ? `${nomeT(avancou)} campeão` : avancou ? `${nomeT(avancou)} avançou` : null;
+    const info = [
+      ["Competição", `${esc(c.longo)} ${esc(D.temporada || "")}`],
+      ["Fase", `${esc(j.faseNome)}${j.grupo ? ` · ${esc(j.grupo)}` : ""}${j.rodada ? ` · ${j.rodada}ª rodada` : ""}`],
+      ...(perna ? [["Formato", perna]] : []),
+      ["Data", dataLonga(j.data)],
+      ["Horário", j.hora ? `${esc(j.hora)} (Brasília)` : "A definir"],
+      ["Estádio", esc(j.local || "—")],
+      ...(j.cidade ? [["Cidade", esc(j.cidade)]] : []),
+      ...(agregado ? [["Placar agregado", agregado]] : []),
+      ...(decisao ? [["Classificação", decisao]] : []),
+      ["Situação", situacao],
+    ];
+    const lado2 = (t, cls) => `<a href="${linkT(id, t)}" class="side ${cls}">${escudo(t, 96)}<span>${nomeT(t)}</span></a>`;
+    const placar = comecou ? `${j.casa.gols ?? 0} - ${j.fora.gols ?? 0}` : "vs";
+    // lances: gols e cartões, do lado de quem fez
+    const ico = { gol: "⚽", amarelo: '<i class="card-ico" style="background:#f5c518"></i>', vermelho: '<i class="card-ico" style="background:#e5322d"></i>' };
+    const lances = (j.lances || []).filter((l) => ico[l.t]).map((l, i) => {
+      const casa = l.time === j.casa.id, txt = `${ico[l.t]}<span>${esc(l.nome || "")}${l.contra ? " (contra)" : l.pen ? " (pênalti)" : ""}</span>`;
+      return `<li style="--i:${i}"><div class="ev home">${casa ? txt : ""}</div><div class="min">${esc(l.min || "")}</div><div class="ev">${casa ? "" : txt}</div></li>`;
+    }).join("");
+    // jogos entre os dois nesta competição e a campanha de cada um
+    const entre = D.jogos.filter((x) => [x.casa.id, x.fora.id].sort().join() === [j.casa.id, j.fora.id].sort().join());
+    const campanha = (t) => {
+      const js = D.jogos.filter((x) => x.casa.id === t.id || x.fora.id === t.id);
+      let v = 0, e = 0, d = 0;
+      js.filter((x) => x.estado === "post" && x.casa.gols != null).forEach((x) => { const gp = x.casa.id === t.id ? x.casa.gols : x.fora.gols, gc = x.casa.id === t.id ? x.fora.gols : x.casa.gols; if (gp > gc) v++; else if (gp < gc) d++; else e++; });
+      return `<div class="card"><div class="card-h">${escudo(t, 22)} ${nomeT(t)} na ${esc(c.nome)} <small>${v}V · ${e}E · ${d}D</small></div>${listaPorData(id, js.slice(-6), "Sem jogos.")}</div>`;
+    };
+    const parA = { home: j.casa.clube, away: j.fora.clube, espn: j.id };
+    const confrontoBanco = window.CONFRONTO && j.casa.clube && j.fora.clube ? CONFRONTO.card(parA) : "";
+    return `<section class="match-hero cpj-hero${drone ? " has-drone" : ""}" data-jogo="${esc(j.id)}" style="--h1:${corTime(j.casa, e1)};--a1:${corTime(j.fora, e3)};--e1:${e1};--e2:${e2};--e3:${e3}">
+        ${drone || estadioArte(j)}<h1 class="sr-only">${esc(j.casa.nome)} x ${esc(j.fora.nome)} — ${situacao}</h1>
+        <div style="text-align:center;margin-bottom:18px"><span class="${vivo ? "pill" : "pill muted"}">${esc(c.nome)} · ${esc(j.faseNome)}</span></div>
+        <div class="scoreline">${lado2(j.casa, "h")}<div><div class="big">${placar}</div><div class="status ${vivo ? "" : "ft"}">${pc ? `pênaltis ${j.casa.pen}–${j.fora.pen}` : situacao}</div></div>${lado2(j.fora, "a")}</div>
+        ${j.local ? `<p class="cpj-local">${esc(j.local)}${j.cidade ? ` · ${esc(j.cidade)}` : ""}</p>` : ""}
+      </section>
+      <div class="grid-2 cp-grid">
+        <div>
+          <div class="card"><div class="card-h">Informações do confronto</div><div class="card-b cpj-info">
+            ${info.map(([k, v]) => `<div><span>${k}</span><b>${v}</b></div>`).join("")}
+          </div></div>
+          <div class="card"><div class="card-h">Lances <small>gols e cartões · ESPN</small></div>${lances ? `<ul class="timeline">${lances}</ul>` : `<div class="empty" style="padding:22px">${comecou ? "Sem lances registrados pela fonte." : "Os lances aparecem aqui quando a bola rolar."}</div>`}</div>
+          ${entre.length > 1 ? `<div class="card"><div class="card-h">Os dois nesta ${esc(c.nome)}</div>${listaPorData(id, entre)}</div>` : ""}
+        </div>
+        <div>
+          ${confrontoBanco}
+          ${campanha(j.casa)}
+          ${campanha(j.fora)}
+        </div>
+      </div>
+      <p class="source"><a href="#/copa/${id}/jogos" style="color:var(--ink)">‹ Todos os jogos da ${esc(c.nome)}</a> · fonte: ${fonteDe(D)}</p>`;
   }
   // tabela no mesmo desenho da classificação do Brasileirão
   function tabela(id, linhas, zonas = () => "", compacta = false) {
@@ -269,13 +350,13 @@
     const c = C[id];
     if (!c) return `<div class="empty" style="padding:120px 0"><h1 class="display">Competição não encontrada</h1><p><a href="#/" style="color:var(--ink)">Voltar ao Brasileirão</a></p></div>`;
     const abas = ABAS[c.tipo];
-    if (aba !== "clube" && !abas.some(([k]) => k === aba)) aba = "geral";
+    if (aba !== "clube" && aba !== "jogo" && !abas.some(([k]) => k === aba)) aba = "geral";
     return `<div class="cp cp-${familia(id)}${c.tipo === "estadual" ? ` cp-est uf-${c.uf.toLowerCase()}` : ""}" data-copa="${id}" data-aba="${aba}" data-extra="${esc(extra || "")}">
       ${barra(id)}
       ${faixa(id)}
       ${c.tipo === "liga" ? "" : `<ol class="cp-linha" data-cp-linha aria-label="Fases da competição"></ol>`}
       <div class="club-tabs"><div class="tabs" data-tabs><span class="tab-ink"></span>
-        ${abas.map(([k, l]) => `<a class="tab ${k === aba || (aba === "clube" && k === "clubes") ? "on" : ""}" href="#/copa/${id}/${k}">${l}</a>`).join("")}
+        ${abas.map(([k, l]) => `<a class="tab ${k === aba || (aba === "clube" && k === "clubes") || (aba === "jogo" && k === "jogos") ? "on" : ""}" href="#/copa/${id}/${k}">${l}</a>`).join("")}
       </div></div>
       <div data-cp-corpo><div class="card"><div class="empty" style="padding:40px">Carregando a competição…</div></div></div>
     </div>`;
@@ -565,6 +646,13 @@
     const pinta = () => {
       const aba = el.dataset.aba;
       const liga = C[id].tipo === "liga";
+      if (aba === "jogo") {
+        // jogo ao vivo atualiza a cada 10-30 s: a foto do estádio não refaz a tomada (o drone guarda o jogo por 90 s)
+        corpo.innerHTML = paginaJogo(id, D, decodeURIComponent(el.dataset.extra));
+        window.DRONE?.mount(corpo);
+        window.CONFRONTO?.mount(corpo);
+        return;
+      }
       corpo.innerHTML = liga && aba === "geral" ? geralLiga(id, D) : liga && aba === "classificacao" ? classificacaoLiga(id, D) : liga && aba === "jogos" ? jogosLiga(id, D, estado.fase[id])
         : aba === "classificacao" ? classificacao(id, D) : aba === "chave" ? chave(id, D) : aba === "jogos" ? jogos(id, D, estado.fase[id]) : aba === "rankings" ? rankings(id, D)
         : aba === "clubes" ? clubes(id, D) : aba === "clube" ? clube(id, D, decodeURIComponent(el.dataset.extra)) : aba === "simulador" ? simulador(id, D) : aba === "bora" ? bora(id, D) : geral(id, D);
@@ -605,6 +693,8 @@
     const c = C[id];
     if (!c) return "Competição — Entre Linhas";
     const D = window.COMPETICOES?.[id], t = aba === "clube" && D ? D.geral.find((r) => r.id === decodeURIComponent(extra || "")) : null;
+    const j = aba === "jogo" && D ? D.jogos.find((x) => String(x.id) === decodeURIComponent(extra || "")) : null;
+    if (j) return `${j.casa.abrev || j.casa.nome} x ${j.fora.abrev || j.fora.nome} · ${c.nome} — Entre Linhas`;
     return `${t ? `${t.nome} na ` : ""}${c.longo} — Entre Linhas`;
   };
 

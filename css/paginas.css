@@ -712,3 +712,10 @@
   .club-card:hover .card-scene, .club-card:hover { transform: none; }
 }
 
+
+/* barra de progresso da troca de página (js/app.js): só transform e opacity, anda na placa de vídeo mesmo com a CPU
+   ocupada montando a página nova */
+.troca-barra { position: fixed; top: 0; left: 0; right: 0; height: 3px; z-index: 300; pointer-events: none; transform: scaleX(0); transform-origin: left; opacity: 0;
+  background: linear-gradient(90deg, var(--c1, var(--accent)), var(--c3, var(--accent))); box-shadow: 0 0 10px color-mix(in srgb, var(--c1, var(--accent)) 60%, transparent); will-change: transform; }
+.troca-barra.on { opacity: 1; }
+@media (prefers-reduced-motion: reduce) { .troca-barra { display: none; } }
