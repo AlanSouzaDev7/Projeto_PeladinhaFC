@@ -1,6 +1,6 @@
 {
  "temporada": "2026",
- "arquivado": "03/12/2026 às 21:00",
+ "arquivado": "06/12/2026 às 22:42",
  "competicoes": {
   "carioca": {
    "nome": "Carioca",
@@ -9,8 +9,8 @@
   },
   "copa-do-brasil": {
    "nome": "Copa do Brasil",
-   "encerrado": false,
-   "campeao": null
+   "encerrado": true,
+   "campeao": "Palmeiras"
   },
   "gauchao": {
    "nome": "Gauchão",
