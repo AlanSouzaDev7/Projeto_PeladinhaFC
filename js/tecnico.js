@@ -461,7 +461,7 @@
     botao.innerHTML = `${rosto(id)}<span class="tc-escudo">${c.logo ? window.GFX.crest(c, 22) : window.GFX.crestOutro(c.name, c.logo, 22, c.colors)}</span>`;
   }
   function alterna() { if (painel && !painel.hidden) fechaPainel(); else abrePainel(); }
-  function fechaPainel() { if (!painel) return; painel.hidden = true; botao?.setAttribute("aria-expanded", "false"); botao?.focus({ preventScroll: true }); }
+  function fechaPainel() { if (!painel) return; rec?.stop(); if (typeof speechSynthesis !== "undefined") speechSynthesis.cancel(); painel.hidden = true; botao?.setAttribute("aria-expanded", "false"); botao?.focus({ preventScroll: true }); }
   async function abrePainel() {
     const id = coracao(), c = clubeDe(id);
     if (!c) return;
@@ -475,21 +475,28 @@
         if (e.target.closest("[data-tc-troca]")) { fechaPainel(); return escolheCoracao(); }
         const s = e.target.closest("[data-tc-sug]"); if (s) pergunta(s.textContent);
         if (e.target.closest("[data-tc-pdf]")) baixaPdf();
+        if (e.target.closest("[data-tc-mic]")) alternaMic();
+        const som = e.target.closest("[data-tc-som]");
+        if (som) { const liga = !vozLigada(); try { localStorage.setItem(VOZ, liga ? "1" : "0"); } catch { /* sem armazenamento */ } som.setAttribute("aria-pressed", liga); som.textContent = liga ? "🔊" : "🔈"; som.setAttribute("aria-label", `${liga ? "Desligar" : "Ligar"} a resposta em voz alta`); if (!liga) speechSynthesis.cancel(); }
       });
       painel.addEventListener("submit", (e) => { e.preventDefault(); const i = painel.querySelector("input"); const v = i.value.trim(); if (v) { i.value = ""; pergunta(v); } });
       painel.addEventListener("keydown", (e) => { if (e.key === "Escape") fechaPainel(); });
     }
     painel.style.setProperty("--c1", window.GFX.display(c));
     painel.innerHTML = `<header class="tc-topo">${rosto(id, 44)}<div><b>${esc(T?.nome || `Assistente do ${c.name}`)}</b><small>${T?.nome ? `Técnico do ${esc(c.name)}${T.status === "saida-anunciada" ? " · saída anunciada" : ""} · ` : ""}assistente do Entre Linhas</small></div>
+        ${podeFalar ? `<button type="button" class="tc-som" data-tc-som aria-pressed="${vozLigada()}" aria-label="${vozLigada() ? "Desligar" : "Ligar"} a resposta em voz alta" title="Resposta em voz alta quando você pergunta pelo microfone">${vozLigada() ? "🔊" : "🔈"}</button>` : ""}
         <button type="button" class="tc-x" data-tc-fecha aria-label="Fechar">×</button></header>
       <ol class="tc-conversa" aria-live="polite"></ol>
       <div class="tc-sug"></div>
-      <form class="tc-form"><input type="text" maxlength="240" autocomplete="off" enterkeyhint="send" placeholder="Pergunte sobre o ${esc(c.name)}…" aria-label="Sua pergunta"/><button type="submit" aria-label="Enviar">➤</button></form>
+      <form class="tc-form"><input type="text" maxlength="240" autocomplete="off" enterkeyhint="send" placeholder="${Reconhece ? "Fale ou escreva" : "Pergunte"} sobre o ${esc(c.name)}…" aria-label="Sua pergunta"/>${Reconhece ? `<button type="button" class="tc-mic" data-tc-mic aria-pressed="false" aria-label="Perguntar falando (microfone)" title="Perguntar falando"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3" fill="currentColor"/><path d="M6 11a6 6 0 0 0 12 0M12 17v4M9 21h6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>` : ""}<button type="submit" aria-label="Enviar">➤</button></form>
       <p class="tc-nota">Respostas com os dados do site, por regras; não é o técnico de verdade. ${T?.foto ? (T.foto.fonte === "Transfermarkt" ? "Foto: Transfermarkt. " : `Foto: ${esc(T.foto.autor)} · ${esc(T.foto.licenca)} · Commons. `) : ""}<button type="button" class="tc-link" data-tc-troca>Trocar clube do coração</button></p>`;
     painel.hidden = false;
     botao?.setAttribute("aria-expanded", "true");
     const mem = memLe(id), lista = painel.querySelector(".tc-conversa");
-    if (!mem.turnos.length) lista.innerHTML = `<li class="tc-r"><p>Olá! Sou o assistente do ${esc(c.name)} no Entre Linhas${T ? `, com os números do time do ${esc(T.nome)}` : ""}. Pergunte sobre escalação, esquema, jogadores, história ou a tabela.</p></li>`;
+    if (!mem.turnos.length) {
+      const motto = window.SCENES?.motto?.(id), ap = c.nick && c.nick !== c.name && c.nick !== c.oficial ? c.nick : c.name, fem = /^[^ ]+a\b/i.test(ap);
+      lista.innerHTML = `<li class="tc-r"><p>${motto ? `${esc(motto.replace(/[.!]+$/, ""))}! ` : ""}Fala, torcedor ${fem ? "da" : "do"} ${esc(ap)}! Sou o assistente do ${esc(c.name)} no Entre Linhas${T?.nome ? `, com os números do time do ${esc(T.nome)}` : ""}. Pergunte sobre escalação, jogadores, a última partida (até em PDF), história ou a tabela${Reconhece ? ", escrevendo ou pelo microfone" : ""}.</p></li>`;
+    }
     else for (const x of mem.turnos) lista.insertAdjacentHTML("beforeend", turnoHTML(x.q, x.r));
     lista.scrollTop = lista.scrollHeight;
     carregando = carregando || dados(id).then((d) => (D = d)).catch(() => null);
@@ -509,6 +516,47 @@
     setTimeout(() => URL.revokeObjectURL(a.href), 30000);
     if (window.PAINEL?.uso) window.PAINEL.uso("tecnico-pdf");
   }
+  /* ---------- microfone: a pergunta falada (reconhecimento de voz do próprio navegador, em português) ----------
+     O navegador pede a permissão do microfone na primeira vez. No Chrome e no Edge o áudio é transcrito pelo serviço de
+     voz do navegador; o site recebe só o texto. Sem suporte (Firefox, por exemplo), o botão nem aparece. */
+  const Reconhece = typeof window !== "undefined" && (window.SpeechRecognition || window.webkitSpeechRecognition);
+  const podeFalar = typeof window !== "undefined" && "speechSynthesis" in window;
+  const VOZ = "cazestats:tc-voz"; // fora do prefixo "placar:": não sincroniza
+  const vozLigada = () => { try { return localStorage.getItem(VOZ) !== "0"; } catch { return true; } };
+  let rec = null, perguntouFalando = false;
+  function alternaMic() {
+    const bt = painel?.querySelector("[data-tc-mic]"), input = painel?.querySelector(".tc-form input");
+    if (!bt || !Reconhece) return;
+    if (rec) { rec.stop(); return; }
+    speechSynthesis?.cancel?.();
+    rec = new Reconhece();
+    rec.lang = "pt-BR"; rec.interimResults = true; rec.maxAlternatives = 1; rec.continuous = false;
+    let final = "";
+    const fim = () => { bt.classList.remove("ouvindo"); bt.setAttribute("aria-pressed", "false"); bt.setAttribute("aria-label", "Perguntar falando (microfone)"); input.placeholder = `Fale ou escreva sobre o ${clubeDe(coracao())?.name || "clube"}…`; rec = null; };
+    rec.onstart = () => { bt.classList.add("ouvindo"); bt.setAttribute("aria-pressed", "true"); bt.setAttribute("aria-label", "Parar de ouvir"); input.value = ""; input.placeholder = "Ouvindo… pode falar"; };
+    rec.onresult = (ev) => {
+      let parcial = "";
+      for (let i = ev.resultIndex; i < ev.results.length; i++) { const r = ev.results[i]; if (r.isFinal) final += r[0].transcript; else parcial += r[0].transcript; }
+      input.value = (final + parcial).trim();
+    };
+    rec.onerror = (ev) => {
+      const msg = ev.error === "not-allowed" || ev.error === "service-not-allowed" ? "Não tenho permissão para usar o microfone. Libere o microfone para este site nas configurações do navegador (o cadeado ao lado do endereço) e tente de novo."
+        : ev.error === "no-speech" ? "Não ouvi nada. Toque no microfone e fale a pergunta." : ev.error === "audio-capture" ? "Não encontrei um microfone neste aparelho." : ev.error === "network" ? "O reconhecimento de voz precisa de internet. Tente de novo ou escreva a pergunta." : "";
+      if (msg) painel.querySelector(".tc-conversa").insertAdjacentHTML("beforeend", `<li class="tc-r tc-nao"><p>${esc(msg)}</p></li>`);
+    };
+    rec.onend = () => { fim(); const q = final.trim(); if (q) { input.value = ""; perguntouFalando = true; pergunta(q); } };
+    try { rec.start(); } catch { fim(); }
+  }
+  // resposta em voz alta (só quando a pergunta veio pelo microfone e o som está ligado)
+  function fala(texto) {
+    if (!podeFalar || !vozLigada()) return;
+    const limpo = String(texto).replace(/https?:\/\/\S+/g, "").replace(/[“”"()]/g, "").replace(/\s·\s/g, ", ").replace(/\n/g, ". ").slice(0, 600);
+    const u = new SpeechSynthesisUtterance(limpo);
+    u.lang = "pt-BR"; u.rate = 1.04;
+    const voz = speechSynthesis.getVoices().find((v) => /^pt(-|_)BR/i.test(v.lang)) || speechSynthesis.getVoices().find((v) => /^pt/i.test(v.lang));
+    if (voz) u.voice = voz;
+    speechSynthesis.cancel(); speechSynthesis.speak(u);
+  }
   async function pergunta(q) {
     const id = coracao(), lista = painel.querySelector(".tc-conversa");
     lista.insertAdjacentHTML("beforeend", `<li class="tc-q"><p>${esc(q)}</p></li><li class="tc-r tc-pensa"><p>…</p></li>`);
@@ -525,6 +573,7 @@
     const sug = [...(r.sugestoesExtra || []), ...(r.sugestoes || [])];
     if (sug.length) painel.querySelector(".tc-sug").innerHTML = sug.slice(0, 4).map((s) => `<button type="button" data-tc-sug>${esc(s)}</button>`).join("");
     if (r.pdf) baixaPdf(); // pediu o PDF: já baixa (o botão na conversa baixa de novo)
+    if (perguntouFalando) { perguntouFalando = false; fala(r.texto); }
     if (window.PAINEL?.uso) window.PAINEL.uso(r.ok ? "tecnico" : "tecnico-sem-resposta");
   }
 

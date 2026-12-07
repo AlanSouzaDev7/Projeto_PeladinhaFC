@@ -911,3 +911,10 @@ html.ec-aberto { overflow: hidden; }
 @media (prefers-reduced-motion: reduce) { .tc-botao, .tc-painel { transition: none; animation: none; } }
 .tc-pdf { display: inline-flex; align-items: center; gap: 6px; min-height: 36px; padding: 0 12px; border-radius: 18px; border: 1px solid var(--c1, var(--accent)); background: transparent; color: var(--text); font: 700 13px var(--font); cursor: pointer; }
 .tc-pdf:hover { background: color-mix(in srgb, var(--c1, var(--accent)) 18%, transparent); }
+/* microfone do chat do técnico: pulsa enquanto ouve */
+.tc-mic { width: 44px; height: 44px; border-radius: 50%; border: 1px solid var(--line); background: var(--surface-2); color: var(--text); display: grid; place-items: center; cursor: pointer; flex: none; transition: background .15s, color .15s, border-color .15s; }
+.tc-mic:hover { border-color: var(--c1, var(--accent)); }
+.tc-mic.ouvindo { background: #d63b3b; border-color: #d63b3b; color: #fff; animation: tc-ouve 1.1s ease-in-out infinite; }
+@keyframes tc-ouve { 0%, 100% { box-shadow: 0 0 0 0 rgb(214 59 59 / .55); } 50% { box-shadow: 0 0 0 8px rgb(214 59 59 / 0); } }
+.tc-som { width: 40px; height: 40px; border-radius: 50%; border: 0; background: var(--surface-2); font-size: 18px; cursor: pointer; flex: none; }
+@media (prefers-reduced-motion: reduce) { .tc-mic.ouvindo { animation: none; } }
