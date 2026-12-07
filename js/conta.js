@@ -108,6 +108,21 @@
     botao.setAttribute("aria-label", s ? `Conta de ${s.nome || "torcedor"}` : "Entrar com Google");
     botao.classList.toggle("logado", !!s);
   }
+  /* cópia dos dados da pessoa (LGPD, art. 18): o que a conta guarda no servidor (só desta sessão: o servidor responde
+     pelo dono da sessão, nunca por um código vindo do navegador), o bolão e o que fica neste aparelho */
+  async function baixarDados() {
+    const conta = await pede("/conta/dados", { bruto: true }).catch(() => null);
+    const bolao = await pede("/bolao/eu").catch(() => null);
+    const aparelho = {};
+    for (let i = 0; i < localStorage.length; i++) { const k = localStorage.key(i); if (/^(placar|cazestats):/.test(k) && k !== SESSAO) aparelho[k] = localStorage.getItem(k); }
+    const arquivo = { site: "Entre Linhas", geradoEm: new Date().toISOString(), conta: conta?.itens || [], bolao, aparelho,
+      observacao: "O servidor não guarda nome, e-mail nem foto: a conta é um código cifrado do identificador do Google." };
+    const a = document.createElement("a");
+    a.href = URL.createObjectURL(new Blob([JSON.stringify(arquivo, null, 2)], { type: "application/json" }));
+    a.download = `entre-linhas-meus-dados-${new Date().toISOString().slice(0, 10)}.json`;
+    document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(() => URL.revokeObjectURL(a.href), 30000);
+  }
   function mostraPainel() {
     const s = sessao(), q = lerJSON("cazestats:sync-quando", 0);
     painel.innerHTML = s
@@ -115,6 +130,7 @@
          <p class="conta-txt">Favoritos, escalações, janela e palpites ficam salvos na sua conta e aparecem nos outros aparelhos em que você entrar.${q ? ` Última sincronização: ${new Date(q).toLocaleString("pt-BR", { day: "2-digit", month: "2-digit", hour: "2-digit", minute: "2-digit" })}.` : ""}</p>
          <a class="conta-bolao" href="#/bolao">Bolão: palpites e ranking</a>
          <div class="conta-acoes"><button type="button" data-conta="sincronizar">Sincronizar agora</button><button type="button" data-conta="sair">Sair</button><button type="button" data-conta="sair-todos" title="Encerra a conta em todos os celulares e computadores (use se perdeu um aparelho)">Sair de todos os aparelhos</button></div>
+         <button type="button" class="conta-baixar" data-conta="baixar">Baixar uma cópia dos meus dados</button>
          <button type="button" class="conta-apagar" data-conta="apagar">Apagar minha conta e os dados salvos</button>
          <p class="conta-msg" role="status" aria-live="polite"></p>`
       : `<p class="conta-ola"><b>Entre para salvar na nuvem</b></p>
@@ -213,6 +229,7 @@
       const a = e.target.closest("[data-conta]")?.dataset.conta;
       if (!a) return;
       try {
+        if (a === "baixar") { msg("Juntando seus dados…"); await baixarDados(); msg("Pronto: o arquivo foi baixado."); return; }
         if (a === "sincronizar") { msg("Sincronizando…"); (await sincroniza()) ? location.reload() : msg("Tudo sincronizado."); }
         if (a === "entrar-app") { msg("Abrindo o navegador…"); await window.APP_NATIVO?.entrar?.(); return; }
         if (a === "sair-todos" && confirm("Sair da conta em todos os aparelhos? Os dados salvos continuam na conta.")) { await pede("/conta/sair-todos", { metodo: "POST" }).catch(() => {}); rm0.call(localStorage, SESSAO); desenha(); mostraPainel(); window.dispatchEvent(new Event("conta:mudou")); }

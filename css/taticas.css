@@ -150,7 +150,8 @@
 .conta-google { min-height: 44px; display: flex; align-items: center; }
 .conta-acoes { display: flex; gap: 8px; }
 .conta-acoes button { flex: 1; padding: 9px 10px; border-radius: 10px; border: 1px solid var(--line); background: var(--surface-2); color: var(--text); font-weight: 700; cursor: pointer; }
-.conta-apagar { margin-top: 10px; padding: 0; border: 0; background: none; color: var(--loss, #e5383b); font-size: 12px; font-weight: 600; text-decoration: underline; cursor: pointer; }
+.conta-baixar { display: block; margin-top: 12px; padding: 0; border: 0; background: none; color: var(--text); font-size: 12px; font-weight: 600; text-decoration: underline; cursor: pointer; }
+.conta-apagar { display: block; margin-top: 8px; padding: 0; border: 0; background: none; color: var(--loss, #e5383b); font-size: 12px; font-weight: 600; text-decoration: underline; cursor: pointer; }
 .conta-msg { margin: 8px 0 0; font-size: 12.5px; color: var(--text-2); }
 .conta-msg:empty { display: none; }
 .conta-aviso { position: fixed; z-index: 70; left: 50%; bottom: 84px; transform: translateX(-50%); display: flex; align-items: center; gap: 10px; padding: 10px 12px 10px 16px;

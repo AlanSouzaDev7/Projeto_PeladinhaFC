@@ -98,6 +98,20 @@ fs.writeFileSync(path.join(SAIDA, "sitemap.xml"), `<?xml version="1.0" encoding=
 ${PAGINAS.map((u) => `  <url><loc>${u}</loc><lastmod>${hoje}</lastmod><changefreq>${u.includes("/jogo/") ? "hourly" : "daily"}</changefreq></url>`).join("\n")}
 </urlset>
 `);
+// 404 de verdade: o Cloudflare Pages devolvia a página inicial com "200 OK" para qualquer endereço (/.env, /.git/config,
+// /wrangler.toml...), e robôs de varredura insistiam achando que o arquivo existia. Com o 404.html, endereço inexistente
+// responde 404 (as rotas do site são por # e as páginas /jogo/, /clube/ e /jogador/ são arquivos gerados acima)
+fs.writeFileSync(path.join(SAIDA, "404.html"), `<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>Página não encontrada — Entre Linhas</title><style>body{margin:0;min-height:100vh;display:grid;place-items:center;background:#0b0f14;color:#e8edf3;font:16px system-ui,sans-serif;text-align:center}a{color:#7aa7ff;font-weight:700}</style></head><body><main><h1>Página não encontrada</h1><p>Esse endereço não existe no Entre Linhas.</p><p><a href="/">Voltar ao início</a></p></main></body></html>
+`);
+// canal para quem achar uma falha avisar (RFC 9116), com validade de um ano a partir de cada publicação
+fs.mkdirSync(path.join(SAIDA, ".well-known"), { recursive: true });
+const validade = new Date(Date.now() + 360 * 864e5).toISOString().replace(/\.\d{3}Z$/, "Z");
+fs.writeFileSync(path.join(SAIDA, ".well-known", "security.txt"), `Contact: https://github.com/AlanSouzaDev7
+Expires: ${validade}
+Preferred-Languages: pt, en
+Policy: ${SITE}#/privacidade
+Canonical: ${SITE}.well-known/security.txt
+`);
 console.log(`páginas para buscadores: ${PAGINAS.length}`);
 const tam = (dir) => fs.readdirSync(dir, { withFileTypes: true }).reduce((s, e) => s + (e.isDirectory() ? tam(path.join(dir, e.name)) : fs.statSync(path.join(dir, e.name)).size), 0);
 console.log(`site montado em ${path.relative(RAIZ, SAIDA)} (${(tam(SAIDA) / 1e6).toFixed(1)} MB)`);

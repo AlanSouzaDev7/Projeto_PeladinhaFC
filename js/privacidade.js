@@ -17,6 +17,9 @@
     ['Últimas 10 buscas e quando cada item foi contado no "Em alta"', "placar:busca-hist, placar:busca-enviada"],
     ["Pausa da faixa de notícias", "tk-pausa"],
     ["Tema da competição no Bora pro jogo", "placar:tema-bora (apagado ao fechar)"],
+    ["Clube do coração (também na conta, se você entrar)", "placar:coracao"],
+    ["Conversa com o assistente do clube (memória curta, apagada ao fechar a aba)", "placar:tecnico-mem:* (sessionStorage)"],
+    ["Se a pergunta do clube do coração já foi feita e se a resposta em voz alta está ligada", "cazestats:coracao-perguntado, cazestats:tc-voz"],
   ];
   // endereços de terceiros que o aparelho pode contatar, e por quê
   const TERCEIROS = [
@@ -28,6 +31,8 @@
     ["Cloudflare Pages (cazestats.pages.dev)", "hospedagem do site e dos arquivos de dados"],
     ["Cloudflare Workers e D1", 'placar ao vivo, contagem do "Em alta", conta, alertas, agenda e bolão'],
     ["Google (accounts.google.com)", "só ao tocar em Entrar com Google"],
+    ["Transfermarkt e ogol (img.a.transfermarkt.technology, www.ogol.com.br)", "escudos de clubes e fotos de jogadores e técnicos"],
+    ["Serviço de voz do navegador (Google no Chrome e no Edge, Apple no Safari)", "só ao usar o microfone do assistente: o navegador transcreve o áudio e o site recebe apenas o texto"],
   ];
 
   function page() {
@@ -59,14 +64,31 @@
           <p>Para mostrar dados e imagens, o seu aparelho se conecta a estes serviços. Como em qualquer acesso à internet, eles recebem o endereço IP da conexão e seguem as próprias políticas de privacidade.</p>
           <ul class="priv-lista">${li(TERCEIROS)}</ul>
           <p>Links de notícias abrem o site do veículo, fora do Entre Linhas.</p></div></section>
+        <section class="card"><div class="card-h">Assistente do clube, microfone e PDF</div><div class="card-b">
+          <p>O assistente do clube do coração responde <b>no seu próprio aparelho</b>, por regras, com os dados do site: as perguntas não são enviadas a servidor nenhum nem a inteligência artificial de terceiros. A memória da conversa fica só na aba aberta e some ao fechá-la.</p>
+          <p><b>Microfone (opcional).</b> Só é usado quando você toca no botão do microfone e o navegador pede a sua permissão. A transcrição da fala é feita pelo serviço de voz do navegador; o Entre Linhas recebe apenas o texto e não grava áudio.</p>
+          <p><b>PDF.</b> O relatório da última escalação é montado no seu aparelho, com dados públicos das súmulas, e não sai dele.</p>
+        </div></section>
+        <section class="card"><div class="card-h">Seus direitos e como exercer (LGPD, art. 18)</div><div class="card-b">
+          <p><b>Bases legais (art. 7º).</b> Conta, bolão, alertas e clube do coração: o seu consentimento, dado ao ativar cada recurso e retirado quando você quiser. Contagens anônimas de visitas e do "Em alta" e o limite contra abuso: legítimo interesse, sem dado que identifique a pessoa.</p>
+          <p><b>Acesso e portabilidade.</b> No menu da conta, "Baixar uma cópia dos meus dados" gera um arquivo com tudo o que a conta guarda no servidor e neste aparelho. <b>Correção:</b> mude o que quiser no próprio site; a conta sincroniza. <b>Exclusão:</b> "Apagar minha conta" remove do servidor a conta e tudo o que ela salvou.</p>
+          <p><b>Por quanto tempo.</b> Os dados da conta ficam enquanto a conta existir. Bloqueios automáticos contra abuso duram 24 horas. Contagens anônimas são agregadas por dia. Os registros técnicos de erro guardam só a mensagem do erro, sem identificar quem visitou.</p>
+          <p><b>Onde.</b> O site e o banco ficam na Cloudflare, que pode processar dados fora do Brasil, com as garantias contratuais da empresa (art. 33). Operadores: Cloudflare (hospedagem e banco), GitHub (código e robô de dados) e Google (login, quando você escolhe usar).</p>
+          <p><b>Incidentes.</b> Se houver um incidente de segurança com dados pessoais, as pessoas afetadas e a ANPD serão avisadas, como manda o art. 48 da LGPD. Quem achar uma falha pode avisar pelo contato em <a href="/.well-known/security.txt">security.txt</a>.</p>
+          <p><b>Menores de idade.</b> O site não pede dados de idade e não é voltado a crianças; menores devem usar a conta com o acompanhamento dos responsáveis.</p>
+        </div></section>
         <section class="card"><div class="card-h">Termos de uso</div><div class="card-b">
           <p>O conteúdo é informativo. Placares, tabelas, elencos e notícias vêm de fontes públicas e podem ter atraso ou erro; confira na fonte oficial antes de tomar qualquer decisão.</p>
-          <p>Valores de mercado e salários individuais são <b>estimativas</b> do Entre Linhas, mostradas em faixas, e não números oficiais. As notas dos jogadores seguem critérios próprios.</p>
-          <p>Nomes e marcas de clubes e competições pertencem aos seus donos. Os escudos e emblemas mostrados são desenhos do próprio site.</p>
-          <p>Código, design e marca do Entre Linhas são protegidos (veja os direitos no rodapé).</p></div></section>
-        <section class="card"><div class="card-h">Contato</div><div class="card-b">
-          <p>Dúvidas e pedidos sobre privacidade: <a href="https://github.com/AlanSouzaDev7" target="_blank" rel="noopener noreferrer">página do autor no GitHub ↗</a>.</p></div></section>
-      </div>`;
+          <p>Valores de mercado e salários individuais são estimativas do Entre Linhas, mostradas em faixas, e não números oficiais. As notas dos jogadores seguem critérios próprios.</p>
+          <p><b>Gratuito.</b> O Entre Linhas não cobra nada, não vende assinatura, não tem compras dentro do site nem publicidade paga, e não publica depoimentos de usuários. O bolão é só por diversão: não envolve dinheiro nem prêmios.</p>
+          <p><b>Inteligência artificial.</b> O assistente do clube e o "Pergunte ao Entre Linhas" funcionam por regras, sem IA generativa. O código do site foi escrito com ajuda de ferramentas de IA, revisado e testado pelo autor.</p>
+          <p>Nomes e marcas de clubes e competições pertencem aos seus donos. Os escudos oficiais mostrados vêm de fontes públicas (ESPN, Wikimedia Commons, ogol, Transfermarkt), com finalidade informativa; quando não há escudo, o site desenha um com as cores do clube. Fotos livres aparecem com autor e licença, e fontes e imagens do projeto têm licença conferida (veja <a href="#/creditos">Fontes e créditos</a>).</p>
+          <p>Código, design e marca do Entre Linhas são protegidos (veja os direitos no rodapé).</p>
+        </div></section>
+        <section class="card"><div class="card-h">Responsável e contato</div><div class="card-b">
+          <p>Responsável pelo site e pelo tratamento dos dados: Alan Evangelista de Souza Martins (pessoa física, projeto independente, sem fins comerciais). Dúvidas, pedidos sobre privacidade e avisos de falhas de segurança: <a href="https://github.com/AlanSouzaDev7" target="_blank" rel="noopener noreferrer">página do autor no GitHub ↗</a>.</p>
+        </div></section>
+      `;
   }
   window.PRIVACIDADE = Object.freeze({ page, CHAVES, TERCEIROS });
 })();

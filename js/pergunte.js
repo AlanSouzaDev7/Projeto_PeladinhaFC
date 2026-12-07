@@ -252,7 +252,7 @@
     lista.prepend(li);
     let r;
     try { r = responde(q, await dados()); } catch { r = { ok: false, texto: "Não deu para carregar os dados agora. Tente de novo." }; }
-    li.querySelector(".pg-r").innerHTML = `<p>${esc(r.texto)}</p>${r.links?.length ? `<p class="pg-links">${r.links.map(([t, h]) => `<a href="${esc(h)}">${esc(t)} ›</a>`).join("")}</p>` : ""}
+    li.querySelector(".pg-r").innerHTML = `<p>${esc(r.texto)}</p>${r.links?.length ? `<p class="pg-links">${r.links.map(([t, h]) => `<a href="${esc(window.SEG.url(h))}">${esc(t)} ›</a>`).join("")}</p>` : ""}
       ${r.sugestoes ? `<div class="pg-sug">${r.sugestoes.slice(0, 4).map((s) => `<button type="button" data-pg-sug>${esc(s)}</button>`).join("")}</div>` : ""}`;
     li.dataset.pgOk = r.ok ? "1" : "0";
     if (window.PAINEL?.uso) window.PAINEL.uso(r.ok ? "pergunte" : "pergunte-sem-resposta");

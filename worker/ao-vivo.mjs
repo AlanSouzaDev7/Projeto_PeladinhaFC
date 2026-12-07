@@ -264,8 +264,10 @@ const app = {
     if (req.method === "POST" && path === "/busca") {
       if (env.DB) {
         if (+(req.headers.get("content-length") || 0) > 200) return json({ erro: "corpo inválido" }, 400);
+        const corpo = await req.text(); // o tamanho real (envio fatiado não manda content-length)
+        if (!corpo || corpo.length > 200) return json({ erro: "corpo inválido" }, 400);
         let d;
-        try { d = JSON.parse(await req.text()); } catch { return json({ erro: "corpo inválido" }, 400); }
+        try { d = JSON.parse(corpo); } catch { return json({ erro: "corpo inválido" }, 400); }
         const k = `${d && d.t}:${d && d.id}`;
         if (!BUSCA_OK.test(k)) return json({ erro: "busca inválida" }, 400);
         const c = await cota("busca");

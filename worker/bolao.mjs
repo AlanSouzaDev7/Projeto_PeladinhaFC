@@ -113,7 +113,8 @@ export async function gravaApelido(env, usuario, txt) {
 
 export async function gravaPalpite(env, usuario, txt, agora = Date.now()) {
   const d = corpoJSON(txt);
-  const jogo = String(d?.jogo ?? ""), casa = Number(d?.casa), fora = Number(d?.fora);
+  // placar só como número de verdade: null, "2" ou true não viram 0, 2 e 1 por conversão automática
+  const jogo = String(d?.jogo ?? ""), casa = typeof d?.casa === "number" ? d.casa : NaN, fora = typeof d?.fora === "number" ? d.fora : NaN;
   if (!/^\d{1,12}$/.test(jogo)) return erro(400, "Jogo inválido.");
   if (![casa, fora].every((n) => Number.isInteger(n) && n >= 0 && n <= GOLS_MAX)) return erro(400, `O placar vai de 0 a ${GOLS_MAX} gols para cada time.`);
   const j = await env.DB.prepare("SELECT data, hora, estado FROM jogos WHERE id = ?1").bind(jogo).first();

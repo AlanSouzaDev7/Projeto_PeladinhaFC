@@ -598,7 +598,7 @@
     const cl = window.CLUBES_ACESSO?.deTime(r) || window.CLUBES_MUNDO?.deTime(r), cena = cl && window.HERO_SCENES?.has(cl.id) && window.GOALBUG?.has(cl.id);
     if (cena) {
       const cor = display(cl), divisao = cl.mundo ? cl.divisao : cl.extra ? `Série ${cl.serie} em ${window.CLUBES_ACESSO.temporada}` : "Série A";
-      const ft = window.HERO_SCENES?.foto?.(cl.id), credito = ft ? `<a class="hero-credit" href="${esc(ft.pagina)}" target="_blank" rel="noopener noreferrer" title="${esc(ft.nome)} — foto no ${esc(ft.fonte || "Wikimedia Commons")}">Foto: ${esc(ft.autor)} · ${esc(ft.licenca)} · ${esc(ft.fonte || "Wikimedia Commons")}</a>` : "";
+      const ft = window.HERO_SCENES?.foto?.(cl.id), credito = ft ? `<a class="hero-credit" href="${esc(window.SEG.url(ft.pagina))}" target="_blank" rel="noopener noreferrer" title="${esc(ft.nome)} — foto no ${esc(ft.fonte || "Wikimedia Commons")}">Foto: ${esc(ft.autor)} · ${esc(ft.licenca)} · ${esc(ft.fonte || "Wikimedia Commons")}</a>` : "";
       const gol = cl.goleada ? `<span title="Maior goleada da história do clube, segundo a Wikipédia">Maior goleada: ${cl.goleada[0]} a ${cl.goleada[1]} no ${esc(cl.goleada[2])}${cl.goleada[3] ? ` (${cl.goleada[3]})` : ""}</span>` : "";
       return `<section class="hero hero--gb hero--canvas cp-cl-hero" data-short="${esc(cl.short)}" style="--c1:${cor};--on-c1:${onColor(cor)}">
         <canvas class="hero-canvas" data-hero-scene="${esc(cl.id)}" aria-hidden="true"></canvas>

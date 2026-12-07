@@ -76,7 +76,7 @@
       ];
       const fontes = [...new Map([...REGRAS.extras, ...cond].map((x) => [x.url, x])).values()];
       return `<div class="legend">${itens.map(([cor, t]) => `<span><i style="${cor}"></i>${esc(t)}</span>`).join("")}</div>`
-        + `<p class="legend-nota">${notas.map(esc).join(" ")} Fonte: ${fontes.map((f) => `<a href="${esc(f.url)}" target="_blank" rel="noopener noreferrer">${esc(f.fonte)} (${esc(f.data)})</a>`).join(", ")}.</p>`;
+        + `<p class="legend-nota">${notas.map(esc).join(" ")} Fonte: ${fontes.map((f) => `<a href="${esc(window.SEG.url(f.url))}" target="_blank" rel="noopener noreferrer">${esc(f.fonte)} (${esc(f.data)})</a>`).join(", ")}.</p>`;
     }
     return { nLib, cond, zona, nome, legenda, campeao, regras: REGRAS };
   }

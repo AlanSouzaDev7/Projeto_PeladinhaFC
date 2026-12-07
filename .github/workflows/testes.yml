@@ -163,6 +163,8 @@ jobs:
         run: node tests/seguranca/ataque-hacker.mjs
       - name: Ataques famosos e raros ao Worker (ReDoS, CRLF, cache, Unicode, JWT, CORS)
         run: node tests/seguranca-cenarios.mjs
+      - name: Golpes dos vídeos de segurança (/admin, IDOR, preço, pagamento falso, XSS, SQL, upload, segredos) no Worker e no site montado
+        run: node scripts/montar-site.mjs "$RUNNER_TEMP/site-teste" > /dev/null && SITE="$RUNNER_TEMP/site-teste" node tests/seguranca/videos.mjs
       - name: Ataques ao robô vindos da internet (SSRF, bombas de imagem e compressão, XML)
         run: python -X utf8 tests/seguranca_robo_casos.py
       - name: Vagas do Brasileirão (G-7 com o Palmeiras campeão da Libertadores, 8º se o Grêmio cair)

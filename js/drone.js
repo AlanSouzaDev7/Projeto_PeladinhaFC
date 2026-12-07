@@ -312,7 +312,7 @@ window.DRONE = (() => {
         <div class="dr-sky"></div><i class="dr-cloud c1"></i><i class="dr-cloud c2"></i><i class="dr-cloud c3"></i>
         <div class="dr-shade"></div>
       </div>
-      <a class="dr-credit" href="${esc(e.pagina)}" target="_blank" rel="noopener noreferrer" title="Foto aérea do ${esc(e.nome)} no Wikimedia Commons">Foto: ${esc(e.autor)} · ${esc(e.licenca)} · Wikimedia Commons</a>`;
+      <a class="dr-credit" href="${esc(window.SEG.url(e.pagina))}" target="_blank" rel="noopener noreferrer" title="Foto aérea do ${esc(e.nome)} no Wikimedia Commons">Foto: ${esc(e.autor)} · ${esc(e.licenca)} · Wikimedia Commons</a>`;
   }
 
   const jaVoou = new Map();   // jogo -> quando a tomada tocou (redesenho da mesma página não repete)
