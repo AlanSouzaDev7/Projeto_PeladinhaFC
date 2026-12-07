@@ -326,13 +326,23 @@
       aoEscolher: (id) => { try { localStorage.setItem(CHAVE, id); } catch { /* sem armazenamento */ } D = null; carregando = null; desenhaBotao(); setTimeout(abrePainel, 250); },
     });
   }
+  // a pergunta do clube do coração: com a conta aberta e sem clube escolhido, uma vez por aparelho. Também ao abrir a
+  // página (e não só no evento de login): ao entrar, a conta sincroniza e, se trouxe dados de outro aparelho, a página
+  // recarrega, e a pergunta aberta antes do recarregamento sumia junto
+  const PERGUNTOU = "cazestats:coracao-perguntado"; // fora do prefixo "placar:": não sincroniza
+  async function perguntaSePrecisa() {
+    if (!window.CONTA?.sessao?.() || coracao()) return;
+    try { if (localStorage.getItem(PERGUNTOU)) return; localStorage.setItem(PERGUNTOU, String(Date.now())); } catch { return; }
+    await window.DADOS?.carrega("tecnicos").catch(() => null);
+    escolheCoracao();
+  }
   async function inicia() {
     if (coracao() && !window.TECNICOS) await window.DADOS?.carrega("tecnicos").catch(() => null);
     desenhaBotao();
+    setTimeout(perguntaSePrecisa, 1500); // depois da abertura da página
   }
   window.addEventListener("conta:mudou", async () => {
-    const logado = !!window.CONTA?.sessao?.();
-    if (logado && !coracao()) { await window.DADOS?.carrega("tecnicos").catch(() => null); escolheCoracao(); }
+    await perguntaSePrecisa();
     desenhaBotao();
   });
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", inicia); else inicia();
