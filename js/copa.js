@@ -103,8 +103,8 @@
   }
   /* ---------- abertura animada ----------
      O emblema se desenha no centro sobre o campo de cor do torneio, o nome entra por uma máscara e tudo se recolhe para
-     o lugar da faixa da competição (FLIP). Completa (1,4 s) na primeira vez de cada competição na visita; depois, só a
-     varredura de cor (0,5 s). Um toque pula; com "reduzir movimento", nada. */
+     o lugar da faixa da competição (FLIP). Completa (1,4 s) em toda troca de competição. Um toque pula; com "reduzir
+     movimento", nada. */
   let introEm = null;
   function intro(id) {
     if (reduzido()) return;
@@ -112,9 +112,9 @@
     const nome = f === "brasileirao" ? "Brasileirão" : id === "estaduais" ? "Estaduais" : c?.tipo === "estadual" ? c.nome : c?.nome || "";
     const sub = f === "brasileirao" ? "Série A · 2026" : SERIES.includes(id) ? `${c.longo.replace("Brasileirão ", "")} · 2026` : c?.lema || "Temporada 2026";
     document.querySelector(".cpx-intro")?.remove();
-    const vistas = (() => { try { return SEG.le(sessionStorage.getItem("placar:intros") || "[]"); } catch { return []; } })();
-    const curta = vistas.includes(f);
-    if (!curta) { vistas.push(f); try { sessionStorage.setItem("placar:intros", JSON.stringify(vistas)); } catch { /* ok */ } }
+    // abertura completa em TODA troca de competição (antes, da 2ª vez na visita ela vinha curta, sem a taça girando,
+    // e parecia que a animação tinha falhado ao voltar para uma competição já aberta)
+    const curta = false;
     const el = document.createElement("div");
     el.className = `cpx-intro cpx-${familia(id) === "brasileirao" ? "bra" : familia(id)}${curta ? " curta" : ""}`;
     el.setAttribute("aria-hidden", "true");
@@ -340,8 +340,8 @@
   }
 
   /* ---------- páginas ---------- */
-  const ABAS = { copa: [["geral", "Visão geral"], ["classificacao", "Classificação"], ["chave", "Mata-mata"], ["jogos", "Jogos"], ["rankings", "Rankings"], ["clubes", "Clubes"], ["simulador", "Simulador"], ["bora", "Bora pro jogo"]],
-    mata: [["geral", "Visão geral"], ["chave", "Mata-mata"], ["jogos", "Jogos"], ["classificacao", "Classificação geral"], ["rankings", "Rankings"], ["clubes", "Clubes"], ["simulador", "Simulador"], ["bora", "Bora pro jogo"]] };
+  const ABAS = { copa: [["geral", "Visão geral"], ["classificacao", "Classificação"], ["chave", "Mata-mata"], ["jogos", "Jogos"], ["rankings", "Rankings"], ["titulos", "Títulos"], ["clubes", "Clubes"], ["simulador", "Simulador"], ["bora", "Bora pro jogo"]],
+    mata: [["geral", "Visão geral"], ["chave", "Mata-mata"], ["jogos", "Jogos"], ["classificacao", "Classificação geral"], ["rankings", "Rankings"], ["titulos", "Títulos"], ["clubes", "Clubes"], ["simulador", "Simulador"], ["bora", "Bora pro jogo"]] };
   ABAS.estadual = ABAS.copa;
   ABAS.liga = [["geral", "Visão geral"], ["classificacao", "Classificação"], ["jogos", "Jogos"], ["rankings", "Rankings"], ["clubes", "Clubes"], ["simulador", "Simulador"]];
 
@@ -497,6 +497,50 @@
       <div class="chips cp-chips">${["Todas", ...fases].map((x) => `<button type="button" class="chip ${x === f ? "on" : ""}" data-cp-fase="${esc(x)}">${esc(x)}</button>`).join("")}</div>
       ${listaPorData(id, lista)}<div class="source">Horários de Brasília · fonte: ESPN${D.updated ? ` · atualizado em ${esc(D.updated)}` : ""}</div></div>`;
   }
+  /* ---------- ranking de títulos (aba Títulos) ----------
+     window.TITULOS vem do robô (server/titulos.py): a base é a tabela de títulos por clube da Wikipédia, e o campeão
+     de cada temporada entra na hora em que a competição é encerrada. */
+  const normT = (s) => String(s || "").normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase().replace(/\b(fc|ec|sc|clube|club|futebol|esporte|de|da|do)\b/g, " ").replace(/[^a-z0-9]+/g, " ").trim();
+  function timeDoRanking(c, D) {
+    // o clube do site (escudo, cores e link) pelo id gravado pelo monitor ou pelo nome; senão, o escudo da ESPN da competição
+    const n = normT(c.nome);
+    const nosso = (c.clube && byId[c.clube]) || Object.values(byId).find((x) => [x.name, x.abbr, x.id.replace(/-/g, " ")].some((v) => normT(v) === n));
+    if (nosso) return { id: nosso.id, clube: nosso.id, nome: nosso.name, logo: null };
+    const daComp = [...(D.geral || []), ...(D.participantes || [])].find((x) => normT(x.nome) === n);
+    return { id: daComp?.id || n, clube: null, nome: c.nome, logo: daComp?.logo || null };
+  }
+  function titulos(id, D) {
+    const T = window.TITULOS?.comps?.[id];
+    if (!T) return `<div class="card"><div class="empty" style="padding:40px">${window.TITULOS || estado.titulosFalhou ? "Ranking de títulos indisponível agora. O robô atualiza a cada rodada." : "Carregando o ranking de títulos…"}</div></div>`;
+    const ano = +D.temporada, camp = D.encerrado && D.campeao ? normT(D.campeao.nome) : null;
+    const lista = T.clubes.map((c) => ({ ...c, t: timeDoRanking(c, D), novo: camp && c.anos?.includes(ano) && normT(c.nome) === camp }));
+    const max = lista[0]?.titulos || 1, top = lista.slice(0, 3);
+    const total = lista.reduce((s, c) => s + c.titulos, 0);
+    const nomeR = (c) => (c.t.clube ? `<a href="#/clube/${c.t.clube}">${esc(c.t.nome)}</a>` : esc(c.t.nome));
+    const novo = lista.find((c) => c.novo);
+    const podio = [top[1], top[0], top[2]].filter(Boolean).map((c) => `<div class="tt-deg${c === top[0] ? " um" : ""}${c.novo ? " novo" : ""}" style="--h:${Math.round(40 + 60 * (c.titulos / max))}%">
+        ${escudo(c.t, c === top[0] ? 76 : 60)}<b class="tt-n">${c.titulos}</b><span>${nomeR(c)}</span><i>${c.pos}º</i></div>`).join("");
+    return `<div class="grid-2 cp-grid tt">
+      <div>
+        ${novo ? `<div class="card tt-novo"><div class="tt-novo-in">${escudo(novo.t, 64)}<div><small>Campeão ${ano} · ranking atualizado</small><b>${nomeR(novo)} chega a ${novo.titulos} título${novo.titulos > 1 ? "s" : ""}</b></div><span class="tt-mais" aria-hidden="true">+1</span></div></div>` : ""}
+        <div class="card"><div class="card-h">Pódio de títulos <small>${esc(c0(id))}</small></div><div class="tt-podio">${podio}</div></div>
+        <div class="card"><div class="card-h">Ranking completo <small>${lista.length} campeões · ${total} edições</small></div>
+          <ol class="tt-lista">${lista.map((c, i) => `<li class="${c.novo ? "novo" : ""}" style="--i:${Math.min(i, 20)}">
+            <span class="tt-pos">${c.pos}º</span>${escudo(c.t, 28)}<div class="tt-cl"><b>${nomeR(c)}</b><small>${(c.anos || []).map((a) => `<em${a === ano && c.novo ? ' class="ult"' : ""}>${a}</em>`).join(" ")}</small></div>
+            <span class="tt-barra"><i style="--w:${(c.titulos / max) * 100}%"></i></span><b class="tt-q">${c.titulos}</b></li>`).join("")}</ol>
+        </div>
+      </div>
+      <div>
+        <div class="card"><div class="card-h">Como o ranking é feito</div><ul class="cp-como">
+          <li>A base é a tabela de títulos por clube da Wikipédia, relida pelo robô uma vez por semana.</li>
+          <li>Quando a competição termina, o campeão entra na hora: o robô confere a cada rodada e soma o título assim que a final acaba.</li>
+          <li>Empate em títulos: fica na frente quem foi campeão mais recentemente.</li></ul>
+          <div class="source">Fonte: <a href="${esc(window.SEG.url(T.pagina))}" target="_blank" rel="noopener noreferrer" style="color:var(--ink)">Wikipédia</a> · robô do Entre Linhas${window.TITULOS?.atualizado ? ` · atualizado em ${esc(window.TITULOS.atualizado)}` : ""}</div></div>
+        ${(T.monitor || []).length ? `<div class="card"><div class="card-h">Somados pelo robô</div><ul class="cp-como">${T.monitor.map((m) => `<li><b>${m.ano}</b> · ${esc(m.nome)} <small>(${esc(m.quando || "")})</small></li>`).join("")}</ul></div>` : ""}
+      </div>
+    </div>`;
+  }
+  const c0 = (id) => C[id]?.longo || id;
   function rankings(id, D) {
     const L = D.geral.filter((r) => r.j);
     const semCartoes = !D.jogos.length;
@@ -521,6 +565,26 @@
     const js = D.jogos.filter((j) => j.casa.id === tid || j.fora.id === tid), s = situacao(D, tid);
     const art = D.artilharia.filter((a) => a.time === tid || a.timeNome === r.nome);
     const k = (v, l) => `<div class="kpi"><small>${l}</small><b>${v}</b></div>`;
+    // clube das Séries A ou B (ou que sobe para elas): o topo ganha a cena de abertura, o placar do GOL! e o bordão,
+    // com a mesma identidade da página do clube (js/clubes-acesso.js e js/hero-scenes-acesso.js)
+    const cl = window.CLUBES_ACESSO?.deTime(r), cena = cl && window.HERO_SCENES?.has(cl.id) && window.GOALBUG?.has(cl.id);
+    if (cena) {
+      const cor = display(cl), divisao = cl.extra ? `Série ${cl.serie} em ${window.CLUBES_ACESSO.temporada}` : "Série A";
+      return `<section class="hero hero--gb hero--canvas cp-cl-hero" data-short="${esc(cl.short)}" style="--c1:${cor};--on-c1:${onColor(cor)}">
+        <canvas class="hero-canvas" data-hero-scene="${esc(cl.id)}" aria-hidden="true"></canvas>
+        <div class="hero-inner"><div class="hero-text">
+          <a class="back-link" href="#/copa/${id}/clubes">‹ Clubes</a>
+          <div class="eyebrow">${esc(cl.nick)} · desde ${cl.founded}</div>
+          <h1>${esc(cl.name)}</h1>
+          <div class="facts"><span>${esc(cl.city)} · ${esc(cl.uf)}</span><span>${esc(cl.stadium)}</span><span>${esc(divisao)}</span><span class="cp-sit ${s.cls}">${esc(s.txt)}</span></div>
+          ${r.clube && byId[r.clube] ? `<a class="cp-cl-link" href="#/clube/${r.clube}">Página do clube ›</a>` : ""}
+        </div>
+        <div class="hero-gb">${GOALBUG.html(cl, SCENES.motto(cl.id), { atraso: HERO_SCENES.crestTime(cl.id) - 0.75 })}</div></div>
+      </section>
+      <div class="kpis">${k(r.j ?? "—", "Jogos")}${k(r.j != null ? `${r.v}-${r.e}-${r.d}` : "—", "V-E-D")}${k(r.j != null ? `${r.gp}:${r.gc}` : "—", "Gols pró : contra")}${D.jogos.length ? k(`${r.ca ?? 0} · ${r.cv ?? 0}`, "Amarelos · vermelhos") : ""}</div>
+      <div class="grid-2 cp-grid"><div class="card"><div class="card-h">Jogos na competição</div>${listaPorData(id, js)}</div>
+        <div class="card"><div class="card-h">Artilheiros do clube</div>${art.length ? `<ul class="squad-list">${art.map((a, i) => `<li><span class="n">${i + 1}º</span><div style="flex:1"><b>${esc(a.nome)}</b></div><b class="goals">${a.gols}</b></li>`).join("")}</ul>` : `<div class="empty" style="padding:22px">Sem gols do clube nesta competição.</div>`}</div></div>`;
+    }
     return `<div class="card cp-cl-topo"><a class="back-link" href="#/copa/${id}/clubes">‹ Clubes</a><div class="cp-cl-in">${escudo(r, 84)}<div><h2>${nomeT(r)}</h2><small class="cp-sit ${s.cls}">${esc(s.txt)}</small>
         ${r.clube && byId[r.clube] ? `<a class="cp-cl-link" href="#/clube/${r.clube}">Página do clube ›</a>` : ""}</div></div></div>
       <div class="kpis">${k(r.j ?? "—", "Jogos")}${k(r.j != null ? `${r.v}-${r.e}-${r.d}` : "—", "V-E-D")}${k(r.j != null ? `${r.gp}:${r.gc}` : "—", "Gols pró : contra")}${D.jogos.length ? k(`${r.ca} · ${r.cv}`, "Amarelos · vermelhos") : k(esc(r.uf || "—"), "Estado")}</div>
@@ -646,6 +710,7 @@
     const pinta = () => {
       const aba = el.dataset.aba;
       const liga = C[id].tipo === "liga";
+      const heroVelho = aba === "clube" ? corpo.querySelector(".cp-cl-hero") : null;
       if (aba === "jogo") {
         // jogo ao vivo atualiza a cada 10-30 s: a foto do estádio não refaz a tomada (o drone guarda o jogo por 90 s)
         corpo.innerHTML = paginaJogo(id, D, decodeURIComponent(el.dataset.extra));
@@ -654,9 +719,22 @@
         return;
       }
       corpo.innerHTML = liga && aba === "geral" ? geralLiga(id, D) : liga && aba === "classificacao" ? classificacaoLiga(id, D) : liga && aba === "jogos" ? jogosLiga(id, D, estado.fase[id])
-        : aba === "classificacao" ? classificacao(id, D) : aba === "chave" ? chave(id, D) : aba === "jogos" ? jogos(id, D, estado.fase[id]) : aba === "rankings" ? rankings(id, D)
+        : aba === "classificacao" ? classificacao(id, D) : aba === "chave" ? chave(id, D) : aba === "jogos" ? jogos(id, D, estado.fase[id]) : aba === "rankings" ? rankings(id, D) : aba === "titulos" ? titulos(id, D)
         : aba === "clubes" ? clubes(id, D) : aba === "clube" ? clube(id, D, decodeURIComponent(el.dataset.extra)) : aba === "simulador" ? simulador(id, D) : aba === "bora" ? bora(id, D) : geral(id, D);
       corpo.querySelector(".cp-col.atual")?.scrollIntoView?.({ block: "nearest", inline: "center" });
+      // página de clube com cena (Séries A e B): monta a cena e o placar do GOL! (no redesenho do placar ao vivo, o topo
+      // que já está na tela continua, sem tocar a abertura de novo)
+      if (aba === "clube") {
+        const novo = corpo.querySelector(".cp-cl-hero");
+        if (novo && heroVelho && heroVelho.dataset.short === novo.dataset.short) novo.replaceWith(heroVelho);
+        window.HERO_SCENES?.mount(corpo); window.GOALBUG?.mount(corpo);
+      }
+      // ranking de títulos: baixado só quando a aba abre
+      // (uma tentativa por visita: sem o arquivo, a aba avisa em vez de pedir de novo a cada redesenho)
+      if (aba === "titulos" && !window.TITULOS && window.DADOS && !estado.titulosPedido) {
+        estado.titulosPedido = true;
+        DADOS.carrega("titulos").then((d) => { if (!d) estado.titulosFalhou = true; if (el.isConnected && el.dataset.aba === "titulos") pinta(); });
+      }
     };
     pinta();
     aoVivo(id, D, () => { if (!corpo.querySelector("input:focus")) pinta(); });

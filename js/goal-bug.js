@@ -326,5 +326,15 @@
     setTimeout(sai, reduced ? 5000 : 7400);
   }
 
-  window.GOALBUG = { html, mount, bar, alerta, has: (id) => !!SYM[id] };
+  // recomeça o placar do GOL! (e a espera pela cena) quando a cortina do clube sobe
+  const reinicia = (root = document) => root.querySelectorAll(".gb[data-on]").forEach((el) => start(el, true));
+  // identidade de um clube cadastrado fora deste arquivo (Série B e quem sobe: js/clubes-acesso.js)
+  function registra(id, { pal, sym, deco, feito } = {}) {
+    if (pal) PAL[id] = pal;
+    if (sym) SYM[id] = sym;
+    if (deco) DECO[id] = deco;
+    if (feito) FEITO[id] = feito;
+  }
+  const pecas = { star, vstripes, hstripes, diag, waves };
+  window.GOALBUG = { html, mount, bar, alerta, reinicia, registra, pecas, has: (id) => !!SYM[id] };
 })();

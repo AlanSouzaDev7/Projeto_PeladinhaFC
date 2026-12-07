@@ -17,7 +17,7 @@ P = None  # módulo placar_api
 
 # arquivo .js -> nome em dados/ (mesmos nomes de js/dados.js)
 SIMPLES = {"live-data": "LIVE_DATA", "player-stats": "PLAYER_STATS", "departamento-medico": "DM", "club-form": "CLUB_FORM",
-           "heatmaps": "HEATMAPS", "raio-x": "RAIO_X", "escalacoes": "ESCALACOES", "fotos": "FOTOS"}
+           "heatmaps": "HEATMAPS", "raio-x": "RAIO_X", "escalacoes": "ESCALACOES", "fotos": "FOTOS", "titulos": "TITULOS"}
 PASTAS = {"jogadores": "JOGADORES_CLUBE", "competicoes": "COMPETICOES", "mercado": "MERCADO"}
 
 

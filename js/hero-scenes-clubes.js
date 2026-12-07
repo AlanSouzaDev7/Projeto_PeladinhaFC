@@ -1461,4 +1461,8 @@
       ctx.globalAlpha = 1 - span(t, 4.6, 5.1); lionHead(ctx, x, y, appear * lerp(1.2, 2, k) * (L.cs / 280), roar, "#a81414", "#e7a93a"); ctx.globalAlpha = 1;
     },
   });
+
+  // as peças desta linguagem visual, para as cenas dos clubes da Série B e dos que sobem (js/hero-scenes-acesso.js)
+  HERO_SCENES.kit.pecas = { sky, glow, starfield, stars, ridge, drawRidge, waves, shimmer, sun, bird, rooster, particles, raios, flare, nevoa,
+    vinheta, crestReveal, veil, toCrest, scene, reg, bull, araucaria, lionHead, caravel };
 })();

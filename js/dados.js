@@ -23,6 +23,7 @@
     heatmaps: "HEATMAPS",
     "raio-x": "RAIO_X",
     escalacoes: "ESCALACOES",
+    titulos: "TITULOS",
     fotos: "FOTOS",
     "fotos-artilharia": "FOTOS_ARTILHARIA",
     squads: ["SQUADS", "SQUADS_LAST", "SQUADS_META"],

@@ -1978,6 +1978,7 @@
 
   /* cortina com as listras e o escudo do clube */
   async function curtain(club) {
+    const vez = vezTroca; // a troca que abriu esta cortina (outro toque no meio muda o número)
     const el = $("#curtain");
     const [a, b] = club.colors;
     el.innerHTML = Array.from({ length: 6 }, (_, i) => `<i style="--i:${i};--cc:${i % 2 ? b : a}"></i>`).join("") +
@@ -1986,8 +1987,17 @@
     await sleep(820);
     render();
     window.scrollTo({ top: 0, behavior: "instant" });
-    // a página nova desenha o primeiro quadro (o mais pesado) ainda atrás da cortina; só então a cortina sobe
+    // Atrás da cortina: as animações da página ficam pausadas (antes a cena do clube, o GOL! e o título já tinham
+    // tocado meio segundo escondidos quando a cortina subia) e o resto da montagem (dados, campinho, notas) aproveita
+    // a tela coberta: a cortina só sobe com o navegador livre (no máximo 450 ms a mais), e a subida fica lisa.
+    const pagina = $(".club-page", view);
+    pagina?.classList.add("na-cortina");
+    await new Promise((r) => (window.requestIdleCallback ? requestIdleCallback(r, { timeout: 450 }) : setTimeout(r, 150)));
     await new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r)));
+    if (vez !== vezTroca) { el.className = "curtain"; el.innerHTML = ""; return; } // outro toque no meio: a troca nova cuida da tela
+    pagina?.classList.remove("na-cortina");
+    window.HERO_SCENES?.reinicia?.(view); // a cena e o placar do GOL! começam junto com a subida da cortina
+    window.GOALBUG?.reinicia?.(view);
     el.className = "curtain out";
     await sleep(760);
     el.className = "curtain";

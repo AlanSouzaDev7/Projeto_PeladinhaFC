@@ -740,6 +740,8 @@ import jogadores as JOG  # noqa: E402
 import competicoes as COMP  # noqa: E402
 JOG.P = sys.modules[__name__]
 COMP.P = sys.modules[__name__]
+import titulos as TIT  # noqa: E402
+TIT.P = sys.modules[__name__]
 import escudos as ESC  # noqa: E402
 import mercado as MERC  # noqa: E402
 import fontes_elenco as FE  # noqa: E402
@@ -771,6 +773,11 @@ def update_competicoes():
     with lock:
         state["competicoes"] = d
     log("competições (Libertadores, Sul-Americana, Copa do Brasil, estaduais e Séries B, C e D) atualizadas")
+    # ranking de títulos: competição recém-encerrada com campeão entra na hora (server/titulos.py)
+    try:
+        TIT.monitorar(d)
+    except Exception as ex:
+        avisar_falha("ranking de títulos", ex)
 
 
 def update_fontes_elenco():
@@ -2609,6 +2616,10 @@ def write_snapshot():
         cp = state.get("competicoes")
     if cp:
         COMP.gravar_js(cp)
+    try:
+        TIT.gravar_js()
+    except Exception as ex:
+        log("falha ao gravar o ranking de títulos", ex)
     with lock:
         mc = state.get("mercado")
         escl = state.get("escalacoes")
@@ -3331,6 +3342,8 @@ class Handler(SimpleHTTPRequestHandler):
                 except Exception as ex:
                     log("jogo", eid, ex)
                     return self.send_json({"ok": False, "message": "estatísticas indisponíveis"}, 502)
+            if len(parts) == 2 and parts[1] == "titulos":
+                return self.send_json(TIT.dados())
             if len(parts) == 3 and parts[1] == "competicao":
                 if parts[2] not in COMP.COMPETICOES:
                     return self.send_json({"ok": False, "message": "competição desconhecida"}, 404)

@@ -719,3 +719,6 @@
   background: linear-gradient(90deg, var(--c1, var(--accent)), var(--c3, var(--accent))); box-shadow: 0 0 10px color-mix(in srgb, var(--c1, var(--accent)) 60%, transparent); will-change: transform; }
 .troca-barra.on { opacity: 1; }
 @media (prefers-reduced-motion: reduce) { .troca-barra { display: none; } }
+
+/* página do clube montada atrás da cortina: tudo parado até a cortina subir (js/app.js, curtain) */
+.club-page.na-cortina, .club-page.na-cortina * { animation-play-state: paused !important; }

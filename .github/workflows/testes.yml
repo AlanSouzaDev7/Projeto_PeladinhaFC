@@ -73,6 +73,9 @@ jobs:
       - name: API das competições
         timeout-minutes: 3
         run: python -X utf8 tests/competicoes_api.py
+      - name: Ranking de títulos (tabela da Wikipédia e campeão novo na hora)
+        timeout-minutes: 2
+        run: python -X utf8 tests/titulos_casos.py
       - name: Histórico de jogos (conversão e carga das temporadas)
         timeout-minutes: 2
         run: python -X utf8 tests/historico_casos.py

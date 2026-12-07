@@ -131,7 +131,7 @@
       if (c.__stage) return;
       const id = c.dataset.heroScene, f = registry[id];
       if (!f) return;
-      c.__stage = new Stage(c, f, window.PD.byId[id]);
+      c.__stage = new Stage(c, f, window.PD.byId[id] || window.CLUBES_EXTRA?.[id]); // Série A ou Série B / quem sobe
       c.__stage.clubId = id;
       stages.add(c.__stage);
     });
@@ -140,6 +140,8 @@
   window.HERO_SCENES = {
     register: (id, f, T) => { registry[id] = f; crestT[id] = T; },
     has: (id) => !!registry[id],
+    // recomeça do segundo zero as cenas dentro de "root" (a cortina do clube sobe e a cena começa junto)
+    reinicia: (root = document) => stages.forEach((s) => { if (s.alive && root.contains(s.c)) s.replay(); }),
     // segundo em que o escudo se forma na cena (o placar do GOL! entra junto)
     crestTime: (id) => crestT[id] ?? 4.6,
     mount,

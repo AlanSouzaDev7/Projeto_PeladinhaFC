@@ -274,7 +274,7 @@ window.DRONE = (() => {
   // nome do estádio que a ESPN publica -> estádio do catálogo
   const NOMES = [
     [/Mineir/i, "mineirao"], [/Maracan/i, "maracana"], [/MRV/i, "arena-mrv"], [/Fonte Nova/i, "fonte-nova"],
-    [/Nilton Santos|Engenh/i, "nilton-santos"], [/Nabi|Abi Chedid/i, "nabi-abi-chedid"], [/Cond[áa]/i, "arena-conda"],
+    [/Nilton Santos|Engenh|Havelange/i, "nilton-santos"], [/Nabi|Abi Chedid/i, "nabi-abi-chedid"], [/Cond[áa]/i, "arena-conda"],
     [/Neo Qu[ií]mica|Arena Corinthians|Itaquer/i, "neo-quimica"], [/Couto Pereira/i, "couto-pereira"], [/Arena do Gr[êe]mio/i, "arena-gremio"],
     [/Beira[- ]?Rio/i, "beira-rio"], [/Campos Maia|Mai[ãa]o/i, "maiao"], [/Allianz|Nubank/i, "allianz"], [/Baen[ãa]o|Evandro Almeida/i, "baenao"],
     [/Mangueir|Ol[ií]mpico do Par/i, "mangueirao"], [/Vila Belmiro|Urbano Caldeira/i, "vila-belmiro"], [/Morumb|C[íi]cero Pompeu/i, "morumbi"],
@@ -286,18 +286,27 @@ window.DRONE = (() => {
     gremio: "arena-gremio", internacional: "beira-rio", mirassol: "maiao", palmeiras: "allianz", remo: "baenao", santos: "vila-belmiro", "sao-paulo": "morumbi",
     vasco: "sao-januario", vitoria: "barradao" };
 
+  // catálogo extra (js/estadios.js, gerado por scripts/estadios-commons.mjs): estádios dos jogos das outras competições,
+  // pelo nome exato que a ESPN publica; a chave ganha o prefixo "x:" para não se confundir com o catálogo principal
+  const extra = () => window.ESTADIOS_EXTRA || { est: {}, nomes: {} };
   function estadioDe(venue, mandante) {
-    if (venue) { const n = NOMES.find(([re]) => re.test(venue)); return n ? n[1] : null; }   // estádio fora do catálogo: sem tomada (não mostra outro)
+    if (venue) {
+      const n = NOMES.find(([re]) => re.test(venue));
+      if (n) return n[1];
+      const x = extra().nomes[venue];
+      return x && extra().est[x] ? `x:${x}` : null;   // estádio fora dos catálogos: sem tomada (não mostra outro)
+    }
     return CASA[mandante] || null;
   }
+  const ficha = (k) => (k && k.startsWith("x:") ? extra().est[k.slice(2)] : EST[k]);
   const esc = (s) => (window.SEG ? window.SEG.esc(s) : String(s).replace(/[&<>"']/g, ""));
 
   // a faixa: foto, nuvens e o céu do início; por cima, as cores dos clubes e a sombra que deixa o placar legível
   function html(venue, mandante) {
-    const k = estadioDe(venue, mandante), e = k && EST[k];
+    const k = estadioDe(venue, mandante), e = k && ficha(k);
     if (!e) return "";
     const [fx, fy] = e.foco;
-    return `<div class="mh-drone" data-drone="${k}" data-ar="${e.ar}" aria-hidden="true" style="--fx:${fx}%;--fy:${fy}%;--ar:${e.ar}">
+    return `<div class="mh-drone" data-drone="${esc(k)}" data-ar="${e.ar}" aria-hidden="true" style="--fx:${fx}%;--fy:${fy}%;--ar:${e.ar}">
         <img class="dr-bg" alt="" decoding="async" src="${esc(e.w960.replace("/960px-", "/330px-"))}">
         <div class="dr-cam"><img class="dr-img" alt="" decoding="async" fetchpriority="high" src="${esc(e.w960)}" srcset="${esc(e.w960)} 960w, ${esc(e.w1920)} 1920w" sizes="100vw"></div>
         <div class="dr-sky"></div><i class="dr-cloud c1"></i><i class="dr-cloud c2"></i><i class="dr-cloud c3"></i>

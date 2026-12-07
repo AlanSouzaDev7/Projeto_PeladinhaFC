@@ -280,5 +280,5 @@
     vasco: "Gigante da Colina", vitoria: "Leão da Barra",
   };
 
-  window.SCENES = { scene, mount, caption: (id) => S[id] && S[id].cap, motto: (id) => MOTTO[id] || (S[id] && S[id].cap) };
+  window.SCENES = { scene, mount, caption: (id) => S[id] && S[id].cap, motto: (id) => MOTTO[id] || (S[id] && S[id].cap), registraMotto: (id, txt) => { MOTTO[id] = txt; } };
 })();
