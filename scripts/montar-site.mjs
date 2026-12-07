@@ -106,12 +106,17 @@ fs.writeFileSync(path.join(SAIDA, "404.html"), `<!DOCTYPE html><html lang="pt-BR
 // canal para quem achar uma falha avisar (RFC 9116), com validade de um ano a partir de cada publicação
 fs.mkdirSync(path.join(SAIDA, ".well-known"), { recursive: true });
 const validade = new Date(Date.now() + 360 * 864e5).toISOString().replace(/\.\d{3}Z$/, "Z");
-fs.writeFileSync(path.join(SAIDA, ".well-known", "security.txt"), `Contact: https://github.com/AlanSouzaDev7
+const securityTxt = `Contact: https://github.com/AlanSouzaDev7
 Expires: ${validade}
 Preferred-Languages: pt, en
 Policy: ${SITE}#/privacidade
 Canonical: ${SITE}.well-known/security.txt
-`);
+`;
+fs.writeFileSync(path.join(SAIDA, ".well-known", "security.txt"), securityTxt);
+// o pacote do GitHub Pages (upload-pages-artifact) deixa de fora pastas com ponto: uma cópia na raiz e uma reescrita
+// da Cloudflare (_redirects, status 200) fazem /.well-known/security.txt responder mesmo assim
+fs.writeFileSync(path.join(SAIDA, "security.txt"), securityTxt);
+fs.writeFileSync(path.join(SAIDA, "_redirects"), "/.well-known/security.txt /security.txt 200\n");
 console.log(`páginas para buscadores: ${PAGINAS.length}`);
 const tam = (dir) => fs.readdirSync(dir, { withFileTypes: true }).reduce((s, e) => s + (e.isDirectory() ? tam(path.join(dir, e.name)) : fs.statSync(path.join(dir, e.name)).size), 0);
 console.log(`site montado em ${path.relative(RAIZ, SAIDA)} (${(tam(SAIDA) / 1e6).toFixed(1)} MB)`);

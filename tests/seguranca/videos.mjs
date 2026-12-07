@@ -240,6 +240,10 @@ else {
   const st = fs.existsSync(path.join(SITE, ".well-known/security.txt")) ? fs.readFileSync(path.join(SITE, ".well-known/security.txt"), "utf8") : "";
   const expira = Date.parse(/^Expires:\s*(.+)$/m.exec(st)?.[1] || "");
   golpe(!/^Contact:\s*https:\/\//m.test(st) || !(expira > Date.now()), "sem canal para avisar falha de segurança (security.txt, RFC 9116)", st ? `expira em ${new Date(expira).toISOString().slice(0, 10)}` : "ausente");
+  // o pacote do GitHub Pages descarta pastas com ponto: a cópia na raiz e a reescrita garantem o endereço padrão no ar
+  const raiz = fs.existsSync(path.join(SITE, "security.txt")) ? fs.readFileSync(path.join(SITE, "security.txt"), "utf8") : "";
+  const reescrita = fs.existsSync(path.join(SITE, "_redirects")) && /^\/\.well-known\/security\.txt\s+\/security\.txt\s+200$/m.test(fs.readFileSync(path.join(SITE, "_redirects"), "utf8"));
+  golpe(raiz !== st || !reescrita, "security.txt some no ar (pasta com ponto fora do pacote publicado)", `cópia na raiz: ${raiz === st}; reescrita: ${reescrita}`);
 }
 
 globalThis.fetch = fetchOriginal;
