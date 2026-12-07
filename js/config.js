@@ -22,7 +22,7 @@ window.PLACAR_CONFIG = {
   escudosOficiais: true,
   /* coracaoNaConta: true depois de publicar o Worker com a chave "placar:coracao" (worker/conta.mjs); antes, o clube do
      coração fica só no aparelho. */
-  coracaoNaConta: false,
+  coracaoNaConta: true,
   /* marca: nome exibido no site e no app Android */
   marca: "Entre Linhas",
 };
