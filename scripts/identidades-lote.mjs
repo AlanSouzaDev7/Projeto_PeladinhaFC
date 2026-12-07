@@ -119,6 +119,7 @@ function casa(x) {
   const cidJogos = Object.keys(x.cidades).map((s) => semAc(s).toLowerCase());
   const notas = [];
   for (const c of cand) {
+    if ((antigo.recusados?.[x.id] || []).includes(c.id)) continue; // casamento já recusado na revisão (scripts/revisa-identidades.mjs)
     if (x.br && c.pais !== "Q155") continue;
     if (!x.br && c.pais === "Q155") continue;
     const cobre = (S) => tx.filter((w) => S.has(w) || [...S].some((v) => v.length > 3 && w.length > 3 && (v.startsWith(w) || w.startsWith(v)))).length / tx.length;

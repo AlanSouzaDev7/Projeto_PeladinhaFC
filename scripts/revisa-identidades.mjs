@@ -10,7 +10,8 @@ const GEN = new Set("fc ec sc ac cf ca cd cr club clube esporte esportivo esport
 const tok = (s) => semAc(s).split(/[^a-z0-9]+/).filter((w) => w.length > 1 && !GEN.has(w));
 const i = process.argv.indexOf("--remove");
 if (i > 0) {
-  for (const id of process.argv[i + 1].split(",")) { console.log("removido", id, d.clubes[id]?.nome, "->", d.clubes[id]?.oficial); delete d.clubes[id]; delete d.sem[id]; }
+  d.recusados ||= {};
+  for (const id of process.argv[i + 1].split(",")) { console.log("removido", id, d.clubes[id]?.nome, "->", d.clubes[id]?.oficial); if (d.clubes[id]?.qid) (d.recusados[id] ||= []).push(d.clubes[id].qid); delete d.clubes[id]; delete d.sem[id]; }
   fs.writeFileSync(P, t.replace(/\/\*JSON\*\/[\s\S]*\/\*FIM\*\//, "/*JSON*/" + JSON.stringify(d) + "/*FIM*/"));
 } else {
   for (const [id, c] of Object.entries(d.clubes)) {
