@@ -9,6 +9,7 @@ import vm from "node:vm";
 import { createRequire } from "node:module";
 const require = createRequire(import.meta.url);
 const T = require("../js/tecnico.js");
+const PDF = require("../js/pdf-mini.js");
 const PERG = require("../js/pergunte.js");
 
 let falhas = 0;
@@ -23,7 +24,8 @@ const form = json("dados/club-form.json"), stats = json("dados/player-stats.json
 
 function montaD(id, tecnico) {
   const ej = json(`dados/escalacoes-jogos/${id}.json`), f = Object.fromEntries(form.clubs[id].all.map((j) => [j.id, j]));
-  const jogos = Object.entries(ej).map(([jid, j]) => ({ id: jid, date: f[jid]?.date, gf: f[jid]?.gf, gc: f[jid]?.ga, f: j.f, xi: j.xi, entraram: j.entraram || [] })).sort((a, b) => String(a.date).localeCompare(String(b.date)));
+  const jogos = Object.entries(ej).map(([jid, j]) => ({ id: jid, date: f[jid]?.date, comp: f[jid]?.comp, adv: f[jid]?.opp, casa: f[jid] ? !!f[jid].home : null, gf: f[jid]?.gf, gc: f[jid]?.ga, f: j.f, xi: j.xi, entraram: j.entraram || [] })).sort((a, b) => String(a.date).localeCompare(String(b.date)));
+  const jg = json(`dados/jogadores/${id}.json`);
   const elenco = []; const vistos = new Set();
   for (const j of jogos) for (const [, pid, nome] of j.xi) if (!vistos.has(pid)) { vistos.add(pid); elenco.push({ id: pid, nome }); }
   const c = byId[id], tit = [];
@@ -31,7 +33,7 @@ function montaD(id, tecnico) {
   const pd = { clubes: CLUBS, nome: (k) => byId[k]?.name || k, tabela: [], jogos: [], artilheiros: [], xg: null, previsao: null, temporada: () => [], chance: () => null };
   return { clube: { ...c, serieA: true, rivalNome: byId[c.rival]?.name }, tecnico, jogos, elenco, titulos: tit,
     artilheiros: (stats.artilhariaClubes?.[id] || []).map((a) => ({ id: String(a.id), nome: a.name, gols: a.golsClube ?? a.gols, jogos: a.jogos })),
-    pergunte: { clubes: CLUBS, clubesNa: PERG.clubesNa, responde: (q) => PERG.responde(q, pd) } };
+    pergunte: { clubes: CLUBS, clubesNa: PERG.clubesNa, responde: (q) => PERG.responde(q, pd) }, estat: { campos: jg.campos, jogadores: jg.jogadores } };
 }
 
 for (const id of ["cruzeiro", "flamengo", "palmeiras", "bahia"]) {
@@ -62,7 +64,7 @@ for (const id of ["cruzeiro", "flamengo", "palmeiras", "bahia"]) {
   r = T.responde(`Qual é o jogador mais utilizado pelo técnico ${nomeTec}?`, D);
   caso("mais utilizado: confere com a conta à parte", r.ok && r.texto.includes(topo), `${topo} · ${r.texto.slice(0, 90)}`);
   r2 = T.responde("quantos jogos ele fez?", D, r.memoria);
-  caso("memória: \"ele\" é o jogador citado antes", r2.ok && r2.intencao === "jogador" && r2.texto.startsWith(topo), r2.texto.slice(0, 100));
+  caso("memória: \"ele\" é o jogador citado antes", r2.ok && ["jogador", "stat-jogador"].includes(r2.intencao) && r2.texto.includes(topo), r2.texto.slice(0, 100));
   // técnico
   r = T.responde("Quem é o técnico?", D);
   caso("técnico: nome da fonte (ou cargo vago)", r.ok && (tec.vago ? /vago/.test(r.texto) : r.texto.includes(tec.nome)), r.texto.slice(0, 100));
@@ -86,6 +88,45 @@ for (const id of ["cruzeiro", "flamengo", "palmeiras", "bahia"]) {
     const x = T.responde(q, D);
     caso(`entende: "${q}"`, x.ok && x.intencao === esperado, `${x.intencao}`);
   }
+  // ---------- perguntas profundas, conferidas com contas feitas aqui direto nas súmulas ----------
+  const cps = D.estat.campos, ix = (c) => cps.indexOf(c);
+  const soma = (p, campo, comp) => (p.jogos || []).filter((r) => r[ix("min")] > 0 && (!comp || r[ix("comp")] === comp)).reduce((s2, r) => s2 + (+r[ix(campo)] || 0), 0);
+  const topo2 = (campo, comp) => Object.values(D.estat.jogadores).map((p) => [p.n, soma(p, campo, comp)]).sort((a, b) => b[1] - a[1])[0];
+  for (const [q, campo, comp] of [["Quem deu mais assistências no Brasileirão?", "a", "Brasileirão"], ["Quem mais desarmou na temporada?", "desarmes", null], ["Quem levou mais cartões amarelos?", "ca", null], ["Quem finalizou mais na Libertadores?", "ch", "Libertadores"]]) {
+    const [nome, v] = topo2(campo, comp);
+    if (!v) continue;
+    r = T.responde(q, D);
+    caso(`ranking: "${q}"`, r.ok && r.intencao === "ranking" && r.texto.includes(`${nome} (${v.toLocaleString("pt-BR")}`), `${nome} ${v} · ${r.texto.slice(0, 90)}`);
+  }
+  const [jd, vd] = topo2("desarmes", null);
+  r = T.responde(`Quantos desarmes o ${jd} tem?`, D);
+  caso("número de um jogador (desarmes)", r.ok && r.intencao === "stat-jogador" && r.texto.includes(`${vd.toLocaleString("pt-BR")} desarme`), r.texto.slice(0, 100));
+  // validação cruzada: gols no Brasileirão pelas súmulas = artilharia do site (conferida com o ge)
+  const art = D.artilheiros[0];
+  if (art) {
+    r = T.responde(`Quantos gols o ${art.nome} fez no Brasileirão?`, D);
+    caso("gols no Brasileirão batem com a artilharia validada pelo ge", r.ok && r.texto.includes(`${art.nome} tem ${art.gols} gol`), `${art.gols} · ${r.texto.slice(0, 90)}`);
+  }
+  // nota média: mínimo de 5 jogos, conta à parte
+  const medias = Object.values(D.estat.jogadores).map((p) => { const ns = p.jogos.filter((x) => x[ix("min")] > 0).map((x) => x[ix("nota")]).filter((x) => typeof x === "number"); return [p.n, ns.length, ns.reduce((a, b) => a + b, 0) / (ns.length || 1)]; }).filter((x) => x[1] >= 5).sort((a, b) => b[2] - a[2]);
+  r = T.responde("Quem tem a melhor nota média?", D);
+  caso("melhor nota média", r.ok && r.texto.includes(`${medias[0][0]} (${medias[0][2].toFixed(1).replace(".", ",")}`), r.texto.slice(0, 100));
+  // último jogo: placar oficial e gols do time pelo placar (gol contra entra na conta)
+  const ult = jogos.filter((j) => j.xi?.length >= 11 && j.date).at(-1);
+  r = T.responde("Como foi o último jogo?", D);
+  caso("último jogo: placar e adversário", r.ok && r.texto.includes(`${ult.gf} a ${ult.gc}`) && r.texto.includes(ult.adv), r.texto.slice(0, 110));
+  // PDF da última escalação, com os dados técnicos
+  for (const q of [`Me manda a última escalação do ${byId[id].name} em PDF`, `Qual foi a última escalação do ${byId[id].name} com os dados técnicos das partidas?`]) {
+    r = T.responde(q, D);
+    const rel = r.pdf;
+    caso(`PDF: "${q.slice(0, 45)}…"`, r.ok && rel && rel.blocos[0].linhas.length === 11 && rel.blocos.at(-1).linhas[0][0] === ult.gf, rel ? rel.subtitulo : r.texto.slice(0, 80));
+    if (rel) { const b = Buffer.from(PDF.relatorio(rel, { cor: byId[id].colors[0], bytes: true })); caso("PDF válido (cabeçalho, fim e o nome do clube)", b.slice(0, 5).toString() === "%PDF-" && b.slice(-6).toString().includes("%%EOF") && b.includes(Buffer.from(byId[id].name, "latin1"))); }
+  }
+  // conversa humana: nome, agradecimento e "você é o técnico?"
+  r = T.responde("meu nome é Alan", D);
+  caso("guarda o nome do torcedor", r.ok && r.memoria.nome === "Alan");
+  caso("agradecimento", T.responde("valeu!", D).intencao === "obrigado");
+  caso("deixa claro que não é o técnico de verdade", /não sou o/i.test(T.responde("você é o técnico?", D).texto));
   // pergunta fora do que sabe: não inventa
   r = T.responde("Qual é a cor favorita do roupeiro?", D);
   caso("fora do alcance: diz que não sabe", !r.ok, r.texto.slice(0, 80));

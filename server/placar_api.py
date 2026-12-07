@@ -746,6 +746,8 @@ import validacao_ge as VGE  # noqa: E402
 VGE.P = sys.modules[__name__]
 import escalacoes_comp as EC  # noqa: E402
 EC.P = sys.modules[__name__]
+import tecnicos_api as TECN  # noqa: E402
+TECN.P = sys.modules[__name__]
 import escudos as ESC  # noqa: E402
 import mercado as MERC  # noqa: E402
 import fontes_elenco as FE  # noqa: E402
@@ -770,6 +772,14 @@ MERC.FE, MERC.FIN, MERC.FOTO = FE, FIN, FOTO
 import wiki_series as WIKI  # noqa: E402
 ESC.P = sys.modules[__name__]
 WIKI.P = sys.modules[__name__]
+
+
+def update_tecnicos():
+    """Troca de técnico dos clubes das Séries A e B (server/tecnicos_api.py): no máximo a cada 3 horas."""
+    d = TECN.atualizar()
+    if d:
+        with lock:
+            state["tecnicos"] = d
 
 
 def update_competicoes():
@@ -2596,7 +2606,7 @@ def write_snapshot():
         elenco_novo = update_squads_horario()
     except Exception as ex:
         log("falha em elenco", ex)
-    steps = [("tabela e jogos", update_standings_and_fixtures), ("notícias", update_news), ("manchetes", update_headlines), ("arbitragem", update_referees), ("jogadores", update_players), ("raio-x", update_raiox), ("departamento médico", update_dm), ("histórico", update_form), ("jogadores da temporada", update_jogadores), ("competições", update_competicoes), ("mercado", update_mercado), ("fontes do elenco", update_fontes_elenco), ("valores (Transfermarkt)", update_valores), ("fotos dos jogadores", update_fotos), ("fotos da artilharia", update_fotos_artilharia), ("verificação dos jogadores", update_verificacao), ("escalações anunciadas", update_escalacoes)]
+    steps = [("tabela e jogos", update_standings_and_fixtures), ("notícias", update_news), ("manchetes", update_headlines), ("arbitragem", update_referees), ("jogadores", update_players), ("raio-x", update_raiox), ("departamento médico", update_dm), ("histórico", update_form), ("jogadores da temporada", update_jogadores), ("competições", update_competicoes), ("mercado", update_mercado), ("fontes do elenco", update_fontes_elenco), ("valores (Transfermarkt)", update_valores), ("fotos dos jogadores", update_fotos), ("fotos da artilharia", update_fotos_artilharia), ("verificação dos jogadores", update_verificacao), ("escalações anunciadas", update_escalacoes), ("técnicos", update_tecnicos)]
     falhas = []
     for name, fn in steps:  # uma etapa que falhar não impede as outras
         try:
@@ -2635,6 +2645,7 @@ def write_snapshot():
     try:
         TIT.gravar_js()
         EC.gravar_js(state.get("escal_comp"))
+        TECN.gravar_js(state.get("tecnicos"))
     except Exception as ex:
         log("falha ao gravar o ranking de títulos", ex)
     with lock:
@@ -3361,6 +3372,10 @@ class Handler(SimpleHTTPRequestHandler):
                     return self.send_json({"ok": False, "message": "estatísticas indisponíveis"}, 502)
             if len(parts) == 2 and parts[1] == "titulos":
                 return self.send_json(TIT.dados())
+            if len(parts) == 2 and parts[1] == "tecnicos":
+                with lock:
+                    tec = state.get("tecnicos")
+                return self.send_json({"ok": True, "tecnicos": tec or TECN.publicado()})
             if len(parts) == 3 and parts[1] == "competicao":
                 if parts[2] not in COMP.COMPETICOES:
                     return self.send_json({"ok": False, "message": "competição desconhecida"}, 404)
@@ -3520,6 +3535,7 @@ def main():
     every(iv.get("jogadores_temporada", 60), update_jogadores)
     every(iv.get("jogadores_ao_vivo", 5), update_jogadores_ao_vivo)
     every(iv.get("competicoes", 15), update_competicoes)
+    every(iv.get("tecnicos", 180), update_tecnicos)
     every(iv.get("mercado", 60), update_mercado)
     every(iv.get("escalacoes", 5), update_escalacoes)
     every(iv.get("fotos", 60), update_fotos)

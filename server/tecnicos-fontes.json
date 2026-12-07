@@ -1,0 +1,242 @@
+{
+ "athletico-pr": {
+  "nome": "Athletico-PR",
+  "artigo": "Club Athletico Paranaense",
+  "site": "https://athletico.com.br",
+  "dominio": "athletico.com.br"
+ },
+ "atletico-mg": {
+  "nome": "Atlético-MG",
+  "artigo": "Clube Atlético Mineiro",
+  "site": "https://atletico.com.br",
+  "dominio": "atletico.com.br"
+ },
+ "bahia": {
+  "nome": "Bahia",
+  "artigo": "Esporte Clube Bahia",
+  "site": "https://www.ecbahia.com",
+  "dominio": "ecbahia.com"
+ },
+ "botafogo": {
+  "nome": "Botafogo",
+  "artigo": "Botafogo de Futebol e Regatas",
+  "site": "https://www.botafogo.com.br/",
+  "dominio": "botafogo.com.br"
+ },
+ "bragantino": {
+  "nome": "Bragantino",
+  "artigo": "Red Bull Bragantino",
+  "site": "https://www.redbullbragantino.com.br",
+  "dominio": "redbullbragantino.com.br"
+ },
+ "chapecoense": {
+  "nome": "Chapecoense",
+  "artigo": "Associação Chapecoense de Futebol",
+  "site": "http://chapecoense.com/",
+  "dominio": "chapecoense.com"
+ },
+ "corinthians": {
+  "nome": "Corinthians",
+  "artigo": "Sport Club Corinthians Paulista",
+  "site": "https://www.corinthians.com.br",
+  "dominio": "corinthians.com.br"
+ },
+ "coritiba": {
+  "nome": "Coritiba",
+  "artigo": "Coritiba Foot Ball Club",
+  "site": "http://www.coritiba.com.br",
+  "dominio": "coritiba.com.br"
+ },
+ "cruzeiro": {
+  "nome": "Cruzeiro",
+  "artigo": "Cruzeiro Esporte Clube",
+  "site": "http://www.cruzeiro.com.br/",
+  "dominio": "cruzeiro.com.br"
+ },
+ "flamengo": {
+  "nome": "Flamengo",
+  "artigo": "Clube de Regatas do Flamengo",
+  "site": "https://www.flamengo.com.br",
+  "dominio": "flamengo.com.br"
+ },
+ "fluminense": {
+  "nome": "Fluminense",
+  "artigo": "Fluminense Football Club",
+  "site": "https://www.fluminense.com.br/site/",
+  "dominio": "fluminense.com.br"
+ },
+ "gremio": {
+  "nome": "Grêmio",
+  "artigo": "Grêmio Foot-Ball Porto Alegrense",
+  "site": "https://gremio.net",
+  "dominio": "gremio.net"
+ },
+ "internacional": {
+  "nome": "Internacional",
+  "artigo": "Sport Club Internacional",
+  "site": "https://internacional.com.br",
+  "dominio": "internacional.com.br"
+ },
+ "mirassol": {
+  "nome": "Mirassol",
+  "artigo": "Mirassol Futebol Clube",
+  "site": "http://www.mirassolfc.com.br/",
+  "dominio": "mirassolfc.com.br"
+ },
+ "palmeiras": {
+  "nome": "Palmeiras",
+  "artigo": "Sociedade Esportiva Palmeiras",
+  "site": "https://www.palmeiras.com.br",
+  "dominio": "palmeiras.com.br"
+ },
+ "remo": {
+  "nome": "Remo",
+  "artigo": "Clube do Remo",
+  "site": "http://www.clubedoremo.com.br/",
+  "dominio": "clubedoremo.com.br"
+ },
+ "santos": {
+  "nome": "Santos",
+  "artigo": "Santos Futebol Clube",
+  "site": "https://www.santosfc.com.br",
+  "dominio": "santosfc.com.br"
+ },
+ "sao-paulo": {
+  "nome": "São Paulo",
+  "artigo": "São Paulo Futebol Clube",
+  "site": "https://www.saopaulofc.net",
+  "dominio": "saopaulofc.net"
+ },
+ "vasco": {
+  "nome": "Vasco",
+  "artigo": "Club de Regatas Vasco da Gama",
+  "site": "https://vasco.com.br",
+  "dominio": "vasco.com.br"
+ },
+ "vitoria": {
+  "nome": "Vitória",
+  "artigo": "Esporte Clube Vitória",
+  "site": "http://www.ecvitoria.com.br",
+  "dominio": "ecvitoria.com.br"
+ },
+ "novorizontino": {
+  "nome": "Novorizontino",
+  "artigo": "Grêmio Novorizontino",
+  "site": "http://www.gremionovorizontino.com.br/",
+  "dominio": "gremionovorizontino.com.br"
+ },
+ "juventude": {
+  "nome": "Juventude",
+  "artigo": "Esporte Clube Juventude",
+  "site": "http://www.juventude.com.br",
+  "dominio": "juventude.com.br"
+ },
+ "vila-nova": {
+  "nome": "Vila Nova",
+  "artigo": "Vila Nova Futebol Clube",
+  "site": "https://www.vilanovafc.com.br/",
+  "dominio": "vilanovafc.com.br"
+ },
+ "fortaleza": {
+  "nome": "Fortaleza",
+  "artigo": "Fortaleza Esporte Clube",
+  "site": "https://www.fortaleza1918.com.br",
+  "dominio": "fortaleza1918.com.br"
+ },
+ "criciuma": {
+  "nome": "Criciúma",
+  "artigo": "Criciúma Esporte Clube",
+  "site": "http://www.criciumaec.com.br/",
+  "dominio": "criciumaec.com.br"
+ },
+ "atletico-go": {
+  "nome": "Atlético-GO",
+  "artigo": "Atlético Clube Goianiense",
+  "site": "http://www.atleticogoianiense.com.br/",
+  "dominio": "atleticogoianiense.com.br"
+ },
+ "crb": {
+  "nome": "CRB",
+  "artigo": "Clube de Regatas Brasil",
+  "site": "https://www.crbalagoas.com.br",
+  "dominio": "crbalagoas.com.br"
+ },
+ "goias": {
+  "nome": "Goiás",
+  "artigo": "Goiás Esporte Clube",
+  "site": "http://www.goiasec.com.br",
+  "dominio": "goiasec.com.br"
+ },
+ "sport": {
+  "nome": "Sport",
+  "artigo": "Sport Club do Recife",
+  "site": "http://www.sportrecife.com.br/",
+  "dominio": "sportrecife.com.br"
+ },
+ "operario-pr": {
+  "nome": "Operário-PR",
+  "artigo": "Operário Ferroviário Esporte Clube",
+  "site": "http://operarioferroviario.com.br/",
+  "dominio": "operarioferroviario.com.br"
+ },
+ "sao-bernardo": {
+  "nome": "São Bernardo",
+  "artigo": "São Bernardo Futebol Clube",
+  "site": "http://www.saobernardofc.com.br/",
+  "dominio": "saobernardofc.com.br"
+ },
+ "botafogo-sp": {
+  "nome": "Botafogo-SP",
+  "artigo": "Botafogo Futebol Clube (Ribeirão Preto)",
+  "site": "http://www.botafogosp.com.br/",
+  "dominio": "botafogosp.com.br"
+ },
+ "athletic": {
+  "nome": "Athletic",
+  "artigo": "Athletic Club (Minas Gerais)",
+  "site": "http://www.athleticclub.com.br/",
+  "dominio": "athleticclub.com.br"
+ },
+ "cuiaba": {
+  "nome": "Cuiabá",
+  "artigo": "Cuiabá Esporte Clube",
+  "site": "http://cuiabaesporteclube.com.br/",
+  "dominio": "cuiabaesporteclube.com.br"
+ },
+ "nautico": {
+  "nome": "Náutico",
+  "artigo": "Clube Náutico Capibaribe",
+  "site": "https://www.nautico-pe.com.br/",
+  "dominio": "nautico-pe.com.br"
+ },
+ "ceara": {
+  "nome": "Ceará",
+  "artigo": "Ceará Sporting Club",
+  "site": "https://www.cearasc.com",
+  "dominio": "cearasc.com"
+ },
+ "maringa": {
+  "nome": "Maringá",
+  "artigo": "Maringá Futebol Clube",
+  "site": "https://www.maringafc.com.br",
+  "dominio": "maringafc.com.br"
+ },
+ "santa-cruz": {
+  "nome": "Santa Cruz",
+  "artigo": "Santa Cruz Futebol Clube",
+  "site": "http://www.santacruzpe.com.br/",
+  "dominio": "santacruzpe.com.br"
+ },
+ "ferroviaria": {
+  "nome": "Ferroviária",
+  "artigo": "Associação Ferroviária de Esportes",
+  "site": "http://www.ferroviariasa.com.br/home",
+  "dominio": "ferroviariasa.com.br"
+ },
+ "inter-limeira": {
+  "nome": "Inter de Limeira",
+  "artigo": "Associação Atlética Internacional (Limeira)",
+  "site": "http://www.interdelimeira.com.br/",
+  "dominio": "interdelimeira.com.br"
+ }
+}

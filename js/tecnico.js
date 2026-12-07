@@ -83,6 +83,9 @@
   }
 
   const INTENCOES = [
+    ["pdf", /\bpdf\b|baixar|relatorio|exportar|imprimir|documento|arquivo/],
+    ["ultima-escalacao", /ultim[ao]s? (escalac|time|onze|formac)|escalacao do ultimo|time do ultimo jogo|quem jogou (no|o) ultimo|escalacao (da|na) ultima/],
+    ["ultimo-jogo", /ultimo jogo|ultima partida|como foi o jogo|resultado do ultimo|ultimo resultado|como (o time )?foi no ultimo/],
     ["escalacao", /escala|time (titular|base|padrao|ideal)|onze (inicial|titular)|\bxi\b|quem (sao os titulares|joga de titular)|time que (mais )?joga/],
     ["mais-utilizado", /mais (utilizado|usado|escalado|aproveitado|jogou|jogos|minutos)|joga mais|titular absoluto|quem (o tecnico )?(mais )?(confia|usa)|homem de confianca|mais vezes/],
     ["formacao", /esquema|formac|sistema|desenho tatico|\b[345]-[0-9](-[0-9]){1,3}\b|como (o time |ele )?(joga|atua)|estilo de jogo|tatica/],
@@ -100,12 +103,143 @@
   const ALCANCE = "Copa do Brasil, Libertadores, Sul-Americana e os estaduais de SP, RJ, MG e RS; ainda não o Brasileirão nem os outros estaduais";
   const PRONOME = /\b(ele|dele|esse|este|o cara|o mesmo)\b/;
 
+  /* ---------- números de cada jogador em cada jogo (dados/jogadores/<clube>.json: súmulas da ESPN + notas do site) ---------- */
+  const ESTAT = [
+    // [regex da pergunta, campo, nome no plural, nome no singular, menor é melhor?]
+    [/assist|passe para gol|passes? decisiv/, "a", "assistências", "assistência"],
+    [/no alvo|certeir|na direcao do gol/, "alvo", "chutes no alvo", "chute no alvo"],
+    [/chute|finaliz|arremat/, "ch", "finalizações", "finalização"],
+    [/desarm/, "desarmes", "desarmes", "desarme"],
+    [/intercep/, "intercept", "interceptações", "interceptação"],
+    [/\bcortes?\b|afastou/, "cortes", "cortes", "corte"],
+    [/drible|driblou/, "dribles", "dribles certos", "drible certo"],
+    [/aere|cabecead|bola alta/, "aereos", "duelos aéreos ganhos", "duelo aéreo ganho"],
+    [/defesas|defendeu|milagre/, "defesas", "defesas", "defesa"],
+    [/cruzament|cruzou/, "cruz", "cruzamentos", "cruzamento"],
+    [/perd(a|as|eu) (de |a )?bola|perdas de posse/, "perdas", "perdas de bola", "perda de bola", true],
+    [/amarel/, "ca", "cartões amarelos", "cartão amarelo", true],
+    [/vermelh|expuls/, "cv", "cartões vermelhos", "cartão vermelho", true],
+    [/\bpasses?\b|passou mais|toca(r|) a bola/, "passes", "passes certos", "passe certo"],
+    [/\bxg\b|gols esperados/, "xg", "xG (gols esperados)", "xG"],
+    [/\bnota|avalia|melhor jogador|destaque|quem (joga|jogou) melhor/, "nota", "nota média", "nota média"],
+    [/minuto/, "min", "minutos", "minuto"],
+    [/\bgols?\b|marcou|balancou a rede|fez mais gols/, "g", "gols", "gol"],
+  ];
+  const COMPS = [[/brasileir|serie a/, "Brasileirão"], [/libertador/, "Libertadores"], [/copa do brasil/, "Copa do Brasil"], [/sul-?americana/, "Sul-Americana"],
+    [/mineir/, "Mineiro"], [/cariocao?|carioca/, "Carioca"], [/paulist/, "Paulista"], [/gauch/, "Gaúcho"], [/estadua/, "estadual"]];
+  // "contra o Internacional", mas "contra a Chapecoense" (clubes de nome feminino)
+  const contra = (adv) => (/^(chapecoense|portuguesa|ponte preta|ferroviaria|inter de limeira|luverdense|aparecidense|tombense|juazeirense|jacuipense|caldense|desportiva|francana|catanduvense|internacional de limeira)\b/.test(norm(adv).trim()) ? `contra a ${adv}` : `contra o ${adv}`);
+  const naComp = (c) => (/^(Libertadores|Copa do Brasil|Sul-Americana)$/.test(c) ? `na ${c}` : `no ${c}`);
+  const statDe = (t) => ESTAT.find(([re]) => re.test(t)) || null;
+  const compDe = (t) => COMPS.find(([re]) => re.test(t))?.[1] || null;
+  const num = (v, casas = 0) => (casas ? v.toFixed(casas).replace(".", ",") : Math.round(v).toLocaleString("pt-BR"));
+  // soma de um campo de um jogador (todas as competições ou uma), com jogos e minutos
+  function numerosDe(p, campos, campo, comp) {
+    const i = (c) => campos.indexOf(c);
+    const linhas = (p.jogos || []).filter((r) => r[i("min")] > 0 && (!comp || r[i("comp")] === comp || (comp === "estadual" && /Mineiro|Carioca|Paulista|Gaúcho|Paulistão|Gauchão/.test(r[i("comp")]))));
+    const jogos = linhas.length, min = linhas.reduce((s, r) => s + (r[i("min")] || 0), 0);
+    if (campo === "nota") { const ns = linhas.map((r) => r[i("nota")]).filter((x) => typeof x === "number"); return { valor: ns.length ? ns.reduce((a, b) => a + b, 0) / ns.length : null, jogos: ns.length, min }; }
+    if (campo === "min") return { valor: min, jogos, min };
+    return { valor: linhas.reduce((s, r) => s + (+r[i(campo)] || 0), 0), jogos, min };
+  }
+  // última partida do clube com escalação e números
+  function ultimoJogo(D) {
+    const js = (D.jogos || []).filter((j) => j.xi?.length >= 11 && j.date).sort((a, b) => a.date.localeCompare(b.date));
+    const j = js.at(-1);
+    if (!j) return null;
+    const E = D.estat, campos = E?.campos || [], i = (c) => campos.indexOf(c);
+    const daPartida = (pid) => { const p = E?.jogadores?.[pid]; return p ? (p.jogos || []).find((r) => String(r[i("eid")]) === String(j.id)) : null; };
+    const linha = (pid, nome, pos, entrou) => {
+      const r = daPartida(pid), v = (c) => (r ? r[i(c)] : null);
+      return { id: pid, nome, pos, entrou, min: v("min"), nota: v("nota"), g: v("g") || 0, a: v("a") || 0, ch: v("ch") || 0, alvo: v("alvo") || 0, passes: v("passes") || 0, desarmes: v("desarmes") || 0, xg: v("xg") || 0, ca: v("ca") || 0, cv: v("cv") || 0 };
+    };
+    const xi = j.xi.map(([, pid, nome, pos]) => linha(pid, nome, pos, null));
+    const reservas = (j.entraram || []).map(([pid, nome, min]) => linha(pid, nome, "", +min || null));
+    const todos = [...xi, ...reservas];
+    const soma = (c) => todos.reduce((s, x) => s + (+x[c] || 0), 0);
+    const ex = E && Object.values(E.jogadores || {}).flatMap((p) => p.jogos || []).find((r) => String(r[i("eid")]) === String(j.id));
+    return { id: j.id, data: j.date, comp: j.comp || (ex && ex[i("comp")]) || "", adv: j.adv || (ex && ex[i("opp")]) || "", casa: j.casa ?? (ex ? !!ex[i("home")] : null),
+      gf: j.gf ?? (ex ? ex[i("gf")] : null), gc: j.gc ?? (ex ? ex[i("ga")] : null), formacao: j.f, xi, reservas,
+      totais: { g: soma("g"), a: soma("a"), ch: soma("ch"), alvo: soma("alvo"), passes: soma("passes"), desarmes: soma("desarmes"), xg: soma("xg"), ca: soma("ca"), cv: soma("cv") },
+      temNumeros: todos.some((x) => x.min != null) };
+  }
+  // posição da súmula da ESPN -> sigla em português
+  const POS_PT = { G: "GOL", GK: "GOL", RB: "LD", LB: "LE", "CD-L": "ZAG", "CD-R": "ZAG", CD: "ZAG", CB: "ZAG", SW: "ZAG", RWB: "ALD", LWB: "ALE", DM: "VOL", "DM-L": "VOL", "DM-R": "VOL",
+    CM: "MC", "CM-L": "MC", "CM-R": "MC", AM: "MEI", LM: "ME", RM: "MD", "AM-L": "PE", "AM-R": "PD", LW: "PE", RW: "PD", LF: "PE", RF: "PD", F: "CA", CF: "CA", "CF-L": "CA", "CF-R": "CA", ST: "CA" };
+  const posPt = (p) => POS_PT[String(p || "").toUpperCase()] || String(p || "");
+  // relatório (vira PDF no navegador): o último jogo com a escalação e os números de cada jogador
+  function relatorioUltimo(D) {
+    const u = ultimoJogo(D);
+    if (!u) return null;
+    const placar = u.gf != null ? `${u.casa === false ? `${u.adv} ${u.gc} x ${u.gf} ${D.clube.name}` : `${D.clube.name} ${u.gf} x ${u.gc} ${u.adv}`}` : `${D.clube.name} x ${u.adv}`;
+    const fmt = (x) => [x.nome, x.pos ? posPt(x.pos) : (x.entrou ? `entrou ${x.entrou}'` : ""), x.min ?? "—", x.nota != null ? num(x.nota, 1) : "—", x.g, x.a, `${x.ch} (${x.alvo})`, x.passes, x.desarmes, num(x.xg, 2), x.ca ? "A" : x.cv ? "V" : ""];
+    const col = ["Jogador", "Pos.", "Min", "Nota", "G", "A", "Chutes (alvo)", "Passes", "Desarmes", "xG", "Cartão"];
+    return {
+      titulo: `${D.clube.name} — última escalação`,
+      subtitulo: `${placar} · ${u.comp} · ${dm(u.data)}${u.formacao ? ` · esquema ${u.formacao}` : ""}${D.tecnico?.nome ? ` · técnico: ${D.tecnico.nome}` : ""}`,
+      blocos: [
+        { titulo: "Titulares", colunas: col, linhas: u.xi.map(fmt) },
+        ...(u.reservas.length ? [{ titulo: "Entraram no jogo", colunas: col, linhas: u.reservas.map(fmt) }] : []),
+        { titulo: "Números do time na partida", colunas: ["Gols", "Assistências", "Chutes", "No alvo", "Passes certos", "Desarmes", "xG", "Amarelos", "Vermelhos"],
+          // gols do time pelo placar oficial (a soma dos jogadores não conta gol contra do adversário)
+          linhas: [[u.gf ?? u.totais.g, u.totais.a, u.totais.ch, u.totais.alvo, u.totais.passes, u.totais.desarmes, num(u.totais.xg, 2), u.totais.ca, u.totais.cv]] },
+      ],
+      fonte: `Fonte: súmula da ESPN (escalação, minutos e lances) e notas calculadas pelo Entre Linhas.${u.gf != null && u.gf > u.totais.g ? ` ${u.gf - u.totais.g === 1 ? "Um gol foi contra" : `${u.gf - u.totais.g} gols foram contra`}, do adversário.` : ""}${u.temNumeros ? "" : " Os números por jogador desta partida ainda não estão disponíveis."}`,
+      arquivo: `${norm(D.clube.name).trim().replace(/ /g, "-")}-ultima-escalacao-${u.data}.pdf`,
+      jogo: u,
+    };
+  }
+
+  /* ---------- jeito de falar: cada clube com a sua voz, sem repetir a mesma frase ---------- */
+  const hash = (s) => { let h = 0; for (const ch of String(s)) h = (h * 31 + ch.charCodeAt(0)) >>> 0; return h; };
+  const escolhe = (lista, semente) => lista[hash(semente) % lista.length];
+  const ABRE = {
+    dado: ["Olha só: ", "Vamos aos números: ", "Anota aí: ", "Fui conferir nas súmulas: ", ""],
+    fato: ["Olha só: ", "Anota aí: ", "Boa! ", ""],
+    opiniao: ["Boa pergunta! ", "Essa é das boas. ", "Tô contigo nessa: ", ""],
+  };
+  // apelido feminino ("a Raposa", "a Massa Bruta", "a Lusa") ou masculino ("o Galo", "o Verdão")
+  const apelido = (C) => (C.nick && C.nick !== C.name && C.nick !== C.oficial ? C.nick : C.name);
+  const feminino = (nome) => /^[^ ]+a\b/i.test(nome) && !/^(Ponte Preta|Portuguesa)$/.test(nome) ? true : /^(Chapecoense|Portuguesa|Ponte Preta|Ferroviária)$/.test(nome);
+  const doApelido = (C) => `${feminino(apelido(C)) ? "da" : "do"} ${apelido(C)}`;
+  const oApelido = (C) => `${feminino(apelido(C)) ? "a" : "o"} ${apelido(C)}`;
+  const torcedor = (C) => `torcedor ${doApelido(C)}`;
+  function humaniza(r, D, q, mem) {
+    if (!r?.ok || !r.texto || r.semEnfeite) return r;
+    const tipo = ["escalacao", "formacao", "mais-utilizado"].includes(r.intencao) ? "opiniao" : ["ranking", "stat-jogador", "jogador", "artilheiro-clube"].includes(r.intencao) ? "dado" : "fato";
+    const abre = escolhe(ABRE[tipo], `${q}|${(mem.turnos || []).length}`);
+    const nome = mem.nome && hash(q) % 3 === 0 ? `${mem.nome}, ` : "";
+    const inicio = nome ? `${nome}${abre ? abre[0].toLowerCase() + abre.slice(1) : ""}` : abre;
+    // "Olha só: o jogador..." (artigo e palavras comuns em minúscula; nome próprio fica como está)
+    const corpo = inicio && /: $/.test(inicio) && /^(O|A|Os|As|Na|No|Nos|Nas|Com|Em|Ainda|Desde|Nenhum|Nenhuma|Quem|Mais|Não) /.test(r.texto) ? r.texto[0].toLowerCase() + r.texto.slice(1) : r.texto;
+    return { ...r, texto: inicio + corpo };
+  }
+  function conversa(t, D, mem) {
+    const C = D.clube, T = D.tecnico;
+    const m = /\b(meu nome e|me chamo|pode me chamar de|sou o|sou a)\s+([a-z]{2,20})\b/.exec(t);
+    if (m && !/torcedor|torcedora|fa\b|socio/.test(m[2])) {
+      const nome = m[2][0].toUpperCase() + m[2].slice(1);
+      return { ok: true, intencao: "nome", texto: `Prazer, ${nome}! Vou lembrar enquanto a gente conversa. O que você quer saber do ${C.name}?`, memoria: { ...mem, nome }, sugestoes: sugestoes(D) };
+    }
+    if (/^ ?(valeu|obrigad|brigad|vlw|tmj|tamo junto|show|perfeito|top|massa)\b/.test(t))
+      return { ok: true, intencao: "obrigado", texto: escolhe([`Tamo junto${mem.nome ? `, ${mem.nome}` : ""}! Qualquer coisa do ${C.name}, é só chamar.`, `Por nada! Bora acompanhar ${oApelido(C)} juntos.`, "É nóis! Se quiser, peço a última escalação em PDF ou os números de algum jogador."], t), memoria: mem };
+    if (/^ ?(tchau|ate mais|falou|flw|ate logo|boa noite|fui)\b/.test(t) && t.trim().split(" ").length <= 3)
+      return { ok: true, intencao: "tchau", texto: `Até mais${mem.nome ? `, ${mem.nome}` : ""}! Quando o ${C.name} entrar em campo, estou por aqui.`, memoria: mem };
+    if (/tudo bem|como (voce )?(esta|vai)|beleza\?|blz/.test(t) && t.trim().split(" ").length <= 5)
+      return { ok: true, intencao: "papo", texto: `Tudo ótimo por aqui, sempre de olho no ${C.name}! E aí, quer saber de escalação, de algum jogador ou do próximo jogo?`, memoria: mem, sugestoes: sugestoes(D) };
+    if (/\bvoce e (o )?(proprio )?(tecnico|treinador)|voce e (humano|real|uma ia|um robo|robo)|(tecnico|treinador) de verdade\?/.test(t))
+      return { ok: true, intencao: "quem-sou", texto: `Não sou o ${T?.nome || "técnico"} de verdade: sou o assistente do ${C.name} aqui no Entre Linhas. Respondo com os números das súmulas e os dados do site, e quando não sei, eu digo.`, memoria: mem };
+    if (/^ ?(oi|ola|bom dia|boa tarde|e ai|salve|opa|fala)\b/.test(t) && t.trim().split(" ").length <= 4)
+      return { ok: true, intencao: "oi", texto: `${C.motto ? `${C.motto.replace(/[.!]+$/, "")}! ` : ""}${escolhe(["Fala", "E aí", "Salve", "Olá"], t + (mem.turnos || []).length)}, ${mem.nome || torcedor(C)}! Sou o assistente do ${C.name} aqui no Entre Linhas${T?.nome ? `, com a ficha do time do ${T.nome}` : ""}. Pergunte sobre escalação, números de jogador, a última partida (até em PDF), história ou a tabela.`, memoria: mem, sugestoes: sugestoes(D) };
+    return null;
+  }
+
   function responde(pergunta, D, mem = {}) {
     const q = String(pergunta || "").trim().slice(0, 240);
     const t = norm(q), C = D.clube, T = D.tecnico, nomeT = T?.nome || "o técnico";
     if (q.length < 2) return { ok: false, texto: `Pergunte algo sobre o ${C.name}.`, sugestoes: sugestoes(D) };
-    if (/^ ?(oi|ola|bom dia|boa tarde|boa noite|e ai|salve|opa)\b/.test(t) && t.trim().split(" ").length <= 3)
-      return { ok: true, intencao: "oi", texto: `Olá! Sou o assistente do ${C.name} aqui no Entre Linhas${T ? `, com a ficha do ${nomeT}` : ""}. Pergunte sobre escalação, esquema, jogadores, história ou a tabela.`, sugestoes: sugestoes(D) };
+    const papo = conversa(t, D, mem);
+    if (papo) return papo;
     let intencao = INTENCOES.find(([, re]) => re.test(t))?.[0] || null;
     // "o artilheiro do Brasileirão" é a artilharia geral (Pergunte ao Entre Linhas), não a do clube
     const doClube = /\b(time|clube|elenco|nosso|equipe)\b/.test(t) || t.includes(norm(C.name).trim()) || (C.nick && t.includes(norm(C.nick).trim()));
@@ -119,28 +253,87 @@
     // "ele" sem jogador citado antes: pergunta de quem se fala (em vez de responder outra coisa)
     if (!jog && PRONOME.test(t) && !mem.jogador && (!intencao || intencao === "jogador"))
       return { ok: false, intencao: "jogador", texto: `De qual jogador? Escreva o nome (ex.: "quantos jogos o ${(D.elenco?.[0]?.nome || "camisa 10").split(" ")[0]} fez?").`, memoria: mem };
+    // números: "quem deu mais assistências?" (ranking do elenco) e "quantos desarmes o Gerson tem?" (do jogador)
+    const st = statDe(t), comp = compDe(t);
+    if (st && D.estat && !["pdf", "ultima-escalacao", "ultimo-jogo", "titulos", "historia"].includes(intencao)) {
+      if (jog && (st[1] !== "g" || /quantos|quantas|tem|fez|deu|media/.test(t))) intencao = "stat-jogador";
+      else if (!jog && /quem|mais|melhor|maior|lider|top|ranking|menos/.test(t) && !(intencao === "artilheiro-clube" && !comp)) intencao = "ranking";
+    }
     const fn = intencao && R[intencao];
     if (fn) {
-      const r = fn(D, { t, jog, setor, nomeT });
-      if (r) return { ok: true, intencao, ...r, memoria: { tema: intencao, jogador: r.jogador || (intencao === "jogador" && jog ? { id: jog.id, nome: jog.nome } : mem.jogador) } };
+      const r = fn(D, { t, jog, setor, nomeT, st, comp, mem });
+      const memoria = { ...mem, tema: intencao, jogador: r?.jogador || (["jogador", "stat-jogador"].includes(intencao) && jog ? { id: jog.id, nome: jog.nome } : mem.jogador) };
+      if (r) return humaniza({ ok: true, intencao, ...r, memoria }, D, q, mem);
     }
     // o resto (tabela, próximo jogo, chance...) vai para o "Pergunte ao Entre Linhas", com o clube do coração subentendido
     if (D.pergunte) {
       const cita = D.pergunte.clubesNa(q, D.pergunte.clubes || []);
-      const r = D.pergunte.responde(cita.length ? q : `${q} ${C.name}`);
-      if (r?.ok) return { ok: true, intencao: r.intencao, texto: r.texto, links: r.links, memoria: { tema: r.intencao, jogador: mem.jogador } };
+      const geral = /brasileirao|campeonato|da liga|competicao|geral|do pais|lider|lanterna|z ?4|g ?[46]|tabela/.test(t) && !doClube;
+      const r = D.pergunte.responde(cita.length || geral ? q : `${q} ${C.name}`);
+      if (r?.ok) return humaniza({ ok: true, intencao: r.intencao, texto: r.texto, links: r.links, memoria: { ...mem, tema: r.intencao } }, D, q, mem);
     }
-    return { ok: false, intencao, texto: `Essa eu ainda não sei responder com os dados do site. Pergunte de outro jeito ou tente uma destas:`, sugestoes: sugestoes(D), memoria: mem };
+    return { ok: false, intencao, texto: escolhe([`Essa eu não consigo responder com segurança com os dados que tenho do ${C.name}, e prefiro não chutar. Tenta de outro jeito ou escolhe uma destas:`, "Hmm, essa me pegou. Não achei isso nas súmulas nem nos dados do site. Que tal uma destas?", "Não tenho esse dado confiável aqui. Posso te ajudar com uma destas:"], q), sugestoes: sugestoes(D), memoria: mem };
   }
 
   const R = {
+    pdf(D) {
+      const rel = relatorioUltimo(D);
+      if (!rel) return { texto: `Ainda não tenho a súmula de uma partida do ${D.clube.name} para montar o relatório.` };
+      return { texto: `Prontinho! Montei o PDF da última escalação: ${rel.subtitulo}. Tem os titulares, quem entrou, minutos, nota, gols, assistências, chutes, passes, desarmes e xG de cada um, e os números do time.`, pdf: rel, semEnfeite: true };
+    },
+    "ultima-escalacao"(D, { t }) {
+      const rel = relatorioUltimo(D);
+      if (!rel) return { texto: `Ainda não tenho a súmula da última partida do ${D.clube.name}.` };
+      const u = rel.jogo, por = { G: [], D: [], M: [], A: [] };
+      for (const x of u.xi) por[linhaDe(x.pos)].push(x.nome);
+      const ent = u.reservas.map((x) => `${x.nome}${x.entrou ? ` (${x.entrou}')` : ""}`);
+      const querPdf = /tecnic|numeros|estatistic|dados/.test(t);
+      return { texto: `No último jogo (${rel.subtitulo.replace(" · técnico: " + (D.tecnico?.nome || ""), "")}), o ${D.clube.name} foi a campo assim:\n${por.G.join(", ")}; ${por.D.join(", ")}; ${por.M.join(", ")}; ${por.A.join(", ")}.${ent.length ? `\nEntraram: ${lista(ent)}.` : ""}${querPdf ? "\nOs dados técnicos de cada jogador estão no PDF abaixo." : "\nSe quiser, mando tudo em PDF com os números de cada jogador."}`,
+        pdf: querPdf ? rel : null, sugestoesExtra: querPdf ? [] : ["Me manda em PDF"] };
+    },
+    "ultimo-jogo"(D) {
+      const u = ultimoJogo(D);
+      if (!u || u.gf == null) return null;
+      const res = u.gf > u.gc ? "vitória" : u.gf < u.gc ? "derrota" : "empate";
+      const reacao = res === "vitória" ? escolhe(["Que jogo! ", "Vitória pra comemorar! ", "Resultado bom! "], u.id) : res === "derrota" ? escolhe(["Dia difícil... ", "Não foi dessa vez. ", "Doeu, mas segue o jogo. "], u.id) : escolhe(["Empate amarrado. ", "Ficou no empate. "], u.id);
+      const gols = [...u.xi, ...u.reservas].filter((x) => x.g > 0).map((x) => `${x.nome}${x.g > 1 ? ` (${x.g})` : ""}`);
+      const golsContra = u.gf - u.totais.g;
+      if (golsContra > 0 && u.temNumeros) gols.push(golsContra === 1 ? "um gol contra do adversário" : `${golsContra} gols contra do adversário`);
+      const melhor = [...u.xi, ...u.reservas].filter((x) => x.nota != null).sort((a, b) => b.nota - a.nota)[0];
+      return { texto: `${reacao}O último jogo foi ${res} por ${u.gf} a ${u.gc} ${u.casa === false ? "fora de casa" : u.casa ? "em casa" : ""} ${contra(u.adv)}, ${u.comp ? `${naComp(u.comp).replace(/^na /, "pela ").replace(/^no /, "pelo ")}` : ""} (${dm(u.data)}).${gols.length ? ` Gols do ${D.clube.name}: ${lista(gols)}.` : ""}${melhor ? ` Melhor nota: ${melhor.nome}, ${num(melhor.nota, 1)}.` : ""} Finalizações: ${u.totais.ch} (${u.totais.alvo} no alvo), xG ${num(u.totais.xg, 2)}.`.replace(/ {2,}/g, " "), semEnfeite: true, sugestoesExtra: ["Me manda a última escalação em PDF"] };
+    },
+    ranking(D, { st, comp, t }) {
+      const [, campo, plural, , menorMelhor] = st, E = D.estat;
+      const L = Object.entries(E.jogadores || {}).map(([id, p]) => ({ id, nome: p.n, ...numerosDe(p, E.campos, campo, comp) })).filter((x) => x.valor != null && (campo !== "nota" || x.jogos >= 5) && (campo === "nota" || x.valor > 0));
+      if (!L.length) return { texto: `Não achei ${plural} ${comp ? `${naComp(comp)} ` : ""}nas súmulas do ${D.clube.name}.` };
+      const inverte = menorMelhor && /menos/.test(t);
+      L.sort((a, b) => (inverte ? a.valor - b.valor : b.valor - a.valor) || b.min - a.min);
+      const casas = campo === "nota" || campo === "xg" ? (campo === "xg" ? 2 : 1) : 0;
+      const f = (x) => `${x.nome} (${num(x.valor, casas)}${campo === "nota" ? ` em ${x.jogos} jogos` : ` em ${pl(x.jogos, "jogo", "jogos")}`})`;
+      const [a, b, c] = L;
+      return { texto: `${campo === "nota" ? "A melhor nota média" : `Quem ${inverte ? "menos tem" : "mais tem"} ${plural}`} do ${D.clube.name}${comp ? ` ${naComp(comp)}` : " na temporada"} é ${f(a)}. Depois: ${lista([b, c].filter(Boolean).map(f))}.${campo === "nota" ? " (Notas do Entre Linhas, mínimo de 5 jogos.)" : ""}`, jogador: { id: a.id, nome: a.nome } };
+    },
+    "stat-jogador"(D, { jog, st, comp }) {
+      const p = D.estat?.jogadores?.[jog.id];
+      if (!p) return { texto: `Não tenho os números de ${jog.nome} nas súmulas.`, jogador: { id: jog.id, nome: jog.nome } };
+      const [, campo, plural, singular] = st, x = numerosDe(p, D.estat.campos, campo, comp);
+      const casas = campo === "nota" ? 1 : campo === "xg" ? 2 : 0;
+      const porJogo = x.jogos && !["nota", "min"].includes(campo) ? ` (${num(x.valor / x.jogos, 2)} por jogo)` : "";
+      const nome = x.valor === 1 && campo !== "nota" ? singular : plural;
+      return { texto: campo === "nota" ? `${jog.nome} tem nota média ${x.valor != null ? num(x.valor, 1) : "—"} em ${pl(x.jogos, "jogo", "jogos")}${comp ? ` ${naComp(comp)}` : " na temporada"}.` : `${jog.nome} tem ${num(x.valor, casas)} ${nome}${comp ? ` ${naComp(comp)}` : " na temporada"}, em ${pl(x.jogos, "jogo", "jogos")} e ${num(x.min)} minutos${porJogo}.`, jogador: { id: jog.id, nome: jog.nome } };
+    },
     tecnico(D, { nomeT }) {
       const T = D.tecnico;
-      if (!T) return { texto: `Não encontrei o técnico atual do ${D.clube.name} nas fontes do site.` };
+      if (!T || (!T.nome && !T.vago)) return { texto: `Não tenho o técnico atual do ${D.clube.name} confirmado pelo site oficial do clube${T?.pendente ? ` (a Wikipédia cita ${T.pendente.nome}, mas o clube ainda não confirmou)` : ""}.` };
       if (T.vago) return { texto: `O cargo de técnico do ${D.clube.name} está vago no momento, segundo a Wikipédia.`, links: T.fonte ? [["Fonte: Wikipédia", T.fonte]] : [] };
       const { jogos } = periodo(D);
       const v = jogos.filter((j) => j.gf > j.gc).length, e = jogos.filter((j) => j.gf === j.gc && j.gf != null).length, d = jogos.filter((j) => j.gf < j.gc).length;
       const comD = T.desde && jogos.length;
+      if (T.status === "saida-anunciada") {
+        const s2 = T.saida || {};
+        return { texto: `A saída do ${nomeT} já foi anunciada${s2.por === "site oficial" ? " pelo próprio clube" : " pela imprensa"}${s2.data ? ` em ${dm(s2.data)}` : ""}${s2.titulo ? ` ("${s2.titulo.replace(/ - [^-]+$/, "")}")` : ""}. Até o ${D.clube.name} anunciar o substituto, ele segue como a referência aqui; assim que o novo técnico for anunciado, ele entra no lugar.`,
+          links: s2.link ? [["Ver a fonte", s2.link]] : [] };
+      }
       return { texto: `O técnico do ${D.clube.name} é ${nomeT}${T.interino ? " (interino)" : ""}${T.pais ? `, ${GENTILICO[norm(T.pais).trim()] || `de ${T.pais}`}` : ""}${T.desde ? `, no cargo desde ${dm(T.desde)}` : ""}.`
         + (comD ? ` Desde então: ${pl(jogos.length, "jogo", "jogos")} com escalação registrada, ${v} vitórias, ${e} empates e ${d} derrotas.` : ""),
         links: T.fonte ? [["Fonte: Wikipédia", T.fonte]] : [] };
@@ -200,10 +393,10 @@
   };
   function sugestoes(D) {
     const T = D.tecnico?.nome;
-    return [`Qual é a escalação padrão do ${D.clube.name}?`, T ? `Qual é o jogador mais utilizado pelo ${T}?` : "Quem é o jogador mais utilizado?", "Em que esquema o time joga?", `Quando o ${D.clube.name} joga?`, "Quem é o artilheiro do time?", "Quando o clube foi fundado?"];
+    return [`Me manda a última escalação do ${D.clube.name} em PDF`, `Qual é a escalação padrão do ${D.clube.name}?`, T ? `Qual é o jogador mais utilizado pelo ${T}?` : "Quem é o jogador mais utilizado?", "Quem deu mais assistências?", "Como foi o último jogo?", "Quem tem a melhor nota média?", "Em que esquema o time joga?", `Quando o ${D.clube.name} joga?`];
   }
 
-  const api = { responde, padrao, uso, formacoes, periodo, sugestoes, _norm: norm };
+  const api = { responde, padrao, uso, formacoes, periodo, sugestoes, ultimoJogo, relatorioUltimo, numerosDe, _norm: norm };
   if (typeof module === "object" && module.exports) module.exports = api;
   if (typeof document === "undefined") { raiz.TECNICO = api; return; }
 
@@ -221,11 +414,12 @@
   async function dados(id) {
     const c = clubeDe(id), PD = window.PD, serieA = !!PD.byId[id];
     const carrega = (n) => window.DADOS.carrega(n).catch(() => null);
-    const [ej, , , ] = await Promise.all([serieA ? carrega(`escalacoes-jogos/${id}`) : null, window.CLUB_FORM ? null : carrega("club-form"), window.TECNICOS ? null : carrega("tecnicos"), window.TITULOS ? null : carrega("titulos"),
-      window.PLAYER_STATS ? null : carrega("player-stats"), serieA || window.ESCALACOES_COMP ? null : carrega("escalacoes-comp")]);
+    const [ej, , , , , , jog] = await Promise.all([serieA ? carrega(`escalacoes-jogos/${id}`) : null, window.CLUB_FORM ? null : carrega("club-form"), window.TECNICOS ? null : carrega("tecnicos"), window.TITULOS ? null : carrega("titulos"),
+      window.PLAYER_STATS ? null : carrega("player-stats"), serieA || window.ESCALACOES_COMP ? null : carrega("escalacoes-comp"),
+      serieA ? carrega(`jogadores/${id}`) : null]);
     const form = Object.fromEntries((window.CLUB_FORM?.clubs?.[id]?.all || []).map((j) => [j.id, j]));
     let jogos = [];
-    if (ej) jogos = Object.entries(ej).map(([jid, j]) => ({ id: jid, date: form[jid]?.date, comp: form[jid]?.comp, gf: form[jid]?.gf, gc: form[jid]?.ga, f: j.f, xi: j.xi || [], entraram: j.entraram || [] }));
+    if (ej) jogos = Object.entries(ej).map(([jid, j]) => ({ id: jid, date: form[jid]?.date, comp: form[jid]?.comp, adv: form[jid]?.opp, casa: form[jid] ? !!form[jid].home : null, gf: form[jid]?.gf, gc: form[jid]?.ga, f: j.f, xi: j.xi || [], entraram: j.entraram || [] }));
     else if (c?.espn && window.ESCALACOES_COMP?.times?.[c.espn]) {
       const t = window.ESCALACOES_COMP.times[c.espn], nomes = Object.fromEntries(t.jogadores.map((p) => [p[4], p]));
       jogos = [{ id: "ultimo", date: t.data, f: t.formation, xi: t.xi.map(([l, pid]) => [l, pid, nomes[pid]?.[1] || "?", nomes[pid]?.[2] === "G" ? "G" : nomes[pid]?.[2] === "D" ? "CD" : nomes[pid]?.[2] === "F" ? "F" : "CM"]), entraram: [] }];
@@ -244,7 +438,10 @@
     const rival = c.rival && clubeDe(c.rival);
     let pergunte = null;
     if (window.PERGUNTE?.dados) { const pd = await window.PERGUNTE.dados().catch(() => null); if (pd) pergunte = { clubes: pd.clubes, clubesNa: window.PERGUNTE.clubesNa, responde: (q) => window.PERGUNTE.responde(q, pd) }; }
-    return { clube: { ...c, id, name: c.name, serieA, rivalNome: rival?.name }, tecnico: window.TECNICOS?.[id] || null, jogos, elenco, artilheiros: artC, titulos, pergunte };
+    // números de cada jogador em cada jogo (súmulas): para rankings, números de jogador e o PDF da última partida
+    const estat = jog?.jogadores ? { campos: jog.campos, jogadores: jog.jogadores } : null;
+    if (estat) for (const [pid, p] of Object.entries(estat.jogadores)) if (!vistos.has(pid)) { vistos.add(pid); elenco.push({ id: pid, nome: p.n }); }
+    return { clube: { ...c, id, name: c.name, serieA, rivalNome: rival?.name, motto: window.SCENES?.motto?.(id) || null }, tecnico: window.TECNICOS?.[id] || null, jogos, elenco, artilheiros: artC, titulos, pergunte, estat };
   }
 
   const iniciais = (n) => String(n || "?").split(/\s+/).filter(Boolean).map((w) => w[0]).slice(0, 2).join("").toUpperCase();
@@ -277,12 +474,13 @@
         if (e.target.closest("[data-tc-fecha]")) return fechaPainel();
         if (e.target.closest("[data-tc-troca]")) { fechaPainel(); return escolheCoracao(); }
         const s = e.target.closest("[data-tc-sug]"); if (s) pergunta(s.textContent);
+        if (e.target.closest("[data-tc-pdf]")) baixaPdf();
       });
       painel.addEventListener("submit", (e) => { e.preventDefault(); const i = painel.querySelector("input"); const v = i.value.trim(); if (v) { i.value = ""; pergunta(v); } });
       painel.addEventListener("keydown", (e) => { if (e.key === "Escape") fechaPainel(); });
     }
     painel.style.setProperty("--c1", window.GFX.display(c));
-    painel.innerHTML = `<header class="tc-topo">${rosto(id, 44)}<div><b>${esc(T?.nome || `Assistente do ${c.name}`)}</b><small>${T ? `Técnico do ${esc(c.name)} · ` : ""}assistente do Entre Linhas</small></div>
+    painel.innerHTML = `<header class="tc-topo">${rosto(id, 44)}<div><b>${esc(T?.nome || `Assistente do ${c.name}`)}</b><small>${T?.nome ? `Técnico do ${esc(c.name)}${T.status === "saida-anunciada" ? " · saída anunciada" : ""} · ` : ""}assistente do Entre Linhas</small></div>
         <button type="button" class="tc-x" data-tc-fecha aria-label="Fechar">×</button></header>
       <ol class="tc-conversa" aria-live="polite"></ol>
       <div class="tc-sug"></div>
@@ -299,7 +497,18 @@
     painel.querySelector(".tc-sug").innerHTML = D ? sugestoes(D).slice(0, 4).map((s) => `<button type="button" data-tc-sug>${esc(s)}</button>`).join("") : "";
     if (matchMedia("(pointer: fine)").matches) painel.querySelector("input")?.focus({ preventScroll: true });
   }
-  const turnoHTML = (q, r) => `<li class="tc-q"><p>${esc(q)}</p></li><li class="tc-r${r.ok ? "" : " tc-nao"}"><p>${esc(r.texto)}</p>${r.links?.length ? `<p class="tc-links">${r.links.map(([t, h]) => `<a href="${esc(window.SEG.url(h))}"${/^https?:/.test(h) ? ' target="_blank" rel="noopener noreferrer"' : ""}>${esc(t)} ›</a>`).join("")}</p>` : ""}</li>`;
+  const turnoHTML = (q, r) => `<li class="tc-q"><p>${esc(q)}</p></li><li class="tc-r${r.ok ? "" : " tc-nao"}"><p>${esc(r.texto).replace(/\n/g, "<br>")}</p>${r.pdf ? `<p class="tc-links"><button type="button" class="tc-pdf" data-tc-pdf>⬇ Baixar o PDF da última escalação</button></p>` : ""}${r.links?.length ? `<p class="tc-links">${r.links.map(([t, h]) => `<a href="${esc(window.SEG.url(h))}"${/^https?:/.test(h) ? ' target="_blank" rel="noopener noreferrer"' : ""}>${esc(t)} ›</a>`).join("")}</p>` : ""}</li>`;
+  // PDF da última escalação, montado aqui mesmo (js/pdf-mini.js), com as cores do clube
+  function baixaPdf() {
+    const rel = D && relatorioUltimo(D);
+    if (!rel || !window.PDF_MINI) return;
+    const blob = window.PDF_MINI.relatorio(rel, { cor: window.GFX.display(clubeDe(coracao())) });
+    const a = document.createElement("a");
+    a.href = URL.createObjectURL(blob); a.download = rel.arquivo;
+    document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(() => URL.revokeObjectURL(a.href), 30000);
+    if (window.PAINEL?.uso) window.PAINEL.uso("tecnico-pdf");
+  }
   async function pergunta(q) {
     const id = coracao(), lista = painel.querySelector(".tc-conversa");
     lista.insertAdjacentHTML("beforeend", `<li class="tc-q"><p>${esc(q)}</p></li><li class="tc-r tc-pensa"><p>…</p></li>`);
@@ -312,8 +521,10 @@
     lista.lastElementChild?.remove(); // a pergunta entra de novo junto com a resposta
     lista.insertAdjacentHTML("beforeend", turnoHTML(q, r));
     lista.scrollTop = lista.scrollHeight;
-    memGrava(id, { ...mem, ...(r.memoria || {}), turnos: [...mem.turnos, { q, r: { ok: r.ok, texto: r.texto, links: r.links } }] });
-    if (r.sugestoes) painel.querySelector(".tc-sug").innerHTML = r.sugestoes.slice(0, 4).map((s) => `<button type="button" data-tc-sug>${esc(s)}</button>`).join("");
+    memGrava(id, { ...mem, ...(r.memoria || {}), turnos: [...mem.turnos, { q, r: { ok: r.ok, texto: r.texto, links: r.links, pdf: !!r.pdf } }] });
+    const sug = [...(r.sugestoesExtra || []), ...(r.sugestoes || [])];
+    if (sug.length) painel.querySelector(".tc-sug").innerHTML = sug.slice(0, 4).map((s) => `<button type="button" data-tc-sug>${esc(s)}</button>`).join("");
+    if (r.pdf) baixaPdf(); // pediu o PDF: já baixa (o botão na conversa baixa de novo)
     if (window.PAINEL?.uso) window.PAINEL.uso(r.ok ? "tecnico" : "tecnico-sem-resposta");
   }
 
