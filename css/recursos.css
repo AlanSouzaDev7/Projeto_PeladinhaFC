@@ -818,7 +818,7 @@ html.motion-leve .gb-confete i:nth-child(n + 9) { display: none; }
 
 /* ---------- seletor de clube (js/escolhe-clube.js): folha que sobe no celular, painel no computador ---------- */
 html.ec-aberto { overflow: hidden; }
-.ec { position: fixed; inset: 0; z-index: 2000; display: grid; place-items: end center; }
+.ec { position: fixed; inset: 0; z-index: 2000; display: grid; grid-template-columns: minmax(0, 1fr); place-items: end center; } /* coluna presa à tela: a fileira de filtros (que rola de lado) não estica a grade */
 .ec-fundo { position: absolute; inset: 0; background: rgb(0 0 0 / .55); backdrop-filter: blur(3px); -webkit-backdrop-filter: blur(3px); }
 .ec-folha {
   position: relative; width: min(560px, 100%); max-height: min(86dvh, 720px); display: flex; flex-direction: column;
