@@ -815,3 +815,97 @@ main.view { min-height: calc(100vh - var(--header-h)); min-height: calc(100dvh -
 }
 @media (prefers-reduced-motion: reduce) { .gb-confete { display: none; } }
 html.motion-leve .gb-confete i:nth-child(n + 9) { display: none; }
+
+/* ---------- seletor de clube (js/escolhe-clube.js): folha que sobe no celular, painel no computador ---------- */
+html.ec-aberto { overflow: hidden; }
+.ec { position: fixed; inset: 0; z-index: 2000; display: grid; place-items: end center; }
+.ec-fundo { position: absolute; inset: 0; background: rgb(0 0 0 / .55); backdrop-filter: blur(3px); -webkit-backdrop-filter: blur(3px); }
+.ec-folha {
+  position: relative; width: min(560px, 100%); max-height: min(86dvh, 720px); display: flex; flex-direction: column;
+  background: var(--surface); color: var(--text); border: 1px solid var(--line); border-bottom: 0;
+  border-radius: 22px 22px 0 0; box-shadow: 0 -18px 60px rgb(0 0 0 / .45); padding: 6px 0 calc(8px + env(safe-area-inset-bottom));
+  touch-action: pan-y; will-change: transform;
+}
+@media (min-width: 760px) { .ec { place-items: center; } .ec-folha { border-radius: 22px; border-bottom: 1px solid var(--line); max-height: min(78vh, 720px); } .ec-alca { display: none; } }
+.ec-topo, .ec-dica, .ec-busca, .ec-chips, .ec-alca { flex: none; }
+.ec-alca { width: 44px; height: 5px; border-radius: 3px; background: var(--line); margin: 6px auto 4px; cursor: grab; touch-action: none; }
+.ec-topo { display: flex; align-items: center; justify-content: space-between; padding: 6px 18px 4px; }
+.ec-topo b { font: 800 18px var(--font-display, var(--font)); letter-spacing: .01em; }
+.ec-x { width: 40px; height: 40px; border-radius: 50%; border: 0; background: var(--surface-2); color: var(--text); font-size: 24px; line-height: 1; cursor: pointer; }
+.ec-dica { margin: 0 18px 6px; color: var(--muted, #9aa6b4); font-size: 14px; }
+.ec-busca { display: flex; align-items: center; gap: 10px; margin: 6px 16px 8px; padding: 0 14px; height: 46px; border-radius: 14px; background: var(--surface-2); border: 1px solid var(--line); color: var(--muted, #9aa6b4); }
+.ec-busca:focus-within { border-color: var(--accent); box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 30%, transparent); }
+.ec-busca input { flex: 1; min-width: 0; border: 0; background: transparent; color: var(--text); font: 600 16px var(--font); outline: none; }
+.ec-chips { display: flex; gap: 6px; overflow-x: auto; padding: 2px 16px 10px; scroll-snap-type: x proximity; scrollbar-width: none; overscroll-behavior-x: contain;
+  mask-image: linear-gradient(90deg, transparent 0, #000 16px, #000 calc(100% - 16px), transparent 100%); }
+.ec-chips::-webkit-scrollbar { display: none; }
+.ec-chip { flex: none; scroll-snap-align: center; height: 34px; padding: 0 14px; border-radius: 17px; border: 1px solid var(--line); background: transparent; color: var(--text); font: 700 13px var(--font); cursor: pointer; white-space: nowrap; transition: background .15s, border-color .15s; }
+.ec-chip.on { background: var(--accent); border-color: var(--accent); color: #fff; }
+.ec-lista {
+  flex: 1; overflow-y: auto; overscroll-behavior: contain; -webkit-overflow-scrolling: touch; scroll-padding-top: 40px; padding: 0 8px 12px;
+  mask-image: linear-gradient(180deg, transparent 0, #000 10px, #000 calc(100% - 18px), transparent 100%);
+  scrollbar-width: thin; scrollbar-color: var(--line) transparent;
+}
+.ec-grupo { content-visibility: auto; contain-intrinsic-size: auto 400px; }
+.ec-grupo h4 { position: sticky; top: 0; z-index: 1; margin: 0; padding: 12px 10px 6px; font: 800 11px var(--font); letter-spacing: .12em; text-transform: uppercase; color: var(--muted, #9aa6b4); background: linear-gradient(var(--surface) 70%, transparent); }
+.ec-item { display: flex; align-items: center; gap: 12px; width: 100%; min-height: 56px; padding: 8px 10px; border: 0; border-radius: 14px; background: transparent; color: var(--text); text-align: left; cursor: pointer; transition: background .12s; }
+.ec-item:hover, .ec-item.foco { background: var(--surface-2); }
+.ec-item:active { transform: scale(.985); }
+.ec-item.atual { background: color-mix(in srgb, var(--accent) 16%, transparent); }
+.ec-item[disabled] { opacity: .35; cursor: not-allowed; }
+.ec-esc { width: 34px; height: 34px; display: grid; place-items: center; flex: none; }
+.ec-esc .crest { width: 30px; height: 30px; object-fit: contain; }
+.ec-nome { display: grid; min-width: 0; }
+.ec-nome b { font: 700 15px var(--font); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.ec-nome small { color: var(--muted, #9aa6b4); font-size: 12.5px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.ec-ok { margin-left: auto; color: var(--accent); font-weight: 900; }
+.ec-vazio { padding: 40px 16px; text-align: center; color: var(--muted, #9aa6b4); }
+/* botão que abre o seletor (no lugar da lista nativa) */
+.bp-escolhe { display: inline-flex; align-items: center; gap: 8px; max-width: 100%; border: 0; border-bottom: 3px solid var(--pc); background: transparent; color: var(--text); padding: 2px 4px; cursor: pointer;
+  font: 900 26px var(--font-display); font-stretch: 72%; text-transform: uppercase; }
+.bp-escolhe span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.bp-escolhe svg { flex: none; opacity: .7; transition: transform .2s; }
+.bp-escolhe:hover svg { transform: translateY(2px); }
+@media (max-width: 700px) { .bp-escolhe { font-size: 20px; } }
+@media (prefers-reduced-motion: reduce) { .ec-item, .ec-chip, .bp-escolhe svg { transition: none; } }
+
+/* ---------- assistente do clube do coração (js/tecnico.js) ---------- */
+.tc-botao { position: fixed; right: max(16px, env(safe-area-inset-right)); bottom: calc(16px + env(safe-area-inset-bottom)); z-index: 900; width: 64px; height: 64px; padding: 0; border-radius: 50%;
+  border: 3px solid var(--c1, var(--accent)); background: var(--surface); box-shadow: 0 10px 30px rgb(0 0 0 / .45); cursor: pointer; transition: transform .18s cubic-bezier(.2,.8,.2,1); }
+.tc-botao:hover { transform: translateY(-2px) scale(1.04); }
+.tc-botao:active { transform: scale(.96); }
+.tc-rosto { width: 100%; height: 100%; border-radius: 50%; object-fit: cover; display: block; }
+.tc-ini { display: grid; place-items: center; background: var(--c1); color: var(--on, #fff); font: 900 20px var(--font-display, var(--font)); }
+.tc-escudo { position: absolute; right: -6px; bottom: -4px; width: 28px; height: 28px; display: grid; place-items: center; border-radius: 50%; background: var(--surface); box-shadow: 0 2px 8px rgb(0 0 0 / .4); }
+.tc-escudo .crest { width: 22px; height: 22px; object-fit: contain; }
+.tc-painel { position: fixed; right: max(16px, env(safe-area-inset-right)); bottom: calc(92px + env(safe-area-inset-bottom)); z-index: 901; width: min(400px, calc(100vw - 32px)); height: min(560px, calc(100dvh - 130px));
+  display: flex; flex-direction: column; background: var(--surface); color: var(--text); border: 1px solid var(--line); border-top: 4px solid var(--c1, var(--accent)); border-radius: 20px; box-shadow: 0 24px 70px rgb(0 0 0 / .5); overflow: hidden;
+  animation: tc-entra .22s cubic-bezier(.2,.8,.2,1); }
+.tc-painel[hidden] { display: none; }
+@keyframes tc-entra { from { opacity: 0; transform: translateY(14px) scale(.98); } }
+.tc-topo { display: flex; align-items: center; gap: 12px; padding: 12px 12px 10px 14px; border-bottom: 1px solid var(--line); flex: none; }
+.tc-topo .tc-rosto { width: 44px; height: 44px; flex: none; }
+.tc-topo div { display: grid; min-width: 0; flex: 1; }
+.tc-topo b { font: 800 16px var(--font); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.tc-topo small { color: var(--muted, #9aa6b4); font-size: 12.5px; }
+.tc-x { width: 40px; height: 40px; border-radius: 50%; border: 0; background: var(--surface-2); color: var(--text); font-size: 22px; cursor: pointer; flex: none; }
+.tc-conversa { flex: 1; overflow-y: auto; overscroll-behavior: contain; list-style: none; margin: 0; padding: 14px; display: flex; flex-direction: column; gap: 8px; scroll-behavior: smooth; }
+.tc-conversa li p { margin: 0; line-height: 1.45; font-size: 14.5px; }
+.tc-q { align-self: flex-end; max-width: 85%; background: var(--c1, var(--accent)); color: #fff; padding: 9px 13px; border-radius: 16px 16px 4px 16px; }
+.tc-r { align-self: flex-start; max-width: 92%; background: var(--surface-2); padding: 10px 13px; border-radius: 16px 16px 16px 4px; }
+.tc-r.tc-nao { opacity: .85; }
+.tc-pensa p { letter-spacing: .3em; animation: tc-pisca 1s infinite; }
+@keyframes tc-pisca { 50% { opacity: .35; } }
+.tc-links { margin-top: 6px !important; display: flex; flex-wrap: wrap; gap: 10px; }
+.tc-links a { color: var(--ink, var(--accent)); font-weight: 700; font-size: 13.5px; }
+.tc-sug { display: flex; gap: 6px; overflow-x: auto; padding: 0 12px 8px; flex: none; scrollbar-width: none; overscroll-behavior-x: contain; }
+.tc-sug::-webkit-scrollbar { display: none; }
+.tc-sug button { flex: none; min-height: 34px; padding: 0 12px; border-radius: 17px; border: 1px solid var(--line); background: transparent; color: var(--text); font: 600 13px var(--font); cursor: pointer; white-space: nowrap; }
+.tc-form { display: flex; gap: 8px; padding: 8px 12px; border-top: 1px solid var(--line); flex: none; }
+.tc-form input { flex: 1; min-width: 0; height: 44px; padding: 0 14px; border-radius: 22px; border: 1px solid var(--line); background: var(--surface-2); color: var(--text); font: 500 16px var(--font); outline: none; }
+.tc-form input:focus { border-color: var(--c1, var(--accent)); }
+.tc-form button { width: 44px; height: 44px; border-radius: 50%; border: 0; background: var(--c1, var(--accent)); color: #fff; font-size: 18px; cursor: pointer; flex: none; }
+.tc-nota { margin: 0; padding: 0 14px 10px; font-size: 11.5px; color: var(--muted, #9aa6b4); flex: none; }
+.tc-link { border: 0; background: none; padding: 0; color: var(--ink, var(--accent)); font: inherit; font-weight: 700; text-decoration: underline; cursor: pointer; }
+@media (max-width: 600px) { .tc-botao { width: 56px; height: 56px; bottom: calc(76px + env(safe-area-inset-bottom)); } .tc-painel { right: 8px; left: 8px; width: auto; bottom: calc(140px + env(safe-area-inset-bottom)); height: min(70dvh, 560px); } }
+@media (prefers-reduced-motion: reduce) { .tc-botao, .tc-painel { transition: none; animation: none; } }

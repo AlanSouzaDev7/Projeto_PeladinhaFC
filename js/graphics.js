@@ -97,8 +97,9 @@
       <path d="${shape}" fill="none" stroke="${cor2}" stroke-width="2.2"/>
       <text x="20" y="${ini.length > 2 ? 22.5 : 23.5}" text-anchor="middle" font-family="var(--font-label), sans-serif" font-weight="800" font-size="${ini.length > 2 ? 11 : 13.5}" fill="${txt}" paint-order="stroke" stroke="${cor}" stroke-width="1.2">${esc(ini)}</text></svg>`;
   }
-  // imagens aceitas: ESPN, Wikimedia Commons (só livres) e API-Football
-  const LOGO_OK = /^https:\/\/(a\.espncdn\.com|upload\.wikimedia\.org\/wikipedia\/commons|media\.api-sports\.io|www\.ogol\.com\.br\/img\/logos\/equipas)\//;
+  // imagens aceitas: ESPN, Wikimedia Commons (só livres), API-Football, ogol, Transfermarkt (escudos dos clubes do mundo
+  // inteiro no Mercado: Chile, Equador, Uruguai, segundas divisões da Europa...) e os escudos guardados no próprio site
+  const LOGO_OK = /^(https:\/\/(a\.espncdn\.com|upload\.wikimedia\.org\/wikipedia\/commons|media\.api-sports\.io|www\.ogol\.com\.br\/img\/logos\/equipas|img\.a\.transfermarkt\.technology\/(wappen|portrait)\/[a-z]+\/)|img\/escudos\/)/;
   function crestOutro(nome, logo, size = 28, cores = null) {
     if (window.PLACAR_CONFIG?.escudosOficiais === true && logo && LOGO_OK.test(logo)) return `<img class="crest" src="${esc(logo)}" alt="Escudo do ${esc(nome)}" width="${size}" height="${size}" loading="lazy" decoding="async" referrerpolicy="no-referrer" data-nome="${esc(nome)}" data-size="${size}"/>`;
     return iniCrest(nome, size, cores);

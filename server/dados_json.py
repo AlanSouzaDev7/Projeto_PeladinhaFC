@@ -17,14 +17,17 @@ P = None  # módulo placar_api
 
 # arquivo .js -> nome em dados/ (mesmos nomes de js/dados.js)
 SIMPLES = {"live-data": "LIVE_DATA", "player-stats": "PLAYER_STATS", "departamento-medico": "DM", "club-form": "CLUB_FORM",
-           "heatmaps": "HEATMAPS", "raio-x": "RAIO_X", "escalacoes": "ESCALACOES", "fotos": "FOTOS", "titulos": "TITULOS"}
+           "heatmaps": "HEATMAPS", "raio-x": "RAIO_X", "escalacoes": "ESCALACOES", "fotos": "FOTOS", "titulos": "TITULOS", "escalacoes-comp": "ESCALACOES_COMP", "tecnicos": "TECNICOS"}
 PASTAS = {"jogadores": "JOGADORES_CLUBE", "competicoes": "COMPETICOES", "mercado": "MERCADO"}
 
 
 def _valor(txt, inicio):
     """O JSON que vem depois do '=' a partir de 'inicio' (raw_decode: para no fim do objeto)."""
     i = txt.index("=", inicio) + 1
-    return json.JSONDecoder().raw_decode(txt[i:].lstrip())[0]
+    s = txt[i:].lstrip()
+    if s.startswith("/*"):  # marcador "/*JSON*/" dos arquivos gerados pelos scripts (js/tecnicos.js, js/identidades.js)
+        s = s[s.index("*/") + 2:].lstrip()
+    return json.JSONDecoder().raw_decode(s)[0]
 
 
 def _ler_global(caminho, var):

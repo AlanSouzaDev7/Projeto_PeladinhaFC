@@ -203,7 +203,7 @@
   }
 
   /* ---------- peças ---------- */
-  const escudo = (t, n = 26) => (t.clube && byId[t.clube] ? crest(byId[t.clube], n) : crestOutro(t.nome, t.logo, n, t.cores));
+  const escudo = (t, n = 26) => (t.clube && byId[t.clube] ? crest(byId[t.clube], n) : crestOutro(t.nome, t.logo || window.CLUBES_MUNDO?.escudo(t.nome, t.id), n, t.cores));
   const nomeT = (t) => (t.clube && byId[t.clube] ? byId[t.clube].abbr : esc(t.nome));
   const linkT = (id, t) => `#/copa/${id}/clube/${encodeURIComponent(t.id)}`;
   const WD = ["dom", "seg", "ter", "qua", "qui", "sex", "sáb"];
@@ -343,7 +343,7 @@
   const ABAS = { copa: [["geral", "Visão geral"], ["classificacao", "Classificação"], ["chave", "Mata-mata"], ["jogos", "Jogos"], ["rankings", "Rankings"], ["titulos", "Títulos"], ["clubes", "Clubes"], ["simulador", "Simulador"], ["bora", "Bora pro jogo"]],
     mata: [["geral", "Visão geral"], ["chave", "Mata-mata"], ["jogos", "Jogos"], ["classificacao", "Classificação geral"], ["rankings", "Rankings"], ["titulos", "Títulos"], ["clubes", "Clubes"], ["simulador", "Simulador"], ["bora", "Bora pro jogo"]] };
   ABAS.estadual = ABAS.copa;
-  ABAS.liga = [["geral", "Visão geral"], ["classificacao", "Classificação"], ["jogos", "Jogos"], ["rankings", "Rankings"], ["clubes", "Clubes"], ["simulador", "Simulador"]];
+  ABAS.liga = [["geral", "Visão geral"], ["classificacao", "Classificação"], ["jogos", "Jogos"], ["rankings", "Rankings"], ["clubes", "Clubes"], ["simulador", "Simulador"], ["bora", "Bora pro jogo"]];
 
   function page(id, aba = "geral", extra) {
     if (id === "estaduais") return paginaEstaduais();
@@ -379,7 +379,8 @@
     const prox = js.find((j) => j.estado !== "post");
     return prox ? prox.rodada : js[js.length - 1].rodada;
   }
-  const fonteDe = (D) => `${esc(D.fonte || "ESPN")}${D.fonteUrl ? ` · <a href="${esc(window.SEG.url(D.fonteUrl))}" target="_blank" rel="noopener noreferrer" style="color:var(--ink)">artigo da temporada</a>` : ""}`;
+  const selo = (v) => (!v ? "" : v.status === "conferida" ? ` · <span class="cp-selo ok" title="Pontos e jogos de ${v.conferidos} clubes iguais nas duas fontes">conferida com o ge em ${esc(v.quando)}</span>` : v.status === "divergente" ? ` · <span class="cp-selo dif" title="${esc(v.divergencias.join(" · "))}">${v.divergencias.length} diferença(s) com o ge: o robô confere de novo na próxima rodada</span>` : v.status === "so-ge" ? " · tabela do ge" : "");
+  const fonteDe = (D) => `${esc(D.fonte || "ESPN")}${selo(D.validacao)}${D.fonteUrl ? ` · <a href="${esc(window.SEG.url(D.fonteUrl))}" target="_blank" rel="noopener noreferrer" style="color:var(--ink)">artigo da temporada</a>` : ""}`;
   function geralLiga(id, D) {
     const r = rodadaAtual(D), daRodada = r ? D.jogos.filter((j) => j.rodada === r) : [];
     const tab = D.grupos[0]?.linhas || D.geral;
@@ -407,8 +408,35 @@
         <button type="button" data-cp-fase="${rods[rods.indexOf(r) + 1] ?? ""}" ${rods.indexOf(r) < rods.length - 1 ? "" : "disabled"} aria-label="Próxima rodada">›</button></div>
       ${listaPorData(id, lista)}<div class="source">Horários de Brasília · fonte: ${fonteDe(D)}${D.updated ? ` · atualizado em ${esc(D.updated)}` : ""}</div></div>`;
   }
+  /* números da competição no mesmo desenho dos cartões da classificação do Brasileirão: gols, melhor ataque,
+     melhor defesa, cartões e o artilheiro, calculados dos jogos e da tabela que o robô atualiza (ESPN, conferida com o ge) */
+  function numeros(id, D) {
+    const L = (D.geral || []).filter((r) => r.j);
+    if (L.length < 2) return "";
+    const post = D.jogos.filter((j) => j.estado === "post"), jogosN = post.length || Math.round(L.reduce((a, r) => a + r.j, 0) / 2);
+    const gols = post.length ? post.reduce((a, j) => a + (j.casa.gols || 0) + (j.fora.gols || 0), 0) : L.reduce((a, r) => a + (r.gp || 0), 0);
+    const minJ = Math.max(1, Math.ceil(Math.max(...L.map((r) => r.j)) * 0.5)), reg = L.filter((r) => r.j >= minJ);
+    const top = (k, lista = L) => [...lista].sort((a, b) => (b[k] ?? 0) - (a[k] ?? 0) || b.j - a.j)[0];
+    const att = top("gp"), def = [...reg].sort((a, b) => a.gc / a.j - b.gc / b.j || b.j - a.j)[0];
+    const temCartao = L.some((r) => r.ca > 0), yel = temCartao && top("ca"), red = temCartao && top("cv");
+    const art = D.artilharia?.[0];
+    const seta = `<svg viewBox="0 0 24 24" width="14" height="14"><path d="M9 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
+    const tile = (i, rot, valor, sub, r, href = `#/copa/${id}/rankings`, mais = "Ver ranking") => `<a class="kpi kpi-link" href="${href}" style="--i:${i}">
+        <i class="kpi-sheet" aria-hidden="true"></i><i class="kpi-sheet" aria-hidden="true"></i>
+        <small>${rot}</small><b>${valor}</b><em>${r ? `<span style="display:inline-flex;align-items:center;gap:6px">${escudo(r, 22)}${sub}</span>` : sub}</em>
+        <span class="kpi-more">${mais} ${seta}</span></a>`;
+    return `<div class="kpis league-kpis cp-numeros">
+      ${tile(0, "Gols", gols, `${jogosN ? (gols / jogosN).toFixed(2).replace(".", ",") : "0"} por jogo · ${jogosN} jogos`)}
+      ${tile(1, "Melhor ataque", att.gp, nomeT(att), att)}
+      ${tile(2, "Melhor defesa", def.gc, `${nomeT(def)} · ${def.j} jogos`, def)}
+      ${yel ? tile(3, "Mais amarelos", yel.ca, nomeT(yel), yel) : ""}
+      ${red && red.cv ? tile(4, "Mais vermelhos", red.cv, nomeT(red), red) : ""}
+      ${art ? tile(5, "Artilheiro", art.gols, `${esc(art.nome)} · ${art.clube && byId[art.clube] ? byId[art.clube].abbr : esc(art.timeNome || "")}`, { clube: art.clube, nome: art.timeNome, logo: art.logo }, `#/copa/${id}/rankings`, "Ver artilharia") : ""}
+      ${D.jogos.length ? tile(6, "Simulador", "Final", "simule os jogos que faltam e veja quem avança", null, `#/copa/${id}/simulador`, "Simular") : ""}
+    </div>`;
+  }
   function classificacaoLiga(id, D) {
-    return D.grupos.map((g, i) => `<div class="card"><div class="card-h">${esc(g.nome)} <small>${g.linhas.length} clubes</small></div>${tabela(id, g.linhas, i === 0 || id === "serie-d" ? zonaLiga(D) : () => "")}${i === 0 ? legendaLiga(D) : ""}</div>`).join("")
+    return numeros(id, D) + D.grupos.map((g, i) => `<div class="card"><div class="card-h">${esc(g.nome)} <small>${g.linhas.length} clubes</small></div>${tabela(id, g.linhas, i === 0 || id === "serie-d" ? zonaLiga(D) : () => "")}${i === 0 ? legendaLiga(D) : ""}</div>`).join("")
       + (D.grupos.length ? "" : `<div class="card"><div class="card-h">Classificação</div>${tabela(id, D.geral, zonaLiga(D))}${legendaLiga(D)}</div>`)
       + `<p class="source">Fonte: ${fonteDe(D)}</p>`;
   }
@@ -486,8 +514,8 @@
   function classificacao(id, D) {
     const grupos = D.grupos.length ? `<div class="cp-grupos">${D.grupos.map((g) => `<div class="card cp-grupo"><div class="card-h">${esc(g.nome)}</div>${tabela(id, g.linhas, zonasDe(id), true)}</div>`).join("")}</div>${legendaDe(id)}` : "";
     const lin = D.geral.filter((r) => r.j);
-    return `${grupos}<div class="card"><div class="card-h">Classificação geral <small>todos os jogos da competição · 3 pontos por vitória</small></div>${tabela(id, lin, () => "")}
-      <div class="source">Soma de todas as fases, para comparar a campanha de todos os clubes. Desempate: pontos, vitórias, saldo e gols pró. Fonte: ESPN</div></div>`;
+    return `${numeros(id, D)}${grupos}<div class="card"><div class="card-h">Classificação geral <small>todos os jogos da competição · 3 pontos por vitória</small></div>${tabela(id, lin, () => "")}
+      <div class="source">Soma de todas as fases, para comparar a campanha de todos os clubes. Desempate: pontos, vitórias, saldo e gols pró. Fonte: ESPN${selo(D.validacao)}</div></div>`;
   }
   function jogos(id, D, filtro) {
     const fases = [...new Set(D.jogos.map((j) => j.faseNome))];
@@ -567,19 +595,21 @@
     const k = (v, l) => `<div class="kpi"><small>${l}</small><b>${v}</b></div>`;
     // clube das Séries A ou B (ou que sobe para elas): o topo ganha a cena de abertura, o placar do GOL! e o bordão,
     // com a mesma identidade da página do clube (js/clubes-acesso.js e js/hero-scenes-acesso.js)
-    const cl = window.CLUBES_ACESSO?.deTime(r), cena = cl && window.HERO_SCENES?.has(cl.id) && window.GOALBUG?.has(cl.id);
+    const cl = window.CLUBES_ACESSO?.deTime(r) || window.CLUBES_MUNDO?.deTime(r), cena = cl && window.HERO_SCENES?.has(cl.id) && window.GOALBUG?.has(cl.id);
     if (cena) {
-      const cor = display(cl), divisao = cl.extra ? `Série ${cl.serie} em ${window.CLUBES_ACESSO.temporada}` : "Série A";
+      const cor = display(cl), divisao = cl.mundo ? cl.divisao : cl.extra ? `Série ${cl.serie} em ${window.CLUBES_ACESSO.temporada}` : "Série A";
+      const ft = window.HERO_SCENES?.foto?.(cl.id), credito = ft ? `<a class="hero-credit" href="${esc(ft.pagina)}" target="_blank" rel="noopener noreferrer" title="${esc(ft.nome)} — foto no ${esc(ft.fonte || "Wikimedia Commons")}">Foto: ${esc(ft.autor)} · ${esc(ft.licenca)} · ${esc(ft.fonte || "Wikimedia Commons")}</a>` : "";
+      const gol = cl.goleada ? `<span title="Maior goleada da história do clube, segundo a Wikipédia">Maior goleada: ${cl.goleada[0]} a ${cl.goleada[1]} no ${esc(cl.goleada[2])}${cl.goleada[3] ? ` (${cl.goleada[3]})` : ""}</span>` : "";
       return `<section class="hero hero--gb hero--canvas cp-cl-hero" data-short="${esc(cl.short)}" style="--c1:${cor};--on-c1:${onColor(cor)}">
         <canvas class="hero-canvas" data-hero-scene="${esc(cl.id)}" aria-hidden="true"></canvas>
         <div class="hero-inner"><div class="hero-text">
           <a class="back-link" href="#/copa/${id}/clubes">‹ Clubes</a>
-          <div class="eyebrow">${esc(cl.nick)} · desde ${cl.founded}</div>
+          <div class="eyebrow">${esc(cl.nick)}${cl.founded && cl.founded !== "—" ? ` · desde ${cl.founded}` : ""}</div>
           <h1>${esc(cl.name)}</h1>
-          <div class="facts"><span>${esc(cl.city)} · ${esc(cl.uf)}</span><span>${esc(cl.stadium)}</span><span>${esc(divisao)}</span><span class="cp-sit ${s.cls}">${esc(s.txt)}</span></div>
+          <div class="facts">${cl.city ? `<span>${esc(cl.city)}${cl.uf ? ` · ${esc(cl.uf)}` : ""}</span>` : ""}${cl.stadium ? `<span>${esc(cl.stadium)}</span>` : ""}<span>${esc(divisao)}</span>${gol}<span class="cp-sit ${s.cls}">${esc(s.txt)}</span></div>
           ${r.clube && byId[r.clube] ? `<a class="cp-cl-link" href="#/clube/${r.clube}">Página do clube ›</a>` : ""}
         </div>
-        <div class="hero-gb">${GOALBUG.html(cl, SCENES.motto(cl.id), { atraso: HERO_SCENES.crestTime(cl.id) - 0.75 })}</div></div>
+        <div class="hero-gb">${GOALBUG.html(cl, SCENES.motto(cl.id), { atraso: HERO_SCENES.crestTime(cl.id) - 0.75 })}</div></div>${credito}
       </section>
       <div class="kpis">${k(r.j ?? "—", "Jogos")}${k(r.j != null ? `${r.v}-${r.e}-${r.d}` : "—", "V-E-D")}${k(r.j != null ? `${r.gp}:${r.gc}` : "—", "Gols pró : contra")}${D.jogos.length ? k(`${r.ca ?? 0} · ${r.cv ?? 0}`, "Amarelos · vermelhos") : ""}</div>
       <div class="grid-2 cp-grid"><div class="card"><div class="card-h">Jogos na competição</div>${listaPorData(id, js)}</div>
@@ -644,23 +674,37 @@
     return `<div class="card-h">Como ficaria</div>${gHTML || ""}${cHTML ? `<h4 class="cp-sim-h">Mata-mata</h4><div class="cp-chave-g">${cHTML}</div>` : ""}${!gHTML && !cHTML ? `<div class="empty" style="padding:20px">Dê o placar dos jogos ao lado.</div>` : ""}`;
   }
   // Bora pro jogo no clima da competição: os clubes brasileiros que estão nela
+  /* Bora pro jogo no clima da competição: todos os clubes com escalação (Série A com o elenco completo; os outros com
+     o time do último jogo, da súmula da ESPN, em js/escalacoes-comp.js), escolhidos no seletor do site */
+  const boraId = (t) => (t.clube && byId[t.clube] ? t.clube : window.ESCALACOES_COMP?.times?.[t.id] ? `e${t.id}` : null);
+  const boraNome = (t) => (t.clube && byId[t.clube] ? byId[t.clube].name : t.nome);
+  function boraClubes(D) {
+    const vistos = new Map();
+    for (const t of [...(D.geral || []), ...(D.participantes || [])]) { const b = boraId(t); if (b && !vistos.has(b)) vistos.set(b, t); }
+    return vistos;
+  }
   function bora(id, D) {
-    const br = D.geral.filter((r) => r.clube && byId[r.clube]);
-    if (br.length < 2) return `<div class="card"><div class="empty" style="padding:40px">A prancheta do Bora pro jogo usa os elencos dos clubes da Série A: esta competição tem menos de dois deles.</div></div>`;
-    const jogosBR = D.jogos.filter((j) => j.casa.clube && j.fora.clube && byId[j.casa.clube] && byId[j.fora.clube]);
-    const prox = jogosBR.filter((j) => j.estado !== "post").slice(0, 6), ult = jogosBR.filter((j) => j.estado === "post").slice(-4).reverse();
-    const sel = (n, v) => `<select data-cp-bora="${n}" aria-label="Clube ${n === "a" ? "mandante" : "visitante"}">${br.map((r) => `<option value="${r.clube}"${r.clube === v ? " selected" : ""}>${byId[r.clube].name}</option>`).join("")}</select>`;
-    const par = prox[0] || ult[0] || { casa: br[0], fora: br[1] };
-    const btn = (j) => `<a class="chip cp-bora-j" href="#/bora-pro-jogo/${j.casa.clube}/${j.fora.clube}" data-cp-tema="${id}">${crest(byId[j.casa.clube], 22)} ${byId[j.casa.clube].abbr} x ${byId[j.fora.clube].abbr} ${crest(byId[j.fora.clube], 22)} <small>${dm(j.data)} · ${esc(j.faseNome)}</small></a>`;
-    return `<div class="card cp-bora"><div class="card-h">Bora pro jogo <small>no clima da ${esc(C[id].nome)}</small></div>
-      <p>Monte a escalação dos dois times na prancheta, com o tema da competição.</p>
-      <div class="cp-bora-sel">${sel("a", par.casa.clube)}<span>×</span>${sel("b", par.fora.clube)}<a class="cp-bora-ir" href="#/bora-pro-jogo/${par.casa.clube}/${par.fora.clube}" data-cp-tema="${id}" data-cp-bora-ir>Montar o jogo ›</a></div>
-      ${prox.length ? `<h4 class="cp-sim-h">Próximos duelos brasileiros</h4><div class="cp-bora-lista">${prox.map(btn).join("")}</div>` : ""}
-      ${ult.length ? `<h4 class="cp-sim-h">Duelos brasileiros que já aconteceram</h4><div class="cp-bora-lista">${ult.map(btn).join("")}</div>` : ""}</div>`;
+    if (!window.ESCALACOES_COMP && window.DADOS && !estado.escalFalhou) return `<div class="card"><div class="empty" style="padding:40px" data-cp-bora-carrega>Carregando as escalações dos clubes…</div></div>`;
+    const cl = boraClubes(D);
+    if (cl.size < 2) return `<div class="card"><div class="empty" style="padding:40px">Ainda não há escalações de dois clubes desta competição: a prancheta abre assim que as súmulas dos jogos saírem.</div></div>`;
+    const comBora = D.jogos.filter((j) => boraId(j.casa) && boraId(j.fora));
+    const prox = comBora.filter((j) => j.estado !== "post").slice(0, 6), ult = comBora.filter((j) => j.estado === "post").slice(-6).reverse();
+    const par = estado.bora[id] || (prox[0] || ult[0] ? { a: boraId((prox[0] || ult[0]).casa), b: boraId((prox[0] || ult[0]).fora) } : { a: [...cl.keys()][0], b: [...cl.keys()][1] });
+    estado.bora[id] = par;
+    const ta = cl.get(par.a), tb = cl.get(par.b);
+    const seta = `<svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
+    const bt = (lado, t) => `<button type="button" class="cp-bora-bt" data-cp-bora-escolhe="${lado}" aria-label="Trocar o clube ${lado === "a" ? "mandante" : "visitante"}: ${esc(boraNome(t))}">${escudo(t, 28)}<span>${esc(boraNome(t))}</span>${seta}</button>`;
+    const btn = (j) => `<a class="chip cp-bora-j" href="#/bora-pro-jogo/${boraId(j.casa)}/${boraId(j.fora)}" data-cp-tema="${id}">${escudo(j.casa, 22)} ${nomeT(j.casa)} x ${nomeT(j.fora)} ${escudo(j.fora, 22)} <small>${esc(j.faseNome || "")}</small></a>`;
+    return `<div class="card cp-bora"><div class="card-h">Bora pro jogo <small>no clima da ${esc(C[id].nome)} · ${cl.size} clubes</small></div>
+      <p>Monte a escalação dos dois times na prancheta, com o tema da competição. Clubes da Série A com o elenco completo; os outros, com o time do último jogo (súmula da ESPN).</p>
+      <div class="cp-bora-sel">${bt("a", ta)}<span>×</span>${bt("b", tb)}<a class="cp-bora-ir" href="#/bora-pro-jogo/${par.a}/${par.b}" data-cp-tema="${id}">Montar o jogo ›</a></div>
+      ${prox.length ? `<h4 class="cp-sim-h">Próximos duelos</h4><div class="cp-bora-lista">${prox.map(btn).join("")}</div>` : ""}
+      ${ult.length ? `<h4 class="cp-sim-h">Duelos que já aconteceram</h4><div class="cp-bora-lista">${ult.map(btn).join("")}</div>` : ""}</div>`;
   }
 
+
   /* ---------- montar ---------- */
-  const estado = { fase: {} };
+  const estado = { fase: {}, bora: {} };
   // barra rolável: o item ativo (competição, fase atual) aparece no meio, sem mexer na rolagem da página
   const centraliza = (barra, item) => { if (barra && item) barra.scrollLeft = Math.max(0, item.offsetLeft - barra.clientWidth / 2 + item.clientWidth / 2); };
   // no quadro seguinte: ler offsetLeft logo depois de montar a página obrigava o navegador a fazer o layout inteiro na hora
@@ -731,6 +775,10 @@
       }
       // ranking de títulos: baixado só quando a aba abre
       // (uma tentativa por visita: sem o arquivo, a aba avisa em vez de pedir de novo a cada redesenho)
+      if (aba === "bora" && !window.ESCALACOES_COMP && window.DADOS && !estado.escalPedido) {
+        estado.escalPedido = true;
+        DADOS.carrega("escalacoes-comp").then((d) => { if (!d) estado.escalFalhou = true; if (el.isConnected && el.dataset.aba === "bora") pinta(); }).catch(() => { estado.escalFalhou = true; pinta(); });
+      }
       if (aba === "titulos" && !window.TITULOS && window.DADOS && !estado.titulosPedido) {
         estado.titulosPedido = true;
         DADOS.carrega("titulos").then((d) => { if (!d) estado.titulosFalhou = true; if (el.isConnected && el.dataset.aba === "titulos") pinta(); });
@@ -759,11 +807,13 @@
       simGravar(id, palp);
       corpo.querySelector("[data-cp-sim-res]").innerHTML = simResultado(id, D, palp);
     });
-    corpo.addEventListener("change", (e) => {
-      const s = e.target.closest("[data-cp-bora]");
-      if (!s) return;
-      const a = corpo.querySelector('[data-cp-bora="a"]').value, b = corpo.querySelector('[data-cp-bora="b"]').value;
-      corpo.querySelector("[data-cp-bora-ir]").setAttribute("href", `#/bora-pro-jogo/${a}/${b}`);
+    corpo.addEventListener("click", (e) => {
+      const bt = e.target.closest("[data-cp-bora-escolhe]");
+      if (!bt || !window.ESCOLHE_CLUBE) return;
+      const lado = bt.dataset.cpBoraEscolhe, par = estado.bora[id], cl = boraClubes(D);
+      const itens = [...cl].map(([b, t]) => ({ id: b, nome: boraNome(t), sub: b.startsWith("e") ? `último jogo x ${window.ESCALACOES_COMP.times[t.id].vs}` : "elenco completo da Série A", grupo: C[id].nome, escudo: escudo(t, 30), busca: `${boraNome(t)} ${t.abrev || ""}` }));
+      ESCOLHE_CLUBE.abre({ titulo: lado === "a" ? "Clube mandante" : "Clube visitante", itens, atual: par[lado], desativado: (x) => x === par[lado === "a" ? "b" : "a"],
+        aoEscolher: (x) => { par[lado] = x; pinta(); } });
     });
   }
   const titulo = (id, aba, extra) => {

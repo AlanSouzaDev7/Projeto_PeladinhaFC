@@ -488,3 +488,16 @@ a.jt-nome:hover { color: var(--ink); text-decoration: underline; text-underline-
 .jt-res-li.alvo .jt-troca { border-color: var(--accent); color: var(--accent); }
 .jt-banco-dica { margin: -4px 0 10px; color: var(--text-3); font-size: 13px; }
 .jt-banco-dica b { color: var(--text); }
+
+/* filtros extras recolhíveis (no computador ficam sempre abertos; no celular, a lista de atletas aparece logo) */
+.jt-f-mais > summary { list-style: none; cursor: pointer; display: flex; align-items: center; justify-content: space-between; gap: 8px; min-height: 44px; padding: 8px 12px; border-radius: 12px; border: 1px solid var(--line); background: var(--surface-2); font: 700 14px var(--font); }
+.jt-f-mais > summary::-webkit-details-marker { display: none; }
+.jt-f-mais > summary::after { content: ""; width: 9px; height: 9px; border-right: 2px solid currentColor; border-bottom: 2px solid currentColor; transform: rotate(45deg) translateY(-3px); transition: transform .2s; flex: none; }
+.jt-f-mais[open] > summary::after { transform: rotate(225deg) translateY(-2px); }
+.jt-f-mais[open] > summary { margin-bottom: 10px; }
+.jt-f-mais { display: grid; gap: 12px; }
+@media (min-width: 1101px) { .jt-f-mais > summary { display: none; } }
+/* sem content-visibility nas linhas: a lista é redesenhada inteira a cada filtro e as linhas novas perderiam a altura
+   medida (a tela pularia); a rolagem fica estável com a âncora do redesenho em js/mercado.js */
+@media (max-width: 1100px) { .jt-mercado { scroll-margin-top: calc(var(--header-h, 64px) + 8px); } }
+.jt-mais { scroll-margin-bottom: 120px; }

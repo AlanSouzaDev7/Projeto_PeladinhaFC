@@ -280,5 +280,5 @@
     const q = f.q.value.trim();
     location.hash = q ? `#/pergunte?q=${encodeURIComponent(q.slice(0, 200))}` : "#/pergunte";
   });
-  raiz.PERGUNTE = { ...api, page, mount, atalho };
+  raiz.PERGUNTE = { ...api, page, mount, atalho, dados };
 })(typeof window !== "undefined" ? window : globalThis);

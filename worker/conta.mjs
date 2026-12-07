@@ -19,7 +19,7 @@ import { gastaCotaConta } from "./cotas.mjs";
 const CHAVES_GOOGLE = "https://www.googleapis.com/oauth2/v3/certs";
 const EMISSORES = new Set(["accounts.google.com", "https://accounts.google.com"]);
 // o que pode ser salvo: o mesmo que o site guarda no aparelho como conteúdo do torcedor (js/conta.js)
-export const CHAVE_OK = /^placar:(favs|simulador|votes|theme|bora|tema-bora|janela-[a-z-]{2,30}|xi2:[\w:.-]{1,80}|xi-jogo:[\w:.-]{1,80}|copa-sim-[\w-]{1,40})$/;
+export const CHAVE_OK = /^placar:(favs|coracao|simulador|votes|theme|bora|tema-bora|janela-[a-z-]{2,30}|xi2:[\w:.-]{1,80}|xi-jogo:[\w:.-]{1,80}|copa-sim-[\w-]{1,40})$/;
 const ITEM_MAX = 16_384, ITENS_MAX = 300, SESSAO_DIAS = 90;
 
 const b64url = (buf) => btoa(String.fromCharCode(...new Uint8Array(buf))).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");

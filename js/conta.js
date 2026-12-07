@@ -17,7 +17,10 @@
   const APP = !!window.PLACAR_APP;
   const LIGADO = !!(API && CLIENTE);
   const SESSAO = "cazestats:conta", META = "cazestats:sync"; // fora do prefixo "placar:": não sincronizam
-  const CHAVE_OK = /^placar:(favs|simulador|votes|theme|bora|tema-bora|janela-[a-z-]{2,30}|xi2:[\w:.-]{1,80}|xi-jogo:[\w:.-]{1,80}|copa-sim-[\w-]{1,40})$/;
+  // clube do coração (js/tecnico.js): sobe para a conta só depois de o Worker publicado aceitar a chave (worker/conta.mjs);
+  // até lá (PLACAR_CONFIG.coracaoNaConta diferente de true) fica só no aparelho, sem quebrar a sincronização do resto
+  const CORACAO = window.PLACAR_CONFIG?.coracaoNaConta === true ? "coracao|" : "";
+  const CHAVE_OK = new RegExp(`^placar:(favs|${CORACAO}simulador|votes|theme|bora|tema-bora|janela-[a-z-]{2,30}|xi2:[\\w:.-]{1,80}|xi-jogo:[\\w:.-]{1,80}|copa-sim-[\\w-]{1,40})$`);
   const esc = (t) => SEG.esc(t);
   const set0 = Storage.prototype.setItem, rm0 = Storage.prototype.removeItem;
   let aplicando = false, pendentes = new Set(), timer = null;

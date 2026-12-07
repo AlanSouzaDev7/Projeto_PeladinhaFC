@@ -742,6 +742,10 @@ JOG.P = sys.modules[__name__]
 COMP.P = sys.modules[__name__]
 import titulos as TIT  # noqa: E402
 TIT.P = sys.modules[__name__]
+import validacao_ge as VGE  # noqa: E402
+VGE.P = sys.modules[__name__]
+import escalacoes_comp as EC  # noqa: E402
+EC.P = sys.modules[__name__]
 import escudos as ESC  # noqa: E402
 import mercado as MERC  # noqa: E402
 import fontes_elenco as FE  # noqa: E402
@@ -770,6 +774,11 @@ WIKI.P = sys.modules[__name__]
 
 def update_competicoes():
     d = COMP.atualizar()
+    # segunda fonte: as tabelas conferidas com o ge (server/validacao_ge.py); o ge fora do ar não para nada
+    try:
+        VGE.validar(d)
+    except Exception as ex:
+        avisar_falha("validação com o ge", ex)
     with lock:
         state["competicoes"] = d
     log("competições (Libertadores, Sul-Americana, Copa do Brasil, estaduais e Séries B, C e D) atualizadas")
@@ -778,6 +787,13 @@ def update_competicoes():
         TIT.monitorar(d)
     except Exception as ex:
         avisar_falha("ranking de títulos", ex)
+    # Bora pro jogo das outras competições: a escalação do último jogo de cada clube (server/escalacoes_comp.py)
+    try:
+        ec = EC.atualizar(d)
+        with lock:
+            state["escal_comp"] = ec
+    except Exception as ex:
+        avisar_falha("escalações das competições", ex)
 
 
 def update_fontes_elenco():
@@ -2618,6 +2634,7 @@ def write_snapshot():
         COMP.gravar_js(cp)
     try:
         TIT.gravar_js()
+        EC.gravar_js(state.get("escal_comp"))
     except Exception as ex:
         log("falha ao gravar o ranking de títulos", ex)
     with lock:

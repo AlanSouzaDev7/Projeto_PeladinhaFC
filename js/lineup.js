@@ -7,9 +7,29 @@
 (() => {
   const { byId, buildStandings } = window.PD;
   const { crest, display, onColor } = window.GFX;
-  const SQ = new Proxy({}, { get: (_, k) => window.SQUADS[k] });
-  const LAST = new Proxy({}, { get: (_, k) => (window.SQUADS_LAST || {})[k] });
-  const rowOf = (id) => buildStandings().find((r) => r.id === id);
+  /* clubes das outras competições no Bora pro jogo: id "e<id da ESPN>", com a escalação do último jogo de cada um
+     (js/escalacoes-comp.js, lido da súmula da ESPN pelo robô) e a identidade do clube (js/clubes-acesso.js e js/clubes-mundo.js) */
+  const espnDe = (cid) => (/^e\d+$/.test(String(cid)) ? String(cid).slice(1) : null);
+  const timeExtra = (cid) => { const k = espnDe(cid); return k ? window.ESCALACOES_COMP?.times?.[k] || null : null; };
+  const extras = {};
+  function clubeDe(cid) {
+    if (byId[cid]) return byId[cid];
+    if (extras[cid]) return extras[cid];
+    const t = timeExtra(cid);
+    if (!t) return null;
+    const k = espnDe(cid), base = window.CLUBES_ACESSO?.deTime({ id: k, nome: t.nome }) || window.CLUBES_MUNDO?.deTime({ id: k, nome: t.nome });
+    let h = 0; for (const ch of t.nome) h = (h * 31 + ch.charCodeAt(0)) >>> 0;
+    const nomes = t.nome.normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[^A-Za-z ]/g, " ").split(/\s+/).filter((w) => w.length > 2);
+    const sigla = (nomes.length > 1 ? nomes[0].slice(0, 2) + nomes[1][0] : (nomes[0] || "CLU").slice(0, 3)).toUpperCase();
+    const c = { id: cid, name: base?.name || t.nome, abbr: base?.abbr || sigla, short: base?.short || sigla, kit: base?.kit || "solid", city: base?.city || "", uf: base?.uf || "",
+      colors: base?.colors || [`hsl(${h % 360} 55% 38%)`, "#ffffff", "#111111"], comp: t.comp, espn: k, extra: true };
+    const logo = base?.logo || `https://a.espncdn.com/i/teamlogos/soccer/500/${k}.png`;
+    Object.defineProperty(c, "logo", { enumerable: true, get: () => (window.PLACAR_CONFIG?.escudosOficiais === true ? logo : undefined) });
+    return (extras[cid] = c);
+  }
+  const SQ = new Proxy({}, { get: (_, k) => window.SQUADS[k] || timeExtra(k)?.jogadores });
+  const LAST = new Proxy({}, { get: (_, k) => { const L = (window.SQUADS_LAST || {})[k]; if (L) return L; const t = timeExtra(k); return t ? { formation: t.formation, xi: t.xi, bench: t.bench, date: t.data, vs: t.vs } : undefined; } });
+  const rowOf = (id) => buildStandings().find((r) => r.id === id) || (() => { const t = timeExtra(id); return t ? { gf: t.gp || 1, ga: t.gc || 1, j: Math.max(1, t.j || 1), pct: t.pct ?? 50 } : null; })();
   const dec = (v, n = 2) => v.toFixed(n).replace(".", ","); // vírgula decimal
 
   /* ---------- formações ----------
@@ -313,7 +333,7 @@
     for (let i = 0; i <= 6; i++) for (let j = 0; j <= 6; j++) { const pr = pois(xA, i) * pois(xB, j); i > j ? (win += pr) : i === j ? (draw += pr) : (loss += pr); }
     const tot = win + draw + loss;
     const poss = Math.round(Math.max(30, Math.min(70, 50 + (mA - mB) * 4 + (A.pct - B.pct) / 5)));
-    const ca = byId[a].abbr, cb = byId[b].abbr;
+    const ca = clubeDe(a).abbr, cb = clubeDe(b).abbr;
     const notes = [];
     notes.push(mA === mB ? ["Meio-campo equilibrado", `${mA} x ${mB} no setor central: a posse vai depender de quem pressiona melhor.`]
       : [`${mA > mB ? ca : cb} manda no meio`, `${Math.max(mA, mB)} x ${Math.min(mA, mB)} homens no meio-campo dão superioridade para circular a bola por dentro.`]);
@@ -331,7 +351,7 @@
     return last.length <= 3 && p.length > 1 ? `${p.at(-2)} ${last}` : last;
   };
   function boardTokens(cid, side) {
-    const c = byId[cid];
+    const c = clubeDe(cid);
     return shape(cid).map((s, i) => `<div class="bt ${side}" data-side="${side}" data-i="${i}" title="${s.p ? `${SEG.esc(s.p.n ?? "–")} · ${SEG.esc(s.p.name)}` : s.role}" style="--tc:${display(c)};--to:${onColor(display(c))};--tb:${c.colors[1]}">
         <span>${s.p ? s.p.n ?? "–" : ""}</span><em>${s.p ? SEG.esc(boardName(s.p.name)) : s.role}</em></div>`).join("");
   }
@@ -365,29 +385,36 @@
     const reset = root.querySelector("[data-board-reset]");
     if (reset) reset.hidden = !Object.keys(mine).length;
     const cap = root.querySelector(".board-cap");
-    if (cap) cap.textContent = phase === "def" ? "Os dois times organizados sem a bola: linhas, blocos e encaixes." : `${byId[phase === "a" ? a : b].abbr} com a bola: as setas mostram quem avança e por onde o time ataca; o rival recua e fecha o bloco.`;
+    if (cap) cap.textContent = phase === "def" ? "Os dois times organizados sem a bola: linhas, blocos e encaixes." : `${clubeDe(phase === "a" ? a : b).abbr} com a bola: as setas mostram quem avança e por onde o time ataca; o rival recua e fecha o bloco.`;
   }
 
   function pageBora(a = "flamengo", b = "palmeiras") {
-    if (!byId[a]) a = "flamengo";
-    if (!byId[b] || b === a) b = a === "palmeiras" ? "flamengo" : "palmeiras";
-    const A = byId[a], B = byId[b], an = analyse(a, b);
+    // clube de outra competição pedido antes de as escalações chegarem: carrega e desenha de novo
+    if ((espnDe(a) || espnDe(b)) && !window.ESCALACOES_COMP && window.DADOS) {
+      window.DADOS.carrega("escalacoes-comp").then(() => window.dispatchEvent(new Event("hashchange"))).catch(() => {});
+      return `<div class="page-head"><div><div class="eyebrow">Prancheta tática</div><h1>Bora pro jogo</h1><p>Carregando as escalações…</p></div></div>`;
+    }
+    if (!clubeDe(a)) a = "flamengo";
+    if (!clubeDe(b) || b === a) b = a === "palmeiras" ? "flamengo" : "palmeiras";
+    const A = clubeDe(a), B = clubeDe(b), an = analyse(a, b);
     const ca = display(A), cb = display(B);
-    const pick = (side, cur, other) => `<label class="bp-pick" style="--pc:${display(byId[cur])}">
-      ${crest(byId[cur], 42)}<select data-bp-pick="${side}" aria-label="Escolher clube">${Object.values(byId).map((c) => `<option value="${c.id}" ${c.id === cur ? "selected" : ""} ${c.id === other ? "disabled" : ""}>${c.name}</option>`).join("")}</select></label>`;
+    const seta = `<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
+    const pick = (side, cur) => `<div class="bp-pick" style="--pc:${display(clubeDe(cur))}">
+      ${crest(clubeDe(cur), 42)}<button type="button" class="bp-escolhe" data-bp-escolhe="${side}" aria-label="Trocar o clube: ${SEG.esc(clubeDe(cur).name)}" aria-haspopup="dialog"><span>${SEG.esc(clubeDe(cur).name)}</span>${seta}</button></div>`;
     const formChips = (cid) => `<div class="chips">${FORMS.map((f) => `<button class="chip ${f === load(cid).f ? "on" : ""}" data-bp-form="${cid}|${f}">${f}</button>`).join("")}</div>`;
     const xiList = (cid) => {
-      const c = byId[cid];
-      return `<div class="card"><div class="card-h"><span style="display:flex;gap:8px;align-items:center">${crest(c, 26)}${c.abbr}</span><small>${load(cid).f} · <a href="#/clube/${cid}/elenco" style="color:var(--ink)">editar</a></small></div>
+      const c = clubeDe(cid), t = timeExtra(cid);
+      const link = byId[cid] ? `<a href="#/clube/${cid}/elenco" style="color:var(--ink)">editar</a>` : t ? `último jogo: x ${SEG.esc(t.vs || "")}` : "";
+      return `<div class="card"><div class="card-h"><span style="display:flex;gap:8px;align-items:center">${crest(c, 26)}${c.abbr}</span><small>${load(cid).f}${link ? ` · ${link}` : ""}</small></div>
         <ul class="squad-list">${shape(cid).map((s) => `<li><span class="n">${s.p ? s.p.n ?? "–" : ""}</span><b>${s.p ? SEG.esc(s.p.name) : "—"}</b><span class="p">${s.role}</span></li>`).join("")}</ul></div>`;
     };
     const pct = (v) => `${Math.round(v * 100)}%`;
     return `<div class="page-head"><div><div class="eyebrow">Prancheta tática</div><h1>Bora pro jogo</h1>
         <p>Escolha dois clubes e veja como cada time se comporta com e sem a bola. Os times começam com a escalação do último jogo de cada um; mude no campinho do clube ou troque a formação aqui.</p></div></div>
       <div class="bp-head card">
-        <div class="bp-side">${pick("a", a, b)}${formChips(a)}</div>
+        <div class="bp-side">${pick("a", a)}${formChips(a)}</div>
         <button class="icon-btn" data-bp-swap aria-label="Inverter mando">⇄</button>
-        <div class="bp-side r">${pick("b", b, a)}${formChips(b)}</div>
+        <div class="bp-side r">${pick("b", b)}${formChips(b)}</div>
       </div>
       <div class="card board-card" data-board="${a}|${b}" style="--ca:${ca};--cb:${cb}">
         <div class="board-bar">
@@ -459,11 +486,30 @@
     clearInterval(bp.timer); bp.timer = null;
     document.querySelectorAll("[data-phase-play]").forEach((x) => (x.textContent = "▶ Simular"));
   }
-  document.addEventListener("change", (e) => {
-    const pk = e.target.closest("[data-bp-pick]");
-    if (!pk) return;
-    const [, , a = "flamengo", b = "palmeiras"] = location.hash.split("/");
-    location.hash = pk.dataset.bpPick === "a" ? `#/bora-pro-jogo/${pk.value}/${b}` : `#/bora-pro-jogo/${a}/${pk.value}`;
+  /* escolher o clube: o seletor do site (js/escolhe-clube.js) com a Série A e os clubes das outras competições que têm
+     escalação (Séries B, C e D, Copa do Brasil, estaduais, Libertadores e Sul-Americana) */
+  const COMP_NOME = { "serie-b": "Série B", "serie-c": "Série C", "serie-d": "Série D", "copa-do-brasil": "Copa do Brasil", libertadores: "Libertadores", "sul-americana": "Sul-Americana", paulistao: "Paulistão", carioca: "Carioca", mineiro: "Mineiro", gauchao: "Gauchão" };
+  function itensBora() {
+    const L = window.ESCOLHE_CLUBE.itensSite({ so: (cid) => !!byId[cid] });
+    for (const [k, t] of Object.entries(window.ESCALACOES_COMP?.times || {})) {
+      if (t.clube && byId[t.clube]) continue; // clube da Série A: já entra com o elenco completo
+      const c = clubeDe(`e${k}`);
+      if (!c) continue;
+      L.push({ id: c.id, nome: c.name, sub: `último jogo: ${t.data.split("-").reverse().slice(0, 2).join("/")} x ${t.vs}`, grupo: COMP_NOME[t.comp] || t.comp, escudo: crest(c, 30), busca: `${c.name} ${c.abbr} ${c.city} ${t.nome}` });
+    }
+    return L;
+  }
+  document.addEventListener("click", (e) => {
+    const bt = e.target.closest("[data-bp-escolhe]");
+    if (!bt || !window.ESCOLHE_CLUBE) return;
+    const [, , a = "flamengo", b = "palmeiras"] = location.hash.split("/"), lado = bt.dataset.bpEscolhe;
+    const abre = () => window.ESCOLHE_CLUBE.abre({
+      titulo: lado === "a" ? "Clube mandante" : "Clube visitante", itens: itensBora(), atual: lado === "a" ? a : b, desativado: (id) => id === (lado === "a" ? b : a),
+      dica: "Série A com os elencos completos; nas outras competições, o time do último jogo de cada clube (súmula da ESPN).",
+      aoEscolher: (id) => { location.hash = lado === "a" ? `#/bora-pro-jogo/${id}/${b}` : `#/bora-pro-jogo/${a}/${id}`; },
+    });
+    if (window.ESCALACOES_COMP || !window.DADOS) abre();
+    else { bt.setAttribute("aria-busy", "true"); window.DADOS.carrega("escalacoes-comp").catch(() => null).finally(() => { bt.removeAttribute("aria-busy"); abre(); }); }
   });
 
   /* ---------- mapa de calor de quem está sendo arrastado ---------- */
@@ -471,7 +517,7 @@
     const field = root.querySelector(".board"), cv = field.querySelector(".board-heat"), card = field.querySelector(".board-heatcard");
     if (!cv || !window.HEATMAP) return;
     const [a, b] = root.dataset.board.split("|"), side = bt.dataset.side, cid = side === "a" ? a : b;
-    const s = shape(cid)[+bt.dataset.i], c = byId[cid];
+    const s = shape(cid)[+bt.dataset.i], c = clubeDe(cid);
     const draw = () => {
       if (!bt.classList.contains("grab")) return;
       const pr = HEATMAP.profile(s.p?.id, s.role);
@@ -562,5 +608,5 @@
     }
   }
 
-  window.LINEUP = { builder, pageBora, mount, load, players, FORMS, F, last: (cid) => LAST[cid], contexto, deJogo, fromLastMatch };
+  window.LINEUP = { builder, pageBora, mount, load, players, FORMS, F, last: (cid) => LAST[cid], contexto, deJogo, fromLastMatch, clubeDe };
 })();

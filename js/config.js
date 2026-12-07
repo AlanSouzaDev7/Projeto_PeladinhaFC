@@ -20,6 +20,9 @@ window.PLACAR_CONFIG = {
      Os escudos são marcas registradas dos clubes (risco J3 em docs/RISCOS-APRESENTACAO.md): ligado enquanto o site é do
      dono; antes de apresentar a uma empresa, avaliar desligar. */
   escudosOficiais: true,
+  /* coracaoNaConta: true depois de publicar o Worker com a chave "placar:coracao" (worker/conta.mjs); antes, o clube do
+     coração fica só no aparelho. */
+  coracaoNaConta: false,
   /* marca: nome exibido no site e no app Android */
   marca: "Entre Linhas",
 };

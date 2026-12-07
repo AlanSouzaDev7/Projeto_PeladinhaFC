@@ -483,3 +483,12 @@ a.cp-meio:hover, a.cp-meio:focus-visible { background: color-mix(in srgb, var(--
 .cp-cl-hero .back-link { color: inherit; opacity: .85; font-weight: 700; display: inline-block; margin-bottom: 8px; }
 .cp-cl-hero .cp-cl-link { display: inline-block; margin-top: 12px; color: inherit; font-weight: 800; }
 @media (max-width: 700px) { .cp-cl-hero { border-radius: 16px; padding: 20px 14px 18px; min-height: 0; } }
+
+/* selo da conferência da tabela com o ge (server/validacao_ge.py) */
+.cp-selo { font-weight: 700; }
+.cp-selo.ok { color: var(--ok, #3fbf7f); }
+.cp-selo.dif { color: var(--warn, #e0a030); cursor: help; }
+.cp-numeros { margin-bottom: 18px; }
+.cp-bora-bt { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; max-width: 100%; padding: 6px 12px; border-radius: 12px; border: 1px solid var(--line); background: var(--surface-2); color: var(--text); font: 700 15px var(--font); cursor: pointer; }
+.cp-bora-bt span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.cp-bora-bt:hover { border-color: var(--accent); }

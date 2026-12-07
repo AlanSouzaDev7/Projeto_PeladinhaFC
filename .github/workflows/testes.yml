@@ -76,6 +76,15 @@ jobs:
       - name: Ranking de títulos (tabela da Wikipédia e campeão novo na hora)
         timeout-minutes: 2
         run: python -X utf8 tests/titulos_casos.py
+      - name: Tabelas das competições conferidas com o ge (segunda fonte)
+        timeout-minutes: 2
+        run: python -X utf8 tests/validacao_ge_casos.py
+      - name: Escalações das outras competições (súmula da ESPN, Bora pro jogo)
+        timeout-minutes: 2
+        run: python -X utf8 tests/escalacoes_comp_casos.py
+      - name: Assistente do clube do coração (respostas conferidas com as súmulas e a ficha do clube)
+        timeout-minutes: 2
+        run: node tests/tecnico.mjs
       - name: Histórico de jogos (conversão e carga das temporadas)
         timeout-minutes: 2
         run: python -X utf8 tests/historico_casos.py

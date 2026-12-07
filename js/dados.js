@@ -24,6 +24,8 @@
     "raio-x": "RAIO_X",
     escalacoes: "ESCALACOES",
     titulos: "TITULOS",
+    "escalacoes-comp": "ESCALACOES_COMP",
+    tecnicos: "TECNICOS",
     fotos: "FOTOS",
     "fotos-artilharia": "FOTOS_ARTILHARIA",
     squads: ["SQUADS", "SQUADS_LAST", "SQUADS_META"],

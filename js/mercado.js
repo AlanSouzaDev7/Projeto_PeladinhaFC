@@ -160,6 +160,10 @@
     }
     return { todos, chegadas, receita, gasto, caixa, orcamento, orcReal, folha, limiteFolha, elencoFinal, saidas, estrangeiros, alertas, real, teto, cambio };
   }
+  // filtros extras do Mercado: abertos no computador; no celular começam recolhidos (a lista de atletas fica logo à vista)
+  let filtrosCel = null;
+  const filtrosAbertos = () => (typeof matchMedia === "function" && matchMedia("(min-width: 1101px)").matches) || filtrosCel === true;
+  if (typeof document !== "undefined") document.addEventListener("toggle", (e) => { if (e.target?.matches?.("[data-jt-f-mais]")) filtrosCel = e.target.open; }, true);
   function jogadorGlobal(G, id, D) {
     if (!G) return null;
     const r = G.idx?.get(id);
@@ -541,6 +545,7 @@
     return `<div class="jt-mercado">
       <aside class="jt-bloco jt-filtros"><div class="jt-bloco-h"><h3>Filtros</h3>${(() => { const n = filtrosAtivos(f); return `<button type="button" class="jt-f-limpa" data-jt-limpa-tudo ${n ? "" : "disabled"} aria-label="Limpar todos os filtros${n ? ` (${n} ativos)` : ""}"><svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true"><path fill="currentColor" d="M3 5h18l-7 8v6l-4 2v-8L3 5Z"/><path d="M15 15l5 5m0-5-5 5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>Limpar${n ? ` (${n})` : ""}</button>`; })()}</div>
         <label class="jt-f-busca"><span>Nome</span><input type="search" data-jt-f="q" value="${esc(f.q)}" placeholder="Buscar jogador" autocomplete="off"></label>
+        <details class="jt-f-mais" data-jt-f-mais${filtrosAbertos() ? " open" : ""}><summary>Posição, liga, idade, valor e mais filtros${filtrosAtivos(f) ? ` · ${filtrosAtivos(f)} ativo${filtrosAtivos(f) > 1 ? "s" : ""}` : ""}</summary>
         <div class="jt-f-pos" role="group" aria-label="Posição">${POS_FILTRO.map(([titulo, ops]) => `<div class="jt-f-pos-g"><span>${titulo}</span><div>${ops.map(([v, l, t]) => `<button type="button" class="chip ${f.pos === v ? "on" : ""}" data-jt-pos="${v}" aria-pressed="${f.pos === v}"${t ? ` title="${t}"` : ""}>${l}</button>`).join("")}</div></div>`).join("")}</div>
         <div class="jt-f-2"><label><span>Onde atua</span>${sel("alt", f.alt, [["", "Campo todo"], ["D", "Defesa"], ["M", "Meio-campo"], ["A", "Ataque"]])}</label><label><span>Lado</span>${sel("lado", f.lado, [["", "Qualquer"], ["E", "Esquerda"], ["C", "Centro"], ["D", "Direita"]])}</label></div>
         <label><span>Liga</span>${sel("lg", f.lg, [["", "Todas as ligas"], ...Object.entries(G.ligas).map(([k2, v]) => [k2, `${v[0]} (${v[1]})`])])}</label>
@@ -551,6 +556,7 @@
         <label><span>Ordenar por</span>${sel("ord", f.ord, [["valor", "Mais valiosos"], ["barato", "Mais baratos"], ["idade", "Mais jovens"], ["nome", "Nome"]])}</label>
         <label class="jt-f-chk"><input type="checkbox" data-jt-f="semLes" ${f.semLes ? "checked" : ""}> Esconder lesionados</label>
         <label class="jt-f-chk"><input type="checkbox" data-jt-f="soReal" ${f.soReal ? "checked" : ""}> Só com valor do Transfermarkt</label>
+        </details>
       </aside>
       <div>
         <div class="jt-bloco"><div class="jt-bloco-h"><h3>Chegadas</h3><span>${k.chegadas.length} · ${eur(k.chegadas.reduce((s, j) => s + j.valor, 0))}</span></div>
@@ -1096,11 +1102,16 @@
       if ((!e.modo || perguntar) && !ver) { el.innerHTML = painel(cid, D, { ...e, modo: e.modo || "real" }, k, G) + escolhaModo(cid, e); animaNumeros(el); return; }
       const corpo = ver || etapa === "compartilhar" ? etapaCompartilhar(cid, D, e, k, ver) : etapa === "reforcos" ? etapaReforcos(cid, D, e, k, G) : etapa === "escalacao" ? etapaEscalacao(cid, D, e, k) : etapaElenco(cid, D, e);
       const foco = document.activeElement?.dataset?.jtF;
+      // âncora da rolagem: o primeiro bloco visível (filtros, chegadas, lista...) volta para a mesma altura depois do redesenho
+      const topoTela = (document.querySelector(".header")?.offsetHeight || 64);
+      const blocos = [...el.querySelectorAll(".jt-bloco")], iAnc = blocos.findIndex((b) => b.getBoundingClientRect().bottom > topoTela + 8);
+      const yAnc = iAnc >= 0 ? blocos[iAnc].getBoundingClientRect().top : null;
       const mexeu = Object.keys(e.dec).length || e.chegadas.length || Object.keys(e.pos).length || e.caixa != null;
       el.innerHTML = painel(cid, D, e, k, G)
         + (ver ? "" : `<div class="jt-barra">${passos(cid, etapa)}<div class="jt-barra-acoes">${mexeu ? `<button type="button" class="jt-reset ${confirmaReset ? "conf" : ""}" data-jt-reset>${confirmaReset ? "Confirmar: desfazer tudo" : "Desfazer tudo"}</button>` : ""}<button type="button" class="jt-trocar" data-jt-trocar>Trocar modo</button></div></div>`)
         + corpo;
-      if (foco) { const i = el.querySelector(`[data-jt-f="${foco}"]`); if (i) { i.focus(); if (i.setSelectionRange && i.type === "search") i.setSelectionRange(i.value.length, i.value.length); } }
+      if (yAnc != null) { const nb = el.querySelectorAll(".jt-bloco")[iAnc]; if (nb) { const d = nb.getBoundingClientRect().top - yAnc; if (Math.abs(d) > 1) window.scrollBy({ top: d, behavior: "instant" }); } }
+      if (foco) { const i = el.querySelector(`[data-jt-f="${foco}"]`); if (i) { i.focus({ preventScroll: true }); if (i.setSelectionRange && i.type === "search") i.setSelectionRange(i.value.length, i.value.length); } }
       animaNumeros(el);
       const campo = el.querySelector("[data-jt-campo]");
       if (campo) { montaCampo(campo); ro.observe(campo); }
