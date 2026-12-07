@@ -221,3 +221,117 @@ def completar(times, uf=None):
             t["logoFonte"] = "Wikimedia Commons"
         if x.get("cores"):
             t["cores"] = x["cores"]
+    # quem continua sem escudo: o do ogol (clubes pequenos que o Commons não tem)
+    for t in sem:
+        if not t.get("logo") and not str(t.get("id", "")).startswith("af"):
+            logo = escudo_ogol(t["nome"], t.get("uf") or uf)
+            if logo:
+                t["logo"] = logo
+                t["logoFonte"] = "ogol"
+
+
+# ---------- ogol (zerozero): escudo de quem o Commons não tem ----------
+# O Commons só tem os escudos livres; muitos clubes pequenos (Série D, primeira fase da Copa do Brasil) não têm. O ogol
+# tem o escudo de praticamente todo clube brasileiro, e o robots.txt dele só proíbe /zzmap_v3.php: a pesquisa e as
+# páginas de equipe são permitidas. O robô se identifica, faz no máximo 30 pesquisas por execução (uma a cada 1,5 s),
+# guarda tudo em cache (o que não achou tenta de novo em 30 dias) e confere nome, país, estado e que não é time de base.
+OGOL = "https://www.ogol.com.br"
+UA_OGOL = "CazeStats/1.0 (+https://cazestats.pages.dev)"
+_og = {"ult": 0.0, "buscas": 0}
+BASE_OGOL = re.compile(r"\b(S|U|Sub)[- ]?\d{2}\b|feminino|futsal|\bjuniores\b", re.I)
+
+
+def itens_pesquisa_ogol(h):
+    """[{id, nome, oficial, info, logo}] da página de pesquisa do ogol (só equipes)."""
+    out = []
+    for bloco in re.split(r'<div class="zz-search-item ', h)[1:]:
+        if not bloco.startswith("team"):
+            continue
+        idm = re.search(r'data-id="(\d+)"', bloco)
+        logo = re.search(r'/img/logos/equipas/([\w.-]+?\.(?:png|jpg|webp))', bloco)
+        corpo = bloco.split(">", 1)[1] if ">" in bloco else ""  # o resto da própria tag <div ...> fica de fora
+        partes = [x.strip() for x in re.sub(r"<[^>]+>", "|", corpo).split("|") if x.strip()]
+        if not idm or not partes:
+            continue
+        info = next((x for x in partes if "·" in x), "")
+        nome = partes[0]
+        oficial = next((x for x in partes[1:] if x != info and not re.fullmatch(r"(S|U)\d{2}|Equipe", x)), "")
+        out.append({"id": idm.group(1), "nome": nome, "oficial": oficial, "info": info, "base": bool(BASE_OGOL.search(" ".join(partes[:3]))),
+                    "logo": f"{OGOL}/img/logos/equipas/{logo.group(1)}" if logo else None})
+    return out
+
+
+def escolhe_ogol(itens, nome, uf=None):
+    """O item do ogol que é o clube (nome inteiro, Brasil, estado certo, não é time de base); com dúvida, nenhum."""
+    vazias = {"fc", "ec", "sc", "ac", "se", "sd", "ad", "aa", "ae", "ca", "cr", "ga", "ge", "clube", "esporte", "futebol", "club", "de", "da", "do", "e"}
+    alvo = [w for w in _norm(nome).split() if w not in vazias]
+    if not alvo:
+        return None
+    bons = []
+    for x in itens:
+        # o país vem embaralhado para robôs ("Martinica · Cianorte (PR)"): o que identifica um clube brasileiro é a sigla
+        # do estado entre parênteses depois da cidade, que vem certa
+        if x["base"] or not x["logo"] or not re.search(r"\((AC|AL|AP|AM|BA|CE|DF|ES|GO|MA|MT|MS|MG|PA|PB|PR|PE|PI|RJ|RN|RS|RO|RR|SC|SP|SE|TO)\)", x["info"]):
+            continue
+        tok = set(_norm(f'{x["nome"]} {x["oficial"]}').split())
+        if not all(w in tok for w in alvo):
+            continue
+        if uf and f"({uf})" not in x["info"]:
+            continue
+        bons.append(x)
+    ids = {x["id"] for x in bons}
+    if len(ids) == 1:
+        return bons[0]
+    # vários clubes com a palavra (nome de cidade: "Joinville", "Manaus"): vale o de nome exatamente igual, se for um só
+    exatos = {x["id"]: x for x in bons if [w for w in _norm(x["nome"]).split() if w not in vazias] == alvo}
+    return next(iter(exatos.values())) if len(exatos) == 1 else None
+
+
+_fixos = None
+
+
+def ogol_fixos():
+    """server/escudos-ogol.json (no repositório): escudos do ogol já conferidos. O ogol recusa os servidores do GitHub
+    Actions (403), então o que foi achado num computador comum fica guardado aqui e vale em toda rodada do robô."""
+    global _fixos
+    if _fixos is None:
+        try:
+            _fixos = json.load(open(os.path.join(P.ROOT, "server", "escudos-ogol.json"), encoding="utf-8"))
+        except (OSError, ValueError, AttributeError):
+            _fixos = {}
+    return _fixos
+
+
+def escudo_ogol(nome, uf=None):
+    """Endereço do escudo no ogol (arquivo fixo, depois cache, depois a pesquisa)."""
+    fixo = ogol_fixos().get(f"{nome}|{uf or ''}") or ogol_fixos().get(f"{nome}|")
+    if fixo:
+        return fixo
+    c = _ler()
+    k = f"#og:{nome}|{uf or ''}"
+    if k in c and (c[k].get("logo") or time.time() - c[k].get("t", 0) < 30 * 86400):
+        return c[k].get("logo")
+    if _og["buscas"] >= 30:
+        return None
+    _og["buscas"] += 1
+    limpo = re.sub(r"\b(U20|U-20|Sub-20)\b", "", nome).strip()
+    m = re.search(r"(?:\s+\(?|-)([A-Z]{2})\)?$", limpo)  # "Porta BA", "Rio Branco (ES)", "Fluminense-PI"
+    if m:
+        uf = uf or m.group(1)
+        limpo = limpo[:m.start()].strip()
+    logo = None
+    try:
+        espera = _og["ult"] + 1.5 - time.time()
+        if espera > 0:
+            time.sleep(espera)
+        _og["ult"] = time.time()
+        h = P.get(f"{OGOL}/pesquisa?search_txt={urllib.parse.quote(limpo)}", timeout=25, headers={"User-Agent": UA_OGOL})
+        h = h.decode("utf-8", "ignore") if isinstance(h, bytes) else str(h)
+        x = escolhe_ogol(itens_pesquisa_ogol(h), limpo, uf)
+        logo = x["logo"] if x else None
+    except Exception as ex:
+        P.log("escudos (ogol)", nome, ex)
+        return None
+    c[k] = {"logo": logo, "t": time.time()}
+    _gravar()
+    return logo

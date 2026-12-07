@@ -22,11 +22,27 @@ def _cache():
     return os.path.join(P.ROOT, "server", "cache", "escal-comp.json")
 
 
+def publicado():
+    """O js/escalacoes-comp.js publicado (o que o site mostra hoje)."""
+    try:
+        txt = open(os.path.join(P.ROOT, "js", "escalacoes-comp.js"), encoding="utf-8").read()
+        return json.loads(txt[txt.index("=", txt.index("window.ESCALACOES_COMP")) + 1:].strip().rstrip(";")).get("times", {})
+    except (OSError, ValueError):
+        return {}
+
+
 def _ler():
     try:
         return json.load(open(_cache(), encoding="utf-8"))
     except (OSError, ValueError):
-        return {}
+        pass
+    # sem o cache (rodada nova no GitHub Actions): as súmulas já lidas saem do arquivo publicado (cada clube guarda o
+    # jogo de onde veio), e só os jogos novos são baixados
+    sumulas = {}
+    for k, t in publicado().items():
+        if t.get("jogo"):
+            sumulas.setdefault(t["jogo"], {})[k] = {c: t[c] for c in ("formation", "xi", "bench", "jogadores") if c in t}
+    return {"sumulas": sumulas}
 
 
 def _gravar(d):
@@ -104,13 +120,17 @@ def atualizar(competicoes):
         lidas += 1
         time.sleep(0.3)
     times = {}
+    anterior = publicado()
     for k, (data, jid, cid, lg, vs, nome, clube) in ultimo.items():
         e = (sumulas.get(jid) or {}).get(k)
         if not e or len(e["xi"]) < 11:
+            # súmula do último jogo ainda não lida (limite por rodada) ou sem escalação: fica a escalação publicada antes
+            if anterior.get(k):
+                times[k] = anterior[k]
             continue
         st = linhas.get(k) or {}
         pct = round(100 * st.get("p", 0) / (3 * st["j"])) if st.get("j") else 50
-        times[k] = {**e, "nome": nome, "clube": clube, "comp": cid, "data": data, "vs": vs, "j": st.get("j", 0), "gp": st.get("gp", 0), "gc": st.get("gc", 0), "pct": pct}
+        times[k] = {**e, "jogo": jid, "nome": nome, "clube": clube, "comp": cid, "data": data, "vs": vs, "j": st.get("j", 0), "gp": st.get("gp", 0), "gc": st.get("gc", 0), "pct": pct}
     _gravar(cache)
     if lidas:
         P.log(f"escalações das competições: {lidas} súmula(s) nova(s); {len(times)} clubes com o último time")
