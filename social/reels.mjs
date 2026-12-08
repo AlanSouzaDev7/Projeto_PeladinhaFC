@@ -177,7 +177,7 @@ export async function gerarReel(reel, pastaTrab, destinoMp4, cfg, log = console.
   // áudio final: falas com os atrasos certos, tratadas e no volume de Reels
   const entradas = durs.flatMap((_, i) => ["-i", path.join(pastaTrab, `cena-${String(i + 1).padStart(2, "0")}.mp3`)]);
   const atrasos = tempos.map((tp, i) => `[${i}:a]adelay=${Math.round(((i === 0 ? LEAD : tp.ini)) * 1000)}|${Math.round(((i === 0 ? LEAD : tp.ini)) * 1000)}[a${i}]`).join(";");
-  const mix = `${atrasos};${tempos.map((_, i) => `[a${i}]`).join("")}amix=inputs=${tempos.length}:normalize=0,highpass=f=70,acompressor=threshold=-18dB:ratio=2.5:attack=8:release=120,loudnorm=I=-14:TP=-1.5:LRA=9,apad=whole_dur=${total.toFixed(2)}[out]`;
+  const mix = `${atrasos};${tempos.map((_, i) => `[a${i}]`).join("")}amix=inputs=${tempos.length}:normalize=0,highpass=f=75,equalizer=f=160:t=q:w=1.1:g=2.5,equalizer=f=3000:t=q:w=1.3:g=3.5,equalizer=f=7500:t=q:w=1.5:g=-2,acompressor=threshold=-20dB:ratio=3:attack=6:release=110:makeup=2,loudnorm=I=-14:TP=-1.5:LRA=9,apad=whole_dur=${total.toFixed(2)}[out]`;
   const voz = path.join(pastaTrab, "narracao.m4a");
   const a = spawnSync(ff, ["-y", "-hide_banner", "-loglevel", "error", ...entradas, "-filter_complex", mix, "-map", "[out]", "-ar", "48000", "-c:a", "aac", "-b:a", "192k", "-t", total.toFixed(2), voz], { encoding: "utf8" });
   if (a.status !== 0) throw new Error(`áudio falhou: ${a.stderr.slice(-400)}`);

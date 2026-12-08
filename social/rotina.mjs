@@ -119,7 +119,7 @@ export async function montarPlano() {
   const reels = [];
   const AA = R[duelo[0]], la = posDe(duelo[0]), artA = artDo(duelo[0])[0];
   reels.push({ id: "reels-01-raio-x", horario: "13:00", titulo: `Raio-x ${de(duelo[0])} em 40 segundos`, objetivo: "Clube mais buscado no site: tema que a torcida já está procurando.",
-    voz: "pt-BR-AntonioNeural", velocidade: "+18%", tom: "+3Hz",
+    voz: "pt-BR-AntonioNeural", velocidade: "+16%", tom: "+3Hz",
     cenas: [
       { rotulo: "Raio-x em 40 segundos", manchete: `${nomeCurto(duelo[0])}|*em números*`, visual: { tipo: "capa", clubes: [duelo[0]] }, fala: `${o(duelo[0]).replace(/^./, (c) => c.toUpperCase())} em quarenta segundos. Só número. Bora?` },
       ...(fAlta ? [{ rotulo: "Desenho mais usado", manchete: `O ${fAlta.f}|*é a base*`, visual: { tipo: "formacao", clube: duelo[0], formacao: fAlta.f }, fala: `A base é o ${fAlta.f}. Usado em ${fAlta.n} de ${fAlta.total} jogos.`, falaTTS: `A base é o ${formacaoFalada(fAlta.f)}. Usado em ${fAlta.n} de ${fAlta.total} jogos.` }] : []),
@@ -133,7 +133,7 @@ export async function montarPlano() {
   const ataques = [...tab].sort((x, y) => y.gp - x.gp), defesas = [...tab].sort((x, y) => x.gc - y.gc);
   const fim15 = Object.entries(R).map(([id, c]) => [id, c.faixas?.pro?.[5] ?? 0]).sort((x, y) => y[1] - x[1])[0];
   reels.push({ id: "reels-02-numeros", horario: "20:00", titulo: `Os números que explicam o Brasileirão ${temporada}`, objetivo: "Formato de lista com dados curiosos: retenção alta até o fim.",
-    voz: "pt-BR-AntonioNeural", velocidade: "+18%", tom: "+3Hz",
+    voz: "pt-BR-AntonioNeural", velocidade: "+16%", tom: "+3Hz",
     cenas: [
       { rotulo: `Brasileirão ${temporada}`, manchete: "4 números|*que explicam tudo*", visual: { tipo: "capa", clubes: [ataques[0].id, defesas[0].id] }, fala: `Quatro números que explicam o Brasileirão. O último é o mais curioso.` },
       { rotulo: "Número 1", manchete: "O melhor|*ataque*", visual: { tipo: "numeros", itens: [{ n: `${ataques[0].gp}`, t: `gols ${de(ataques[0].id)}` }] }, fala: `Um: o melhor ataque é ${de(ataques[0].id)}. ${ataques[0].gp} gols.` },
