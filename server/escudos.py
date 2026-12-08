@@ -236,7 +236,7 @@ def completar(times, uf=None):
 # páginas de equipe são permitidas. O robô se identifica, faz no máximo 30 pesquisas por execução (uma a cada 1,5 s),
 # guarda tudo em cache (o que não achou tenta de novo em 30 dias) e confere nome, país, estado e que não é time de base.
 OGOL = "https://www.ogol.com.br"
-UA_OGOL = "CazeStats/1.0 (+https://cazestats.pages.dev)"
+UA_OGOL = "CazeStats/1.0 (+https://entrelinhasfc.pages.dev)"
 _og = {"ult": 0.0, "buscas": 0}
 BASE_OGOL = re.compile(r"\b(S|U|Sub)[- ]?\d{2}\b|feminino|futsal|\bjuniores\b", re.I)
 

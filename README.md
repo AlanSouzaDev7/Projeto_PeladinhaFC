@@ -1,9 +1,9 @@
 <!-- © 2026 Alan Evangelista de Souza Martins (AlanSouzaDev7). Todos os direitos reservados. Autor: Alan Evangelista de Souza Martins. -->
 # Entre Linhas — futebol brasileiro em tempo real
 
-### ▶ [Acessar o site](https://cazestats.pages.dev) · 📱 app Android **Entre Linhas 3.1**
+### ▶ [Acessar o site](https://entrelinhasfc.pages.dev) · 📱 app Android **Entre Linhas 3.1**
 
-> O endereço oficial é só https://cazestats.pages.dev. O antigo do GitHub Pages (alansouzadev7.github.io/Projeto_PeladinhaFC) foi desligado em 30/11/2026, na auditoria de segurança: uma segunda cópia do site no ar servia de isca para golpe.
+> O endereço oficial é só https://entrelinhasfc.pages.dev. O antigo do GitHub Pages (alansouzadev7.github.io/Projeto_PeladinhaFC) foi desligado em 30/11/2026, na auditoria de segurança: uma segunda cópia do site no ar servia de isca para golpe.
 
 > Autor: **Alan Evangelista de Souza Martins**. Site e app compartilham o mesmo código (o app é montado a partir do site em `app/montar-www.mjs`).
 

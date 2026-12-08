@@ -11,7 +11,7 @@
    ========================================================================== */
 (() => {
   "use strict";
-  const L = 1080, A = 1350, SITE = "cazestats.pages.dev";
+  const L = 1080, A = 1350, SITE = "entrelinhasfc.pages.dev";
   const fontes = {};
   const fonte = (peso, px, tipo = "texto") => `${peso} ${px}px ${fontes[tipo] || "system-ui, sans-serif"}`;
   const pegaFontes = () => {
@@ -321,7 +321,7 @@
   }
 
   /* ---------- pré-visualização, compartilhar ou baixar ---------- */
-  const arquivo = (nome) => `cazestats-${String(nome).normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "")}.png`;
+  const arquivo = (nome) => `entre-linhas-${String(nome).normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "")}.png`;
   async function arquivoDe({ canvas, nome }) {
     const blob = await new Promise((ok) => canvas.toBlob(ok, "image/png"));
     if (!blob) throw new Error("não deu para gerar a imagem");

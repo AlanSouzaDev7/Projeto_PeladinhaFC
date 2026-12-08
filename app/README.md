@@ -5,7 +5,7 @@ Autor: Alan Evangelista de Souza Martins. O app tem o mesmo nome do site e todas
 ## Como funciona
 
 O app é um "navegador dedicado" ao site, feito com o [Capacitor](https://capacitorjs.com). Ao abrir, ele carrega o site
-publicado (`https://cazestats.pages.dev/`, em `capacitor.config.json`), com uma camada nativa que só liga dentro do app.
+publicado (`https://entrelinhasfc.pages.dev/`, em `capacitor.config.json`), com uma camada nativa que só liga dentro do app.
 
 | Parte | Onde fica | O que faz |
 |---|---|---|

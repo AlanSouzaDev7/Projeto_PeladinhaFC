@@ -8,7 +8,7 @@
 
 | Serviço | Endereço grátis | Limite do plano grátis | Serve para | Nota |
 |---|---|---|---|---|
-| **Cloudflare Pages** ✅ escolhido | `cazestats.pages.dev` | tráfego **sem limite**, 500 publicações/mês, 20 mil arquivos, 25 MB por arquivo | site | CDN no mundo todo, inclusive no Brasil; uso comercial permitido |
+| **Cloudflare Pages** ✅ escolhido | `entrelinhasfc.pages.dev` | tráfego **sem limite**, 500 publicações/mês, 20 mil arquivos, 25 MB por arquivo | site | CDN no mundo todo, inclusive no Brasil; uso comercial permitido |
 | **Cloudflare Workers** ✅ | `cazestats-api.<usuario>.workers.dev` | 100 mil requisições/dia, cron grátis | API, placar ao vivo, agendador | resolve escala e cache compartilhado |
 | **Cloudflare D1** ✅ | — | 5 GB, 5 milhões de linhas lidas/dia, 100 mil gravadas/dia, sem cartão | banco: dados do site, buscas, erros, escalações | SQLite gerenciado, na mesma rede do Worker |
 | GitHub Pages (atual) | `alansouzadev7.github.io/...` | 100 GB de tráfego/mês (limite brando), 1 GB de site | site | termos não são para negócio/SaaS comercial |
@@ -24,7 +24,7 @@ plano grátis, e o mesmo painel cobre site, API, cache de borda, agendador e ban
 
 | Peça | Endereço | Estado |
 |---|---|---|
-| Site (Cloudflare Pages) | https://cazestats.pages.dev | no ar (primeira publicação feita pelo terminal) |
+| Site (Cloudflare Pages) | https://entrelinhasfc.pages.dev | no ar (primeira publicação feita pelo terminal) |
 | Worker | https://cazestats-api.alanmartinsdesouza07.workers.dev | no ar, com banco D1 `cazestats` e cron de 30 min |
 | Publicação automática pelo GitHub | workflow Publicar | funcionando (segredos criados em 18/11) |
 | Dados do site no banco D1 (tabela `arquivos`) | `<Worker>/dados/<nome>.json` | no ar; segredo `ROBO_CHAVE` criado em 18/11 |
@@ -58,9 +58,9 @@ A ESPN recusa `site.web.api.espn.com` vindo da Cloudflare: o Worker busca sempre
 ### 2. Segredos no GitHub
 Em *Settings → Secrets and variables → Actions* do repositório:
 - **Secrets:** `CLOUDFLARE_API_TOKEN` (o token do passo 1) e `CLOUDFLARE_ACCOUNT_ID`.
-- **Variables:** `CLOUDFLARE_PROJETO` = `cazestats` (ou outro nome livre; vira `<nome>.pages.dev`).
+- **Variables:** `CLOUDFLARE_PROJETO` = `entrelinhasfc` (ou outro nome livre; vira `<nome>.pages.dev`).
 
-Na próxima mudança no `main` (ou em *Actions → Publicar → Run workflow*), o site sobe para `https://cazestats.pages.dev`.
+Na próxima mudança no `main` (ou em *Actions → Publicar → Run workflow*), o site sobe para `https://entrelinhasfc.pages.dev`.
 O GitHub Pages continua no ar em paralelo até você decidir desligá-lo.
 
 ### 3. Worker e banco (no seu computador, com Node instalado)
@@ -181,7 +181,7 @@ na tabela `salvos` o que o torcedor cria (favoritos, escalações, janela, palpi
 2. "APIs e serviços" > "Tela de consentimento OAuth": tipo **Externo**, nome "Entre Linhas", seu e-mail de suporte;
    escopos padrão (e-mail, perfil, openid); publique o app (status "Em produção").
 3. "Credenciais" > "Criar credenciais" > "ID do cliente OAuth" > tipo **Aplicativo da Web**. Em "Origens JavaScript
-   autorizadas" coloque: `https://cazestats.pages.dev`, `https://alansouzadev7.github.io` e `http://localhost:5173`.
+   autorizadas" coloque: `https://entrelinhasfc.pages.dev`, `https://alansouzadev7.github.io` e `http://localhost:5173`.
    Não precisa de URI de redirecionamento.
 4. Copie o ID do cliente (termina em `.apps.googleusercontent.com`) para `googleClientId` em `js/config.js` e para
    `GOOGLE_CLIENT_ID` em `worker/wrangler.toml`, e publique o Worker.

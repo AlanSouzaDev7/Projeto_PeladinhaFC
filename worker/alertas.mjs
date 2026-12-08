@@ -32,7 +32,7 @@ export const TIPOS = ["gol", "inicio", "intervalo", "escalacao", "fim"];
 const ESCALACAO_ANTES = 75 * 60e3, RESUMOS_POR_MINUTO = 4;
 const LIGA_NOME = { "bra.1": "Brasileirão", "bra.copa_do_brazil": "Copa do Brasil", "conmebol.libertadores": "Libertadores", "conmebol.sudamericana": "Sul-Americana",
   "bra.camp.paulista": "Paulistão", "bra.camp.carioca": "Carioca", "bra.camp.mineiro": "Mineiro", "bra.camp.gaucho": "Gauchão" };
-const SITE = "https://cazestats.pages.dev";
+const SITE = "https://entrelinhasfc.pages.dev";
 
 /* ---------- inscrições ---------- */
 export async function inscrever(env, txt) {

@@ -1,7 +1,7 @@
 /* © 2026 Alan Evangelista de Souza Martins (AlanSouzaDev7). Todos os direitos reservados. Autor: Alan Evangelista de Souza Martins. Uso, cópia ou redistribuição só com autorização do autor (veja LICENSE). */
 /* ==========================================================================
    Entre Linhas (app Android) — monta app/www, a pequena parte que vai dentro do APK.
-   O app abre o site publicado (capacitor.config.json: server.url = https://cazestats.pages.dev/), com a camada nativa
+   O app abre o site publicado (capacitor.config.json: server.url = https://entrelinhasfc.pages.dev/), com a camada nativa
    do site (js/app-nativo.js e css/app-nativo.css, ligadas só dentro do app pelo user agent "CazeStatsApp/<versão>").
    Por isso o APK só leva a página de "sem conexão" e o index.html que o Capacitor exige: toda atualização do site chega
    ao app na próxima abertura, sem gerar outro APK. Gerar um APK novo só é preciso quando muda a parte nativa

@@ -8,7 +8,7 @@ nacionalidade, altura, pé, data de chegada, clube anterior e valor pago, fim do
 Regras de acesso (conferidas em 25/11/2026): o robots.txt do Transfermarkt bloqueia pelo nome robôs de IA e de coleta
 em massa e, para os demais (User-agent: *), proíbe só /ceapi, /quickselect, /jumplist, /navigation/getSubNavigation e
 /schnellsuche; as páginas de competição e de elenco são permitidas e respondem normalmente a um leitor identificado.
-Este robô se identifica (User-Agent "CazeStats/1.0 (+https://cazestats.pages.dev)"), lê uma página a cada 3 segundos e
+Este robô se identifica (User-Agent "CazeStats/1.0 (+https://entrelinhasfc.pages.dev)"), lê uma página a cada 3 segundos e
 para de vez no primeiro desafio anti-robô ou recusa (403/429): nunca contorna bloqueio. O arquivo license.xml do site
 declara proibido o uso do conteúdo por IA (padrão RSL, "ai-all"): este robô é um programa comum, sem IA, mas o ponto
 está registrado em docs/RISCOS-APRESENTACAO.md.
@@ -27,7 +27,7 @@ import time
 
 P = None  # módulo placar_api (para o get com o disjuntor)
 BASE = "https://www.transfermarkt.com"
-UA = "CazeStats/1.0 (+https://cazestats.pages.dev)"
+UA = "CazeStats/1.0 (+https://entrelinhasfc.pages.dev)"
 ESPERA = 3.0  # segundos entre páginas
 VALIDADE_DIAS = 150  # um clube lido vale por uma janela de transferências
 SAIDA = os.path.join(os.path.dirname(os.path.abspath(__file__)), "dados-tm", "elencos.json")

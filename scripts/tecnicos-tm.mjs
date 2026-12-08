@@ -18,7 +18,7 @@ import { fileURLToPath } from "node:url";
 
 const RAIZ = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const SAIDA = path.join(RAIZ, "js", "tecnicos.js");
-const UA = "CazeStats/1.0 (+https://cazestats.pages.dev)";
+const UA = "CazeStats/1.0 (+https://entrelinhasfc.pages.dev)";
 const espera = (ms) => new Promise((r) => setTimeout(r, ms));
 const semAc = (s) => String(s || "").normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase();
 const VAZIAS = new Set(["esporte", "clube", "club", "futebol", "sport", "de", "da", "do", "e", "sc", "ec", "fc", "associacao", "atletica", "regatas", "recreativo", "sao"]);

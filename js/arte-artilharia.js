@@ -330,7 +330,7 @@
     const w = ctx.measureText(t).width;
     texto(ctx, ".TV", 30 + w + 2, A - 30, { px, alinha: "left", largura: "normal", cor: "#f5c84b" });
     ctx.restore();
-    texto(ctx, "cazestats.pages.dev", L - 30, A - 34, { px: 26, peso: 700, alinha: "right", cor: "rgba(40,40,40,0.75)", largura: "normal" });
+    texto(ctx, "entrelinhasfc.pages.dev", L - 30, A - 34, { px: 26, peso: 700, alinha: "right", cor: "rgba(40,40,40,0.75)", largura: "normal" });
   }
 
   async function monta(comp) {

@@ -31,7 +31,7 @@ POS = {"Goalkeeper": "GOL", "Centre-Back": "ZAG", "Sweeper": "ZAG", "Left-Back":
 def _abre(nome, pasta=None):
     if pasta:
         return io.TextIOWrapper(gzip.open(os.path.join(pasta, nome + ".csv.gz")), encoding="utf-8")
-    pedido = urllib.request.Request(BASE + nome + ".csv.gz", headers={"User-Agent": "CazeStats/1.0 (+https://cazestats.pages.dev)"})
+    pedido = urllib.request.Request(BASE + nome + ".csv.gz", headers={"User-Agent": "CazeStats/1.0 (+https://entrelinhasfc.pages.dev)"})
     return io.TextIOWrapper(gzip.GzipFile(fileobj=urllib.request.urlopen(pedido, timeout=600)), encoding="utf-8")
 
 

@@ -6,7 +6,7 @@
 (() => {
   "use strict";
   const esc = (t) => SEG.esc(t);
-  const SITE = "https://cazestats.pages.dev/";
+  const SITE = "https://entrelinhasfc.pages.dev/";
   const ALTURA = { tabela: 640, clube: 430, jogo: 150 };
 
   function page() {

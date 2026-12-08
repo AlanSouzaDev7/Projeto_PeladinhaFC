@@ -28,7 +28,7 @@
       "placar, tabela e agenda ao vivo; imagens de times de fora da Série A",
     ],
     ["Wikimedia Commons e Flickr", "só se você tocar no crédito de uma foto (as fotos livres são cópias guardadas no próprio projeto)"],
-    ["Cloudflare Pages (cazestats.pages.dev)", "hospedagem do site e dos arquivos de dados"],
+    ["Cloudflare Pages (entrelinhasfc.pages.dev)", "hospedagem do site e dos arquivos de dados"],
     ["Cloudflare Workers e D1", 'placar ao vivo, contagem do "Em alta", conta, alertas, agenda e bolão'],
     ["Google (accounts.google.com)", "só ao tocar em Entrar com Google"],
     ["Transfermarkt e ogol (img.a.transfermarkt.technology, www.ogol.com.br)", "escudos de clubes e fotos de jogadores e técnicos"],

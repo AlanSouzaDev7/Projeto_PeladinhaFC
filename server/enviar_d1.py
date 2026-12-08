@@ -37,7 +37,7 @@ DADOS = RAIZ / "dados"
 NOME_OK = re.compile(r"^(meta|[a-z][a-z-]{1,30}(/[a-z0-9][a-z0-9-]{0,30})?)$")  # o mesmo do Worker
 MAX = 1_900_000
 LOTE_JOGOS = 400  # ~150 KB por pedido
-UA = "CazeStats-robo/1.0 (+https://cazestats.pages.dev)"
+UA = "CazeStats-robo/1.0 (+https://entrelinhasfc.pages.dev)"
 
 
 def api_da_config():

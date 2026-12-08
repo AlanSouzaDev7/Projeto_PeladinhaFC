@@ -18,7 +18,7 @@ import { gerarReel } from "./reels.mjs";
 import { RAIZ, esperaImagens, clube } from "./marca.mjs";
 
 export const PASTA_ENTREGA = process.env.ENTREGA || path.join(os.homedir(), "Desktop", "Entre Linhas - Instagram");
-export const CFG = { site: "cazestats.pages.dev", ...(fs.existsSync(path.join(RAIZ, "social", "config.json")) ? JSON.parse(fs.readFileSync(path.join(RAIZ, "social", "config.json"), "utf8")) : {}) };
+export const CFG = { site: "entrelinhasfc.pages.dev", ...(fs.existsSync(path.join(RAIZ, "social", "config.json")) ? JSON.parse(fs.readFileSync(path.join(RAIZ, "social", "config.json"), "utf8")) : {}) };
 
 const hoje = () => { const d = new Date(); return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`; };
 
@@ -46,7 +46,7 @@ function creditosPeca(p) {
   const fontes = [...new Set([...ids].map((id) => clube(id).escudo?.fonte).filter(Boolean))];
   const out = [];
   if (fontes.length) out.push(`Escudos: marcas registradas dos clubes (imagens: ${fontes.join(" e ")})`);
-  out.push(...(p.fontes?.length ? p.fontes.map((f) => `Fonte: ${f}`) : ["Dados: Entre Linhas (cazestats.pages.dev)"]));
+  out.push(...(p.fontes?.length ? p.fontes.map((f) => `Fonte: ${f}`) : ["Dados: Entre Linhas (entrelinhasfc.pages.dev)"]));
   return out;
 }
 
@@ -69,7 +69,7 @@ function legendasTxt(plano) {
   }
   L.push(linha, "CRÉDITOS", linha,
     "Escudos: marcas registradas dos respectivos clubes, usados para identificar os times em conteúdo informativo. Imagens: Wikimedia Commons e ESPN.",
-    "Dados: Entre Linhas (cazestats.pages.dev), conferidos com ESPN, ge e sites oficiais dos clubes. Manchetes: sempre com o veículo citado.",
+    "Dados: Entre Linhas (entrelinhasfc.pages.dev), conferidos com ESPN, ge e sites oficiais dos clubes. Manchetes: sempre com o veículo citado.",
     "Fontes tipográficas: Big Shoulders Display e Saira (SIL Open Font License). Narração: voz neural Microsoft (Edge).",
     "Confira o placar do dia antes de postar.", "");
   return L.join("\r\n");

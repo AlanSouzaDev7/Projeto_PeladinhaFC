@@ -40,7 +40,7 @@ const ctxExec = { waitUntil: (p) => p?.catch?.(() => {}), passThroughOnException
 const ip4 = (i) => `10.${(i >> 16) & 255}.${(i >> 8) & 255}.${i & 255}`;
 async function pede(caminho, ip, metodo = "GET", corpo) {
   const t0 = performance.now();
-  const r = await worker.fetch(new Request(`https://w.test${caminho}`, { method: metodo, body: corpo === undefined ? undefined : JSON.stringify(corpo), headers: { "cf-connecting-ip": ip, origin: "https://cazestats.pages.dev", "content-type": "application/json" } }), env, ctxExec);
+  const r = await worker.fetch(new Request(`https://w.test${caminho}`, { method: metodo, body: corpo === undefined ? undefined : JSON.stringify(corpo), headers: { "cf-connecting-ip": ip, origin: "https://entrelinhasfc.pages.dev", "content-type": "application/json" } }), env, ctxExec);
   await r.arrayBuffer();
   return { s: r.status, ms: performance.now() - t0 };
 }

@@ -16,7 +16,7 @@ import { fileURLToPath } from "node:url";
 import { RAIZ, clube } from "./marca.mjs";
 import { gerarPacote, PASTA_ENTREGA } from "./gerar.mjs";
 
-const SITE = "https://cazestats.pages.dev";
+const SITE = "https://entrelinhasfc.pages.dev";
 const API = "https://cazestats-api.alanmartinsdesouza07.workers.dev";
 const hoje = () => { const d = new Date(); return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`; };
 

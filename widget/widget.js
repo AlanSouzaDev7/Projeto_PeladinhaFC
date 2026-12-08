@@ -11,7 +11,7 @@
 (() => {
   "use strict";
   const API = ((window.PLACAR_CONFIG && window.PLACAR_CONFIG.api) || "").replace(/\/+$/, "");
-  const SITE = "https://cazestats.pages.dev/";
+  const SITE = "https://entrelinhasfc.pages.dev/";
   const q = new URLSearchParams(location.search);
   const tipo = ["tabela", "clube", "jogo"].includes(q.get("tipo")) ? q.get("tipo") : "tabela";
   const clube = /^[a-z-]{2,30}$/.test(q.get("clube") || "") ? q.get("clube") : "";

@@ -4,12 +4,12 @@
    TTFB, FCP, LCP, CLS, bytes transferidos, número de pedidos e memória do JavaScript; repete a visita (cache e
    service worker) e testa a perda de conexão (offline) depois da primeira visita.
    É SIMULAÇÃO (limite de banda, latência e CPU mais lenta), não medição em aparelho físico.
-   Uso: BASE=https://cazestats.pages.dev node tests/qa/desempenho.mjs
+   Uso: BASE=https://entrelinhasfc.pages.dev node tests/qa/desempenho.mjs
    ========================================================================== */
 import { chromium } from "playwright";
 import { writeFileSync, mkdirSync } from "node:fs";
 
-const BASE = process.env.BASE || "https://cazestats.pages.dev";
+const BASE = process.env.BASE || "https://entrelinhasfc.pages.dev";
 const OUT = new URL("./out/", import.meta.url).pathname.replace(/^\/([A-Z]:)/, "$1");
 mkdirSync(OUT, { recursive: true });
 // perfis de rede como os do Lighthouse/DevTools (vazão em bytes/s, latência em ms) e lentidão da CPU

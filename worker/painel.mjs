@@ -31,7 +31,7 @@ function origemDe(ref) {
   if (/instagram|facebook|fb\.|t\.co$|twitter|x\.com|threads|tiktok|youtube|reddit|linkedin/.test(h)) return "redes-sociais";
   return "outros-sites";
 }
-const hostOk = (h) => /^[a-z0-9.-]{3,80}$/.test(h) && h.includes(".") && !/(^|\.)cazestats\./.test(h);
+const hostOk = (h) => /^[a-z0-9.-]{3,80}$/.test(h) && h.includes(".") && !/(^|\.)(cazestats|entrelinhasfc)\./.test(h); // o próprio site (endereço antigo e novo) não conta como site com widget
 
 /* POST /visita {rota, primeira?, ref?, app?, site?} */
 export function contaVisita(txt, req) {

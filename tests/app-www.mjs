@@ -26,7 +26,7 @@ const vj = fs.existsSync(path.join(WWW, "versao.json")) ? JSON.parse(fs.readFile
 ok(vj.versao === versao && vj.site === cfg.server?.url && /^https:\/\//.test(vj.site || ""), `versao.json aponta para o site publicado (${vj.site || "sem versao.json"})`);
 
 // 2. o site como o app abre
-const BASE = (process.env.BASE || cfg.server?.url || "https://cazestats.pages.dev/").replace(/\/+$/, "");
+const BASE = (process.env.BASE || cfg.server?.url || "https://entrelinhasfc.pages.dev/").replace(/\/+$/, "");
 const b = await chromium.launch({ channel: "chrome" });
 const pixel = devices["Pixel 7"];
 const ctx = await b.newContext({ ...pixel, userAgent: `${pixel.userAgent} ${ua}` });

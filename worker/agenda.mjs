@@ -11,7 +11,7 @@
 import { CLUBE_POR_ESPN } from "./alertas.mjs";
 
 const CLUBES = new Set(Object.values(CLUBE_POR_ESPN));
-const SITE = "https://cazestats.pages.dev";
+const SITE = "https://entrelinhasfc.pages.dev";
 const DURACAO = "PT2H";
 
 // texto do iCalendar: barra, ponto e vírgula, vírgula e quebra de linha escapados

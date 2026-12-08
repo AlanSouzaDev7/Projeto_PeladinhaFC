@@ -3,7 +3,7 @@
   "appName": "Entre Linhas",
   "webDir": "www",
   "server": {
-    "url": "https://cazestats.pages.dev/",
+    "url": "https://entrelinhasfc.pages.dev/",
     "androidScheme": "https",
     "errorPath": "sem-conexao.html"
   },
