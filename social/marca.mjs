@@ -23,6 +23,8 @@ export const COR = Object.freeze({
 export const CLUBE = {
   flamengo: { nome: "Flamengo", sigla: "FLA", c1: "#d1121b", c2: "#111111", t: "#ffffff" },
   palmeiras: { nome: "Palmeiras", sigla: "PAL", c1: "#0b7a3e", c2: "#ffffff", t: "#ffffff" },
+  "athletico-pr": { nome: "Athletico-PR", sigla: "CAP", c1: "#c8102e", c2: "#111111", t: "#ffffff" },
+  vitoria: { nome: "Vitória", sigla: "VIT", c1: "#e30613", c2: "#111111", t: "#ffffff" },
   cruzeiro: { nome: "Cruzeiro", sigla: "CRU", c1: "#0033a0", c2: "#ffffff", t: "#ffffff" },
   fluminense: { nome: "Fluminense", sigla: "FLU", c1: "#7a1f3d", c2: "#0b6e4f", t: "#ffffff" },
   gremio: { nome: "Grêmio", sigla: "GRE", c1: "#0d80bf", c2: "#111111", t: "#ffffff" },
@@ -37,23 +39,47 @@ export const CLUBE = {
   bragantino: { nome: "Bragantino", sigla: "RBB", c1: "#e8e8e8", c2: "#d1121b", t: "#111111" },
 };
 // os 20 da Série A com cores e sigla do próprio site (js/data.js); a tabela acima ajusta nome curto e contraste
-let DADOS = null;
+let DADOS = null, ESCUDOS = null;
 function dadosClubes() {
   if (DADOS) return DADOS;
   try {
     const ctx = { window: {}, console };
     vm.createContext(ctx);
-    vm.runInContext(fs.readFileSync(path.join(RAIZ, "js", "data.js"), "utf8").replace(/^const CLUBS/m, "var CLUBS"), ctx);
+    vm.runInContext(fs.readFileSync(path.join(RAIZ, "js", "data.js"), "utf8").replace(/^const CLUBS/m, "var CLUBS").replace(/^const CRESTS/m, "var CRESTS"), ctx);
     DADOS = Object.fromEntries(ctx.CLUBS.map((c) => [c.id, c]));
-  } catch { DADOS = {}; }
+    ESCUDOS = Object.fromEntries(Object.entries(ctx.CRESTS || {}).map(([id, u]) => [id, { url: u, fonte: "Wikimedia Commons" }]));
+  } catch { DADOS = {}; ESCUDOS = {}; }
+  // demais clubes: escudo oficial publicado pela ESPN, como aparece nos dados das competições do site
+  try {
+    const dir = path.join(RAIZ, "dados", "competicoes");
+    for (const arq of fs.readdirSync(dir)) {
+      const d = JSON.parse(fs.readFileSync(path.join(dir, arq), "utf8"));
+      for (const j of d.jogos || []) for (const lado of [j.casa, j.fora]) if (lado?.clube && lado.logo && !ESCUDOS[lado.clube] && /^https:\/\/a\.espncdn\.com\//.test(lado.logo)) ESCUDOS[lado.clube] = { url: lado.logo, fonte: "ESPN" };
+    }
+  } catch { /* sem dados das competições: fica a sigla nas cores do clube */ }
   return DADOS;
 }
 const claro = (hex) => { const h = /^#?([0-9a-f]{6})$/i.exec(hex || "")?.[1]; if (!h) return false; const [r, g, b] = [0, 2, 4].map((i) => parseInt(h.slice(i, i + 2), 16)); return 0.299 * r + 0.587 * g + 0.114 * b > 165; };
+/* clube: nome, sigla, cores e o escudo oficial (com a fonte da imagem, para o crédito) */
 export function clube(id, nome) {
-  if (CLUBE[id]) return CLUBE[id];
   const d = dadosClubes()[id];
-  if (d) { const [c1, c2] = d.colors || []; return { nome: d.name, sigla: d.abbr || d.name.slice(0, 3).toUpperCase(), c1: c1 || COR.indigo, c2: c2 || COR.creme, t: claro(c1) ? "#111111" : "#ffffff" }; }
-  return { nome: nome || id, sigla: String(nome || id).slice(0, 3).toUpperCase(), c1: COR.indigo, c2: COR.creme, t: "#ffffff" };
+  const escudo = ESCUDOS[id] || null;
+  if (CLUBE[id]) return { ...CLUBE[id], escudo };
+  if (d) { const [c1, c2] = d.colors || []; return { nome: d.name, sigla: d.short || d.name.slice(0, 3).toUpperCase(), c1: c1 || COR.indigo, c2: c2 || COR.creme, t: claro(c1) ? "#111111" : "#ffffff", escudo }; }
+  return { nome: nome || id, sigla: String(nome || id).slice(0, 3).toUpperCase(), c1: COR.indigo, c2: COR.creme, t: "#ffffff", escudo };
+}
+/* escudo oficial em tamanho fixo (a imagem cabe inteira, sem distorcer); sem escudo, a sigla nas cores do clube */
+export function escudo(id, tam = 54, extra = "") {
+  const c = clube(id);
+  if (c.escudo) return `<img class="esc" src="${esc(c.escudo.url)}" alt="${esc(c.nome)}" data-fonte="${esc(c.escudo.fonte)}" style="width:${tam}px;height:${tam}px;object-fit:contain;flex:none;filter:drop-shadow(0 6px 14px rgba(0,0,0,.45));${extra}">`;
+  return `<span class="sig" style="width:${tam}px;height:${tam}px;border-radius:${Math.round(tam * 0.28)}px;display:grid;place-items:center;flex:none;background:${c.c1};color:${c.t};box-shadow:inset 0 -${Math.round(tam / 9)}px 0 ${c.c2};font-family:'Saira Condensed';font-weight:800;font-size:${Math.round(tam * 0.36)}px;letter-spacing:1px;${extra}">${esc(c.sigla)}</span>`;
+}
+/* espera os escudos (imagens da internet) carregarem antes de fotografar a página */
+export const esperaImagens = (pg) => pg.evaluate(() => Promise.all([...document.images].map((i) => (i.complete ? 0 : new Promise((r) => { i.onload = i.onerror = r; setTimeout(r, 15000); })))));
+/* crédito das imagens usadas numa peça: os escudos são marcas registradas dos clubes */
+export function creditoEscudos(html) {
+  const fontes = [...new Set([...String(html).matchAll(/class="esc"[^>]*data-fonte="([^"]+)"/g)].map((m) => m[1]))];
+  return fontes.length ? `Escudos: marcas registradas dos clubes · imagens: ${fontes.join(" e ")}` : "";
 }
 
 export const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);

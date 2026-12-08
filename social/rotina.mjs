@@ -76,7 +76,7 @@ export async function montarPlano() {
     hashtags: ["brasileirao", "tabela", "futebolbrasileiro", "estatistica", "entrelinhas"], fontes: ["Entre Linhas (dados ESPN conferidos com o ge)"] });
 
   posts.push({ id: "post-02-artilharia", formato: "imagem", horario: "12:00", objetivo: "Ranking de jogadores: alto engajamento de torcidas rivais nos comentários.",
-    slides: [{ tipo: "ranking", chip: `Brasileirão ${temporada}`, rotulo: "Artilharia", titulo: "Quem mais *balançou a rede*", itens: art.map((a) => ({ nome: a.name, clube: a.club, valor: `${a.gols}`, extra: `${nomeCurto(a.club)} · ${a.jogos} jogos · ${a.assist ?? 0} assist.` })), nota: `Gols marcados no Brasileirão ${temporada}, conferidos nas súmulas.` }],
+    slides: [{ tipo: "ranking", chip: `Brasileirão ${temporada}`, rotulo: "Artilharia", titulo: "Quem mais *balançou a rede*", itens: art.map((a) => ({ nome: a.name, clube: a.club, valor: `${a.gols}`, extra: `${nomeCurto(a.club)} · ${a.jogos} jogos · ${a.assist ?? 0} assist.` })), }],
     legenda: `Artilharia do Brasileirão ${temporada} ⚽\n\n${art[0].name} (${nomeCurto(art[0].club)}) ${art[1] && art[1].gols === art[0].gols ? `divide a ponta com ${art[1].name} (${nomeCurto(art[1].club)}), os dois com ${art[0].gols} gols` : `lidera com ${art[0].gols} gols`}.\n\nQuem foi o melhor centroavante do ano pra você? Comenta 👇\nRanking completo no link da bio.`,
     hashtags: ["artilharia", "brasileirao", "futebolbrasileiro", "gols", "entrelinhas"], fontes: ["Entre Linhas: artilharia conferida nas súmulas"] });
 
@@ -109,7 +109,7 @@ export async function montarPlano() {
     const cid = (manchete.clubes || []).find((c) => R[c]);
     const ctx = cid ? posDe(cid) : null;
     posts.push({ id: "post-05-noticia", formato: "imagem", horario: "21:00", objetivo: "Notícia do dia com contexto em números (o que o site acrescenta à manchete).",
-      slides: [{ tipo: "noticia", chip: "<b>Notícia</b> do dia", rotulo: cid ? nomeCurto(cid) : "Futebol brasileiro", titulo: manchete.title.length > 70 ? manchete.title.slice(0, 68).replace(/\s+\S*$/, "") + "…" : manchete.title, tam: manchete.title.length > 50 ? 72 : 88,
+      slides: [{ tipo: "noticia", clube: cid, credito: `Manchete: ${manchete.source}`, chip: "<b>Notícia</b> do dia", rotulo: cid ? nomeCurto(cid) : "Futebol brasileiro", titulo: manchete.title.length > 125 ? manchete.title.slice(0, 122).replace(/\s+\S*$/, "") + "…" : manchete.title, tam: manchete.title.length > 85 ? 62 : manchete.title.length > 50 ? 74 : 88,
         corpo: ctx ? `<b>Em números:</b> ${o(cid)} ${encerrado ? "terminou" : "está"} em ${ctx.pos}º no Brasileirão ${temporada}, com ${ctx.p} pontos, ${ctx.gp} gols marcados e ${ctx.gc} sofridos.` : "Mais contexto e números no site.", fonte: manchete.source }],
       legenda: `${manchete.title}\n\nVia ${manchete.source}.${ctx ? `\n\nContexto: ${o(cid)} ${encerrado ? "fechou" : "está"} o Brasileirão em ${ctx.pos}º, com ${ctx.p} pontos.` : ""}\n\nO que você acha? Comenta 👇`,
       hashtags: [...(cid ? [cid.replace(/-/g, "")] : []), "futebolbrasileiro", "noticias", "entrelinhas"], fontes: [`${manchete.source} (manchete)`, "Entre Linhas (números)"] });

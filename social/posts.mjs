@@ -5,12 +5,12 @@
    de tabela com a cor do clube), sempre com a marca do Entre Linhas: quadrados do símbolo, índigo, creme e limão.
    Tipos: capa, texto, pilares, numeros, identidade, tabela, ranking, duelo, formacao, noticia, cta.
    ========================================================================== */
-import { COR, clube, esc, destaque, simbolo, campo, posicoes, pagina } from "./marca.mjs";
+import { COR, clube, esc, destaque, simbolo, campo, posicoes, pagina, escudo, creditoEscudos } from "./marca.mjs";
 
 export const W = 1080, H = 1350;
 
 const CSS = `
-.slide{position:relative;width:${W}px;height:${H}px;padding:76px 80px 0;overflow:hidden;
+.slide{position:relative;isolation:isolate;width:${W}px;height:${H}px;padding:76px 80px 0;overflow:hidden;
   background:radial-gradient(1200px 700px at 110% -10%, rgba(59,78,234,.28), transparent 60%), radial-gradient(900px 600px at -20% 120%, rgba(198,244,50,.07), transparent 60%), ${COR.fundo}}
 .slide::after{content:"";position:absolute;inset:0;pointer-events:none;background-image:radial-gradient(rgba(241,237,225,.05) 1.2px, transparent 1.2px);background-size:26px 26px;mask-image:linear-gradient(180deg,#000,transparent 70%)}
 .topo{display:flex;align-items:center;gap:18px;position:relative;z-index:2}
@@ -24,6 +24,7 @@ h2.man{margin-top:20px;font-size:92px}
 .sub{margin-top:30px;font-size:36px;line-height:1.35;color:${COR.texto2};max-width:880px}
 .sub b{color:${COR.texto};font-weight:700}
 .rodape{position:absolute;left:80px;right:80px;bottom:56px;display:flex;align-items:center;gap:16px;font-size:24px;color:${COR.texto3};z-index:2}
+.creditos{position:absolute;left:80px;right:80px;bottom:104px;font-size:19px;color:${COR.texto3};z-index:2}
 .pontos{display:flex;gap:8px}.pontos i{width:12px;height:12px;border-radius:4px;background:${COR.linha}}.pontos i.on{background:${COR.limao};width:34px}
 .arraste{margin-left:auto;display:flex;align-items:center;gap:10px;color:${COR.texto2};font-family:"Saira Condensed";font-weight:700;letter-spacing:2px;text-transform:uppercase}
 .arraste span{display:inline-block;width:46px;height:46px;border-radius:14px;background:${COR.indigo};color:${COR.creme};text-align:center;line-height:46px;font-size:28px}
@@ -35,13 +36,13 @@ h2.man{margin-top:20px;font-size:92px}
 .pilar{display:flex;gap:28px;align-items:flex-start;padding:30px 34px}.pilar .ic{flex:none;width:84px;height:84px;border-radius:22px;background:${COR.indigo};display:grid;place-items:center}
 .pilar h3{font-family:"Saira Condensed";font-weight:800;font-size:40px;text-transform:uppercase;letter-spacing:1px}.pilar p{margin-top:6px;font-size:28px;line-height:1.35;color:${COR.texto2}}
 .tab{margin-top:40px;overflow:hidden}.tab .cab,.tab .ln{display:grid;grid-template-columns:70px 1fr repeat(4,84px) 110px;align-items:center;padding:0 30px}
-.tab .cab{height:66px;font-size:22px;color:${COR.texto3}}.tab .ln{height:86px;border-top:2px solid ${COR.linha};font-size:32px}
+.tab .cab{height:58px;font-size:22px;color:${COR.texto3}}.tab .ln{height:74px;border-top:2px solid ${COR.linha};font-size:32px}
 .tab .ln .p{font-family:"Big Shoulders Display";font-weight:800;font-size:44px;text-align:right}.tab .c{text-align:center;color:${COR.texto2}}
 .tab .ln.dest{background:linear-gradient(90deg,rgba(198,244,50,.13),transparent)}
-.time{display:flex;align-items:center;gap:18px;font-weight:700}.sig{width:54px;height:54px;border-radius:15px;display:grid;place-items:center;font-family:"Saira Condensed";font-weight:800;font-size:20px;letter-spacing:1px}
+.time{display:flex;align-items:center;gap:18px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.sig{width:54px;height:54px;border-radius:15px;display:grid;place-items:center;font-family:"Saira Condensed";font-weight:800;font-size:20px;letter-spacing:1px}
 .pos{font-family:"Big Shoulders Display";font-weight:800;font-size:38px;color:${COR.texto3}}
-.rk{display:flex;align-items:center;gap:26px;padding:24px 30px;border-top:2px solid ${COR.linha}}.rk:first-child{border-top:0}
-.rk .nome{font-size:36px;font-weight:700}.rk .ex{font-size:24px;color:${COR.texto3}}.rk .val{margin-left:auto;font-family:"Big Shoulders Display";font-weight:800;font-size:68px;color:${COR.limao}}
+.rk{display:flex;align-items:center;gap:26px;padding:11px 30px;border-top:2px solid ${COR.linha}}.rk:first-child{border-top:0}
+.rk .nome{font-size:34px;font-weight:700}.rk .ex{font-size:24px;color:${COR.texto3}}.rk .val{margin-left:auto;font-family:"Big Shoulders Display";font-weight:800;font-size:62px;color:${COR.limao}}
 .duelo .lados{display:flex;justify-content:space-between;align-items:center;padding:30px 34px}
 .duelo .lado{display:flex;align-items:center;gap:20px;font-family:"Saira Condensed";font-weight:800;font-size:40px;text-transform:uppercase}
 .barra{padding:20px 34px;border-top:2px solid ${COR.linha}}.barra .t{display:flex;justify-content:space-between;font-size:30px;font-weight:700}.barra .t span:nth-child(2){font-size:24px;color:${COR.texto2};font-weight:500;text-transform:uppercase;letter-spacing:2px}
@@ -51,7 +52,7 @@ h2.man{margin-top:20px;font-size:92px}
 .tipos{margin-top:26px;padding:30px 34px;display:flex;gap:40px;align-items:baseline}
 `;
 
-const sigla = (id, nome, tam = 54) => { const c = clube(id, nome); return `<span class="sig" style="width:${tam}px;height:${tam}px;background:${c.c1};color:${c.t};box-shadow:inset 0 -6px 0 ${c.c2}">${esc(c.sigla)}</span>`; };
+const sigla = (id, nome, tam = 54) => escudo(id, tam);
 const icone = (nome) => ({
   aovivo: `<svg width="46" height="46" viewBox="0 0 24 24" fill="none" stroke="${COR.creme}" stroke-width="2.2"><circle cx="12" cy="12" r="3" fill="${COR.limao}" stroke="none"/><path d="M5.6 5.6a9 9 0 0 0 0 12.8M18.4 5.6a9 9 0 0 1 0 12.8M8.5 8.5a5 5 0 0 0 0 7M15.5 8.5a5 5 0 0 1 0 7"/></svg>`,
   dados: `<svg width="46" height="46" viewBox="0 0 24 24" fill="none" stroke="${COR.creme}" stroke-width="2.2"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/><circle cx="16" cy="9" r="2" fill="${COR.limao}" stroke="none"/></svg>`,
@@ -89,7 +90,7 @@ const MODELOS = {
     <div class="cartao tipos"><span class="man" style="font-size:84px;text-transform:none">Aa</span><span style="font-size:28px;color:${COR.texto2}">${s.fontes}</span></div>`,
   tabela: (s) => `<div class="rot rotulo">${esc(s.rotulo || "")}</div><h2 class="man" style="font-size:84px">${destaque(s.titulo)}</h2>
     <div class="cartao tab"><div class="cab rot"><span>#</span><span>Clube</span><span class="c">J</span><span class="c">V</span><span class="c">E</span><span class="c">SG</span><span style="text-align:right">PTS</span></div>
-    ${s.linhas.map((l) => `<div class="ln ${l.dest ? "dest" : ""}"><span class="pos">${l.pos}</span><span class="time">${sigla(l.id, l.nome)}${esc(clube(l.id, l.nome).nome)}</span><span class="c">${l.j}</span><span class="c">${l.v}</span><span class="c">${l.e}</span><span class="c">${l.sg > 0 ? "+" : ""}${l.sg}</span><span class="p">${l.p}</span></div>`).join("")}</div>
+    ${s.linhas.map((l) => `<div class="ln ${l.dest ? "dest" : ""}"><span class="pos">${l.pos}</span><span class="time">${sigla(l.id, l.nome, 48)}${esc(clube(l.id, l.nome).nome)}</span><span class="c">${l.j}</span><span class="c">${l.v}</span><span class="c">${l.e}</span><span class="c">${l.sg > 0 ? "+" : ""}${l.sg}</span><span class="p">${l.p}</span></div>`).join("")}</div>
     ${s.nota ? `<p class="sub" style="font-size:26px;margin-top:22px">${s.nota}</p>` : ""}`,
   ranking: (s) => `<div class="rot rotulo">${esc(s.rotulo || "")}</div><h2 class="man" style="font-size:84px">${destaque(s.titulo)}</h2>
     <div class="cartao" style="margin-top:40px">${s.itens.map((x, k) => `<div class="rk"><span class="pos">${k + 1}</span>${sigla(x.clube, x.clubeNome, 62)}<div><div class="nome">${esc(x.nome)}</div><div class="ex">${esc(x.extra || "")}</div></div><span class="val">${esc(x.valor)}</span></div>`).join("")}</div>
@@ -111,7 +112,7 @@ const MODELOS = {
     <span class="num" style="position:absolute;right:26px;top:22px;font-size:64px;color:${COR.limao}">${esc(s.formacao)}</span></div>
     ${s.nota ? `<p class="sub" style="font-size:28px;margin-top:22px">${s.nota}</p>` : ""}`;
   },
-  noticia: (s) => `<div class="rot rotulo">${esc(s.rotulo || "Notícia")}</div><h2 class="man" style="font-size:${s.tam || 88}px">${destaque(s.titulo)}</h2>
+  noticia: (s) => `${s.clube ? `<div style="position:absolute;right:-60px;bottom:150px;opacity:.16;z-index:-1">${escudo(s.clube, 520)}</div>` : ""}<div class="rot rotulo">${esc(s.rotulo || "Notícia")}</div><h2 class="man" style="font-size:${s.tam || 88}px">${destaque(s.titulo)}</h2>
     <div class="cartao noticia"><p>${s.corpo}</p>${s.fonte ? `<div class="fonte">Fonte: ${esc(s.fonte)}</div>` : ""}</div>`,
   cta: (s) => `<div style="position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:0 90px;z-index:2">
     ${simbolo({ tam: 240, raio: 60 })}<h2 class="man" style="font-size:110px;margin-top:50px">${destaque(s.titulo)}</h2>${s.sub ? `<p class="sub" style="text-align:center">${s.sub}</p>` : ""}
@@ -121,7 +122,9 @@ const MODELOS = {
 export function slideHTML(s, i, n, cfg) {
   const m = MODELOS[s.tipo];
   if (!m) throw new Error(`tipo de slide desconhecido: ${s.tipo}`);
-  return pagina({ w: W, h: H, css: CSS, corpo: moldura(s, i, n, cfg, m(s)) });
+  const miolo = m(s);
+  const cred = [creditoEscudos(miolo), s.credito].filter(Boolean).join(" · ");
+  return pagina({ w: W, h: H, css: CSS, corpo: moldura(s, i, n, cfg, miolo + (cred ? `<div class="creditos">${esc(cred)}</div>` : "")) });
 }
 
 /* foto de perfil: símbolo centralizado, com folga para o recorte redondo do Instagram */

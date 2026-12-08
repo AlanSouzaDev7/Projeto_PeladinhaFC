@@ -15,7 +15,7 @@ import { fileURLToPath } from "node:url";
 import { chromium } from "playwright";
 import { slideHTML, perfilHTML, W, H } from "./posts.mjs";
 import { gerarReel } from "./reels.mjs";
-import { RAIZ } from "./marca.mjs";
+import { RAIZ, esperaImagens, clube } from "./marca.mjs";
 
 export const PASTA_ENTREGA = process.env.ENTREGA || path.join(os.homedir(), "Desktop", "Entre Linhas - Instagram");
 export const CFG = { site: "cazestats.pages.dev", ...(fs.existsSync(path.join(RAIZ, "social", "config.json")) ? JSON.parse(fs.readFileSync(path.join(RAIZ, "social", "config.json"), "utf8")) : {}) };
@@ -30,10 +30,24 @@ async function imagens(paginas, pasta, nav) {
     await pg.setViewportSize({ width: w || W, height: h || H });
     await pg.goto("file:///" + tmp.replace(/\\/g, "/"));
     await pg.evaluate(() => document.fonts.ready);
+    await esperaImagens(pg);
     await pg.screenshot({ path: destino, type: "png" });
   }
   fs.rmSync(tmp, { force: true });
   await pg.close();
+}
+
+/* créditos de uma peça: escudos dos clubes que aparecem nela (com a fonte da imagem), dados e manchetes usados */
+function creditosPeca(p) {
+  const ids = new Set();
+  const anda = (o) => { if (!o || typeof o !== "object") return; if (Array.isArray(o)) return o.forEach(anda);
+    for (const [k, v] of Object.entries(o)) { if (["a", "b", "clube"].includes(k) && typeof v === "string") ids.add(v); else if (k === "clubes" && Array.isArray(v)) v.forEach((x) => ids.add(x)); else if (k === "id" && o.pos != null) ids.add(v); else anda(v); } };
+  anda(p.slides || p.cenas);
+  const fontes = [...new Set([...ids].map((id) => clube(id).escudo?.fonte).filter(Boolean))];
+  const out = [];
+  if (fontes.length) out.push(`Escudos: marcas registradas dos clubes (imagens: ${fontes.join(" e ")})`);
+  out.push(...(p.fontes?.length ? p.fontes.map((f) => `Fonte: ${f}`) : ["Dados: Entre Linhas (cazestats.pages.dev)"]));
+  return out;
 }
 
 function legendasTxt(plano) {
@@ -46,13 +60,18 @@ function legendasTxt(plano) {
   for (const p of pecas) {
     L.push(linha, `${p.id.toUpperCase()} — ${p.tipoPeca}${p.horario ? ` — postar às ${p.horario}` : ""}`, `Pasta: ${p.id}/`, linha);
     if (p.objetivo) L.push(`Por que este post: ${p.objetivo}`, "");
-    L.push("LEGENDA:", p.legenda.trim(), "");
+    // legenda pronta para colar, já com os créditos no fim
+    const cred = creditosPeca(p);
+    L.push("LEGENDA (copie daqui até as hashtags):", p.legenda.trim(), "", ...cred.map((c) => `📌 ${c}`), "");
     if (p.hashtags?.length) L.push(p.hashtags.map((h) => (h.startsWith("#") ? h : `#${h}`)).join(" "), "");
     if (p.audio) L.push(`ÁUDIO: ${p.audio}`, "");
-    if (p.fontes?.length) L.push(`Fontes dos dados: ${p.fontes.join(" · ")}`, "");
     L.push("");
   }
-  L.push(linha, "Dados: Entre Linhas (cazestats.pages.dev), com fontes ESPN, ge e sites oficiais. Confira o placar do dia antes de postar.", "");
+  L.push(linha, "CRÉDITOS", linha,
+    "Escudos: marcas registradas dos respectivos clubes, usados para identificar os times em conteúdo informativo. Imagens: Wikimedia Commons e ESPN.",
+    "Dados: Entre Linhas (cazestats.pages.dev), conferidos com ESPN, ge e sites oficiais dos clubes. Manchetes: sempre com o veículo citado.",
+    "Fontes tipográficas: Big Shoulders Display e Saira (SIL Open Font License). Narração: voz neural Microsoft (Edge).",
+    "Confira o placar do dia antes de postar.", "");
   return L.join("\r\n");
 }
 

@@ -12,7 +12,7 @@ import fs from "node:fs";
 import path from "node:path";
 import { spawn, spawnSync } from "node:child_process";
 import { chromium } from "playwright";
-import { COR, clube, esc, destaque, simbolo, campo, posicoes, pagina, RAIZ } from "./marca.mjs";
+import { COR, clube, esc, destaque, simbolo, campo, posicoes, pagina, RAIZ, escudo, creditoEscudos, esperaImagens } from "./marca.mjs";
 
 export const W = 1080, H = 1920, FPS = 30;
 const LEAD = 0.25, GAP = 0.22, CAUDA = 1.6;
@@ -38,27 +38,27 @@ function visual(v) {
   const cw = 740, ch = 880;
   switch (v.tipo) {
     case "capa":
-      return `<div class="vis capa">${(v.clubes || []).map((id, k) => { const c = clube(id); return `<div class="bloco b${k}" style="background:${c.c1};box-shadow:inset 0 -18px 0 ${c.c2}"><span>${esc(c.sigla)}</span></div>`; }).join(`<div class="vs man">x</div>`)}</div>`;
+      return `<div class="vis capa">${(v.clubes || []).map((id, k) => { const c = clube(id); return `<div class="bloco b${k}" style="box-shadow:inset 0 -18px 0 ${c.c1}">${escudo(id, 230)}</div>`; }).join(`<div class="vs man">x</div>`)}</div>`;
     case "formacao": {
       const c = clube(v.clube);
-      return `<div class="vis quadro" style="width:${cw}px;height:${ch}px">${campo({ w: cw, h: ch, id: "q" })}${jogadores(v.formacao, c, cw, ch)}<span class="bola"></span><span class="esq num">${esc(v.formacao)}</span><span class="tag rot" style="background:${c.c1};color:${c.t}">${esc(c.nome)}</span></div>`;
+      return `<div class="vis quadro" style="width:${cw}px;height:${ch}px">${campo({ w: cw, h: ch, id: "q" })}${jogadores(v.formacao, c, cw, ch)}<span class="bola"></span><span class="esq num">${esc(v.formacao)}</span><span class="tag rot">${escudo(v.clube, 44)}${esc(c.nome)}</span></div>`;
     }
     case "morph": {
       const c = clube(v.clube);
       const forms = v.formacoes.map((f) => posicoes(f));
-      return `<div class="vis quadro" data-morph='${JSON.stringify(forms.map((ps) => ps.map((p) => [p.x * cw - 34, p.y * ch - 34])))}' data-nomes='${JSON.stringify(v.formacoes)}' style="width:${cw}px;height:${ch}px">${campo({ w: cw, h: ch, id: "m" })}${jogadores(v.formacoes[0], c, cw, ch, "mv")}<span class="esq num">${esc(v.formacoes[0])}</span><span class="tag rot" style="background:${c.c1};color:${c.t}">${esc(c.nome)}</span></div>`;
+      return `<div class="vis quadro" data-morph='${JSON.stringify(forms.map((ps) => ps.map((p) => [p.x * cw - 34, p.y * ch - 34])))}' data-nomes='${JSON.stringify(v.formacoes)}' style="width:${cw}px;height:${ch}px">${campo({ w: cw, h: ch, id: "m" })}${jogadores(v.formacoes[0], c, cw, ch, "mv")}<span class="esq num">${esc(v.formacoes[0])}</span><span class="tag rot">${escudo(v.clube, 44)}${esc(c.nome)}</span></div>`;
     }
     case "numeros":
       return `<div class="vis nums">${v.itens.map((x) => `<div class="cart"><div class="num" data-alvo="${esc(x.n)}">${esc(x.n)}</div>${x.u ? `<small>${esc(x.u)}</small>` : ""}<p>${esc(x.t)}</p></div>`).join("")}</div>`;
     case "duelo": {
       const A = clube(v.a), B = clube(v.b);
-      return `<div class="vis duelo"><div class="lados"><b style="background:${A.c1};color:${A.t}">${esc(A.sigla)}</b><span class="rot">vs</span><b style="background:${B.c1};color:${B.t}">${esc(B.sigla)}</b></div>${v.stats.map((x) => { const a = +x.a, b = +x.b, pa = (a / ((a + b) || 1)) * 100; return `<div class="lin"><div class="t"><span>${esc(x.fa ?? a)}</span><em>${esc(x.t)}</em><span>${esc(x.fb ?? b)}</span></div><div class="br"><i class="ba" style="width:${pa}%;background:${A.c1}"></i><i class="bb" style="width:${100 - pa}%;background:${B.c1}"></i></div></div>`; }).join("")}</div>`;
+      return `<div class="vis duelo"><div class="lados"><b>${escudo(v.a, 64)}${esc(A.sigla)}</b><span class="rot">vs</span><b>${esc(B.sigla)}${escudo(v.b, 64)}</b></div>${v.stats.map((x) => { const a = +x.a, b = +x.b, pa = (a / ((a + b) || 1)) * 100; return `<div class="lin"><div class="t"><span>${esc(x.fa ?? a)}</span><em>${esc(x.t)}</em><span>${esc(x.fb ?? b)}</span></div><div class="br"><i class="ba" style="width:${pa}%;background:${A.c1}"></i><i class="bb" style="width:${100 - pa}%;background:${B.c1}"></i></div></div>`; }).join("")}</div>`;
     }
     case "lista":
       return `<div class="vis lista">${v.itens.map((t) => `<div class="it"><i></i><span>${esc(t)}</span></div>`).join("")}</div>`;
     case "split": {
       const A = clube(v.a.clube), B = clube(v.b.clube);
-      return `<div class="vis split"><div class="lado" style="border-color:${A.c1}"><b class="rot" style="background:${A.c1};color:${A.t}">${esc(A.nome)}</b><div class="man">${destaque(v.a.palavra)}</div><p>${esc(v.a.texto)}</p></div><div class="lado" style="border-color:${B.c1}"><b class="rot" style="background:${B.c1};color:${B.t}">${esc(B.nome)}</b><div class="man">${destaque(v.b.palavra)}</div><p>${esc(v.b.texto)}</p></div></div>`;
+      return `<div class="vis split"><div class="lado" style="border-color:${A.c1}"><b class="rot">${escudo(v.a.clube, 46)}${esc(A.nome)}</b><div class="man">${destaque(v.a.palavra)}</div><p>${esc(v.a.texto)}</p></div><div class="lado" style="border-color:${B.c1}"><b class="rot">${escudo(v.b.clube, 46)}${esc(B.nome)}</b><div class="man">${destaque(v.b.palavra)}</div><p>${esc(v.b.texto)}</p></div></div>`;
     }
     case "cta":
       return `<div class="vis cta">${simbolo({ tam: 300, raio: 76 })}<div class="site rot">${esc(v.site || "")}</div></div>`;
@@ -80,20 +80,21 @@ body{background:${COR.fundo}}
 .quadro{top:560px}.jg{position:absolute;width:68px;height:68px;border-radius:20px}
 .bola{position:absolute;width:30px;height:30px;border-radius:50%;background:${COR.limao};box-shadow:0 0 0 8px rgba(198,244,50,.18);left:0;top:0;opacity:0}
 .esq{position:absolute;right:28px;top:22px;font-size:76px;color:${COR.limao}}
-.tag{position:absolute;left:24px;top:26px;padding:10px 18px;border-radius:12px;font-size:26px}
-.capa{top:760px;display:flex;align-items:center;gap:40px}.capa .bloco{width:330px;height:330px;border-radius:84px;display:grid;place-items:center;font-family:"Big Shoulders Display";font-weight:900;font-size:120px;color:#fff}
+.tag{position:absolute;left:22px;top:20px;padding:8px 16px 8px 8px;border-radius:14px;font-size:26px;display:flex;align-items:center;gap:12px;background:rgba(11,15,21,.82);border:2px solid ${COR.linha}}
+.capa{top:760px;display:flex;align-items:center;gap:40px}.capa .bloco{width:330px;height:330px;border-radius:84px;display:grid;place-items:center;background:${COR.cartao};border:2px solid ${COR.linha}}
 .capa .vs{font-size:110px;color:${COR.texto3}}
 .nums{top:640px;width:940px;display:grid;grid-template-columns:1fr 1fr;gap:26px}.nums .cart{background:${COR.cartao};border:2px solid ${COR.linha};border-radius:34px;padding:40px 38px}
 .nums .num{font-size:180px;line-height:.9;color:${COR.creme};display:inline}.nums small{font-family:"Big Shoulders Display";font-weight:800;font-size:70px;color:${COR.limao};margin-left:6px}.nums p{margin-top:18px;font-size:38px;line-height:1.25;color:${COR.texto2}}
 .nums .cart:only-child{grid-column:1/-1}
 .duelo{top:640px;width:940px;background:${COR.cartao};border:2px solid ${COR.linha};border-radius:34px;padding:16px 0}
-.duelo .lados{display:flex;justify-content:space-between;align-items:center;padding:24px 38px}.duelo .lados b{padding:14px 26px;border-radius:16px;font-family:"Saira Condensed";font-weight:800;font-size:40px;letter-spacing:2px}.duelo .lados span{font-size:30px;color:${COR.texto3}}
+.duelo .lados{display:flex;justify-content:space-between;align-items:center;padding:24px 38px}.duelo .lados b{display:flex;align-items:center;gap:16px;font-family:"Saira Condensed";font-weight:800;font-size:40px;letter-spacing:2px}.duelo .lados span{font-size:30px;color:${COR.texto3}}
 .duelo .lin{padding:24px 38px;border-top:2px solid ${COR.linha}}.duelo .t{display:flex;justify-content:space-between;align-items:baseline;font-family:"Big Shoulders Display";font-weight:800;font-size:64px}.duelo .t em{font-style:normal;font-family:"Saira Condensed";font-weight:700;font-size:28px;letter-spacing:2px;text-transform:uppercase;color:${COR.texto2}}
 .duelo .br{display:flex;gap:10px;height:20px;margin-top:12px}.duelo .br i{display:block;height:100%;border-radius:10px;transform-origin:left}.duelo .br i.bb{transform-origin:right}
 .lista{top:640px;width:940px;display:flex;flex-direction:column;gap:22px}.lista .it{display:flex;gap:26px;align-items:center;background:${COR.cartao};border:2px solid ${COR.linha};border-radius:30px;padding:34px 38px;font-size:44px;font-weight:700}.lista i{flex:none;width:30px;height:30px;border-radius:9px;background:${COR.limao}}
 .split{top:640px;width:940px;display:grid;grid-template-columns:1fr 1fr;gap:24px}.split .lado{background:${COR.cartao};border:2px solid ${COR.linha};border-top:14px solid;border-radius:34px;padding:34px 30px 40px}
-.split b{display:inline-block;padding:10px 16px;border-radius:12px;font-size:24px}.split .man{margin-top:26px;font-size:96px}.split p{margin-top:18px;font-size:32px;line-height:1.3;color:${COR.texto2}}
+.split b{display:flex;align-items:center;gap:12px;font-size:26px}.split .man{margin-top:26px;font-size:96px}.split p{margin-top:18px;font-size:32px;line-height:1.3;color:${COR.texto2}}
 .cta{top:760px;display:flex;flex-direction:column;align-items:center;gap:40px}.cta .site{font-size:44px;color:${COR.texto};padding:20px 34px;border-radius:20px;background:${COR.cartao};border:2px solid ${COR.linha}}
+.cred{position:absolute;left:70px;right:150px;top:150px;font-size:20px;color:${COR.texto3};z-index:5}
 .leg{position:absolute;left:70px;right:150px;bottom:360px;text-align:left;z-index:6}
 .leg span{display:inline;padding:8px 14px;line-height:1.75;font-size:44px;font-weight:700;background:rgba(11,15,21,.88);color:${COR.creme};box-decoration-break:clone;-webkit-box-decoration-break:clone;border-radius:10px}
 .leg span b{color:${COR.limao};font-weight:800;white-space:nowrap}
@@ -152,7 +153,8 @@ function htmlReel(reel, tempos, total, cfg) {
   const cenas = reel.cenas.map((c, i) => {
     const linhas = String(c.manchete || "").split("|").map((l) => `<span>${destaque(l)}</span>`).join("");
     const leg = c.legenda === false ? "" : `<div class="leg" data-b='${JSON.stringify(blocosLegenda(c.legendaTexto || c.fala)).replace(/'/g, "&#39;")}'></div>`;
-    return `<section class="cena" data-i="${i}"><div class="txt">${c.rotulo ? `<div class="rot rotulo">${esc(c.rotulo)}</div>` : ""}${linhas ? `<h1 class="man h">${linhas}</h1>` : ""}</div>${visual({ ...c.visual, site: cfg.site })}${leg}</section>`;
+    const vis = visual({ ...c.visual, site: cfg.site }); const cred = [creditoEscudos(vis), c.credito].filter(Boolean).join(" · ");
+    return `<section class="cena" data-i="${i}">${cred ? `<div class="cred">${esc(cred)}</div>` : ""}<div class="txt">${c.rotulo ? `<div class="rot rotulo">${esc(c.rotulo)}</div>` : ""}${linhas ? `<h1 class="man h">${linhas}</h1>` : ""}</div>${vis}${leg}</section>`;
   }).join("");
   return pagina({ w: W, h: H, css: CSS, corpo: `<div class="fundo"></div><div class="prog"><i></i></div><div class="marca">${simbolo({ tam: 58, raio: 18 })}Entre Linhas</div>${cenas}`,
     script: `window.TEMPOS=${JSON.stringify(tempos)};window.TOTAL=${total};${MOTOR}` });
@@ -187,6 +189,7 @@ export async function gerarReel(reel, pastaTrab, destinoMp4, cfg, log = console.
   const pg = await nav.newPage({ viewport: { width: W, height: H }, deviceScaleFactor: 1 });
   await pg.goto("file:///" + html.replace(/\\/g, "/"));
   await pg.evaluate(() => document.fonts.ready);
+  await esperaImagens(pg);
   await pg.waitForTimeout(300);
   const quadros = Math.ceil(total * FPS);
   const enc = spawn(ff, ["-y", "-hide_banner", "-loglevel", "error", "-f", "image2pipe", "-framerate", String(FPS), "-c:v", "mjpeg", "-i", "-", "-i", voz,
