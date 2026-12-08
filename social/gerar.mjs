@@ -1,11 +1,12 @@
 /* © 2026 Alan Evangelista de Souza Martins (AlanSouzaDev7). Todos os direitos reservados. Autor: Alan Evangelista de Souza Martins. */
 /* ==========================================================================
-   Entre Linhas no Instagram — gera um pacote a partir de um plano (JSON) e entrega o .zip com a data do dia em
-   "Área de Trabalho/Entre Linhas - Instagram".
+   Entre Linhas no Instagram — gera um pacote a partir de um plano (JSON). Guarda a pasta e o .zip com a data do dia em
+   %LOCALAPPDATA%EntreLinhasInstagram e escreve ENVIAR.json: a lista do que mandar para o celular (Claude), peça por
+   peça, na ordem de postagem, com a legenda de cada envio.
    Plano: { data, titulo, perfil?: true, bio?: [..], posts: [{ id, formato: "carrossel"|"imagem", slides: [...],
             legenda, hashtags: [..], horario? }], reels: [{ id, titulo, voz?, velocidade?, tom?, cenas: [...],
             legenda, hashtags, horario? }] }
-   Uso: node social/gerar.mjs <plano.json> [--sem-reels] [--manter]   (--manter deixa a pasta aberta ao lado do zip)
+   Uso: node social/gerar.mjs <plano.json> [--sem-reels]
    ========================================================================== */
 import fs from "node:fs";
 import os from "node:os";
@@ -17,7 +18,7 @@ import { slideHTML, perfilHTML, W, H } from "./posts.mjs";
 import { gerarReel } from "./reels.mjs";
 import { RAIZ, esperaImagens, clube } from "./marca.mjs";
 
-export const PASTA_ENTREGA = process.env.ENTREGA || path.join(os.homedir(), "Desktop", "Entre Linhas - Instagram");
+export const PASTA_ENTREGA = process.env.ENTREGA || path.join(process.env.LOCALAPPDATA || path.join(os.homedir(), "AppData", "Local"), "EntreLinhas", "Instagram");
 export const CFG = { site: "entrelinhasfc.pages.dev", ...(fs.existsSync(path.join(RAIZ, "social", "config.json")) ? JSON.parse(fs.readFileSync(path.join(RAIZ, "social", "config.json"), "utf8")) : {}) };
 
 const hoje = () => { const d = new Date(); return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`; };
@@ -75,7 +76,7 @@ function legendasTxt(plano) {
   return L.join("\r\n");
 }
 
-export async function gerarPacote(plano, { semReels = false, manter = false, log = console.log } = {}) {
+export async function gerarPacote(plano, { semReels = false, manter = true, log = console.log } = {}) {
   const data = plano.data || hoje();
   const trab = path.join(os.tmpdir(), `entrelinhas-${data}-${Date.now()}`);
   const pasta = path.join(trab, `Entre Linhas ${data}`);
@@ -109,15 +110,28 @@ export async function gerarPacote(plano, { semReels = false, manter = false, log
   fs.rmSync(zip, { force: true });
   const z = spawnSync("powershell", ["-NoProfile", "-Command", `Compress-Archive -LiteralPath '${pasta.replace(/'/g, "''")}' -DestinationPath '${zip.replace(/'/g, "''")}' -CompressionLevel Optimal`], { encoding: "utf8" });
   if (z.status !== 0) throw new Error(`zip falhou: ${z.stderr}`);
-  if (manter) fs.cpSync(pasta, path.join(PASTA_ENTREGA, `Entre Linhas ${data}`), { recursive: true });
+  const final = path.join(PASTA_ENTREGA, `Entre Linhas ${data}`);
+  fs.rmSync(final, { recursive: true, force: true });
+  if (manter) fs.cpSync(pasta, final, { recursive: true });
   fs.rmSync(trab, { recursive: true, force: true });
-  log(`entregue: ${zip}`);
+  // o que mandar para o celular, peça por peça (cada item vira um envio com legenda curta)
+  const envios = [];
+  const arqs = (dir) => (fs.existsSync(dir) ? fs.readdirSync(dir).filter((n) => /.(png|jpg|mp4)$/i.test(n)).sort((a, b) => (/.mp4$/i.test(b) ? 1 : 0) - (/.mp4$/i.test(a) ? 1 : 0) || a.localeCompare(b)).map((n) => path.join(dir, n)) : []);
+  envios.push({ legenda: `Entre Linhas ${data}: legendas, bios e horários de cada post`, arquivos: [path.join(final, "LEGENDAS E BIO.txt")] });
+  if (plano.perfil) envios.push({ legenda: "Foto de perfil (1080x1080)", arquivos: arqs(path.join(final, "perfil")) });
+  const pecas = [...(plano.posts || []).map((p) => ({ ...p, rot: p.formato === "imagem" ? "Post" : `Carrossel (${p.slides.length} imagens, nesta ordem)` })), ...(plano.reels || []).filter(() => !semReels).map((r) => ({ ...r, rot: "Reels" }))]
+    .sort((a, b) => String(a.horario || "99").localeCompare(String(b.horario || "99")));
+  for (const p of pecas) envios.push({ legenda: `${p.rot}${p.horario ? ` — postar às ${p.horario}` : ""}: ${p.titulo || p.id}`, arquivos: arqs(path.join(final, p.id)) });
+  envios.push({ legenda: "Pacote completo (.zip)", arquivos: [zip] });
+  fs.writeFileSync(path.join(PASTA_ENTREGA, `ENVIAR ${data}.json`), JSON.stringify(envios, null, 2));
+  log(`pronto: ${final}`);
+  log(`enviar ao celular: ${path.join(PASTA_ENTREGA, `ENVIAR ${data}.json`)}`);
   return zip;
 }
 
 if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
   const arq = process.argv[2];
-  if (!arq) { console.error("uso: node social/gerar.mjs <plano.json> [--sem-reels] [--manter]"); process.exit(2); }
+  if (!arq) { console.error("uso: node social/gerar.mjs <plano.json> [--sem-reels]"); process.exit(2); }
   const plano = JSON.parse(fs.readFileSync(arq, "utf8"));
-  gerarPacote(plano, { semReels: process.argv.includes("--sem-reels"), manter: process.argv.includes("--manter") }).catch((e) => { console.error(e); process.exit(1); });
+  gerarPacote(plano, { semReels: process.argv.includes("--sem-reels") }).catch((e) => { console.error(e); process.exit(1); });
 }

@@ -6,8 +6,8 @@
    Variação: o clube do raio-x gira pelos 20 da Série A; o duelo usa os clubes em alta; a notícia é a manchete
    mais recente com clube; os Reels alternam o formato pelo dia da semana.
    Uso:
-     node --use-system-ca social/rotina.mjs                 gera o pacote do dia e entrega o zip
-     node --use-system-ca social/rotina.mjs --se-faltar     só gera se o zip de hoje ainda não existe (reserva do agendador)
+     node --use-system-ca social/rotina.mjs                 gera o pacote do dia (pasta, zip e ENVIAR.json para mandar ao celular)
+     node --use-system-ca social/rotina.mjs --se-faltar     só gera se o pacote de hoje ainda não existe
      node --use-system-ca social/rotina.mjs --so-plano x.json   só escreve o plano (para revisar/enriquecer antes de gerar)
    ========================================================================== */
 import fs from "node:fs";
