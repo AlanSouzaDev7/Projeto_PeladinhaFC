@@ -1,0 +1,323 @@
+{
+  "titulo": "Pacote de estreia: quem somos, Reels tático (Palmeiras x Flamengo 2026), foto de perfil e bio",
+  "perfil": true,
+  "bio": [
+    "O jogo além do placar ⚽📊 Estatística, tática e placar ao vivo do futebol brasileiro, das Séries A a D. Grátis e sem cadastro 👇",
+    "Futebol brasileiro explicado em números 📊 Tática em 1 minuto, estatística da rodada e jogo ao vivo. Tudo grátis no site 👇",
+    "Entre Linhas | dados e tática do futebol brasileiro ⚽ Brasileirão, Copa do Brasil e Libertadores em números. Siga e entenda o jogo 👇"
+  ],
+  "posts": [
+    {
+      "id": "post-01-quem-somos",
+      "formato": "carrossel",
+      "horario": "12:00",
+      "objetivo": "Post fixado de apresentação: explica quem somos, a proposta, o objetivo e a identidade visual.",
+      "slides": [
+        {
+          "tipo": "capa",
+          "chip": "<b>Prazer</b>",
+          "rotulo": "Muito prazer",
+          "titulo": "Somos o *Entre Linhas*",
+          "tam": 168,
+          "sub": "O futebol brasileiro explicado <b>com números</b> e com o olhar de quem entende o jogo."
+        },
+        {
+          "tipo": "numeros",
+          "chip": "Quem somos",
+          "rotulo": "Quem somos",
+          "titulo": "Um site de futebol *feito por torcedor*",
+          "sub": "Placar ao vivo, tabela, estatística e tática num só lugar.",
+          "itens": [
+            {
+              "n": "156",
+              "t": "clubes das Séries A, B, C e D"
+            },
+            {
+              "n": "11",
+              "t": "competições: Brasileirão, Copa do Brasil, Libertadores, Sul-Americana e estaduais"
+            },
+            {
+              "n": "12",
+              "u": "min",
+              "t": "é o intervalo do nosso robô de dados, o dia inteiro"
+            },
+            {
+              "n": "R$ 0",
+              "t": "sem assinatura, sem anúncio e sem cadastro obrigatório"
+            }
+          ]
+        },
+        {
+          "tipo": "pilares",
+          "chip": "Proposta",
+          "rotulo": "Nossa proposta",
+          "titulo": "Ler o jogo *além do placar*",
+          "itens": [
+            {
+              "icone": "aovivo",
+              "t": "Ao vivo",
+              "d": "Placar, escalações e lances de cada partida, minuto a minuto."
+            },
+            {
+              "icone": "dados",
+              "t": "Estatística",
+              "d": "Tabela, artilharia, gols esperados e o raio-x de cada clube."
+            },
+            {
+              "icone": "tatica",
+              "t": "Tática",
+              "d": "Esquemas, mapas de calor e o porquê de cada resultado."
+            }
+          ]
+        },
+        {
+          "tipo": "texto",
+          "chip": "Objetivo",
+          "rotulo": "Nosso objetivo",
+          "titulo": "Fazer você *entender* o seu time",
+          "corpo": "Saber quem ganhou é fácil. A gente quer mostrar <b>como</b>, <b>por quê</b> e o que muda na próxima rodada.",
+          "itens": [
+            "Números conferidos com fontes oficiais: ESPN, ge e sites dos clubes",
+            "Linguagem de torcedor, sem complicar",
+            "Todo dia: estatística, tática e o que está em alta"
+          ]
+        },
+        {
+          "tipo": "identidade",
+          "chip": "Identidade",
+          "rotulo": "Identidade visual",
+          "titulo": "Cada detalhe *joga junto*",
+          "corpo": "Nosso símbolo é um time em campo: <b style='color:#F1EDE1'>11 quadrados numa formação</b> e a bola em verde-limão. É o jogo visto de cima, do jeito que a gente analisa.",
+          "cores": [
+            [
+              "#3B4EEA",
+              "Índigo",
+              "#F1EDE1"
+            ],
+            [
+              "#C6F432",
+              "Limão",
+              "#0b0f15"
+            ],
+            [
+              "#F1EDE1",
+              "Creme",
+              "#0b0f15"
+            ],
+            [
+              "#0B0F15",
+              "Grafite",
+              "#F1EDE1"
+            ]
+          ],
+          "fontes": "Big Shoulders Display nas manchetes<br>Saira nos textos e nos números"
+        },
+        {
+          "tipo": "texto",
+          "chip": "Aqui no perfil",
+          "rotulo": "O que vem por aí",
+          "titulo": "Todo dia, *um motivo* pra seguir",
+          "itens": [
+            "Estatística da rodada: tabela, artilharia e duelos",
+            "Tática explicada em Reels de 1 minuto",
+            "Rankings e curiosidades dos 20 da Série A",
+            "As notícias do dia com contexto e números"
+          ]
+        },
+        {
+          "tipo": "cta",
+          "titulo": "Siga e *entre no jogo*",
+          "sub": "Placar, tabela e estatísticas de graça no site.",
+          "botao": "Link na bio"
+        }
+      ],
+      "legenda": "Muito prazer, nós somos o Entre Linhas 👋\n\nUm site gratuito de futebol brasileiro: placar ao vivo, tabela, estatística e tática de 156 clubes das Séries A, B, C e D, mais Copa do Brasil, Libertadores, Sul-Americana e estaduais.\n\nNossa proposta é simples: ler o jogo além do placar. Mostrar como e por que cada resultado aconteceu, com números conferidos em fontes oficiais.\n\nAqui no perfil vai ter estatística da rodada, tática explicada em 1 minuto, rankings, duelos e as notícias do dia com contexto.\n\nArrasta pro lado e conhece a gente ➡️\nO site completo está no link da bio. Sem cadastro, sem anúncio, de graça.",
+      "hashtags": [
+        "futebolbrasileiro",
+        "brasileirao",
+        "estatistica",
+        "taticadefutebol",
+        "entrelinhas"
+      ]
+    }
+  ],
+  "reels": [
+    {
+      "id": "reels-01-palmeiras-x-flamengo",
+      "titulo": "Palmeiras x Flamengo: por que um ganhou as copas e o outro o Brasileirão",
+      "horario": "19:00",
+      "objetivo": "Reels de estreia, com tema quente e comparação que gera comentário (padrão x adaptação).",
+      "voz": "pt-BR-AntonioNeural",
+      "velocidade": "+20%",
+      "tom": "+3Hz",
+      "cenas": [
+        {
+          "rotulo": "Tática explicada",
+          "manchete": "Duas copas.|*Um Brasileirão.*",
+          "visual": {
+            "tipo": "capa",
+            "clubes": [
+              "palmeiras",
+              "flamengo"
+            ]
+          },
+          "fala": "O Palmeiras ganhou duas copas. O Flamengo, o Brasileirão. E a explicação tá no jeito de jogar.",
+          "falaTTS": "O Palmeiras ganhou duas copas. O Flamengo, o Brasileirão. E a explicação... tá no jeito de jogar."
+        },
+        {
+          "rotulo": "Flamengo · Leonardo Jardim",
+          "manchete": "Sempre o|*mesmo desenho*",
+          "visual": {
+            "tipo": "formacao",
+            "clube": "flamengo",
+            "formacao": "4-2-3-1"
+          },
+          "fala": "Começa pelo Flamengo: o 4-2-3-1 em 61 de 65 jogos. Sempre o mesmo desenho.",
+          "falaTTS": "Começa pelo Flamengo. O quatro, dois, três, um, em sessenta e um de sessenta e cinco jogos. Sempre o mesmo desenho."
+        },
+        {
+          "rotulo": "Com a bola",
+          "manchete": "A bola|*é dele*",
+          "visual": {
+            "tipo": "numeros",
+            "itens": [
+              {
+                "n": "57",
+                "u": "%",
+                "t": "de posse de bola"
+              },
+              {
+                "n": "571",
+                "t": "passes por jogo, o maior número da Série A"
+              }
+            ]
+          },
+          "fala": "Com a bola, ele manda. 57% de posse e o maior número de passes da Série A.",
+          "falaTTS": "Com a bola, ele manda. Cinquenta e sete por cento de posse. E o maior número de passes da Série A."
+        },
+        {
+          "rotulo": "Resultado",
+          "manchete": "O melhor|*ataque*",
+          "visual": {
+            "tipo": "numeros",
+            "itens": [
+              {
+                "n": "76",
+                "t": "gols no Brasileirão, 2 por jogo"
+              },
+              {
+                "n": "15",
+                "t": "gols nos últimos 15 minutos"
+              }
+            ]
+          },
+          "fala": "Resultado: melhor ataque, 76 gols. E 15 deles nos últimos 15 minutos.",
+          "falaTTS": "Resultado: melhor ataque. Setenta e seis gols. E quinze deles, nos últimos quinze minutos."
+        },
+        {
+          "rotulo": "Pontos corridos",
+          "manchete": "38 rodadas.|*Um padrão.*",
+          "visual": {
+            "tipo": "lista",
+            "itens": [
+              "Mesmo desenho toda semana",
+              "Time que se conhece de olhos fechados",
+              "63% de aproveitamento fora de casa"
+            ]
+          },
+          "fala": "Em pontos corridos, isso vale ouro. São 38 rodadas. Ganha quem repete o padrão.",
+          "falaTTS": "Em pontos corridos, isso vale ouro. São trinta e oito rodadas. Ganha quem repete o padrão."
+        },
+        {
+          "rotulo": "Palmeiras · Abel Ferreira",
+          "manchete": "Um plano|*pra cada jogo*",
+          "visual": {
+            "tipo": "morph",
+            "clube": "palmeiras",
+            "formacoes": [
+              "4-2-3-1",
+              "3-4-2-1",
+              "4-4-2"
+            ]
+          },
+          "pausa": 0.8,
+          "fala": "Agora, o Palmeiras. Abel Ferreira muda o esquema conforme o adversário: 4-2-3-1, 3-4-2-1, 4-4-2.",
+          "falaTTS": "Agora, o Palmeiras. Abel Ferreira muda o esquema conforme o adversário. Quatro, dois, três, um. Três, quatro, dois, um. Quatro, quatro, dois."
+        },
+        {
+          "rotulo": "Sem a bola",
+          "manchete": "A melhor|*defesa*",
+          "visual": {
+            "tipo": "numeros",
+            "itens": [
+              {
+                "n": "30",
+                "t": "gols sofridos em 38 jogos"
+              },
+              {
+                "n": "52",
+                "u": "%",
+                "t": "de posse: não precisa da bola pra mandar"
+              }
+            ]
+          },
+          "fala": "Ele fica menos com a bola. Mas defende como ninguém: 30 gols sofridos, a melhor defesa da Série A.",
+          "falaTTS": "Ele fica menos com a bola. Mas defende como ninguém. Trinta gols sofridos. A melhor defesa da Série A."
+        },
+        {
+          "rotulo": "Mata-mata",
+          "manchete": "Sabe|*sofrer*",
+          "visual": {
+            "tipo": "lista",
+            "itens": [
+              "3 vezes classificado nos pênaltis",
+              "LDU, Fluminense e Vasco",
+              "Finais: 1 a 0 no Estudiantes e 2 a 1 no Grêmio"
+            ]
+          },
+          "fala": "No mata-mata, errar atrás custa caro. O Palmeiras passou três vezes nos pênaltis e venceu as duas finais por um gol.",
+          "falaTTS": "No mata-mata, errar atrás custa caro. O Palmeiras passou três vezes nos pênaltis, e venceu as duas finais por um gol."
+        },
+        {
+          "rotulo": "Resumindo",
+          "manchete": "Dois caminhos|*pro título*",
+          "visual": {
+            "tipo": "split",
+            "a": {
+              "clube": "flamengo",
+              "palavra": "*Constância*",
+              "texto": "Mesmo desenho, muita bola e o mesmo ritmo por 38 rodadas."
+            },
+            "b": {
+              "clube": "palmeiras",
+              "palavra": "*Adaptação*",
+              "texto": "Muda o plano, fecha a defesa e decide no detalhe."
+            }
+          },
+          "fala": "Resumindo: o Flamengo é constância. O Palmeiras, adaptação. Cada um no campeonato certo.",
+          "falaTTS": "Resumindo. O Flamengo é constância. O Palmeiras, adaptação. Cada um, no campeonato certo."
+        },
+        {
+          "rotulo": "Comenta aí",
+          "manchete": "Padrão|ou *plano*?",
+          "visual": {
+            "tipo": "cta"
+          },
+          "fala": "E pro seu time: padrão ou plano? Comenta. Os números completos tão no Entre Linhas, link na bio."
+        }
+      ],
+      "legenda": "Mesma temporada, dois jeitos de ser campeão 🏆\n\nO Palmeiras levou Libertadores e Copa do Brasil mudando o plano a cada jogo e com a melhor defesa da Série A (30 gols sofridos).\nO Flamengo levou o Brasileirão repetindo o 4-2-3-1 em 61 de 65 jogos, com 57% de posse e o melhor ataque (76 gols).\n\nPontos corridos premiam constância. Mata-mata premia quem sabe sofrer.\n\nE pro seu time: padrão ou plano? Comenta 👇\nNúmeros completos no Entre Linhas, link na bio.",
+      "hashtags": [
+        "palmeiras",
+        "flamengo",
+        "taticadefutebol",
+        "brasileirao",
+        "libertadores"
+      ],
+      "audio": "A narração já está no vídeo. No app, se quiser, coloque uma música em alta bem baixinha (5 a 10%) por baixo: o Instagram costuma entregar mais Reels com áudio em tendência.",
+      "fontes": [
+        "Entre Linhas: raio-x do Brasileirão 2026, escalações por jogo, chaves da Libertadores e da Copa do Brasil"
+      ]
+    }
+  ]
+}
