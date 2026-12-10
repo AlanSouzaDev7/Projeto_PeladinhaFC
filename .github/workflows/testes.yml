@@ -94,6 +94,9 @@ jobs:
       - name: Assistente — benchmark de perguntas difíceis (3 clubes, gabarito calculado dos dados; mínimo 90% de acerto)
         timeout-minutes: 3
         run: node tests/tecnico-dificeis.mjs
+      - name: API do assistente (temporadas ESPN com a conta conferida e pesquisa na Wikipédia, sem internet)
+        timeout-minutes: 2
+        run: node tests/assistente-api.mjs
       - name: Histórico de jogos (conversão e carga das temporadas)
         timeout-minutes: 2
         run: python -X utf8 tests/historico_casos.py

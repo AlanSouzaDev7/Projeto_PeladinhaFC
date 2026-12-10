@@ -225,12 +225,49 @@
   const compDaPergunta = (t) => (/\b(temporada|no ano|em 20\d\d|todas as competicoes|somando tudo|no total|geral do ano)\b/.test(t) ? TODAS : compDe(t));
   /* prepara (navegador): carrega os arquivos das competições que a pergunta pede, antes de responder */
   async function prepara(q, D, mem = {}) {
-    if (!D || typeof window === "undefined" || !window.DADOS) return;
-    const t = norm(q), comp = compDaPergunta(t) || mem.comp, ids = new Set();
+    if (!D) return;
+    const t = corrige(norm(q), D);
+    // temporadas citadas ("2025 x 2026", "ano passado"): busca na API do assistente (e o ano atual, para comparar)
+    const anos = anosDaPergunta(t, D), atual = anoAtual(D);
+    if (anos.length && D.api?.temporada) {
+      const pedir = new Set(anos); if (anos.length === 1 && anos[0] !== atual) pedir.add(atual);
+      D.temporadas = D.temporadas || {};
+      await Promise.all([...pedir].filter((a) => !D.temporadas[a]).map(async (a) => { D.temporadas[a] = await D.api.temporada(a).catch(() => null) || { erro: true }; }));
+    }
+    if (typeof window === "undefined" || !window.DADOS) return;
+    const comp = compDaPergunta(t) || mem.comp, ids = new Set();
     if (comp && COMP_ARQ[comp]) ids.add(COMP_ARQ[comp]);
     if (comp === TODAS || /campanha|competicoes|em quais|quais (torneios|competicoes)|resumo da temporada|\bfinal|finais|decis|penalt/.test(t)) Object.values(COMP_ARQ).forEach((x) => ids.add(x));
     D.comps = D.comps || {};
     await Promise.all([...ids].filter((x) => !D.comps[x]).map(async (x) => { const d = await window.DADOS.carrega(`competicoes/${x}`).catch(() => null); if (d) D.comps[x] = d; }));
+  }
+  /* respondeCompleto: o caminho inteiro de uma pergunta difícil (2 a 10 segundos no máximo):
+     1) busca os dados que a pergunta pede (competição, temporadas);  2) responde;  3) o verificador relê a resposta;
+     4) se ela foi barrada, ou se não deu para responder um assunto amplo, consulta a pesquisa da API (Wikipédia, com
+     a fonte);  5) sem nada confiável, diz que não tem certeza em vez de arriscar. */
+  async function respondeCompleto(q, D, mem = {}) {
+    try { await prepara(q, D, mem); } catch { /* sem a busca: responde com o que já tem */ }
+    const daWiki = (w) => ({ ok: true, intencao: "pesquisa", semEnfeite: true, texto: w.confianca === "baixa" ? `Não achei a resposta exata nos dados do site nem na Wikipédia. O trecho mais próximo do artigo do ${D.clube.name}: ${w.frases.join(" ")}` : `Isso os números do site não respondem, mas o artigo do ${D.clube.name} na Wikipédia diz: ${w.frases.join(" ")}`, confianca: w.confianca, links: [["Fonte: Wikipédia", w.fonte]], memoria: { ...mem, tema: "pesquisa" } });
+    // pergunta histórica (um ano antes de 2015, que os dados do site não alcançam): a pesquisa vem primeiro, e só vale
+    // se a frase encontrada tiver o ano perguntado
+    const anoHist = /\b(19\d\d|200\d|201[0-4])\b/.exec(q)?.[1];
+    if (anoHist && D.api?.pesquisa) {
+      const w = await D.api.pesquisa(q).catch(() => null);
+      const comAno = (w?.frases || []).filter((f) => f.includes(anoHist));
+      if (comAno.length) return daWiki({ ...w, frases: comAno });
+    }
+    let r = responde(q, D, mem);
+    const v = verifica(q, r, D);
+    if (!v.ok) r = { ok: false, intencao: r.intencao, barrada: v.motivos, texto: `Não tenho certeza dessa resposta (${v.motivos[0]}), então prefiro não arriscar. Tenta perguntar de outro jeito?`, sugestoes: r.sugestoes || sugestoes(D), memoria: mem };
+    const pesquisavel = (!r.ok || r.tentaPesquisa) && r.intencao !== "sem-dado" && D.api?.pesquisa && !/^(oi|ola|valeu|tchau)/.test(norm(q).trim());
+    if (pesquisavel) {
+      const w = await D.api.pesquisa(q).catch(() => null);
+      if (w?.frases?.length) {
+        const rw = daWiki(w);
+        if (verifica(q, rw, D).ok || /\b(19|20)\d\d\b/.test(q)) r = rw;
+      }
+    }
+    return r;
   }
 
   /* ---------- erros de digitação: "artilhero", "libertadoris", "escalaçao" viram a palavra certa ----------
@@ -498,6 +535,103 @@
     if (jog) return { semEnfeite: true, texto: marcou.length ? `Sim! ${jog.nome} marcou ${lista(marcou)}.` : `Não: ${jog.nome} não marcou nas finais do ${C.name} na temporada (${out.length === 1 ? out[0] : `${pl(out.length, "final", "finais")}`}).`, jogador: { id: jog.id, nome: jog.nome } };
     return { texto: `${out.length === 1 ? "A final" : "As finais"} do ${C.name} na temporada: ${out.join("; ")}.` };
   }
+
+  /* ---------- temporadas de anos diferentes (API do assistente, /assistente/temporada: ESPN com a conta conferida) ----------
+     D.temporadas[ano] = { tabela, competicoes, artilheiros, garcons, validacao }. Só entra na conversa o que passou na
+     validação do servidor; o ano atual também vem da API, para comparar números da mesma fonte. */
+  const anoAtual = (D) => { const js = (D.resultados || []).filter((j) => j.state === "post" && j.date).map((j) => j.date).sort(); return Number((js.at(-1) || new Date().toISOString()).slice(0, 4)); };
+  function anosDaPergunta(t, D) {
+    const atual = anoAtual(D), anos = new Set();
+    for (const m of t.matchAll(/\b(20[12]\d)\b/g)) anos.add(+m[1]);
+    if (/\b(ano|temporada) passad[ao]\b|\bano anterior\b|\btemporada anterior\b/.test(t)) anos.add(atual - 1);
+    if (/\b(retrasad[ao]|dois anos atras)\b/.test(t)) anos.add(atual - 2);
+    if (anos.size && /\b(este ano|esse ano|nesta temporada|nessa temporada|agora|atual|hoje)\b/.test(t)) anos.add(atual);
+    return [...anos].filter((a) => a >= 2015 && a <= atual).sort();
+  }
+  const temValida = (D, ano) => { const x = D.temporadas?.[ano]; return x && !x.erro && (x.validacao?.ok !== false) ? x : null; };
+  const pctA = (v) => (v == null ? "—" : `${String(Math.round(v)).replace(".", ",")}%`);
+  const sinal = (n) => (n > 0 ? `+${n}` : `${n}`);
+  // comparação de duas temporadas: a principal diferença (a métrica que mais mudou) e o resto do quadro
+  function comparaAnos(D, a, b, t = "") {
+    const C = D.clube, A = temValida(D, a), B = temValida(D, b);
+    // "melhorou?" / "piorou?": a resposta direta vem primeiro, pelos pontos e pela posição no Brasileirão
+    if (A?.tabela && B?.tabela && /melhorou|piorou|evoluiu|regrediu|foi melhor|foi pior/.test(t)) {
+      const r = comparaAnos(D, a, b), ta = A.tabela, tb = B.tabela, dp = tb.pontos - ta.pontos, dpos = ta.pos - tb.pos;
+      const veredito = dp > 0 && dpos >= 0 ? `Sim, em resultado: ${dp} pontos a mais${dpos > 0 ? ` e ${dpos} posições acima` : " e a mesma posição"} no Brasileirão.`
+        : dp < 0 && dpos <= 0 ? `Não, em resultado: ${-dp} pontos a menos${dpos < 0 ? ` e ${-dpos} posições abaixo` : " e a mesma posição"} no Brasileirão.`
+        : `Depende do critério: ${dp >= 0 ? `${dp} pontos a mais` : `${-dp} pontos a menos`}, mas ${dpos >= 0 ? `${dpos} posições acima` : `${-dpos} posições abaixo`} no Brasileirão.`;
+      return { ...r, texto: `${veredito} ${r.texto}` };
+    }
+    if (!A || !B) return { texto: `Não consegui buscar com segurança os números ${!A ? `de ${a}` : ""}${!A && !B ? " e " : ""}${!B ? `de ${b}` : ""} agora (a fonte não respondeu ou a conta não fechou). Tente de novo em instantes.`, falhou: true };
+    const ta = A.tabela, tb = B.tabela, ba = A.competicoes?.["Brasileirão"], bb = B.competicoes?.["Brasileirão"];
+    const cands = [];
+    if (ta && tb) {
+      cands.push({ k: "pos", peso: Math.abs(ta.pos - tb.pos) / 3, txt: () => `${tb.pos < ta.pos ? "subiu" : "caiu"} na tabela: ${ta.pos}º em ${a}, ${tb.pos}º em ${b}` });
+      cands.push({ k: "pts", peso: Math.abs(tb.pontos - ta.pontos) / 8, txt: () => `${tb.pontos > ta.pontos ? "somou mais" : "somou menos"} pontos: ${ta.pontos} em ${a}, ${tb.pontos} em ${b} (${sinal(tb.pontos - ta.pontos)})` });
+      cands.push({ k: "def", peso: Math.abs(tb.gc - ta.gc) / 8, txt: () => `a defesa ${tb.gc > ta.gc ? "piorou" : "melhorou"}: sofreu ${ta.gc} gols em ${a} e ${tb.gc} em ${b} (${sinal(tb.gc - ta.gc)})` });
+      cands.push({ k: "atq", peso: Math.abs(tb.gp - ta.gp) / 8, txt: () => `o ataque ${tb.gp > ta.gp ? "melhorou" : "caiu"}: ${ta.gp} gols em ${a}, ${tb.gp} em ${b} (${sinal(tb.gp - ta.gp)})` });
+      cands.push({ k: "der", peso: Math.abs(tb.d - ta.d) / 4, txt: () => `${tb.d > ta.d ? "perdeu mais" : "perdeu menos"}: ${ta.d} derrotas em ${a}, ${tb.d} em ${b}` });
+      cands.push({ k: "emp", peso: Math.abs(tb.e - ta.e) / 4, txt: () => `${tb.e > ta.e ? "empatou mais" : "empatou bem menos"}: ${ta.e} empates em ${a}, ${tb.e} em ${b}` });
+    }
+    if (ba && bb && ba.aprovCasa != null && bb.aprovCasa != null) cands.push({ k: "casa", peso: Math.abs(bb.aprovCasa - ba.aprovCasa) / 12, txt: () => `em casa ${bb.aprovCasa > ba.aprovCasa ? "rendeu mais" : "rendeu menos"}: ${pctA(ba.aprovCasa)} de aproveitamento em ${a}, ${pctA(bb.aprovCasa)} em ${b}` });
+    if (ba && bb && ba.aprovFora != null && bb.aprovFora != null) cands.push({ k: "fora", peso: Math.abs(bb.aprovFora - ba.aprovFora) / 12, txt: () => `fora de casa ${bb.aprovFora > ba.aprovFora ? "rendeu mais" : "rendeu menos"}: ${pctA(ba.aprovFora)} em ${a}, ${pctA(bb.aprovFora)} em ${b}` });
+    cands.sort((x, y) => y.peso - x.peso);
+    const [p1, p2, p3] = cands;
+    const partes = [];
+    if (p1) partes.push(`A principal diferença entre o ${C.name} de ${a} e o de ${b}: ${p1.txt()}.`);
+    if (p2 && p2.peso >= 0.5) partes.push(`Também ${p2.txt()}${p3 && p3.peso >= 0.5 ? `, e ${p3.txt()}` : ""}.`);
+    if (ta && tb) partes.push(`No Brasileirão: ${ta.pos}º com ${ta.pontos} pontos (${ta.v}V, ${ta.e}E, ${ta.d}D) em ${a}; ${tb.pos}º com ${tb.pontos} pontos (${tb.v}V, ${tb.e}E, ${tb.d}D) em ${b}.`);
+    // copas e estadual: campanha resumida de cada ano
+    const copas = ["Copa do Brasil", "Libertadores", "Sul-Americana", "Mineiro", "Paulista", "Carioca", "Gaúcho"].map((k) => {
+      const x = A.competicoes?.[k], y = B.competicoes?.[k];
+      if (!x && !y) return null;
+      const f = (c, ano) => (c ? `${ano}: ${pl(c.jogos, "jogo", "jogos")} (${c.v}V ${c.e}E ${c.d}D)` : `${ano}: não disputou`);
+      return `${k}, ${f(x, a)}; ${f(y, b)}`;
+    }).filter(Boolean);
+    if (copas.length) partes.push(`Nas outras competições: ${copas.join(" · ")}.`);
+    // títulos de cada ano (ranking de títulos do site)
+    const tit = (ano) => (D.titulos || []).filter((x) => (x.anos || []).includes(ano)).map((x) => x.comp);
+    const [t1, t2] = [tit(a), tit(b)];
+    if (t1.length || t2.length) partes.push(`Títulos: ${t1.length ? lista(t1) : "nenhum"} em ${a}; ${t2.length ? lista(t2) : "nenhum"} em ${b}.`);
+    const art = (x) => x?.artilheiros?.[0];
+    const [r1, r2] = [art(A), art(B)];
+    if (r1 && r2) partes.push(r1.nome === r2.nome ? `O artilheiro no Brasileirão foi ${r1.nome} nos dois anos (${r1.gols} gols em ${a}, ${r2.gols} em ${b}).` : `Artilheiro no Brasileirão: ${r1.nome} (${r1.gols}) em ${a}, ${r2.nome} (${r2.gols}) em ${b}.`);
+    if (D.tecnico?.nome && D.tecnico.desde && Number(String(D.tecnico.desde).slice(0, 4)) === b) partes.push(`No banco: ${D.tecnico.nome} assumiu em ${dm(D.tecnico.desde)}.`);
+    return { texto: partes.join(" "), semEnfeite: true, fontes: "ESPN (tabela e jogos de cada temporada, conta conferida)" };
+  }
+  // pergunta sobre uma temporada que não é a atual: posição, pontos, artilheiro, copas ou um resumo
+  function temporadaPassada(D, ano, t, comp) {
+    const C = D.clube, X = temValida(D, ano);
+    if (!X) return { texto: `Não consegui buscar com segurança a temporada ${ano} do ${C.name} agora. Tente de novo em instantes.`, falhou: true };
+    const tb = X.tabela, br = X.competicoes?.["Brasileirão"];
+    if (/artilheir|mais gols|goleador/.test(t)) { const [a, ...r] = X.artilheiros || []; return a ? { texto: `Em ${ano}, o artilheiro do ${C.name} no Brasileirão foi ${a.nome}, com ${pl(a.gols, "gol", "gols")} em ${pl(a.jogos, "jogo", "jogos")}.${r.length ? ` Depois: ${lista(r.slice(0, 2).map((x) => `${x.nome} (${x.gols})`))}.` : ""}` } : { texto: `Não encontrei a artilharia do ${C.name} em ${ano} na fonte.` }; }
+    if (/assist|garcom|passes para gol/.test(t)) { const [a] = X.garcons || []; return a ? { texto: `Em ${ano}, quem mais deu assistências no Brasileirão pelo ${C.name} foi ${a.nome}, com ${a.assist}.` } : null; }
+    if (comp && comp !== TODAS && comp !== "Brasileirão") { const c = X.competicoes?.[comp]; return { texto: c ? `${naComp(comp)[0].toUpperCase()}${naComp(comp).slice(1)} ${ano}, o ${C.name} fez ${pl(c.jogos, "jogo", "jogos")}: ${pl(c.v, "vitória", "vitórias")}, ${pl(c.e, "empate", "empates")} e ${pl(c.d, "derrota", "derrotas")} (${c.gp} gols marcados, ${c.gc} sofridos). O último foi contra o ${c.ultimo?.adv}${c.ultimo ? ` (${c.ultimo.gf} x ${c.ultimo.ga}${c.ultimo.pen ? `, ${c.ultimo.pen[0]} x ${c.ultimo.pen[1]} nos pênaltis` : ""})` : ""}.` : `O ${C.name} não disputou ${/^(Libertadores|Copa do Brasil|Sul-Americana)$/.test(comp) ? "a" : "o"} ${comp} em ${ano}.` }; }
+    const tits = (D.titulos || []).filter((x) => (x.anos || []).includes(ano)).map((x) => x.comp);
+    if (!tb) return { texto: `Não encontrei a tabela do Brasileirão de ${ano} para o ${C.name}.` };
+    return { texto: `Em ${ano}, o ${C.name} terminou o Brasileirão em ${tb.pos}º lugar, com ${tb.pontos} pontos (${tb.v}V, ${tb.e}E, ${tb.d}D), ${tb.gp} gols marcados e ${tb.gc} sofridos${tb.pos > 1 ? `; o campeão foi o ${tb.campeao}, com ${tb.pontosCampeao} pontos` : " e foi campeão"}.${tb.total >= 20 && tb.pos > tb.total - 4 ? ` Terminou no Z-4 e foi rebaixado para a Série B.` : ""}${br ? ` Aproveitamento: ${pctA(br.aprov)} (${pctA(br.aprovCasa)} em casa, ${pctA(br.aprovFora)} fora).` : ""}${tits.length ? ` Títulos no ano: ${lista(tits)}.` : ""}${X.artilheiros?.[0] ? ` Artilheiro no Brasileirão: ${X.artilheiros[0].nome} (${X.artilheiros[0].gols}).` : ""}` };
+  }
+
+  /* ---------- verificador: confere a resposta antes de mostrar (como alguém que relê antes de falar) ----------
+     Barra a resposta que não fala do que foi perguntado (ano, competição, jogador, adversário citados) ou cuja conta
+     não fecha (vitórias + empates + derrotas diferente do número de jogos, porcentagem acima de 100%, posição fora da
+     tabela). Resposta barrada não aparece: o assistente tenta outro caminho ou diz que não tem certeza. */
+  function verifica(q, r, D) {
+    if (!r?.ok || !r.texto) return { ok: true, motivos: [] };
+    const t = corrige(norm(q), D), x = norm(r.texto), motivos = [];
+    const anos = [...t.matchAll(/\b(20[12]\d)\b/g)].map((m) => m[1]);
+    for (const a of anos) if (!x.includes(a) && !/temporada/.test(x)) motivos.push(`o ano ${a} não aparece na resposta`);
+    const comp = compDe(t);
+    if (comp && COMP_ARQ[comp] && !norm(r.texto).includes(norm(comp).trim().split(" ")[0]) && !/nao (disputou|chegou|jogou)/.test(x) && r.intencao !== "titulos") motivos.push(`a competição ${comp} não aparece na resposta`);
+    for (const m of r.texto.matchAll(/(\d+) jogos?: (\d+) vit[oó]rias?, (\d+) empates? e (\d+) derrotas?/g)) if (+m[2] + +m[3] + +m[4] !== +m[1]) motivos.push(`a conta não fecha: ${m[2]}+${m[3]}+${m[4]} ≠ ${m[1]}`);
+    for (const m of r.texto.matchAll(/\((\d+)V, (\d+)E, (\d+)D\)/g)) if (+m[1] + +m[2] + +m[3] > 60) motivos.push("número de jogos impossível numa temporada");
+    for (const m of r.texto.matchAll(/(\d+(?:,\d+)?)% /g)) if (parseFloat(m[1].replace(",", ".")) > 100) motivos.push(`porcentagem impossível: ${m[1]}%`);
+    for (const m of r.texto.matchAll(/(\d+)º lugar/g)) if (+m[1] < 1 || +m[1] > 20) motivos.push(`posição impossível: ${m[1]}º`);
+    const jogs = jogadoresNa(q, D);
+    if (jogs.length === 1 && !["comparar"].includes(r.intencao) && !x.includes(norm(jogs[0].nome).trim().split(" ").at(-1))) motivos.push(`o jogador ${jogs[0].nome} não aparece na resposta`);
+    return { ok: !motivos.length, motivos };
+  }
+
   // o que o site não tem: diz com clareza em vez de responder outra coisa
   const SEM_DADO = [
     [/\b(baiano|pernambucano|cearense|paranaense|catarinense|goiano|paraense|potiguar|paraibano|alagoano|sergipano|capixaba|maranhense|piauiense|amazonense|matogrossense|sul-mato-grossense|brasiliense|tocantinense|rondoniense|acreano|amapaense|roraimense)\b/, "esse estadual (dos estaduais, acompanha o Paulistão, o Carioca, o Mineiro e o Gauchão; e também o Brasileirão, a Copa do Brasil, a Libertadores e a Sul-Americana)"],
@@ -613,6 +747,18 @@
     if (semDado) return { ok: false, intencao: "sem-dado", texto: `Esse dado eu não tenho: o site não registra ${semDado[1]}. Posso te dizer quem marcou, em que jogo e em que competição.`, sugestoes: sugestoes(D).slice(0, 3), memoria: mem };
     {
       const compPre = compDaPergunta(t);
+      // anos diferentes: "diferença entre o Cruzeiro de 2025 e o de 2026", "como foi em 2025?", "e o ano passado?"
+      const anos = anosDaPergunta(t, D), atualA = anoAtual(D);
+      const compararAnos = anos.length >= 2 || (anos.length === 1 && anos[0] !== atualA && /diferen|compar|evolu|mudou|mudanca|melhorou|piorou|versus|\bvs\b|\bx\b|em relacao/.test(t));
+      if (compararAnos) {
+        const [a, b] = anos.length >= 2 ? [anos[0], anos.at(-1)] : [anos[0], atualA];
+        const r = comparaAnos(D, a, b, t);
+        return r.falhou ? { ok: false, intencao: "comparar-anos", texto: r.texto, memoria: mem } : ok("comparar-anos", r);
+      }
+      if (anos.length === 1 && anos[0] !== atualA) {
+        const r = temporadaPassada(D, anos[0], t, compPre);
+        if (r) return r.falhou ? { ok: false, intencao: "temporada", texto: r.texto, memoria: mem } : ok("temporada", r);
+      }
       const jogs = jogadoresNa(q, D), jog1 = jogs[0] || null;
       // dois jogadores: comparação lado a lado
       if (jogs.length >= 2 && /\bou\b|compar|melhor|versus|\bvs\b|\bx\b|diferenca|entre/.test(t)) { const r = compara(D, jogs[0], jogs[1], compPre, statDe(t)); if (r) return ok("comparar", r, { comp: compPre }); }
@@ -792,7 +938,7 @@
       const L = D.titulos || [];
       // "já ganhou a Libertadores?": responde sobre essa competição
       if (comp && comp !== TODAS && comp !== "estadual") {
-        if (comp === "Brasileirão") return { texto: `O ranking de títulos do site ainda não cobre o Brasileirão (${ALCANCE}), então não vou chutar.` };
+        if (comp === "Brasileirão") return { tentaPesquisa: true, texto: `O ranking de títulos do site ainda não cobre o Brasileirão (${ALCANCE}), então não vou chutar.` };
         const x = L.find((k) => mesmaComp(k.comp, comp) || norm(k.comp).includes(norm(comp).trim()));
         return { texto: x ? `Sim! O ${D.clube.name} tem ${pl(x.titulos, "título", "títulos")} ${daComp(comp)}${x.anos?.length ? ` (${lista(x.anos.slice().sort((a, b) => a - b).map(String))})` : ""}.` : `Não: no ranking de títulos do site, o ${D.clube.name} não tem título ${daComp(comp)}.`, links: [["Ranking de títulos", "#/copa/copa-do-brasil/titulos"]] };
       }
@@ -886,7 +1032,7 @@
     return [`Me manda a última escalação do ${D.clube.name} em PDF`, `Qual é a escalação padrão do ${D.clube.name}?`, T ? `Qual é o jogador mais utilizado pelo ${T}?` : "Quem é o jogador mais utilizado?", "Quem deu mais assistências?", "Como foi o último jogo?", "Quem tem a melhor nota média?", "Em que esquema o time joga?", `Quando o ${D.clube.name} joga?`];
   }
 
-  const api = { responde, prepara, campanhaTexto, golsPor, padrao, uso, formacoes, periodo, sugestoes, ultimoJogo, relatorioUltimo, numerosDe, _norm: norm };
+  const api = { responde, respondeCompleto, verifica, prepara, campanhaTexto, golsPor, padrao, uso, formacoes, periodo, sugestoes, ultimoJogo, relatorioUltimo, numerosDe, _norm: norm };
   if (typeof module === "object" && module.exports) module.exports = api;
   if (typeof document === "undefined") { raiz.TECNICO = api; return; }
 
@@ -936,7 +1082,22 @@
     if (estat) for (const [pid, p] of Object.entries(estat.jogadores)) if (!vistos.has(pid)) { vistos.add(pid); elenco.push({ id: pid, nome: p.n }); }
     return { clube: { ...c, id, name: c.name, serieA, rivalNome: rival?.name, motto: window.SCENES?.motto?.(id) || null }, tecnico: window.TECNICOS?.[id] || null, jogos, elenco, artilheiros: artC, titulos, pergunte, estat,
       resultados: clubForm?.clubs?.[id]?.all || [], tabela: liveData?.standings || [], raiox: raioX?.clubs?.[id] || null,
-      artilheirosBR: window.PLAYER_STATS?.artilheiros || [], nomeDe: (x) => clubeDe(x)?.name || x, dm: dmTodos?.clubs?.[id] || null };
+      artilheirosBR: window.PLAYER_STATS?.artilheiros || [], nomeDe: (x) => clubeDe(x)?.name || x, dm: dmTodos?.clubs?.[id] || null,
+      api: apiAssistente(id) };
+  }
+  /* API do assistente (worker/assistente.mjs): temporadas passadas e pesquisa em assunto amplo. Só leva o id do clube,
+     o ano ou o texto da pergunta; nada da conta do torcedor. Tempo-limite curto para a conversa não travar. */
+  function apiAssistente(id) {
+    const base = ((window.PLACAR_CONFIG && window.PLACAR_CONFIG.api) || "").replace(/\/+$/, "");
+    if (!base) return null;
+    const pega = async (caminho, ms = 9000) => {
+      const ctrl = new AbortController(), t = setTimeout(() => ctrl.abort(), ms);
+      try { const r = await fetch(`${base}${caminho}`, { signal: ctrl.signal }); return r.ok ? await window.SEG.json(r) : null; } catch { return null; } finally { clearTimeout(t); }
+    };
+    return {
+      temporada: (ano) => pega(`/assistente/temporada?clube=${encodeURIComponent(id)}&ano=${encodeURIComponent(ano)}`),
+      pesquisa: (q) => pega(`/assistente/pesquisa?clube=${encodeURIComponent(id)}&q=${encodeURIComponent(String(q).slice(0, 200))}`, 7000),
+    };
   }
 
   const iniciais = (n) => String(n || "?").split(/\s+/).filter(Boolean).map((w) => w[0]).slice(0, 2).join("").toUpperCase();
@@ -1086,8 +1247,8 @@
     const mem = memLe(id);
     let r;
     // busca os dados que a pergunta pede (ex.: a competição citada) e depois responde
-    try { await prepara(q, D, mem); } catch { /* sem a competição: responde com o que já tem */ }
-    try { r = responde(q, D, mem); } catch { r = { ok: false, texto: "Não consegui ler os dados agora. Tente de novo." }; }
+    // caminho completo: busca os dados, responde, o verificador relê e, se preciso, consulta a pesquisa da API
+    try { r = await respondeCompleto(q, D, mem); } catch { r = { ok: false, texto: "Não consegui ler os dados agora. Tente de novo." }; }
     pensando = false;
     if (enviar) enviar.disabled = false;
     lista.querySelector(".tc-pensa")?.remove();
