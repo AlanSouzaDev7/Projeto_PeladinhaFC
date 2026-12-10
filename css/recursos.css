@@ -894,17 +894,26 @@ html.ec-aberto { overflow: hidden; }
 .tc-q { align-self: flex-end; max-width: 85%; background: var(--c1, var(--accent)); color: #fff; padding: 9px 13px; border-radius: 16px 16px 4px 16px; }
 .tc-r { align-self: flex-start; max-width: 92%; background: var(--surface-2); padding: 10px 13px; border-radius: 16px 16px 16px 4px; }
 .tc-r.tc-nao { opacity: .85; }
-.tc-pensa p { letter-spacing: .3em; animation: tc-pisca 1s infinite; }
-@keyframes tc-pisca { 50% { opacity: .35; } }
+/* "digitando": três pontos que sobem em sequência enquanto o assistente busca os dados */
+.tc-pensa p { display: flex; gap: 5px; align-items: center; height: 20px; }
+.tc-pensa span { width: 7px; height: 7px; border-radius: 50%; background: var(--muted, #9aa6b4); animation: tc-pula 1.1s infinite ease-in-out; }
+.tc-pensa span:nth-child(2) { animation-delay: .15s; } .tc-pensa span:nth-child(3) { animation-delay: .3s; }
+@keyframes tc-pula { 0%, 60%, 100% { transform: translateY(0); opacity: .45; } 30% { transform: translateY(-5px); opacity: 1; } }
+.tc-nova { width: 40px; height: 40px; border-radius: 50%; border: 0; background: var(--surface-2); color: var(--text); cursor: pointer; flex: none; display: grid; place-items: center; }
+.tc-nova:hover, .tc-x:hover { background: var(--surface-3, var(--line)); }
 .tc-links { margin-top: 6px !important; display: flex; flex-wrap: wrap; gap: 10px; }
 .tc-links a { color: var(--ink, var(--accent)); font-weight: 700; font-size: 13.5px; }
 .tc-sug { display: flex; gap: 6px; overflow-x: auto; padding: 0 12px 8px; flex: none; scrollbar-width: none; overscroll-behavior-x: contain; }
 .tc-sug::-webkit-scrollbar { display: none; }
 .tc-sug button { flex: none; min-height: 34px; padding: 0 12px; border-radius: 17px; border: 1px solid var(--line); background: transparent; color: var(--text); font: 600 13px var(--font); cursor: pointer; white-space: nowrap; }
-.tc-form { display: flex; gap: 8px; padding: 8px 12px; border-top: 1px solid var(--line); flex: none; }
-.tc-form input { flex: 1; min-width: 0; height: 44px; padding: 0 14px; border-radius: 22px; border: 1px solid var(--line); background: var(--surface-2); color: var(--text); font: 500 16px var(--font); outline: none; }
-.tc-form input:focus { border-color: var(--c1, var(--accent)); }
+.tc-form { display: flex; gap: 8px; padding: 8px 12px; border-top: 1px solid var(--line); flex: none; align-items: flex-end; }
+/* campo de várias linhas: cresce com o texto (até ~5 linhas, js/tecnico.js ajustaCampo) e quebra as palavras */
+.tc-campo { flex: 1; min-width: 0; min-height: 44px; max-height: 132px; padding: 11px 16px; border-radius: 22px; border: 1px solid var(--line); background: var(--surface-2); color: var(--text);
+  font: 500 16px/1.35 var(--font); outline: none; resize: none; overflow-y: hidden; overflow-wrap: anywhere; white-space: pre-wrap; box-sizing: border-box; display: block; }
+.tc-campo:focus { border-color: var(--c1, var(--accent)); }
+.tc-campo:placeholder-shown { height: 44px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .tc-form button { width: 44px; height: 44px; border-radius: 50%; border: 0; background: var(--c1, var(--accent)); color: #fff; font-size: 18px; cursor: pointer; flex: none; }
+.tc-form button:disabled { opacity: .5; cursor: progress; }
 .tc-nota { margin: 0; padding: 0 14px 10px; font-size: 11.5px; color: var(--muted, #9aa6b4); flex: none; }
 .tc-link { border: 0; background: none; padding: 0; color: var(--ink, var(--accent)); font: inherit; font-weight: 700; text-decoration: underline; cursor: pointer; }
 @media (max-width: 600px) { .tc-botao { width: 56px; height: 56px; bottom: calc(76px + env(safe-area-inset-bottom)); } .tc-painel { right: 8px; left: 8px; width: auto; bottom: calc(140px + env(safe-area-inset-bottom)); height: min(70dvh, 560px); } }

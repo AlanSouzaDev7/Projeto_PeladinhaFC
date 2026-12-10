@@ -131,5 +131,52 @@ for (const id of ["cruzeiro", "flamengo", "palmeiras", "bahia"]) {
   r = T.responde("Qual é a cor favorita do roupeiro?", D);
   caso("fora do alcance: diz que não sabe", !r.ok, r.texto.slice(0, 80));
 }
+/* ---------- competições: cada resposta conferida com uma conta à parte nos arquivos de dados ---------- */
+console.log("\n== competições (Cruzeiro)");
+{
+  const id = "cruzeiro", D = montaD(id, TECNICOS[id] || { nome: "Técnico" });
+  D.comps = Object.fromEntries(["libertadores", "copa-do-brasil", "sul-americana", "mineiro", "carioca", "paulistao", "gauchao"].map((k) => [k, json(`dados/competicoes/${k}.json`)]));
+  // conta à parte: gols por jogador na competição, pelo maior número entre súmulas e a artilharia da competição
+  const jg = json(`dados/jogadores/${id}.json`), ci = (c) => jg.campos.indexOf(c);
+  const golsConta = (compSumula, arq) => {
+    const g = {};
+    for (const [pid, p] of Object.entries(jg.jogadores)) for (const r of p.jogos) if (r[ci("comp")] === compSumula && r[ci("min")] > 0) g[pid] = (g[pid] || 0) + (r[ci("g")] || 0);
+    for (const a of D.comps[arq].artilharia.filter((a) => a.clube === id)) g[a.atleta] = Math.max(g[a.atleta] || 0, a.gols);
+    return Object.entries(g).sort((a, b) => b[1] - a[1]);
+  };
+  const nomeDe = (pid) => jg.jogadores[pid]?.n || D.comps.libertadores.artilharia.find((a) => a.atleta === pid)?.nome;
+  const [libId, libG] = golsConta("Libertadores", "libertadores")[0];
+  let r = T.responde("quem é o artilheiro do Cruzeiro na Libertadores", D, { turnos: [] });
+  caso("artilheiro na Libertadores (a pergunta do print): não responde o do Brasileirão", r.intencao === "artilheiro-clube" && /Libertadores/.test(r.texto) && r.texto.includes(nomeDe(libId)) && r.texto.includes(`${libG} gols`) && !/Brasileirão/.test(r.texto), r.texto.slice(0, 120));
+  const r2 = T.responde("e na Copa do Brasil?", D, r.memoria);
+  const [cbId, cbG] = golsConta("Copa do Brasil", "copa-do-brasil")[0];
+  caso("continuação \"e na Copa do Brasil?\" mantém o assunto", r2.intencao === "artilheiro-clube" && r2.texto.includes(jg.jogadores[cbId].n) && r2.texto.includes(`${cbG} gol`), r2.texto.slice(0, 100));
+  const mi = D.comps.mineiro.artilharia.find((a) => a.clube === id);
+  const r3 = T.responde("quem é o artilheiro do Cruzeiro no Mineiro", D, { turnos: [] });
+  caso("estadual sem gols nas súmulas: usa a artilharia do Mineiro", r3.texto.includes(mi.nome) && r3.texto.includes(`${mi.gols} gols`), r3.texto.slice(0, 100));
+  const r4 = T.responde("quem é o artilheiro do Cruzeiro na Sul-Americana", D, { turnos: [] });
+  const jogouSul = D.comps["sul-americana"].jogos.some((j) => j.casa?.clube === id || j.fora?.clube === id);
+  caso("competição que o clube não disputou: diz isso", jogouSul || /não disputou a Sul-Americana/.test(r4.texto), r4.texto.slice(0, 80));
+  // campanha: jogos, vitórias e quem eliminou, contados aqui
+  const lj = D.comps.libertadores.jogos.filter((j) => (j.casa.clube === id || j.fora.clube === id) && j.estado === "post");
+  const vit = lj.filter((j) => (j.casa.clube === id ? j.casa : j.fora).venceu).length, ult = lj.at(-1), elim = (ult.casa.clube === id ? ult.fora : ult.casa).nome;
+  const r5 = T.responde("como foi o Cruzeiro na Libertadores?", D, { turnos: [] });
+  caso("campanha na Libertadores: jogos, vitórias e quem eliminou", r5.intencao === "campanha" && r5.texto.includes(`${lj.length} jogos`) && r5.texto.includes(`${vit} vitória`) && (D.comps.libertadores.campeao?.clube === id || r5.texto.includes(elim)), r5.texto.slice(0, 140));
+  const ac = D.comps.libertadores.artilharia[0];
+  const r6 = T.responde("quem é o artilheiro da Libertadores?", D, { turnos: [] });
+  caso("artilheiro da competição inteira", r6.intencao === "artilheiro-comp" && r6.texto.includes(ac.nome) && r6.texto.includes(`${ac.gols} gols`), r6.texto.slice(0, 100));
+  // temporada: soma de todas as competições
+  const somaTemp = {};
+  for (const [c, a] of [["Brasileirão", null], ["Libertadores", "libertadores"], ["Copa do Brasil", "copa-do-brasil"], ["Mineiro", "mineiro"]]) {
+    const L = a ? golsConta(c, a) : Object.entries(jg.jogadores).map(([pid, p]) => [pid, p.jogos.filter((r) => r[ci("comp")] === c && r[ci("min")] > 0).reduce((s, r) => s + (r[ci("g")] || 0), 0)]);
+    for (const [pid, g] of L) somaTemp[pid] = (somaTemp[pid] || 0) + g;
+  }
+  const [tId, tG] = Object.entries(somaTemp).sort((a, b) => b[1] - a[1])[0];
+  const r7 = T.responde("quem é o artilheiro na temporada?", D, { turnos: [] });
+  caso("artilheiro da temporada (todas as competições)", r7.texto.includes(jg.jogadores[tId].n) && r7.texto.includes(`${tG} gols`), r7.texto.slice(0, 110));
+  const r8 = T.responde(`como está o ${jg.jogadores[tId].n}?`, D, { turnos: [] });
+  caso("\"como está o <jogador>?\" fala do jogador (não é \"tudo bem?\")", r8.intencao === "jogador", r8.texto.slice(0, 80));
+  caso("\"tudo bem?\" continua sendo conversa", T.responde("tudo bem?", D).intencao === "papo");
+}
 console.log(falhas ? `\n${falhas} FALHA(S)` : "\nTudo certo");
 process.exit(falhas ? 1 : 0);

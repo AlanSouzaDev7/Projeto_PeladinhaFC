@@ -84,6 +84,7 @@
 
   const INTENCOES = [
     ["pdf", /\bpdf\b|baixar|relatorio|exportar|imprimir|documento|arquivo/],
+    ["campanha", /campanha|ate onde (chegou|foi)|foi eliminad|quem (o )?eliminou|em que fase|(caiu|parou) (na|nas|no|nos)\b|como (foi|esta|ta|anda)( o \w+)? (na|no) (libertador|copa|sul|mineir|carioc|paulist|gauch|estadua)|como (foi|esta) (a temporada|o ano)|resumo da temporada|em quais (competicoes|torneios)/],
     ["ultima-escalacao", /ultim[ao]s? (escalac|time|onze|formac)|escalacao do ultimo|time do ultimo jogo|quem jogou (no|o) ultimo|escalacao (da|na) ultima/],
     ["ultimo-jogo", /ultimo jogo|ultima partida|como foi o jogo|resultado do ultimo|ultimo resultado|como (o time )?foi no ultimo/],
     ["escalacao", /escala|time (titular|base|padrao|ideal)|onze (inicial|titular)|\bxi\b|quem (sao os titulares|joga de titular)|time que (mais )?joga/],
@@ -129,19 +130,109 @@
     [/mineir/, "Mineiro"], [/cariocao?|carioca/, "Carioca"], [/paulist/, "Paulista"], [/gauch/, "Gaúcho"], [/estadua/, "estadual"]];
   // "contra o Internacional", mas "contra a Chapecoense" (clubes de nome feminino)
   const contra = (adv) => (/^(chapecoense|portuguesa|ponte preta|ferroviaria|inter de limeira|luverdense|aparecidense|tombense|juazeirense|jacuipense|caldense|desportiva|francana|catanduvense|internacional de limeira)\b/.test(norm(adv).trim()) ? `contra a ${adv}` : `contra o ${adv}`);
-  const naComp = (c) => (/^(Libertadores|Copa do Brasil|Sul-Americana)$/.test(c) ? `na ${c}` : `no ${c}`);
+  const naComp = (c) => (c === "todas" ? "na temporada" : /^(Libertadores|Copa do Brasil|Sul-Americana)$/.test(c) ? `na ${c}` : `no ${c}`);
+  const daComp = (c) => (c === "todas" ? "da temporada" : /^(Libertadores|Copa do Brasil|Sul-Americana)$/.test(c) ? `da ${c}` : `do ${c}`);
   const statDe = (t) => ESTAT.find(([re]) => re.test(t)) || null;
   const compDe = (t) => COMPS.find(([re]) => re.test(t))?.[1] || null;
   const num = (v, casas = 0) => (casas ? v.toFixed(casas).replace(".", ",") : Math.round(v).toLocaleString("pt-BR"));
   // soma de um campo de um jogador (todas as competições ou uma), com jogos e minutos
   function numerosDe(p, campos, campo, comp) {
     const i = (c) => campos.indexOf(c);
-    const linhas = (p.jogos || []).filter((r) => r[i("min")] > 0 && (!comp || r[i("comp")] === comp || (comp === "estadual" && /Mineiro|Carioca|Paulista|Gaúcho|Paulistão|Gauchão/.test(r[i("comp")]))));
+    const linhas = (p.jogos || []).filter((r) => r[i("min")] > 0 && (!comp || comp === TODAS || mesmaComp(r[i("comp")], comp) || (comp === "estadual" && /Mineiro|Carioca|Paulista|Gaúcho|Paulistão|Gauchão/.test(r[i("comp")]))));
     const jogos = linhas.length, min = linhas.reduce((s, r) => s + (r[i("min")] || 0), 0);
     if (campo === "nota") { const ns = linhas.map((r) => r[i("nota")]).filter((x) => typeof x === "number"); return { valor: ns.length ? ns.reduce((a, b) => a + b, 0) / ns.length : null, jogos: ns.length, min }; }
     if (campo === "min") return { valor: min, jogos, min };
     return { valor: linhas.reduce((s, r) => s + (+r[i(campo)] || 0), 0), jogos, min };
   }
+  /* ---------- competições: o assistente busca o arquivo da competição citada (dados/competicoes/<id>.json) ----------
+     Antes de responder, prepara() carrega só o que a pergunta precisa (ex.: "na Libertadores" -> libertadores.json).
+     Com isso ele responde artilharia do clube e da competição, campanha (até onde chegou, quem eliminou) e números
+     de jogador separados por competição, sempre com os dados do site. */
+  const COMP_ARQ = { "Libertadores": "libertadores", "Copa do Brasil": "copa-do-brasil", "Sul-Americana": "sul-americana", "Mineiro": "mineiro", "Carioca": "carioca", "Paulista": "paulistao", "Gaúcho": "gauchao" };
+  // nomes da mesma competição nas súmulas e no site ("Paulistão" = "Paulista", "Gauchão" = "Gaúcho")
+  const chaveComp = (c) => norm(c).trim().replace(/paulistao/, "paulista").replace(/gauchao/, "gaucho").replace(/campeonato brasileiro|serie a/, "brasileirao");
+  const mesmaComp = (a, b) => !!a && !!b && chaveComp(a) === chaveComp(b);
+  const TODAS = "todas";
+  // números por competição a partir das súmulas: gols, jogos e minutos de cada jogador (comp = TODAS: a temporada inteira)
+  // gols de cada jogador numa competição: súmulas, completadas pela artilharia da própria competição (algumas súmulas,
+  // como as dos estaduais, vêm sem os gols; aí vale o maior dos dois números de cada jogador)
+  function golsNaComp(D, comp) {
+    const E = D.estat; if (!E) return null;
+    const i = (c) => E.campos.indexOf(c), jogos = new Set(), lista = [];
+    for (const [pid, p] of Object.entries(E.jogadores)) {
+      const ls = (p.jogos || []).filter((r) => r[i("min")] > 0 && mesmaComp(r[i("comp")], comp));
+      ls.forEach((r) => jogos.add(String(r[i("eid")])));
+      if (ls.length) lista.push({ id: pid, nome: p.n, g: ls.reduce((s, r) => s + (+r[i("g")] || 0), 0), jogos: ls.length });
+    }
+    const art = (D.comps?.[COMP_ARQ[comp]]?.artilharia || []).filter((b) => b.clube === D.clube.id);
+    for (const b of art) {
+      const x = lista.find((a) => a.id === String(b.atleta)) || lista.find((a) => norm(a.nome).trim() === norm(b.nome).trim());
+      if (x) x.g = Math.max(x.g, +b.gols || 0); else lista.push({ id: String(b.atleta), nome: b.nome, g: +b.gols || 0, jogos: +b.jogos || 0 });
+    }
+    return { lista, jogos: jogos.size || (art.length ? Math.max(...art.map((b) => +b.jogos || 0)) : 0) };
+  }
+  function golsPor(D, comp) {
+    const E = D.estat; if (!E) return null;
+    let res;
+    if (comp !== TODAS) res = golsNaComp(D, comp);
+    else {
+      // temporada: soma competição por competição (cada uma já corrigida pela sua artilharia)
+      const i = (c) => E.campos.indexOf(c), nomesComp = new Set();
+      for (const p of Object.values(E.jogadores)) for (const r of p.jogos || []) if (r[i("comp")]) nomesComp.add(r[i("comp")]);
+      for (const k of Object.keys(COMP_ARQ)) if (D.comps?.[COMP_ARQ[k]] && ![...nomesComp].some((n) => mesmaComp(n, k))) nomesComp.add(k);
+      const soma = new Map(); let jogos = 0;
+      for (const c of nomesComp) {
+        const r = golsNaComp(D, c); jogos += r.jogos;
+        for (const a of r.lista) { const x = soma.get(a.id) || { ...a, g: 0, jogos: 0 }; x.g += a.g; x.jogos += a.jogos; soma.set(a.id, x); }
+      }
+      res = { lista: [...soma.values()], jogos };
+    }
+    res.lista.sort((a, b) => b.g - a.g || a.jogos - b.jogos);
+    return res;
+  }
+  // jogos do clube numa competição (arquivo da competição): campanha, fase, eliminação
+  function jogosNaComp(D, comp) {
+    const d = D.comps?.[COMP_ARQ[comp]]; if (!d) return null;
+    const id = D.clube.id, js = (d.jogos || []).filter((j) => j.casa?.clube === id || j.fora?.clube === id).sort((a, b) => String(a.data).localeCompare(String(b.data)));
+    return { d, js };
+  }
+  function campanhaTexto(D, comp) {
+    const C = D.clube, x = jogosNaComp(D, comp);
+    if (!x) return null;
+    const { d, js } = x, ano = d.temporada || "";
+    if (!js.length) return { jogou: false, longo: `O ${C.name} não disputou ${/^(Libertadores|Copa do Brasil|Sul-Americana)$/.test(comp) ? "a" : "o"} ${comp}${ano ? ` em ${ano}` : ""}.` };
+    const fim = js.filter((j) => j.estado === "post");
+    let v = 0, e = 0, dd = 0, gp = 0, gc = 0;
+    for (const j of fim) { const casa = j.casa.clube === C.id, eu = casa ? j.casa : j.fora, ele = casa ? j.fora : j.casa; gp += +eu.gols || 0; gc += +ele.gols || 0; if (eu.gols > ele.gols) v++; else if (eu.gols < ele.gols) dd++; else e++; }
+    const proximo = js.find((j) => j.estado !== "post");
+    const ult = fim.at(-1) || js[0], casaU = ult.casa.clube === C.id, adv = casaU ? ult.fora : ult.casa;
+    const naFase = (f) => `${/^(oitavas|quartas)/i.test(f) ? "nas" : "na"} ${String(f).toLowerCase()}`;
+    const camp = d.campeao?.clube === C.id;
+    // a competição seguiu sem o clube: há jogos depois do último dele (ou ela acabou)
+    const seguiuSem = !proximo && (d.encerrado || (d.jogos || []).some((j) => j.data > ult.data && j.faseNome !== ult.faseNome));
+    let desfecho;
+    if (camp) desfecho = `Foi campeão${ano ? ` da edição ${ano}` : ""}!`;
+    else if (proximo) { const casaP = proximo.casa.clube === C.id; desfecho = `Segue na disputa: o próximo jogo é contra o ${(casaP ? proximo.fora : proximo.casa).nome}${proximo.data ? ` em ${dm(proximo.data)}` : ""}${proximo.faseNome ? `, ${naFase(proximo.faseNome)}` : ""}.`; }
+    else if (seguiuSem && ult.mata) desfecho = `Parou ${naFase(ult.faseNome)}, eliminado pelo ${adv.nome}.`;
+    else if (seguiuSem) desfecho = `Não passou ${naFase(ult.faseNome || "primeira fase")}.`;
+    else desfecho = `A última partida foi contra o ${adv.nome}${ult.faseNome ? `, ${naFase(ult.faseNome)}` : ""}.`;
+    const placar = (j) => { const casa = j.casa.clube === C.id, eu = casa ? j.casa : j.fora, ele = casa ? j.fora : j.casa; return `${eu.gols} x ${ele.gols} ${casa ? "em casa" : "fora"}${eu.pen != null ? ` (${eu.pen} x ${ele.pen} nos pênaltis)` : ""}`; };
+    const mata = fim.filter((j) => j.mata && j.faseNome === ult.faseNome);
+    const longo = `${naComp(comp)[0].toUpperCase()}${naComp(comp).slice(1)}${ano ? ` ${ano}` : ""}, o ${C.name} fez ${pl(fim.length, "jogo", "jogos")}: ${pl(v, "vitória", "vitórias")}, ${pl(e, "empate", "empates")} e ${pl(dd, "derrota", "derrotas")}, com ${gp} gols marcados e ${gc} sofridos. ${desfecho}${mata.length && !camp && !proximo ? ` ${naFase(ult.faseNome)[0].toUpperCase()}${naFase(ult.faseNome).slice(1)} contra o ${adv.nome}: ${mata.map(placar).join(" e ")}.` : ""}`;
+    return { jogou: true, longo, curto: `${comp}: ${v}V, ${e}E, ${dd}D. ${desfecho}`, gp, jogos: fim.length };
+  }
+  // qual competição a pergunta pede: a citada, "na temporada" (todas) ou, numa continuação ("e na Copa do Brasil?"), a anterior
+  const compDaPergunta = (t) => (/\b(temporada|no ano|em 20\d\d|todas as competicoes|somando tudo|no total|geral do ano)\b/.test(t) ? TODAS : compDe(t));
+  /* prepara (navegador): carrega os arquivos das competições que a pergunta pede, antes de responder */
+  async function prepara(q, D, mem = {}) {
+    if (!D || typeof window === "undefined" || !window.DADOS) return;
+    const t = norm(q), comp = compDaPergunta(t) || mem.comp, ids = new Set();
+    if (comp && COMP_ARQ[comp]) ids.add(COMP_ARQ[comp]);
+    if (comp === TODAS || /campanha|competicoes|em quais|quais (torneios|competicoes)|resumo da temporada/.test(t)) Object.values(COMP_ARQ).forEach((x) => ids.add(x));
+    D.comps = D.comps || {};
+    await Promise.all([...ids].filter((x) => !D.comps[x]).map(async (x) => { const d = await window.DADOS.carrega(`competicoes/${x}`).catch(() => null); if (d) D.comps[x] = d; }));
+  }
+
   // última partida do clube com escalação e números
   function ultimoJogo(D) {
     const js = (D.jogos || []).filter((j) => j.xi?.length >= 11 && j.date).sort((a, b) => a.date.localeCompare(b.date));
@@ -225,7 +316,8 @@
       return { ok: true, intencao: "obrigado", texto: escolhe([`Tamo junto${mem.nome ? `, ${mem.nome}` : ""}! Qualquer coisa do ${C.name}, é só chamar.`, `Por nada! Bora acompanhar ${oApelido(C)} juntos.`, "É nóis! Se quiser, peço a última escalação em PDF ou os números de algum jogador."], t), memoria: mem };
     if (/^ ?(tchau|ate mais|falou|flw|ate logo|boa noite|fui)\b/.test(t) && t.trim().split(" ").length <= 3)
       return { ok: true, intencao: "tchau", texto: `Até mais${mem.nome ? `, ${mem.nome}` : ""}! Quando o ${C.name} entrar em campo, estou por aqui.`, memoria: mem };
-    if (/tudo bem|como (voce )?(esta|vai)|beleza\?|blz/.test(t) && t.trim().split(" ").length <= 5)
+    // "tudo bem?", "como você está?" (mas "como está o Kaio Jorge?" é sobre o jogador)
+    if (/tudo bem|^ ?(e )?(ai )?como (voce )?(esta|vai)( voce)?\s*\??\s*$|beleza\?|blz/.test(t) && t.trim().split(" ").length <= 5)
       return { ok: true, intencao: "papo", texto: `Tudo ótimo por aqui, sempre de olho no ${C.name}! E aí, quer saber de escalação, de algum jogador ou do próximo jogo?`, memoria: mem, sugestoes: sugestoes(D) };
     if (/\bvoce e (o )?(proprio )?(tecnico|treinador)|voce e (humano|real|uma ia|um robo|robo)|(tecnico|treinador) de verdade\?/.test(t))
       return { ok: true, intencao: "quem-sou", texto: `Não sou o ${T?.nome || "técnico"} de verdade: sou o assistente do ${C.name} aqui no Entre Linhas. Respondo com os números das súmulas e os dados do site, e quando não sei, eu digo.`, memoria: mem };
@@ -235,7 +327,7 @@
   }
 
   function responde(pergunta, D, mem = {}) {
-    const q = String(pergunta || "").trim().slice(0, 240);
+    const q = String(pergunta || "").trim().slice(0, 300);
     const t = norm(q), C = D.clube, T = D.tecnico, nomeT = T?.nome || "o técnico";
     if (q.length < 2) return { ok: false, texto: `Pergunte algo sobre o ${C.name}.`, sugestoes: sugestoes(D) };
     const papo = conversa(t, D, mem);
@@ -253,8 +345,19 @@
     // "ele" sem jogador citado antes: pergunta de quem se fala (em vez de responder outra coisa)
     if (!jog && PRONOME.test(t) && !mem.jogador && (!intencao || intencao === "jogador"))
       return { ok: false, intencao: "jogador", texto: `De qual jogador? Escreva o nome (ex.: "quantos jogos o ${(D.elenco?.[0]?.nome || "camisa 10").split(" ")[0]} fez?").`, memoria: mem };
+    // competição pedida: a citada, a temporada toda ou, numa continuação ("e na Copa do Brasil?"), o mesmo assunto de antes
+    let comp = compDaPergunta(t);
+    if (!comp && /\b(nela|nessa competicao|nesse campeonato|la)\b/.test(t) && mem.comp) comp = mem.comp;
+    const CONTINUA = ["artilheiro-clube", "artilheiro-comp", "campanha", "jogador", "stat-jogador", "ranking"];
+    let st = statDe(t);
+    if (!intencao && comp && CONTINUA.includes(mem.tema) && t.split(" ").length <= 7) {
+      intencao = mem.tema;
+      if (!jog && mem.jogador && /jogador|stat-jogador/.test(intencao)) jog = (D.elenco || []).find((p) => p.id === mem.jogador.id) || { id: mem.jogador.id, nome: mem.jogador.nome };
+      if (!st && mem.stat) st = ESTAT.find((x) => x[1] === mem.stat) || null;
+    }
+    // "artilheiro da Libertadores" (a competição toda) x "artilheiro do time na Libertadores"
+    if (intencao === "artilheiro-clube" && comp && COMP_ARQ[comp] && /artilheir\w* (da|do|de) (copa|libertador|sul|campeonato|estadua|mineir|carioc|paulist|gauch|competic)/.test(t) && !doClube) intencao = "artilheiro-comp";
     // números: "quem deu mais assistências?" (ranking do elenco) e "quantos desarmes o Gerson tem?" (do jogador)
-    const st = statDe(t), comp = compDe(t);
     if (st && D.estat && !["pdf", "ultima-escalacao", "ultimo-jogo", "titulos", "historia"].includes(intencao)) {
       if (jog && (st[1] !== "g" || /quantos|quantas|tem|fez|deu|media/.test(t))) intencao = "stat-jogador";
       else if (!jog && /quem|mais|melhor|maior|lider|top|ranking|menos/.test(t) && !(intencao === "artilheiro-clube" && !comp)) intencao = "ranking";
@@ -262,8 +365,12 @@
     const fn = intencao && R[intencao];
     if (fn) {
       const r = fn(D, { t, jog, setor, nomeT, st, comp, mem });
-      const memoria = { ...mem, tema: intencao, jogador: r?.jogador || (["jogador", "stat-jogador"].includes(intencao) && jog ? { id: jog.id, nome: jog.nome } : mem.jogador) };
+      const memoria = { ...mem, tema: intencao, comp: comp || null, stat: st?.[1] || null, jogador: r?.jogador || (["jogador", "stat-jogador"].includes(intencao) && jog ? { id: jog.id, nome: jog.nome } : mem.jogador) };
       if (r) return humaniza({ ok: true, intencao, ...r, memoria }, D, q, mem);
+    }
+    // citou uma competição, mas a pergunta não bateu com nada: oferece o que dá para responder sobre ela
+    if (comp && COMP_ARQ[comp]) {
+      return { ok: false, intencao, texto: `Sobre ${naComp(comp).replace(/^n/, "")} eu consigo te dizer a campanha do ${C.name}, o artilheiro do time e o da competição. Qual deles?`, sugestoes: [`Como foi o ${C.name} ${naComp(comp)}?`, `Quem é o artilheiro do ${C.name} ${naComp(comp)}?`, `Quem é o artilheiro ${daComp(comp)}?`], memoria: { ...mem, comp } };
     }
     // o resto (tabela, próximo jogo, chance...) vai para o "Pergunte ao Entre Linhas", com o clube do coração subentendido
     if (D.pergunte) {
@@ -304,7 +411,9 @@
     },
     ranking(D, { st, comp, t }) {
       const [, campo, plural, , menorMelhor] = st, E = D.estat;
-      const L = Object.entries(E.jogadores || {}).map(([id, p]) => ({ id, nome: p.n, ...numerosDe(p, E.campos, campo, comp) })).filter((x) => x.valor != null && (campo !== "nota" || x.jogos >= 5) && (campo === "nota" || x.valor > 0));
+      // gols: a mesma conta da artilharia (súmulas completadas pela artilharia de cada competição)
+      const G = campo === "g" && comp !== "estadual" ? golsPor(D, comp || TODAS) : null;
+      const L = Object.entries(E.jogadores || {}).map(([id, p]) => { const x = { id, nome: p.n, ...numerosDe(p, E.campos, campo, comp) }; const y = G?.lista.find((a) => a.id === id); if (y && y.g > x.valor) x.valor = y.g; return x; }).filter((x) => x.valor != null && (campo !== "nota" || x.jogos >= 5) && (campo === "nota" || x.valor > 0));
       if (!L.length) return { texto: `Não achei ${plural} ${comp ? `${naComp(comp)} ` : ""}nas súmulas do ${D.clube.name}.` };
       const inverte = menorMelhor && /menos/.test(t);
       L.sort((a, b) => (inverte ? a.valor - b.valor : b.valor - a.valor) || b.min - a.min);
@@ -317,6 +426,7 @@
       const p = D.estat?.jogadores?.[jog.id];
       if (!p) return { texto: `Não tenho os números de ${jog.nome} nas súmulas.`, jogador: { id: jog.id, nome: jog.nome } };
       const [, campo, plural, singular] = st, x = numerosDe(p, D.estat.campos, campo, comp);
+      if (campo === "g" && comp !== "estadual") { const y = golsPor(D, comp || TODAS)?.lista.find((a) => a.id === jog.id); if (y && y.g > x.valor) x.valor = y.g; }
       const casas = campo === "nota" ? 1 : campo === "xg" ? 2 : 0;
       const porJogo = x.jogos && !["nota", "min"].includes(campo) ? ` (${num(x.valor / x.jogos, 2)} por jogo)` : "";
       const nome = x.valor === 1 && campo !== "nota" ? singular : plural;
@@ -378,17 +488,75 @@
       if (!partes.length) partes.push(`O ${C.name} foi fundado em ${C.founded}${C.city ? `, ${naCidade(C.city)}` : ""}${C.stadium ? ` e joga ${noEstadio(C.stadium)}` : ""}${C.nick ? `; o apelido é ${C.nick}` : ""}.`);
       return { texto: partes.join(" "), links: C.serieA ? [["Página do clube", `#/clube/${C.id}`]] : [] };
     },
-    "artilheiro-clube"(D) {
+    // artilheiro do clube: no Brasileirão (padrão), numa competição citada ou na temporada toda
+    "artilheiro-clube"(D, { comp }) {
+      const C = D.clube;
+      if (comp && comp !== "Brasileirão" && comp !== "estadual") {
+        const x = comp !== TODAS ? jogosNaComp(D, comp) : null;
+        if (x && !x.js.length) return { texto: campanhaTexto(D, comp).longo };
+        const G = golsPor(D, comp);
+        const ondeTxt = comp === TODAS ? "na temporada, somando todas as competições" : naComp(comp);
+        if (G && G.jogos) {
+          const marc = G.lista.filter((a) => a.g > 0);
+          if (!marc.length) return { texto: `Ninguém do ${C.name} marcou ${ondeTxt} (${pl(G.jogos, "jogo", "jogos")} nas súmulas).` };
+          const [a, ...resto] = marc, empate = resto.filter((b) => b.g === a.g);
+          const topo = empate.length ? `${lista([a, ...empate].map((b) => b.nome))}, com ${pl(a.g, "gol", "gols")} cada` : `${a.nome}, com ${pl(a.g, "gol", "gols")} em ${pl(a.jogos, "jogo", "jogos")}`;
+          const depois = resto.filter((b) => b.g < a.g).slice(0, 2);
+          const total = x ? campanhaTexto(D, comp) : null;
+          // próximas perguntas naturais: as outras competições e a campanha nesta
+          const outras = ["Libertadores", "Copa do Brasil", "Brasileirão"].filter((k) => k !== comp).slice(0, 2).map((k) => `E ${naComp(k)}?`);
+          const sugestoesExtra = [...(comp !== TODAS && COMP_ARQ[comp] ? [`Como foi o ${C.name} ${naComp(comp)}?`] : []), ...outras];
+          return { sugestoesExtra, texto: `${ondeTxt[0].toUpperCase()}${ondeTxt.slice(1)}, ${empate.length ? "os artilheiros" : "o artilheiro"} do ${C.name} ${empate.length ? "são" : "é"} ${topo}.${depois.length ? ` Depois: ${lista(depois.map((b) => `${b.nome} (${b.g})`))}.` : ""}${total?.jogou ? ` O time fez ${pl(total.gp, "gol", "gols")} em ${pl(total.jogos, "jogo", "jogos")} na competição.` : ""}`, jogador: { id: a.id, nome: a.nome } };
+        }
+        // sem súmulas do clube (fora da Série A): a artilharia da própria competição
+        const art = x?.d?.artilharia?.filter((b) => b.clube === C.id) || [];
+        if (art.length) return { texto: `${naComp(comp)[0].toUpperCase()}${naComp(comp).slice(1)}, o artilheiro do ${C.name} é ${art[0].nome}, com ${pl(art[0].gols, "gol", "gols")}${art[0].jogos ? ` em ${pl(art[0].jogos, "jogo", "jogos")}` : ""}.` };
+        return { texto: `Não tenho os gols do ${C.name} ${comp === TODAS ? "na temporada" : naComp(comp)} nas súmulas do site, então prefiro não chutar.` };
+      }
       const A = (D.artilheiros || []).slice(0, 3);
       if (!A.length) return null;
-      return { texto: `O artilheiro do ${D.clube.name} no Brasileirão é ${A[0].nome}, com ${pl(A[0].gols, "gol", "gols")}${A[0].jogos ? ` em ${A[0].jogos} jogos` : ""}.${A.length > 1 ? ` Depois: ${lista(A.slice(1).map((a) => `${a.nome} (${a.gols})`))}.` : ""}`, jogador: { id: A[0].id, nome: A[0].nome } };
+      const tot = golsPor(D, TODAS)?.lista?.[0];
+      return { texto: `O artilheiro do ${C.name} no Brasileirão é ${A[0].nome}, com ${pl(A[0].gols, "gol", "gols")}${A[0].jogos ? ` em ${A[0].jogos} jogos` : ""}.${A.length > 1 ? ` Depois: ${lista(A.slice(1).map((a) => `${a.nome} (${a.gols})`))}.` : ""}${tot && tot.g > 0 ? ` Na temporada, somando todas as competições, quem mais marcou foi ${tot.nome}, com ${pl(tot.g, "gol", "gols")}.` : ""}`,
+        jogador: { id: A[0].id, nome: A[0].nome }, sugestoesExtra: [`E na Libertadores?`, `E na Copa do Brasil?`] };
     },
-    jogador(D, { jog }) {
+    // artilharia da competição inteira (não só do clube)
+    "artilheiro-comp"(D, { comp }) {
+      const d = D.comps?.[COMP_ARQ[comp]], A = d?.artilharia || [];
+      if (!A.length) return { texto: `Não encontrei a artilharia ${daComp(comp)} nos dados do site agora.` };
+      const meu = A.find((b) => b.clube === D.clube.id);
+      const topo = A.filter((b) => b.gols === A[0].gols);
+      return { texto: `${topo.length > 1 ? `A artilharia ${daComp(comp)}${d.temporada ? ` ${d.temporada}` : ""} está dividida: ${lista(topo.map((b) => `${b.nome} (${b.timeNome})`))}, com ${pl(A[0].gols, "gol", "gols")} cada` : `O artilheiro ${daComp(comp)}${d.temporada ? ` ${d.temporada}` : ""} é ${A[0].nome}, do ${A[0].timeNome}, com ${pl(A[0].gols, "gol", "gols")}${A[0].jogos ? ` em ${pl(A[0].jogos, "jogo", "jogos")}` : ""}`}.${meu ? ` Do ${D.clube.name}, quem mais marcou foi ${meu.nome}, com ${pl(meu.gols, "gol", "gols")}.` : ""}`,
+        links: [[`Artilharia ${daComp(comp)}`, `#/copa/${COMP_ARQ[comp]}`]] };
+    },
+    // campanha numa competição, ou o resumo da temporada em todas
+    campanha(D, { comp }) {
+      if (comp && COMP_ARQ[comp]) { const c = campanhaTexto(D, comp); return c ? { texto: c.longo, links: [[`Página ${daComp(comp)}`, `#/copa/${COMP_ARQ[comp]}`]] } : null; }
+      const partes = Object.keys(COMP_ARQ).map((k) => campanhaTexto(D, k)).filter((c) => c?.jogou).map((c) => c.curto);
+      const liga = (D.pergunte && D.pergunte.responde(`posição do ${D.clube.name} no Brasileirão`)) || null;
+      if (!partes.length && !liga?.ok) return null;
+      return { semEnfeite: true, texto: `Resumo da temporada do ${D.clube.name}:${liga?.ok ? `\n• Brasileirão: ${liga.texto}` : ""}${partes.map((p) => `\n• ${p}`).join("")}` };
+    },
+    jogador(D, { jog, comp }) {
       if (!jog) return null;
       const per = periodo(D), u = uso(per.jogos).find((x) => x.id === jog.id), art = (D.artilheiros || []).find((a) => a.id === jog.id);
+      // gols por competição (súmulas): "16 no Brasileirão, 7 no Mineiro e 3 na Copa do Brasil"
+      const E = D.estat, p = E?.jogadores?.[jog.id];
+      let porComp = "";
+      if (p) {
+        const i = (c) => E.campos.indexOf(c), soma = {};
+        for (const r of p.jogos || []) if (r[i("min")] > 0) { const k = r[i("comp")]; soma[k] = soma[k] || { g: 0, j: 0 }; soma[k].g += +r[i("g")] || 0; soma[k].j++; }
+        if (comp && comp !== TODAS) {
+          const k = Object.keys(soma).find((c) => mesmaComp(c, comp)), s = k && soma[k];
+          return { texto: s ? `${jog.nome} ${naComp(comp)}: ${pl(s.j, "jogo", "jogos")} e ${pl(s.g, "gol", "gols")}.` : `${jog.nome} não jogou ${naComp(comp)} pelo ${D.clube.name} nas súmulas do site.`, jogador: { id: jog.id, nome: jog.nome } };
+        }
+        // gols de cada competição pela mesma conta da artilharia (súmulas + artilharia da competição)
+        for (const k of Object.keys(soma)) { const y = golsNaComp(D, k)?.lista.find((a) => a.id === jog.id); if (y && y.g > soma[k].g) soma[k].g = y.g; }
+        const gs = Object.entries(soma).filter(([, s]) => s.g > 0).sort((a, b) => b[1].g - a[1].g);
+        if (gs.length) porComp = `; gols: ${lista(gs.map(([k, s]) => `${s.g} ${naComp(k)}`))}`;
+      }
       if (!u) return { texto: `${jog.nome} está no elenco do ${D.clube.name}, mas não aparece nas súmulas dos jogos considerados.`, jogador: { id: jog.id, nome: jog.nome } };
       const lin = Object.entries(u.pos).sort((a, b) => b[1] - a[1])[0];
-      return { texto: `${jog.nome}: ${pl(u.jogos, "jogo", "jogos")} (${u.titular} como titular, cerca de ${u.min.toLocaleString("pt-BR")} minutos)${lin ? `, quase sempre ${NOME_LINHA[lin[0]]}` : ""}${art ? `; ${pl(art.gols, "gol", "gols")} no Brasileirão` : ""}.`, jogador: { id: jog.id, nome: jog.nome } };
+      return { texto: `${jog.nome}: ${pl(u.jogos, "jogo", "jogos")} (${u.titular} como titular, cerca de ${u.min.toLocaleString("pt-BR")} minutos)${lin ? `, quase sempre ${NOME_LINHA[lin[0]]}` : ""}${porComp || (art ? `; ${pl(art.gols, "gol", "gols")} no Brasileirão` : "")}.`, jogador: { id: jog.id, nome: jog.nome } };
     },
   };
   function sugestoes(D) {
@@ -396,7 +564,7 @@
     return [`Me manda a última escalação do ${D.clube.name} em PDF`, `Qual é a escalação padrão do ${D.clube.name}?`, T ? `Qual é o jogador mais utilizado pelo ${T}?` : "Quem é o jogador mais utilizado?", "Quem deu mais assistências?", "Como foi o último jogo?", "Quem tem a melhor nota média?", "Em que esquema o time joga?", `Quando o ${D.clube.name} joga?`];
   }
 
-  const api = { responde, padrao, uso, formacoes, periodo, sugestoes, ultimoJogo, relatorioUltimo, numerosDe, _norm: norm };
+  const api = { responde, prepara, campanhaTexto, golsPor, padrao, uso, formacoes, periodo, sugestoes, ultimoJogo, relatorioUltimo, numerosDe, _norm: norm };
   if (typeof module === "object" && module.exports) module.exports = api;
   if (typeof document === "undefined") { raiz.TECNICO = api; return; }
 
@@ -450,7 +618,26 @@
     if (T?.foto && (T.foto.fonte !== "Transfermarkt" || /^https:\/\/img\.a\.transfermarkt\.technology\/portrait\//.test(T.foto.src))) return `<img class="tc-rosto" src="${esc(window.SEG.url(T.foto.src))}" alt="" width="${tam}" height="${tam}" decoding="async" referrerpolicy="no-referrer"/>`;
     return `<span class="tc-rosto tc-ini" style="--c1:${cor};--on:${window.GFX.onColor(cor)}">${esc(iniciais(T?.nome || c.name))}</span>`;
   }
-  let botao = null, painel = null, D = null, carregando = null;
+  let botao = null, painel = null, D = null, carregando = null, pensando = false;
+  function boasVindas(id) {
+    const c = clubeDe(id), T = window.TECNICOS?.[id];
+    const motto = window.SCENES?.motto?.(id), ap = c.nick && c.nick !== c.name && c.nick !== c.oficial ? c.nick : c.name, fem = /^[^ ]+a\b/i.test(ap);
+    return `<li class="tc-r"><p>${motto ? `${esc(motto.replace(/[.!]+$/, ""))}! ` : ""}Fala, torcedor ${fem ? "da" : "do"} ${esc(ap)}! Sou o assistente do ${esc(c.name)} no Entre Linhas${T?.nome ? `, com os números do time do ${esc(T.nome)}` : ""}. Pergunte sobre escalação, jogadores, artilharia e campanha em cada competição, a última partida (até em PDF), história ou a tabela${Reconhece ? ", escrevendo ou pelo microfone" : ""}.</p></li>`;
+  }
+  const mostraSugestoes = (lista) => { const el = painel?.querySelector(".tc-sug"); if (el) el.innerHTML = lista.slice(0, 4).map((s) => `<button type="button" data-tc-sug>${esc(s)}</button>`).join(""); };
+  // o campo cresce com o texto (até 5 linhas; depois rola por dentro), sem esconder o que foi digitado
+  function ajustaCampo(el) { if (!el.value) { el.style.height = ""; el.style.overflowY = "hidden"; return; } el.style.height = "auto"; el.style.height = `${Math.min(el.scrollHeight, 132)}px`; el.style.overflowY = el.scrollHeight > 132 ? "auto" : "hidden"; }
+  // nova conversa: apaga a memória curta (nome, assunto, jogador citado) e começa do zero
+  function novaConversa() {
+    const id = coracao();
+    try { sessionStorage.removeItem(memKey(id)); } catch { /* sem armazenamento */ }
+    rec?.stop(); if (typeof speechSynthesis !== "undefined") speechSynthesis.cancel();
+    const lista = painel.querySelector(".tc-conversa");
+    lista.innerHTML = boasVindas(id);
+    mostraSugestoes(D ? sugestoes(D) : []);
+    const campo = painel.querySelector(".tc-campo"); campo.value = ""; ajustaCampo(campo); campo.focus({ preventScroll: true });
+    if (window.PAINEL?.uso) window.PAINEL.uso("tecnico-nova-conversa");
+  }
   function desenhaBotao() {
     const id = coracao(), c = clubeDe(id);
     if (!c) { botao?.remove(); botao = null; painel?.remove(); painel = null; return; }
@@ -472,6 +659,7 @@
       document.body.appendChild(painel);
       painel.addEventListener("click", (e) => {
         if (e.target.closest("[data-tc-fecha]")) return fechaPainel();
+        if (e.target.closest("[data-tc-nova]")) return novaConversa();
         if (e.target.closest("[data-tc-troca]")) { fechaPainel(); return escolheCoracao(); }
         const s = e.target.closest("[data-tc-sug]"); if (s) pergunta(s.textContent);
         if (e.target.closest("[data-tc-pdf]")) baixaPdf();
@@ -479,30 +667,33 @@
         const som = e.target.closest("[data-tc-som]");
         if (som) { const liga = !vozLigada(); try { localStorage.setItem(VOZ, liga ? "1" : "0"); } catch { /* sem armazenamento */ } som.setAttribute("aria-pressed", liga); som.textContent = liga ? "🔊" : "🔈"; som.setAttribute("aria-label", `${liga ? "Desligar" : "Ligar"} a resposta em voz alta`); if (!liga) speechSynthesis.cancel(); }
       });
-      painel.addEventListener("submit", (e) => { e.preventDefault(); const i = painel.querySelector("input"); const v = i.value.trim(); if (v) { i.value = ""; pergunta(v); } });
-      painel.addEventListener("keydown", (e) => { if (e.key === "Escape") fechaPainel(); });
+      painel.addEventListener("submit", (e) => { e.preventDefault(); const i = painel.querySelector(".tc-campo"); const v = i.value.trim(); if (v && !pensando) { i.value = ""; ajustaCampo(i); pergunta(v); } });
+      painel.addEventListener("keydown", (e) => {
+        if (e.key === "Escape") return fechaPainel();
+        // Enter envia; Shift+Enter quebra a linha (no celular o teclado mostra "enviar")
+        if (e.key === "Enter" && !e.shiftKey && !e.isComposing && e.target.matches(".tc-campo")) { e.preventDefault(); painel.querySelector(".tc-form").requestSubmit(); }
+      });
+      painel.addEventListener("input", (e) => { if (e.target.matches(".tc-campo")) ajustaCampo(e.target); });
     }
     painel.style.setProperty("--c1", window.GFX.display(c));
     painel.innerHTML = `<header class="tc-topo">${rosto(id, 44)}<div><b>${esc(T?.nome || `Assistente do ${c.name}`)}</b><small>${T?.nome ? `Técnico do ${esc(c.name)}${T.status === "saida-anunciada" ? " · saída anunciada" : ""} · ` : ""}assistente do Entre Linhas</small></div>
         ${podeFalar ? `<button type="button" class="tc-som" data-tc-som aria-pressed="${vozLigada()}" aria-label="${vozLigada() ? "Desligar" : "Ligar"} a resposta em voz alta" title="Resposta em voz alta quando você pergunta pelo microfone">${vozLigada() ? "🔊" : "🔈"}</button>` : ""}
+        <button type="button" class="tc-nova" data-tc-nova aria-label="Nova conversa (apaga esta conversa)" title="Nova conversa"><svg viewBox="0 0 24 24" width="19" height="19" aria-hidden="true"><path d="M4 12a8 8 0 1 0 2.4-5.7M4 4v5h5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
         <button type="button" class="tc-x" data-tc-fecha aria-label="Fechar">×</button></header>
       <ol class="tc-conversa" aria-live="polite"></ol>
       <div class="tc-sug"></div>
-      <form class="tc-form"><input type="text" maxlength="240" autocomplete="off" enterkeyhint="send" placeholder="${Reconhece ? "Fale ou escreva" : "Pergunte"} sobre o ${esc(c.name)}…" aria-label="Sua pergunta"/>${Reconhece ? `<button type="button" class="tc-mic" data-tc-mic aria-pressed="false" aria-label="Perguntar falando (microfone)" title="Perguntar falando"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3" fill="currentColor"/><path d="M6 11a6 6 0 0 0 12 0M12 17v4M9 21h6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>` : ""}<button type="submit" aria-label="Enviar">➤</button></form>
+      <form class="tc-form"><textarea class="tc-campo" rows="1" maxlength="300" autocomplete="off" enterkeyhint="send" placeholder="${Reconhece ? "Fale ou escreva" : "Pergunte"} sobre o ${esc(c.name)}…" aria-label="Sua pergunta"></textarea>${Reconhece ? `<button type="button" class="tc-mic" data-tc-mic aria-pressed="false" aria-label="Perguntar falando (microfone)" title="Perguntar falando"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3" fill="currentColor"/><path d="M6 11a6 6 0 0 0 12 0M12 17v4M9 21h6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>` : ""}<button type="submit" aria-label="Enviar">➤</button></form>
       <p class="tc-nota">Respostas com os dados do site, por regras; não é o técnico de verdade. ${T?.foto ? (T.foto.fonte === "Transfermarkt" ? "Foto: Transfermarkt. " : `Foto: ${esc(T.foto.autor)} · ${esc(T.foto.licenca)} · Commons. `) : ""}<button type="button" class="tc-link" data-tc-troca>Trocar clube do coração</button></p>`;
     painel.hidden = false;
     botao?.setAttribute("aria-expanded", "true");
     const mem = memLe(id), lista = painel.querySelector(".tc-conversa");
-    if (!mem.turnos.length) {
-      const motto = window.SCENES?.motto?.(id), ap = c.nick && c.nick !== c.name && c.nick !== c.oficial ? c.nick : c.name, fem = /^[^ ]+a\b/i.test(ap);
-      lista.innerHTML = `<li class="tc-r"><p>${motto ? `${esc(motto.replace(/[.!]+$/, ""))}! ` : ""}Fala, torcedor ${fem ? "da" : "do"} ${esc(ap)}! Sou o assistente do ${esc(c.name)} no Entre Linhas${T?.nome ? `, com os números do time do ${esc(T.nome)}` : ""}. Pergunte sobre escalação, jogadores, a última partida (até em PDF), história ou a tabela${Reconhece ? ", escrevendo ou pelo microfone" : ""}.</p></li>`;
-    }
+    if (!mem.turnos.length) lista.innerHTML = boasVindas(id);
     else for (const x of mem.turnos) lista.insertAdjacentHTML("beforeend", turnoHTML(x.q, x.r));
     lista.scrollTop = lista.scrollHeight;
     carregando = carregando || dados(id).then((d) => (D = d)).catch(() => null);
     await carregando;
-    painel.querySelector(".tc-sug").innerHTML = D ? sugestoes(D).slice(0, 4).map((s) => `<button type="button" data-tc-sug>${esc(s)}</button>`).join("") : "";
-    if (matchMedia("(pointer: fine)").matches) painel.querySelector("input")?.focus({ preventScroll: true });
+    mostraSugestoes(D ? sugestoes(D) : []);
+    if (matchMedia("(pointer: fine)").matches) painel.querySelector(".tc-campo")?.focus({ preventScroll: true });
   }
   const turnoHTML = (q, r) => `<li class="tc-q"><p>${esc(q)}</p></li><li class="tc-r${r.ok ? "" : " tc-nao"}"><p>${esc(r.texto).replace(/\n/g, "<br>")}</p>${r.pdf ? `<p class="tc-links"><button type="button" class="tc-pdf" data-tc-pdf>⬇ Baixar o PDF da última escalação</button></p>` : ""}${r.links?.length ? `<p class="tc-links">${r.links.map(([t, h]) => `<a href="${esc(window.SEG.url(h))}"${/^https?:/.test(h) ? ' target="_blank" rel="noopener noreferrer"' : ""}>${esc(t)} ›</a>`).join("")}</p>` : ""}</li>`;
   // PDF da última escalação, montado aqui mesmo (js/pdf-mini.js), com as cores do clube
@@ -525,7 +716,7 @@
   const vozLigada = () => { try { return localStorage.getItem(VOZ) !== "0"; } catch { return true; } };
   let rec = null, perguntouFalando = false;
   function alternaMic() {
-    const bt = painel?.querySelector("[data-tc-mic]"), input = painel?.querySelector(".tc-form input");
+    const bt = painel?.querySelector("[data-tc-mic]"), input = painel?.querySelector(".tc-campo");
     if (!bt || !Reconhece) return;
     if (rec) { rec.stop(); return; }
     speechSynthesis?.cancel?.();
@@ -537,7 +728,7 @@
     rec.onresult = (ev) => {
       let parcial = "";
       for (let i = ev.resultIndex; i < ev.results.length; i++) { const r = ev.results[i]; if (r.isFinal) final += r[0].transcript; else parcial += r[0].transcript; }
-      input.value = (final + parcial).trim();
+      input.value = (final + parcial).trim(); ajustaCampo(input);
     };
     rec.onerror = (ev) => {
       const msg = ev.error === "not-allowed" || ev.error === "service-not-allowed" ? "Não tenho permissão para usar o microfone. Libere o microfone para este site nas configurações do navegador (o cadeado ao lado do endereço) e tente de novo."
@@ -558,20 +749,27 @@
     speechSynthesis.cancel(); speechSynthesis.speak(u);
   }
   async function pergunta(q) {
-    const id = coracao(), lista = painel.querySelector(".tc-conversa");
-    lista.insertAdjacentHTML("beforeend", `<li class="tc-q"><p>${esc(q)}</p></li><li class="tc-r tc-pensa"><p>…</p></li>`);
+    if (pensando) return;
+    pensando = true;
+    const id = coracao(), lista = painel.querySelector(".tc-conversa"), enviar = painel.querySelector('.tc-form [type="submit"]');
+    if (enviar) enviar.disabled = true;
+    lista.insertAdjacentHTML("beforeend", `<li class="tc-q"><p>${esc(q)}</p></li><li class="tc-r tc-pensa" aria-label="Pensando"><p><span></span><span></span><span></span></p></li>`);
     lista.scrollTop = lista.scrollHeight;
     if (!D) { carregando = carregando || dados(id).then((d) => (D = d)); await carregando.catch(() => null); }
     const mem = memLe(id);
     let r;
+    // busca os dados que a pergunta pede (ex.: a competição citada) e depois responde
+    try { await prepara(q, D, mem); } catch { /* sem a competição: responde com o que já tem */ }
     try { r = responde(q, D, mem); } catch { r = { ok: false, texto: "Não consegui ler os dados agora. Tente de novo." }; }
+    pensando = false;
+    if (enviar) enviar.disabled = false;
     lista.querySelector(".tc-pensa")?.remove();
     lista.lastElementChild?.remove(); // a pergunta entra de novo junto com a resposta
     lista.insertAdjacentHTML("beforeend", turnoHTML(q, r));
     lista.scrollTop = lista.scrollHeight;
     memGrava(id, { ...mem, ...(r.memoria || {}), turnos: [...mem.turnos, { q, r: { ok: r.ok, texto: r.texto, links: r.links, pdf: !!r.pdf } }] });
     const sug = [...(r.sugestoesExtra || []), ...(r.sugestoes || [])];
-    if (sug.length) painel.querySelector(".tc-sug").innerHTML = sug.slice(0, 4).map((s) => `<button type="button" data-tc-sug>${esc(s)}</button>`).join("");
+    if (sug.length) mostraSugestoes(sug);
     if (r.pdf) baixaPdf(); // pediu o PDF: já baixa (o botão na conversa baixa de novo)
     if (perguntouFalando) { perguntouFalando = false; fala(r.texto); }
     if (window.PAINEL?.uso) window.PAINEL.uso(r.ok ? "tecnico" : "tecnico-sem-resposta");
