@@ -91,6 +91,9 @@ jobs:
       - name: Assistente do clube do coração (respostas conferidas com as súmulas e a ficha do clube)
         timeout-minutes: 2
         run: node tests/tecnico.mjs
+      - name: Assistente — benchmark de perguntas difíceis (3 clubes, gabarito calculado dos dados; mínimo 90% de acerto)
+        timeout-minutes: 3
+        run: node tests/tecnico-dificeis.mjs
       - name: Histórico de jogos (conversão e carga das temporadas)
         timeout-minutes: 2
         run: python -X utf8 tests/historico_casos.py

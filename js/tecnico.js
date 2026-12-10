@@ -84,13 +84,13 @@
 
   const INTENCOES = [
     ["pdf", /\bpdf\b|baixar|relatorio|exportar|imprimir|documento|arquivo/],
-    ["campanha", /campanha|ate onde (chegou|foi)|foi eliminad|quem (o )?eliminou|em que fase|(caiu|parou) (na|nas|no|nos)\b|como (foi|esta|ta|anda)( o \w+)? (na|no) (libertador|copa|sul|mineir|carioc|paulist|gauch|estadua)|como (foi|esta) (a temporada|o ano)|resumo da temporada|em quais (competicoes|torneios)/],
+    ["campanha", /campanha|(jogou|disputou|participou d[ao]|esta na|entrou na) (a |o )?(libertadores|copa do brasil|sul-americana|sulamericana)|ate onde (chegou|foi)|foi eliminad|quem (o )?eliminou|em que fase|(caiu|parou) (na|nas|no|nos)\b|como (foi|esta|ta|anda)( o \w+)? (na|no) (libertador|copa|sul|mineir|carioc|paulist|gauch|estadua)|como (foi|esta) (a temporada|o ano)|resumo da temporada|em quais (competicoes|torneios)/],
     ["ultima-escalacao", /ultim[ao]s? (escalac|time|onze|formac)|escalacao do ultimo|time do ultimo jogo|quem jogou (no|o) ultimo|escalacao (da|na) ultima/],
     ["ultimo-jogo", /ultimo jogo|ultima partida|como foi o jogo|resultado do ultimo|ultimo resultado|como (o time )?foi no ultimo/],
     ["escalacao", /escala|time (titular|base|padrao|ideal)|onze (inicial|titular)|\bxi\b|quem (sao os titulares|joga de titular)|time que (mais )?joga/],
-    ["mais-utilizado", /mais (utilizado|usado|escalado|aproveitado|jogou|jogos|minutos)|joga mais|titular absoluto|quem (o tecnico )?(mais )?(confia|usa)|homem de confianca|mais vezes/],
     ["formacao", /esquema|formac|sistema|desenho tatico|\b[345]-[0-9](-[0-9]){1,3}\b|como (o time |ele )?(joga|atua)|estilo de jogo|tatica/],
-    ["titulos", /titulos|quantos titulos|conquistas|tacas|vezes campeao|ja foi campeao/],
+    ["mais-utilizado", /mais (utilizado|usado|escalado|aproveitado|jogou|jogos|minutos)|joga mais|titular absoluto|quem (o tecnico )?(mais )?(confia|usa)|homem de confianca|mais vezes/],
+    ["titulos", /titulos|quantos titulos|conquistas|tacas|vezes campeao|ja foi campeao|ja (ganhou|venceu|conquistou|levantou) (a|o) |quantas (libertadores|copas|sul-americanas)|e campeao d|(quantas vezes|ja) (o \w+ )?(foi |e )?campeao|campeao d[ao] (libertadores|copa|sul|mineir|carioc|paulist|gauch)/],
     ["historia", /historia|fundad|fundacao|quando (foi |o clube foi )?(criado|fundado)|idolo|estadio|onde (o time |o clube )?joga|apelido|rival|classico|mascote|cores/],
     ["artilheiro-clube", /artilheir|goleador|quem (fez|faz|marcou|tem) mais gols|mais gols do time/],
     ["jogador", /quantos (jogos|minutos|gols)|como (esta|vai|anda) o|(ele|o) (e|eh) titular|joga quanto|numeros d/],
@@ -228,10 +228,284 @@
     if (!D || typeof window === "undefined" || !window.DADOS) return;
     const t = norm(q), comp = compDaPergunta(t) || mem.comp, ids = new Set();
     if (comp && COMP_ARQ[comp]) ids.add(COMP_ARQ[comp]);
-    if (comp === TODAS || /campanha|competicoes|em quais|quais (torneios|competicoes)|resumo da temporada/.test(t)) Object.values(COMP_ARQ).forEach((x) => ids.add(x));
+    if (comp === TODAS || /campanha|competicoes|em quais|quais (torneios|competicoes)|resumo da temporada|\bfinal|finais|decis|penalt/.test(t)) Object.values(COMP_ARQ).forEach((x) => ids.add(x));
     D.comps = D.comps || {};
     await Promise.all([...ids].filter((x) => !D.comps[x]).map(async (x) => { const d = await window.DADOS.carrega(`competicoes/${x}`).catch(() => null); if (d) D.comps[x] = d; }));
   }
+
+  /* ---------- erros de digitação: "artilhero", "libertadoris", "escalaçao" viram a palavra certa ----------
+     Só corrige palavras longas que estão perto (1 ou 2 letras de diferença) de uma palavra do futebol que o assistente
+     entende, e nunca mexe em nomes de jogadores do elenco. */
+  const DICIONARIO = ["artilheiro", "artilheiros", "artilharia", "libertadores", "brasileirao", "sul-americana", "copa", "mineiro", "paulistao", "carioca", "gaucho", "estadual", "escalacao", "assistencias", "assistencia",
+    "esquema", "formacao", "goleiro", "campanha", "vitoria", "vitorias", "derrota", "derrotas", "empate", "empates", "aproveitamento", "temporada", "titular", "titulares", "jogador", "jogadores", "tecnico", "treinador",
+    "gols", "pontos", "posicao", "tabela", "penalti", "penaltis", "desarmes", "cartoes", "amarelos", "vermelhos", "finalizacoes", "goleada", "ultimo", "ultima", "proximo", "partida", "partidas", "eliminado", "titulos", "campeao", "minutos", "passes", "defesas", "marcou", "sofridos"];
+  function distancia(a, b) {
+    if (Math.abs(a.length - b.length) > 2) return 9;
+    const d = Array.from({ length: a.length + 1 }, (_, i) => [i, ...Array(b.length).fill(0)]);
+    for (let j = 1; j <= b.length; j++) d[0][j] = j;
+    for (let i = 1; i <= a.length; i++) for (let j = 1; j <= b.length; j++) d[i][j] = Math.min(d[i - 1][j] + 1, d[i][j - 1] + 1, d[i - 1][j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1));
+    return d[a.length][b.length];
+  }
+  function corrige(t, D) {
+    const nomes = new Set((D.elenco || []).flatMap((p) => norm(p.nome).trim().split(" ")));
+    return t.replace(/[a-z-]{5,}/g, (w) => {
+      if (DICIONARIO.includes(w) || nomes.has(w)) return w;
+      let melhor = null, dmin = w.length >= 8 ? 2 : 1;
+      for (const x of DICIONARIO) {
+        // plural ou variação de uma palavra conhecida ("ultimos", "titulo", "vitoriosa") não é erro de digitação
+        if (w.startsWith(x.slice(0, -1)) || x.startsWith(w.slice(0, -1))) { melhor = null; break; }
+        const d = distancia(w, x); if (d <= dmin && (!melhor || d < melhor[1])) melhor = [x, d];
+      }
+      return melhor ? melhor[0] : w;
+    });
+  }
+  // vários jogadores citados ("Kaio Jorge ou Matheus Pereira"), na ordem em que aparecem
+  function jogadoresNa(texto, D) {
+    const t = norm(texto), cands = [];
+    for (const p of D.elenco || []) {
+      const inteiro = norm(p.nome).trim(), partes = inteiro.split(" ").filter((w) => w.length >= 4);
+      // nome inteiro vale mais que sobrenome, que vale mais que só o primeiro nome ("Matheus" é Pereira ou Henrique?)
+      let pos = t.indexOf(` ${inteiro} `), nota = 10, fim = pos + inteiro.length + 1;
+      if (pos < 0 && partes.length > 1) { pos = t.indexOf(` ${partes.at(-1)} `); nota = 6; fim = pos + partes.at(-1).length + 1; }
+      if (pos < 0 && partes.length) { pos = t.indexOf(` ${partes[0]} `); nota = 3; fim = pos + partes[0].length + 1; }
+      if (pos >= 0) cands.push({ pos, fim, nota, p, inteiro });
+    }
+    const aceitos = [];
+    for (const c of cands.sort((a, b) => b.nota - a.nota)) {
+      // o mesmo trecho do texto não vale para dois jogadores
+      if (aceitos.some((a) => a.p.id === c.p.id || a.inteiro === c.inteiro || (c.pos < a.fim + 1 && a.pos < c.fim + 1))) continue;
+      aceitos.push(c);
+    }
+    return aceitos.sort((a, b) => a.pos - b.pos).map((a) => a.p);
+  }
+
+  /* ---------- resultados do time (todas as partidas da temporada: data, competição, mando, adversário, placar) ---------- */
+  function partidas(D, { comp, casa } = {}) {
+    const js = (D.resultados || []).filter((j) => j.state === "post" && j.gf != null && j.ga != null);
+    const ano = js.length ? js.map((j) => j.date).sort().at(-1).slice(0, 4) : null; // temporada = ano do último jogo
+    return js.filter((j) => (!ano || j.date.startsWith(ano)) && (!comp || comp === TODAS || mesmaComp(j.comp, comp)) && (casa == null || j.home === casa)).sort((a, b) => a.date.localeCompare(b.date));
+  }
+  const resJ = (j) => (j.gf > j.ga ? "V" : j.gf < j.ga ? "D" : "E");
+  const placarJ = (D, j) => `${j.home ? `${D.clube.name} ${j.gf} x ${j.ga} ${j.opp}` : `${j.opp} ${j.ga} x ${j.gf} ${D.clube.name}`} (${j.comp}, ${dm(j.date)})`;
+  // adversário citado: "contra o Boca", "x Flamengo", "o placar contra o Atlético-MG"
+  const CLASSICOS = { "fla-flu": ["flamengo", "fluminense"], "flaflu": ["flamengo", "fluminense"], "gre-nal": ["gremio", "internacional"], "grenal": ["gremio", "internacional"], "choque-rei": ["palmeiras", "sao-paulo"],
+    "derby": ["palmeiras", "corinthians"], "derbi": ["palmeiras", "corinthians"], "majestoso": ["sao-paulo", "corinthians"], "san-sao": ["santos", "sao-paulo"], "ba-vi": ["bahia", "vitoria"], "bavi": ["bahia", "vitoria"],
+    "atletiba": ["athletico-pr", "coritiba"], "classico mineiro": ["cruzeiro", "atletico-mg"], "clasico mineiro": ["cruzeiro", "atletico-mg"], "classico dos milhoes": ["flamengo", "vasco"], "clasico dos milhoes": ["flamengo", "vasco"] };
+  const nomeDoAdv = (D, oppId) => (D.resultados || []).find((j) => j.oppId === oppId)?.opp || null;
+  function adversarioNa(t, D) {
+    // "Fla-Flu", "Gre-Nal"... e "o clássico" (contra o rival do clube)
+    for (const [k, par] of Object.entries(CLASSICOS)) if (t.includes(` ${k} `) && par.includes(D.clube.id)) { const n = nomeDoAdv(D, par.find((x) => x !== D.clube.id)); if (n) return n; }
+    const nomes = [...new Set((D.resultados || []).map((j) => j.opp).filter(Boolean))];
+    const GENERICO = /^(atletico|sport|club|clube|real|esporte|sao|santa|uniao|america|botafogo|nacional|universidad|deportivo|independiente|internacional|cerro|barcelona|racing|vila|estudiantes|liga|grupo)$/;
+    let melhor = null;
+    for (const n of nomes) {
+      const k = norm(n).trim(), tokens = k.split(/[ -]/).filter((w) => w.length >= 3);
+      let nota = t.includes(` ${k} `) ? 10 : 0;
+      if (!nota) for (const w of tokens) if (w.length >= 4 && t.includes(` ${w} `) && nomes.filter((m) => norm(m).includes(` ${w}`) || norm(m).trim().startsWith(w)).length === 1) nota = Math.max(nota, GENERICO.test(w) ? 5 : 6);
+      if (nota && (!melhor || nota > melhor.nota)) melhor = { nota, nome: n };
+    }
+    if (!melhor && /\bclassico\b/.test(t) && D.clube.rival) return nomeDoAdv(D, D.clube.rival);
+    return melhor?.nome || null;
+  }
+  // tabela do Brasileirão (posição, pontos) e raio-x (casa/fora, gols por faixa de minutos)
+  const linhaTabela = (D) => { const T = D.tabela || []; const i = T.findIndex((r) => r[0] === D.clube.id); return i < 0 ? null : { pos: i + 1, p: T[i][1], j: T[i][2], v: T[i][3], e: T[i][4], d: T[i][5], gp: T[i][6], gc: T[i][7], lider: T[0], total: T.length }; };
+  function respostaResultados(D, t, comp) {
+    const C = D.clube, casa = /\bem casa\b|mandante|no (seu )?estadio/.test(t) ? true : /fora de casa|\bfora\b|visitante/.test(t) ? false : null;
+    const ondeComp = comp && comp !== TODAS ? naComp(comp) : "na temporada";
+    // posição, pontos, quanto faltou: Brasileirão
+    // melhor/pior ataque e defesa do Brasileirão (comparado com a tabela)
+    const atq = /(melhor|pior) ataque|ataque mais/.test(t), dfs = /(melhor|pior) defesa|defesa menos/.test(t);
+    if ((atq || dfs) && (!comp || comp === "Brasileirão") && D.tabela?.length) {
+      const T = D.tabela, pior = /pior/.test(t), idx = atq ? 6 : 7;
+      const ord = [...T].sort((a, b) => (atq !== pior ? b[idx] - a[idx] : a[idx] - b[idx]));
+      const pos = ord.findIndex((r) => r[0] === C.id) + 1, eu = T.find((r) => r[0] === C.id), top = ord[0];
+      const oQue = `${pior ? "pior" : "melhor"} ${atq ? "ataque" : "defesa"}`, n = (r) => `${r[idx]} gols ${atq ? "marcados" : "sofridos"}`;
+      return { texto: pos === 1 ? `Sim! O ${C.name} ${eu[2] >= 38 ? "teve" : "tem"} ${atq ? "o" : "a"} ${oQue} do Brasileirão: ${n(eu)}.` : `Não: o ${C.name} ${eu[2] >= 38 ? "terminou" : "está"} com ${atq ? "o" : "a"} ${pos}${atq ? "º" : "ª"} ${oQue} (${n(eu)}). ${atq ? "O" : "A"} ${oQue} é do ${D.nomeDe?.(top[0]) || top[0]}, com ${n(top)}.` };
+    }
+    if (/posica|coloca|lugar|terminou|ficou em|pontos|faltar|tabela|foi (bem|mal)|caiu|rebaixad|z-?4/.test(t) && (!comp || comp === "Brasileirão")) {
+      // pontos em casa / fora: raio-x do Brasileirão
+      if (casa != null && D.raiox?.[casa ? "casa" : "fora"]) { const x = D.raiox[casa ? "casa" : "fora"]; return { texto: `No Brasileirão, o ${C.name} fez ${pl(x.pts, "ponto", "pontos")} ${casa ? "em casa" : "fora de casa"}, em ${pl(x.j, "jogo", "jogos")} (${num(x.aprov, 1)}% de aproveitamento).` }; }
+      const L = linhaTabela(D);
+      if (!L) return null;
+      const lider = L.lider, dif = lider[1] - L.p;
+      const fim = L.j >= 38;
+      const queda = L.total >= 20 && L.pos > L.total - 4;
+      const zona = /caiu|rebaixad|z-?4/.test(t) ? (queda ? `Sim: ${fim ? "terminou" : "está"} no Z-4. ` : `Não: ${fim ? "terminou" : "está"} fora do Z-4. `) : "";
+      return { semEnfeite: !!zona, texto: `${zona}No Brasileirão, o ${C.name} ${fim ? "terminou" : "está"} em ${L.pos}º lugar, com ${L.p} pontos (${L.v} vitórias, ${L.e} empates e ${L.d} derrotas; saldo ${L.gp - L.gc > 0 ? "+" : ""}${L.gp - L.gc}).${L.pos === 1 ? " Primeiro lugar!" : ` ${fim ? "Ficou" : "Está"} a ${pl(dif, "ponto", "pontos")} do líder, ${D.nomeDe?.(lider[0]) || lider[0]}.`}`, links: [["Ver a tabela", "#/tabela"]] };
+    }
+    // gols por faixa de minutos (raio-x do Brasileirão)
+    if (/ultimos 15|fim do jogo|fim dos jogos|final dos jogos|reta final|final do jogo|depois dos 75|acrescimos|primeiro tempo|segundo tempo|faixa|comeco dos jogos|inicio dos jogos|comeco do jogo|primeiros minutos|primeiros 15/.test(t) && D.raiox?.faixas) {
+      const F = D.raiox.faixas, sofreu = /sofr|levou|tomou|contra/.test(t), arr = sofreu ? F.contra : F.pro;
+      if (/comeco|inicio|primeiros/.test(t)) return { texto: `No Brasileirão, o ${C.name} ${sofreu ? "sofreu" : "marcou"} ${pl(arr[0], "gol", "gols")} nos primeiros 15 minutos dos jogos${arr[0] === Math.max(...arr) ? ", a faixa em que mais " + (sofreu ? "levou" : "fez") : arr[0] === Math.min(...arr) ? ", a faixa em que menos " + (sofreu ? "levou" : "fez") : ""}. Por faixa: ${F.rotulos.map((r, i) => `${r}' ${arr[i]}`).join(", ")}.` };
+      const pt = arr.slice(0, 3).reduce((s, x) => s + x, 0), st = arr.slice(3).reduce((s, x) => s + x, 0);
+      if (/primeiro tempo|segundo tempo/.test(t)) return { texto: `No Brasileirão, o ${C.name} ${sofreu ? "sofreu" : "marcou"} ${pl(pt, "gol", "gols")} no primeiro tempo e ${pt + st ? `${st} no segundo` : "nenhum no segundo"}.` };
+      return { texto: `No Brasileirão, o ${C.name} ${sofreu ? "sofreu" : "marcou"} ${pl(arr[5], "gol", "gols")} dos 76 minutos até o fim (acréscimos incluídos; as súmulas não separam os acréscimos), a faixa em que ${arr[5] === Math.max(...arr) ? "mais" : "também"} ${sofreu ? "levou" : "fez"} gols. Por faixa: ${F.rotulos.map((r, i) => `${r}' ${arr[i]}`).join(", ")}.` };
+    }
+    // casa ou fora (comparação)
+    if (/casa ou fora|fora ou em casa|melhor (em casa|fora)/.test(t)) {
+      const c = partidas(D, { comp: comp || TODAS, casa: true }), f = partidas(D, { comp: comp || TODAS, casa: false });
+      const ap = (js) => (js.length ? Math.round((100 * js.reduce((s, j) => s + (resJ(j) === "V" ? 3 : resJ(j) === "E" ? 1 : 0), 0)) / (3 * js.length)) : 0);
+      const [ac, af] = [ap(c), ap(f)];
+      return { texto: `${ondeComp[0].toUpperCase()}${ondeComp.slice(1)}, o ${C.name} rende mais ${ac >= af ? "em casa" : "fora"}: ${ac}% de aproveitamento em casa (${pl(c.length, "jogo", "jogos")}) contra ${af}% fora (${pl(f.length, "jogo", "jogos")}).` };
+    }
+    let js = partidas(D, { comp: comp || TODAS, casa });
+    if (!js.length) return null;
+    const onde = `${ondeComp}${casa === true ? ", em casa" : casa === false ? ", fora de casa" : ""}`;
+    // maior goleada / vitória / derrota
+    if (/goleada|maior vitoria|maior derrota|pior derrota|mais gols num jogo|maior placar|aplicou/.test(t)) {
+      const derrota = /derrota|pior|levou/.test(t);
+      const alvo = js.filter((j) => (derrota ? resJ(j) === "D" : resJ(j) === "V")).sort((a, b) => (derrota ? (b.ga - b.gf) - (a.ga - a.gf) : (b.gf - b.ga) - (a.gf - a.ga)) || (derrota ? b.ga - a.ga : b.gf - a.gf))[0];
+      return { texto: alvo ? `A ${derrota ? "maior derrota" : "maior vitória"} do ${C.name} ${onde} foi ${placarJ(D, alvo)}.` : `O ${C.name} não ${derrota ? "perdeu" : "venceu"} ${onde}.` };
+    }
+    // última vitória / derrota / empate
+    const ult = /ultima vitoria|venceu pela ultima/.test(t) ? "V" : /ultima derrota|perdeu pela ultima/.test(t) ? "D" : /ultimo empate/.test(t) ? "E" : null;
+    if (ult) { const j = js.filter((x) => resJ(x) === ult).at(-1); return { texto: j ? `${{ V: "A última vitória", D: "A última derrota", E: "O último empate" }[ult]} do ${C.name} ${onde} foi ${placarJ(D, j)}.` : `O ${C.name} não tem ${{ V: "vitória", D: "derrota", E: "empate" }[ult]} ${onde}.` }; }
+    // últimos N jogos / sequência
+    const n = /ultim[ao]s? (\d+)/.exec(t)?.[1];
+    if (n || /sequencia|ultimos (jogos|resultados|partidas)|fase|momento|invict|sem (vencer|ganhar)|jejum/.test(t)) {
+      const k = Math.min(10, +n || 5), u = js.slice(-k);
+      const seq = u.map(resJ).join("-");
+      let inv = 0; for (const j of [...js].reverse()) { if (resJ(j) === "D") break; inv++; }
+      if (/sem (vencer|ganhar)|jejum/.test(t)) { let sv = 0; for (const j of [...js].reverse()) { if (resJ(j) === "V") break; sv++; } return { texto: sv ? `O ${C.name} está há ${pl(sv, "jogo", "jogos")} sem vencer ${onde}. O último foi ${placarJ(D, js.at(-1))}.` : `O ${C.name} venceu o último jogo: ${placarJ(D, js.at(-1))}.` }; }
+      if (/invict/.test(t)) return { texto: inv ? `O ${C.name} vem de ${pl(inv, "jogo", "jogos")} sem perder ${onde}. O último foi ${placarJ(D, js.at(-1))}.` : `Não está invicto: perdeu o último jogo, ${placarJ(D, js.at(-1))}.` };
+      return { texto: `Nos últimos ${u.length} jogos ${onde}: ${seq} (${u.filter((j) => resJ(j) === "V").length} vitórias, ${u.filter((j) => resJ(j) === "E").length} empates, ${u.filter((j) => resJ(j) === "D").length} derrotas). O último foi ${placarJ(D, u.at(-1))}.${inv >= 3 ? ` Vem de ${inv} jogos sem perder.` : ""}` };
+    }
+    // contagens: vitórias, derrotas, empates, aproveitamento, gols, saldo, jogos
+    const v = js.filter((j) => resJ(j) === "V").length, e = js.filter((j) => resJ(j) === "E").length, d = js.length - v - e;
+    const gp = js.reduce((s, j) => s + j.gf, 0), gc = js.reduce((s, j) => s + j.ga, 0), ap = Math.round((100 * (3 * v + e)) / (3 * js.length));
+    const base = `${onde[0].toUpperCase()}${onde.slice(1)}, o ${C.name} fez ${pl(js.length, "jogo", "jogos")}: ${pl(v, "vitória", "vitórias")}, ${pl(e, "empate", "empates")} e ${pl(d, "derrota", "derrotas")}`;
+    if (/sofr|levou|tomou/.test(t)) return { texto: `${base}. Sofreu ${pl(gc, "gol", "gols")} (${num(gc / js.length, 2)} por jogo).` };
+    if (/saldo/.test(t)) return { texto: `${base}. Saldo de gols: ${gp - gc > 0 ? "+" : ""}${gp - gc} (${gp} marcados e ${gc} sofridos).` };
+    if (/gols?|marcou|fez/.test(t) && !/vitoria|derrota|empate|aproveit/.test(t)) return { texto: `${base}. Marcou ${pl(gp, "gol", "gols")} (${num(gp / js.length, 2)} por jogo) e sofreu ${gc}.` };
+    return { texto: `${base}, com ${ap}% de aproveitamento, ${gp} gols marcados e ${gc} sofridos.` };
+  }
+  // confronto: todos os jogos contra um adversário na temporada
+  function respostaConfronto(D, adv, t) {
+    const js = partidas(D, { comp: TODAS }).filter((j) => j.opp === adv);
+    if (!js.length) return { texto: `O ${D.clube.name} não enfrentou o ${adv} nesta temporada (nos jogos que o site tem).` };
+    if (/\bultim[ao]\b/.test(t)) { const j = js.at(-1); return { texto: `O último jogo contra o ${adv} foi ${placarJ(D, j)}: ${{ V: "vitória", E: "empate", D: "derrota" }[resJ(j)]} do ${D.clube.name}.${js.length > 1 ? ` Na temporada foram ${pl(js.length, "jogo", "jogos")} contra eles.` : ""}` }; }
+    const v = js.filter((j) => resJ(j) === "V").length, e = js.filter((j) => resJ(j) === "E").length, d = js.length - v - e;
+    const qual = /perdeu|derrota/.test(t) ? ["perdeu", d] : /ganhou|venceu|vitoria/.test(t) ? ["venceu", v] : /empat/.test(t) ? ["empatou", e] : null;
+    // "perdeu quantas vezes?": o número vem primeiro, depois os jogos
+    const direto = qual ? `${qual[1] ? `${qual[1] === 1 ? "Uma vez" : `${qual[1]} vezes`}, em ${pl(js.length, "jogo", "jogos")}.` : `Nenhuma vez: o ${D.clube.name} não ${qual[0]} o ${adv} nesta temporada.`} ` : "";
+    return { semEnfeite: !!qual, texto: `${direto}${js.length === 1 ? "Contra o" : `Foram ${pl(js.length, "jogo", "jogos")} contra o`} ${adv}${js.length === 1 ? ": " : ` (${v}V, ${e}E, ${d}D): `}${js.map((j) => placarJ(D, j)).join("; ")}.` };
+  }
+  // quem marcou contra um adversário (súmulas: adversário de cada jogo de cada jogador)
+  function golsContra(D, adv, jog) {
+    const E = D.estat; if (!E) return null;
+    const i = (c) => E.campos.indexOf(c), alvo = norm(adv).trim();
+    const linhas = [];
+    for (const [pid, p] of Object.entries(E.jogadores)) for (const r of p.jogos || []) if (r[i("min")] > 0 && norm(r[i("opp")]).trim() === alvo) linhas.push({ pid, nome: p.n, g: +r[i("g")] || 0, data: r[i("date")], comp: r[i("comp")], eid: r[i("eid")] });
+    if (jog) {
+      const ls = linhas.filter((x) => x.pid === jog.id), g = ls.reduce((s, x) => s + x.g, 0);
+      if (!ls.length) return { semEnfeite: true, texto: `${jog.nome} não jogou contra o ${adv} nesta temporada (pelas súmulas).`, jogador: { id: jog.id, nome: jog.nome } };
+      return { semEnfeite: true, texto: g ? `Sim! ${jog.nome} marcou ${pl(g, "gol", "gols")} contra o ${adv}, em ${pl(ls.length, "jogo", "jogos")}: ${ls.filter((x) => x.g).map((x) => `${x.g > 1 ? `${x.g} gols ` : ""}${naComp(x.comp)} (${dm(x.data)})`).join(" e ")}.` : `Não: ${jog.nome} jogou ${pl(ls.length, "vez", "vezes")} contra o ${adv} e não marcou.`, jogador: { id: jog.id, nome: jog.nome } };
+    }
+    const porJogo = new Map();
+    for (const x of linhas) { const k = x.eid; const o = porJogo.get(k) || { data: x.data, comp: x.comp, gols: [] }; if (x.g) o.gols.push(x.g > 1 ? `${x.nome} (${x.g})` : x.nome); porJogo.set(k, o); }
+    if (!porJogo.size) return null;
+    const jogos = [...porJogo.values()].sort((a, b) => a.data.localeCompare(b.data));
+    const total = {}; for (const x of linhas) if (x.g) total[x.nome] = (total[x.nome] || 0) + x.g;
+    const [top, seg] = Object.entries(total).sort((a, b) => b[1] - a[1]);
+    return { texto: `Gols do ${D.clube.name} contra o ${adv}: ${jogos.map((j) => `${naComp(j.comp)} em ${dm(j.data)}, ${j.gols.length ? lista(j.gols) : "ninguém marcou"}`).join("; ")}.${top && jogos.length > 1 && (!seg || top[1] > seg[1]) ? ` Quem mais marcou nesse confronto: ${top[0]} (${top[1]}).` : ""}` };
+  }
+  // comparação de dois jogadores, lado a lado
+  function compara(D, a, b, comp, st) {
+    const E = D.estat; if (!E) return null;
+    // pediu um número específico: compara só ele (por jogo também, para ser justo com quem jogou menos)
+    if (st && st[1] !== "g") {
+      const ca = comp && comp !== TODAS ? comp : null, [, campo, plural] = st, casas = campo === "nota" ? 1 : campo === "xg" ? 2 : 0;
+      const v = (j) => { const p = E.jogadores[j.id]; return p ? { nome: j.nome, ...numerosDe(p, E.campos, campo, ca) } : null; };
+      const [x, y] = [v(a), v(b)]; if (!x || !y) return null;
+      const porJ = (o) => (o.jogos ? o.valor / o.jogos : 0), frente = campo === "nota" ? (x.valor >= y.valor ? x : y) : (porJ(x) >= porJ(y) ? x : y);
+      return { texto: `${ca ? `${naComp(ca)[0].toUpperCase()}${naComp(ca).slice(1)}` : "Na temporada"}, em ${plural}: ${x.nome} ${num(x.valor ?? 0, casas)} em ${pl(x.jogos, "jogo", "jogos")}${campo !== "nota" ? ` (${num(porJ(x), 1)} por jogo)` : ""}; ${y.nome} ${num(y.valor ?? 0, casas)} em ${pl(y.jogos, "jogo", "jogos")}${campo !== "nota" ? ` (${num(porJ(y), 1)} por jogo)` : ""}. Quem leva a melhor: ${frente.nome}.` };
+    }
+    const ca = comp && comp !== TODAS ? comp : null;
+    const linha = (j) => {
+      const p = E.jogadores[j.id]; if (!p) return null;
+      const n = (c) => numerosDe(p, E.campos, c, ca);
+      const g = Math.max(n("g").valor, golsPor(D, ca || TODAS)?.lista.find((x) => x.id === j.id)?.g || 0);
+      const nota = n("nota");
+      return { nome: j.nome, jogos: n("min").jogos, min: n("min").valor, g, a: n("a").valor, nota: nota.valor, ch: n("ch").valor };
+    };
+    const [x, y] = [linha(a), linha(b)];
+    if (!x || !y) return null;
+    const f = (o) => `${o.nome}: ${pl(o.jogos, "jogo", "jogos")}, ${pl(o.g, "gol", "gols")}, ${pl(o.a, "assistência", "assistências")}, nota média ${o.nota != null ? num(o.nota, 1) : "—"}`;
+    const pg = (o) => (o.min ? (o.g + o.a) / (o.min / 90) : 0);
+    const melhor = pg(x) === pg(y) ? null : pg(x) > pg(y) ? x : y;
+    return { texto: `${ca ? `${naComp(ca)[0].toUpperCase()}${naComp(ca).slice(1)}` : "Na temporada"}: ${f(x)}; ${f(y)}.${melhor ? ` Em participação em gols por 90 minutos, ${melhor.nome} leva vantagem (${num(pg(melhor), 2)} contra ${num(pg(melhor === x ? y : x), 2)}).` : ""} "Melhor" depende da função de cada um; esses são os números das súmulas.` };
+  }
+  // gols de pênalti: artilharia de cada competição (o Brasileirão vem da artilharia do site)
+  function penaltis(D, jog) {
+    const fontes = [];
+    const art = (D.artilheirosBR || []).find((a) => String(a.id) === jog.id || norm(a.name || a.nome).trim() === norm(jog.nome).trim());
+    if (art && art.pen != null) fontes.push(["Brasileirão", +art.pen]);
+    for (const [k, arq] of Object.entries(COMP_ARQ)) { const b = (D.comps?.[arq]?.artilharia || []).find((x) => String(x.atleta) === jog.id || norm(x.nome).trim() === norm(jog.nome).trim()); if (b && b.pen != null) fontes.push([k, +b.pen]); }
+    if (!fontes.length) return null;
+    const tot = fontes.reduce((s, [, n]) => s + n, 0);
+    return { texto: `${jog.nome} fez ${pl(tot, "gol", "gols")} de pênalti${fontes.length > 1 ? `: ${lista(fontes.filter(([, n]) => n).map(([k, n]) => `${n} ${naComp(k)}`))}` : ` ${naComp(fontes[0][0])}`}.${fontes.length < 2 ? "" : " (Pela artilharia de cada competição.)"}`, jogador: { id: jog.id, nome: jog.nome } };
+  }
+  // ranking de pênaltis do elenco: artilharia do Brasileirão + artilharia de cada competição
+  function rankingPenaltis(D) {
+    const id = D.clube.id, soma = new Map();
+    const add = (pid, nome, n) => { if (!n) return; const k = String(pid || norm(nome)); const x = soma.get(k) || { nome, n: 0 }; x.n += +n; soma.set(k, x); };
+    for (const a of D.artilheirosBR || []) if (a.club === id) add(a.id, a.name, a.pen);
+    for (const arq of Object.values(COMP_ARQ)) for (const b of D.comps?.[arq]?.artilharia || []) if (b.clube === id) add(b.atleta, b.nome, b.pen);
+    const L = [...soma.values()].sort((a, b) => b.n - a.n);
+    if (!L.length) return null;
+    const [a, ...r] = L;
+    return { texto: `O ${D.clube.name} fez ${pl(L.reduce((x, y) => x + y.n, 0), "gol", "gols")} de pênalti nas competições que o site acompanha. Quem mais marcou foi ${a.nome}, com ${pl(a.n, "gol", "gols")}.${r.length ? ` Depois: ${lista(r.slice(0, 2).map((x) => `${x.nome} (${x.n})`))}.` : ""}` };
+  }
+  // linha defensiva: quantos jogos com 3 e com 4 atrás (o primeiro número do esquema)
+  function linhaDefensiva(D, comp, nomeT) {
+    const per = periodo(D), js = (comp && comp !== TODAS ? per.jogos.filter((j) => mesmaComp(j.comp, comp)) : per.jogos).filter((j) => j.f);
+    if (!js.length) return null;
+    const c = { 3: 0, 4: 0, 5: 0 }; for (const j of js) { const n = +String(j.f)[0]; if (c[n] != null) c[n]++; }
+    const [mais] = Object.entries(c).sort((a, b) => b[1] - a[1]);
+    return { texto: `${per.desdeTecnico ? `Com ${nomeT}, o` : "Na temporada, o"} ${D.clube.name} jogou mais com ${mais[0]} atrás: ${pl(c[4], "jogo", "jogos")} com linha de 4, ${pl(c[3], "jogo", "jogos")} com linha de 3${c[5] ? ` e ${pl(c[5], "jogo", "jogos")} com linha de 5` : ""} (de ${pl(js.length, "jogo", "jogos")} com esquema nas súmulas).` };
+  }
+  // departamento médico: casos ativos e os mais recentes (notícias acompanhadas pelo site)
+  function departamentoMedico(D) {
+    const dm = D.dm; if (!dm) return null;
+    const at = dm.ativos || [], hist = (dm.historico || []).slice().sort((a, b) => String(b.desde).localeCompare(String(a.desde)));
+    const f = (x) => `${x.name} (${x.status}${x.parte ? `, ${x.parte}` : ""}${x.desde ? `, desde ${dm_(x.desde)}` : ""})`;
+    if (at.length) return { texto: `No departamento médico do ${D.clube.name} agora: ${lista(at.map(f))}. Fonte: notícias acompanhadas pelo site (${pl(new Set(at.flatMap((x) => x.fontes || [])).size, "veículo", "veículos")}).`, links: [["Departamento médico", `#/clube/${D.clube.id}`]] };
+    return { texto: `Pelas notícias que o site acompanha, o ${D.clube.name} não tem jogador no departamento médico agora.${hist.length ? ` Os casos mais recentes: ${lista(hist.slice(0, 3).map(f))}.` : ""}` };
+  }
+  const dm_ = (iso) => dm(String(iso).slice(0, 10));
+  // próximo jogo de qualquer competição (a lista de jogos do clube inclui os já marcados)
+  function proximoJogo(D) {
+    const fut = (D.resultados || []).filter((j) => j.state === "pre" && j.date).sort((a, b) => `${a.date}${a.time || ""}`.localeCompare(`${b.date}${b.time || ""}`));
+    const j = fut[0]; if (!j) return null;
+    return { texto: `O próximo jogo do ${D.clube.name} é ${j.home ? "em casa" : "fora"} contra o ${j.opp}, em ${dm(j.date)}${j.time ? ` às ${j.time}` : ""}, ${naComp(j.comp)}${j.venue ? ` (${j.venue})` : ""}.${fut[1] ? ` Depois: ${fut[1].opp}, em ${dm(fut[1].date)}.` : ""}` };
+  }
+  // finais: placar e quem marcou em cada final disputada na temporada
+  function finais(D, so, jog) {
+    const C = D.clube, E = D.estat, out = [], marcou = [];
+    for (const [comp, arq] of Object.entries(COMP_ARQ)) {
+      if (so && so !== TODAS && !mesmaComp(so, comp)) continue;
+      const x = jogosNaComp(D, comp); if (!x) continue;
+      // "Final", "Playoffs · final", "Taça Guanabara · final" (mas não "semifinal")
+      for (const j of x.js.filter((g) => /(^|·\s?)(final|finais)$/i.test(String(g.faseNome || "").trim()) && !/semi/i.test(g.faseNome) && g.estado === "post")) {
+        const casa = j.casa.clube === C.id, eu = casa ? j.casa : j.fora, ele = casa ? j.fora : j.casa;
+        let gols = [];
+        if (E) { const i = (c) => E.campos.indexOf(c); for (const [pid, p] of Object.entries(E.jogadores)) for (const r of p.jogos || []) if (String(r[i("eid")]) === String(j.id) && +r[i("g")] > 0) { gols.push(r[i("g")] > 1 ? `${p.n} (${r[i("g")]})` : p.n); if (jog && pid === jog.id) marcou.push(`${+r[i("g")] > 1 ? `${r[i("g")]} gols ` : ""}na final ${daComp(comp)} (${C.name} ${eu.gols} x ${ele.gols} ${ele.nome})`); } }
+        const rot = j.faseNome.replace(/^Playoffs · /i, "").toLowerCase();
+        out.push(`${comp}${rot === "final" ? "" : ` (${rot})`} em ${dm(j.data)}: ${C.name} ${eu.gols} x ${ele.gols} ${ele.nome}${eu.pen != null ? `, ${eu.pen} x ${ele.pen} nos pênaltis` : ""}${gols.length ? ` — gols de ${lista(gols)}` : eu.gols > 0 ? " (a súmula dessa partida não traz quem marcou)" : ""}`);
+      }
+    }
+    if (!out.length) return { texto: so && so !== TODAS ? `O ${C.name} não chegou à final ${daComp(so)} nesta temporada.` : `O ${C.name} não disputou finais nesta temporada nas competições que o site acompanha (${Object.keys(COMP_ARQ).join(", ")}).` };
+    if (jog) return { semEnfeite: true, texto: marcou.length ? `Sim! ${jog.nome} marcou ${lista(marcou)}.` : `Não: ${jog.nome} não marcou nas finais do ${C.name} na temporada (${out.length === 1 ? out[0] : `${pl(out.length, "final", "finais")}`}).`, jogador: { id: jog.id, nome: jog.nome } };
+    return { texto: `${out.length === 1 ? "A final" : "As finais"} do ${C.name} na temporada: ${out.join("; ")}.` };
+  }
+  // o que o site não tem: diz com clareza em vez de responder outra coisa
+  const SEM_DADO = [
+    [/\b(baiano|pernambucano|cearense|paranaense|catarinense|goiano|paraense|potiguar|paraibano|alagoano|sergipano|capixaba|maranhense|piauiense|amazonense|matogrossense|sul-mato-grossense|brasiliense|tocantinense|rondoniense|acreano|amapaense|roraimense)\b/, "esse estadual (dos estaduais, acompanha o Paulistão, o Carioca, o Mineiro e o Gauchão; e também o Brasileirão, a Copa do Brasil, a Libertadores e a Sul-Americana)"],
+    [/de cabeca|cabeceio|de falta|de bicicleta|de fora da area|de calcanhar|olimpico/, "como cada gol foi feito (cabeça, falta, de fora da área); as súmulas trazem só quem marcou e quando"],
+    [/capitao|braçadeira|bracadeira/, "quem usa a braçadeira de capitão"],
+    [/salario|contrato|multa rescis|quanto ganha|valor do passe/, "salários e contratos dos jogadores"],
+    [/publico|bilheteria|\brenda\b|torcedores no estadio|lotacao|ingressos/, "público, renda e venda de ingressos das partidas"],
+  ];
 
   // última partida do clube com escalação e números
   function ultimoJogo(D) {
@@ -296,13 +570,13 @@
   const oApelido = (C) => `${feminino(apelido(C)) ? "a" : "o"} ${apelido(C)}`;
   const torcedor = (C) => `torcedor ${doApelido(C)}`;
   function humaniza(r, D, q, mem) {
-    if (!r?.ok || !r.texto || r.semEnfeite) return r;
+    if (!r?.ok || !r.texto || r.semEnfeite || /^(Sim|Não)\b/.test(r.texto)) return r;
     const tipo = ["escalacao", "formacao", "mais-utilizado"].includes(r.intencao) ? "opiniao" : ["ranking", "stat-jogador", "jogador", "artilheiro-clube"].includes(r.intencao) ? "dado" : "fato";
     const abre = escolhe(ABRE[tipo], `${q}|${(mem.turnos || []).length}`);
     const nome = mem.nome && hash(q) % 3 === 0 ? `${mem.nome}, ` : "";
     const inicio = nome ? `${nome}${abre ? abre[0].toLowerCase() + abre.slice(1) : ""}` : abre;
     // "Olha só: o jogador..." (artigo e palavras comuns em minúscula; nome próprio fica como está)
-    const corpo = inicio && /: $/.test(inicio) && /^(O|A|Os|As|Na|No|Nos|Nas|Com|Em|Ainda|Desde|Nenhum|Nenhuma|Quem|Mais|Não) /.test(r.texto) ? r.texto[0].toLowerCase() + r.texto.slice(1) : r.texto;
+    const corpo = inicio && /: $/.test(inicio) && /^(O|A|Os|As|Na|No|Nos|Nas|Com|Em|Ainda|Desde|Nenhum|Nenhuma|Quem|Mais|Não|Pelas|Pelo|Pela|Foram|Gols|Esse|Essa|Nos|Depois) /.test(r.texto) ? r.texto[0].toLowerCase() + r.texto.slice(1) : r.texto;
     return { ...r, texto: inicio + corpo };
   }
   function conversa(t, D, mem) {
@@ -328,10 +602,48 @@
 
   function responde(pergunta, D, mem = {}) {
     const q = String(pergunta || "").trim().slice(0, 300);
-    const t = norm(q), C = D.clube, T = D.tecnico, nomeT = T?.nome || "o técnico";
+    const C = D.clube, T = D.tecnico, nomeT = T?.nome || "o técnico";
+    const t = corrige(norm(q), D); // "artilhero da libertadoris" -> "artilheiro da libertadores"
     if (q.length < 2) return { ok: false, texto: `Pergunte algo sobre o ${C.name}.`, sugestoes: sugestoes(D) };
     const papo = conversa(t, D, mem);
     if (papo) return papo;
+    const ok = (intencao, r, extra = {}) => humaniza({ ok: true, intencao, ...r, memoria: { ...mem, tema: intencao, comp: extra.comp ?? null, jogador: r.jogador || mem.jogador } }, D, q, mem);
+    // dado que o site não tem: diz com clareza, em vez de responder outra coisa parecida
+    const semDado = SEM_DADO.find(([re]) => re.test(t));
+    if (semDado) return { ok: false, intencao: "sem-dado", texto: `Esse dado eu não tenho: o site não registra ${semDado[1]}. Posso te dizer quem marcou, em que jogo e em que competição.`, sugestoes: sugestoes(D).slice(0, 3), memoria: mem };
+    {
+      const compPre = compDaPergunta(t);
+      const jogs = jogadoresNa(q, D), jog1 = jogs[0] || null;
+      // dois jogadores: comparação lado a lado
+      if (jogs.length >= 2 && /\bou\b|compar|melhor|versus|\bvs\b|\bx\b|diferenca|entre/.test(t)) { const r = compara(D, jogs[0], jogs[1], compPre, statDe(t)); if (r) return ok("comparar", r, { comp: compPre }); }
+      // adversário citado: confronto, quem marcou contra ele, ou o jogador contra ele
+      const adv = /contra|diante|enfrent|\bx\b|\bvs\b|versus|placar|jogos? com|jogou com|pegou o|ganhou d|perdeu (pra|pro|para|do|de|o)|venceu o|empatou|resultado|classico|\b(fla-flu|flaflu|gre-nal|grenal|derby|derbi|majestoso|choque-rei|san-sao|ba-vi|bavi|atletiba)\b/.test(t) ? adversarioNa(t, D) : null;
+      if (adv && norm(adv).trim() !== norm(C.name).trim()) {
+        const r = jog1 ? golsContra(D, adv, jog1) : /\bgols?\b|marcou|artilheir|fez mais/.test(t) ? golsContra(D, adv) || respostaConfronto(D, adv, t) : respostaConfronto(D, adv, t);
+        if (r) return ok(jog1 ? "jogador-contra" : "confronto", r);
+      }
+      // gols de pênalti de um jogador
+      if (/penalt/.test(t) && jog1) { const r = penaltis(D, jog1); return r ? ok("penaltis", r) : { ok: false, intencao: "penaltis", texto: `Não tenho os pênaltis de ${jog1.nome} na artilharia das competições do site.`, memoria: mem }; }
+      if (/penalt/.test(t) && !jog1) { const r = rankingPenaltis(D); if (r) return ok("penaltis", r); }
+      // resultados do time: vitórias, aproveitamento, casa/fora, posição, goleada, sequência, gols por faixa...
+      const RES = /\b(vitorias?|derrotas?|empates?|aproveitamento|saldo|em casa|fora de casa|mandante|visitante|goleada|sequencia|invict\w*|posicao|colocacao|lugar|terminou|ficou em|pontos|faltaram|faltou|casa ou fora|reta final|primeiro tempo|segundo tempo)\b|ultima vitoria|ultima derrota|ultimo empate|ultimos (\d+ )?(jogos|resultados|partidas)|ultimos 15|fim do jogo|depois dos 75|quantos jogos (o time |o clube |a equipe |o \w+ )?(fez|jogou|disputou|teve)|(jogou|fez|disputou) quantas (partidas|jogos)|quantas partidas|jogos na temporada|comeco dos jogos|inicio dos jogos|primeiros minutos|(melhor|pior) (ataque|defesa)|\b(empatou|perdeu|ganhou|venceu) (muito|pouco|mais|menos|quantas|quantos)\b|foi (bem|mal)|\b(caiu|rebaixad\w*|z-?4)\b|sem (vencer|ganhar)|jejum|maior placar|aplicou|acrescimos|gols (o time |o clube |a equipe |o \w+ )?(fez|marcou|sofreu|levou|tomou)|gols (sofridos|marcados)|sofreu quantos|levou quantos/;
+      const doTime = /\b(time|clube|equipe)\b/.test(t) || t.includes(` ${norm(C.name).trim()} `) || (C.nick && t.includes(` ${norm(C.nick).trim()} `));
+      const outra = INTENCOES.find(([, re]) => re.test(t))?.[0];
+      if (RES.test(t) && (!jog1 || doTime) && !["campanha", "titulos", "pdf", "ultimo-jogo", "ultima-escalacao", "tecnico", "historia"].includes(outra)) {
+        const r = respostaResultados(D, t, compPre);
+        if (r) return ok("resultados", r, { comp: compPre });
+      }
+      // ranking de gols de pênalti do elenco
+      if (/penalt/.test(t) && !jog1) { const r = rankingPenaltis(D); if (r) return ok("penaltis", r); }
+      // "3 ou 4 zagueiros?": conta os desenhos com linha de 3 e de 4 atrás
+      if (/(3|tres|4|quatro|5|cinco) zagueiros|linha de (3|4|5|tres|quatro|cinco)|(tres|quatro|cinco) atras|zaga com (3|4|tres|quatro)/.test(t)) { const r = linhaDefensiva(D, compPre, nomeT); if (r) return ok("formacao", r, { comp: compPre }); }
+      // lesionados (departamento médico, pelas notícias que o site acompanha)
+      if (/lesionad|machucad|contundid|departamento medico|\bdm\b|desfalque|lesao|lesoes|quem esta fora|no estaleiro/.test(t)) { const r = departamentoMedico(D); if (r) return ok("dm", r); }
+      // próximo jogo (de qualquer competição, inclusive a próxima temporada)
+      if (/proximo jogo|proxima partida|proximos jogos|quando (o \w+ |a \w+ )?(joga|vai jogar)|vai jogar quando|joga quando|proximo adversario/.test(t)) { const r = proximoJogo(D); if (r) return ok("proximo", r); }
+      // finais: placar e quem marcou
+      if (/\b(final|finais|decisao|decisoes)\b/.test(t) && !/semi|quartas|oitavas/.test(t)) { const r = finais(D, compPre, jog1); if (r) return ok("finais", r); }
+    }
     let intencao = INTENCOES.find(([, re]) => re.test(t))?.[0] || null;
     // "o artilheiro do Brasileirão" é a artilharia geral (Pergunte ao Entre Linhas), não a do clube
     const doClube = /\b(time|clube|elenco|nosso|equipe)\b/.test(t) || t.includes(norm(C.name).trim()) || (C.nick && t.includes(norm(C.nick).trim()));
@@ -340,7 +652,7 @@
     if (!jog && PRONOME.test(t) && mem.jogador) jog = (D.elenco || []).find((p) => p.id === mem.jogador.id) || null;
     // "e o ataque?", "e a defesa?" depois de uma escalação
     const setor = /\b(ataque|atacantes|frente)\b/.test(t) ? "A" : /\b(defesa|zaga|zagueiros|laterais)\b/.test(t) ? "D" : /\b(meio|meio-campo|volantes|meias)\b/.test(t) ? "M" : /\bgol(eiro)?\b/.test(t) && !/gols/.test(t) ? "G" : null;
-    if (!intencao && setor && mem.tema === "escalacao") intencao = "escalacao";
+    if (!intencao && setor && (mem.tema === "escalacao" || /titular|quem (e|joga|fica)|camisa 1\b/.test(t))) intencao = "escalacao";
     if (jog && (!intencao || intencao === "jogador" || intencao === "artilheiro-clube" && PRONOME.test(t) || intencao === "mais-utilizado" && /\bele\b|quantos/.test(t))) intencao = "jogador";
     // "ele" sem jogador citado antes: pergunta de quem se fala (em vez de responder outra coisa)
     if (!jog && PRONOME.test(t) && !mem.jogador && (!intencao || intencao === "jogador"))
@@ -430,7 +742,7 @@
       const casas = campo === "nota" ? 1 : campo === "xg" ? 2 : 0;
       const porJogo = x.jogos && !["nota", "min"].includes(campo) ? ` (${num(x.valor / x.jogos, 2)} por jogo)` : "";
       const nome = x.valor === 1 && campo !== "nota" ? singular : plural;
-      return { texto: campo === "nota" ? `${jog.nome} tem nota média ${x.valor != null ? num(x.valor, 1) : "—"} em ${pl(x.jogos, "jogo", "jogos")}${comp ? ` ${naComp(comp)}` : " na temporada"}.` : `${jog.nome} tem ${num(x.valor, casas)} ${nome}${comp ? ` ${naComp(comp)}` : " na temporada"}, em ${pl(x.jogos, "jogo", "jogos")} e ${num(x.min)} minutos${porJogo}.`, jogador: { id: jog.id, nome: jog.nome } };
+      return { texto: campo === "nota" ? `${jog.nome} tem nota média ${x.valor != null ? num(x.valor, 1) : "—"} em ${pl(x.jogos, "jogo", "jogos")}${comp ? ` ${naComp(comp)}` : " na temporada"}.` : `${jog.nome} tem ${num(x.valor, casas)} ${nome}${comp ? ` ${naComp(comp)}` : " na temporada"}, em ${pl(x.jogos, "jogo", "jogos")}${campo === "min" ? "" : ` e ${num(x.min)} minutos`}${porJogo}.`, jogador: { id: jog.id, nome: jog.nome } };
     },
     tecnico(D, { nomeT }) {
       const T = D.tecnico;
@@ -465,15 +777,25 @@
       const f = (u) => `${u.nome} (${pl(u.jogos, "jogo", "jogos")}, ${u.titular} como titular, cerca de ${u.min.toLocaleString("pt-BR")} minutos)`;
       return { texto: `O jogador mais utilizado${per.desdeTecnico ? ` por ${nomeT}` : " na temporada"} é ${f(a)}. Depois vêm ${f(b)}${c ? ` e ${f(c)}` : ""}. Conta feita com ${pl(per.jogos.length, "súmula", "súmulas")}; os minutos são estimados (titular conta 90).`, jogador: { id: a.id, nome: a.nome } };
     },
-    formacao(D, { nomeT }) {
-      const per = periodo(D), F = formacoes(per.jogos);
+    formacao(D, { nomeT, comp }) {
+      const per = periodo(D);
+      // esquema numa competição: só os jogos dela
+      const naC = comp && comp !== TODAS ? per.jogos.filter((j) => mesmaComp(j.comp, comp)) : null;
+      const jogosF = naC && naC.length ? naC : per.jogos, F = formacoes(jogosF);
       if (!F.length) return { texto: `Ainda não há súmulas com o esquema do ${D.clube.name}.` };
-      const tot = per.jogos.length;
+      const tot = jogosF.length;
       const [f1, f2] = F;
-      return { texto: `${per.desdeTecnico ? `Com ${nomeT}, o` : "Na temporada, o"} ${D.clube.name} jogou mais no ${f1[0]} (${f1[1]} de ${tot} jogos, ${Math.round((100 * f1[1]) / tot)}%)${f2 ? `; a segunda opção é o ${f2[0]} (${f2[1]} jogos)` : ""}. ${F.length > 2 ? `Ao todo, ${F.length} desenhos diferentes nas súmulas.` : ""}`.trim() };
+      const quando = naC?.length ? `${naComp(comp)[0].toUpperCase()}${naComp(comp).slice(1)}${per.desdeTecnico ? `, com ${nomeT},` : ""} o` : per.desdeTecnico ? `Com ${nomeT}, o` : "Na temporada, o";
+      return { texto: `${quando} ${D.clube.name} jogou mais no ${f1[0]} (${f1[1]} de ${tot} jogos, ${Math.round((100 * f1[1]) / tot)}%)${f2 ? `; a segunda opção é o ${f2[0]} (${f2[1]} jogos)` : ""}. ${F.length > 2 ? `Ao todo, ${F.length} desenhos diferentes nas súmulas.` : ""}`.trim() };
     },
-    titulos(D) {
+    titulos(D, { comp }) {
       const L = D.titulos || [];
+      // "já ganhou a Libertadores?": responde sobre essa competição
+      if (comp && comp !== TODAS && comp !== "estadual") {
+        if (comp === "Brasileirão") return { texto: `O ranking de títulos do site ainda não cobre o Brasileirão (${ALCANCE}), então não vou chutar.` };
+        const x = L.find((k) => mesmaComp(k.comp, comp) || norm(k.comp).includes(norm(comp).trim()));
+        return { texto: x ? `Sim! O ${D.clube.name} tem ${pl(x.titulos, "título", "títulos")} ${daComp(comp)}${x.anos?.length ? ` (${lista(x.anos.slice().sort((a, b) => a - b).map(String))})` : ""}.` : `Não: no ranking de títulos do site, o ${D.clube.name} não tem título ${daComp(comp)}.`, links: [["Ranking de títulos", "#/copa/copa-do-brasil/titulos"]] };
+      }
       if (!L.length) return { texto: `O ${D.clube.name} não tem títulos registrados no ranking de títulos do site (${ALCANCE}).` };
       return { texto: `No ranking de títulos do site (${ALCANCE}), o ${D.clube.name} tem ${lista(L.map((x) => `${pl(x.titulos, "título", "títulos")} de ${x.comp}${x.anos?.length ? ` (o último em ${Math.max(...x.anos)})` : ""}`))}.`, links: [["Ranking de títulos", "#/copa/copa-do-brasil/titulos"]] };
     },
@@ -582,10 +904,13 @@
   async function dados(id) {
     const c = clubeDe(id), PD = window.PD, serieA = !!PD.byId[id];
     const carrega = (n) => window.DADOS.carrega(n).catch(() => null);
-    const [ej, , , , , , jog] = await Promise.all([serieA ? carrega(`escalacoes-jogos/${id}`) : null, window.CLUB_FORM ? null : carrega("club-form"), window.TECNICOS ? null : carrega("tecnicos"), window.TITULOS ? null : carrega("titulos"),
+    const [ej, cf, , , , , jog, rx, ld, dmD] = await Promise.all([serieA ? carrega(`escalacoes-jogos/${id}`) : null, window.CLUB_FORM ? null : carrega("club-form"), window.TECNICOS ? null : carrega("tecnicos"), window.TITULOS ? null : carrega("titulos"),
       window.PLAYER_STATS ? null : carrega("player-stats"), serieA || window.ESCALACOES_COMP ? null : carrega("escalacoes-comp"),
-      serieA ? carrega(`jogadores/${id}`) : null]);
-    const form = Object.fromEntries((window.CLUB_FORM?.clubs?.[id]?.all || []).map((j) => [j.id, j]));
+      serieA ? carrega(`jogadores/${id}`) : null,
+      // resultados do time: raio-x (casa/fora, gols por faixa) e tabela do Brasileirão
+      window.RAIO_X ? null : carrega("raio-x"), window.LIVE_DATA?.standings ? null : carrega("live-data"), window.DM ? null : carrega("departamento-medico")]);
+    const clubForm = window.CLUB_FORM || cf, raioX = window.RAIO_X || rx, liveData = window.LIVE_DATA?.standings ? window.LIVE_DATA : ld, dmTodos = window.DM || dmD;
+    const form = Object.fromEntries((clubForm?.clubs?.[id]?.all || []).map((j) => [j.id, j]));
     let jogos = [];
     if (ej) jogos = Object.entries(ej).map(([jid, j]) => ({ id: jid, date: form[jid]?.date, comp: form[jid]?.comp, adv: form[jid]?.opp, casa: form[jid] ? !!form[jid].home : null, gf: form[jid]?.gf, gc: form[jid]?.ga, f: j.f, xi: j.xi || [], entraram: j.entraram || [] }));
     else if (c?.espn && window.ESCALACOES_COMP?.times?.[c.espn]) {
@@ -601,7 +926,7 @@
     const titulos = [];
     for (const comp of Object.values(window.TITULOS?.comps || {})) {
       const x = comp.clubes.find((k) => (k.clube && k.clube === id) || nTit(k.nome).trim() === nTit(c.name).trim() || nTit(k.nome).includes(nTit(c.name).trim()));
-      if (x) titulos.push({ comp: comp.nome, titulos: x.titulos, anos: x.anos });
+      if (x && x.titulos > 0) titulos.push({ comp: comp.nome, titulos: x.titulos, anos: x.anos }); // zero títulos não é título
     }
     const rival = c.rival && clubeDe(c.rival);
     let pergunte = null;
@@ -609,7 +934,9 @@
     // números de cada jogador em cada jogo (súmulas): para rankings, números de jogador e o PDF da última partida
     const estat = jog?.jogadores ? { campos: jog.campos, jogadores: jog.jogadores } : null;
     if (estat) for (const [pid, p] of Object.entries(estat.jogadores)) if (!vistos.has(pid)) { vistos.add(pid); elenco.push({ id: pid, nome: p.n }); }
-    return { clube: { ...c, id, name: c.name, serieA, rivalNome: rival?.name, motto: window.SCENES?.motto?.(id) || null }, tecnico: window.TECNICOS?.[id] || null, jogos, elenco, artilheiros: artC, titulos, pergunte, estat };
+    return { clube: { ...c, id, name: c.name, serieA, rivalNome: rival?.name, motto: window.SCENES?.motto?.(id) || null }, tecnico: window.TECNICOS?.[id] || null, jogos, elenco, artilheiros: artC, titulos, pergunte, estat,
+      resultados: clubForm?.clubs?.[id]?.all || [], tabela: liveData?.standings || [], raiox: raioX?.clubs?.[id] || null,
+      artilheirosBR: window.PLAYER_STATS?.artilheiros || [], nomeDe: (x) => clubeDe(x)?.name || x, dm: dmTodos?.clubs?.[id] || null };
   }
 
   const iniciais = (n) => String(n || "?").split(/\s+/).filter(Boolean).map((w) => w[0]).slice(0, 2).join("").toUpperCase();
