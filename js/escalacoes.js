@@ -1,2 +1,2 @@
 /* Entre Linhas · autor: Alan Evangelista de Souza Martins — escalação anunciada para o próximo jogo (ESPN; X e Instagram oficiais dos clubes pelas APIs oficiais, quando há chave) (gerado por: python server/placar_api.py --snapshot) */
-window.ESCALACOES = {"updated": "11/12/2026 às 04:39", "clubes": {}};
+window.ESCALACOES = {"updated": "11/12/2026 às 04:53", "clubes": {}};
