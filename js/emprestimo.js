@@ -1,0 +1,131 @@
+/* © 2026 Alan Evangelista de Souza Martins (AlanSouzaDev7). Autor: Alan Evangelista de Souza Martins. Todos os direitos reservados. Uso, cópia ou redistribuição só com autorização do autor (veja LICENSE). */
+/* ==========================================================================
+   Entre Linhas — mesa de empréstimos da janela de transferências (conversa com o clube dono do jogador)
+   Quem decide é a API (worker/emprestimo.mjs): esta tela só mostra a conversa e manda cada proposta.
+     EMPRESTIMO.abre({ cid, tipo: "novo" | "renovacao", jogador: { id, nome, valor, origem, logo }, cores, aoFechar })
+   aoFechar(resposta) é chamado só quando o negócio fecha (resposta.acordo); fechar a janela no meio não muda nada.
+   ========================================================================== */
+(() => {
+  const esc = (t) => window.SEG.esc(t);
+  const base = () => ((window.PLACAR_CONFIG && window.PLACAR_CONFIG.api) || "").replace(/\/+$/, "");
+  const eur = (v) => (v >= 1e6 ? `€ ${(v / 1e6).toFixed(2).replace(/\.?0+$/, "").replace(".", ",")} mi` : `€ ${Math.round(v / 1e3)} mil`);
+  const arred = (v) => (v >= 1e6 ? Math.round(v / 5e4) * 5e4 : Math.round(v / 1e4) * 1e4);
+
+  async function pede(corpo) {
+    const ctrl = new AbortController(), t = setTimeout(() => ctrl.abort(), 12000);
+    try {
+      const r = await fetch(`${base()}/emprestimo/negociar`, { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify(corpo), signal: ctrl.signal });
+      const d = await window.SEG.json(r).catch(() => null);
+      if (!d) return { erro: "A mesa de negociação não respondeu. Tente de novo em instantes." };
+      return r.ok ? d : { erro: d.erro || "Não foi possível negociar agora." };
+    } catch { return { erro: "Sem conexão com a mesa de negociação. Confira a internet e tente de novo." }; }
+    finally { clearTimeout(t); }
+  }
+
+  function abre({ cid, tipo, jogador, cores = [], aoFechar }) {
+    if (!base()) return;
+    document.querySelector(".emp-mesa")?.remove();
+    const dlg = document.createElement("dialog");
+    dlg.className = "emp-mesa";
+    dlg.style.setProperty("--c1", cores[0] || "var(--accent)");
+    dlg.setAttribute("aria-label", `${tipo === "renovacao" ? "Renovar o empréstimo de" : "Pedir emprestado"} ${jogador.nome}`);
+    const dono = jogador.origem || "clube dono";
+    // dono da Série A: o escudo oficial guardado no site; de fora, o da ESPN (ou o desenhado com as iniciais)
+    const sem = (t) => String(t || "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
+    const daSerieA = Object.values(window.PD?.byId || {}).find((c) => [c.name, c.abbr].some((n) => sem(n) === sem(dono)));
+    const escudo = daSerieA ? window.GFX.crest(daSerieA, 34) : window.GFX.crestOutro(dono, jogador.logo || null, 34);
+    dlg.innerHTML = `<div class="emp-topo">
+        ${escudo}
+        <div><b>${esc(dono)}</b><small>${tipo === "renovacao" ? "Renovação do empréstimo" : "Empréstimo"} de ${esc(jogador.nome)} · ${eur(jogador.valor || 0)}</small></div>
+        <button type="button" class="emp-x" data-emp-fechar aria-label="Fechar a negociação">×</button></div>
+      <ol class="emp-fala" aria-live="polite"></ol>
+      <div class="emp-acoes"></div>
+      <p class="emp-regra">Regras da mesa: taxa mínima de ${tipo === "renovacao" ? "35%" : "25%"} do valor de mercado, salário e prazo combinados com o clube. ${tipo === "renovacao" ? "Se ele foi bem nos últimos 10 jogos, o dono pode exigir a compra." : ""}</p>`;
+    document.body.appendChild(dlg);
+    const fala = dlg.querySelector(".emp-fala"), acoes = dlg.querySelector(".emp-acoes");
+    const st = { etapa: "abrir", tentativa: 0, taxa: null, salarioPct: null, ultima: null, ocupado: false };
+
+    const diz = (quem, txt) => {
+      const li = document.createElement("li");
+      li.className = `emp-m ${quem}`;
+      li.innerHTML = quem === "eu" ? `<p>${esc(txt)}</p>` : `<span class="emp-quem">${esc(quem === "sis" ? "Entre Linhas" : dono)}</span><p>${esc(txt)}</p>`;
+      fala.appendChild(li);
+      fala.scrollTop = fala.scrollHeight;
+    };
+    const digitando = (sim) => {
+      fala.querySelector(".emp-dig")?.remove();
+      if (sim) { const li = document.createElement("li"); li.className = "emp-m ele emp-dig"; li.innerHTML = `<span class="emp-quem">${esc(dono)}</span><p><i></i><i></i><i></i></p>`; fala.appendChild(li); fala.scrollTop = fala.scrollHeight; }
+    };
+    const botao = (rotulo, attrs, cls = "") => `<button type="button" class="emp-b ${cls}" ${attrs}>${esc(rotulo)}</button>`;
+    const campo = (rotulo, sufixo, valor, max) => `<form class="emp-campo" data-emp-form><label><span>${esc(rotulo)}</span><input type="number" inputmode="decimal" min="0" ${max ? `max="${max}"` : ""} step="any" value="${valor ?? ""}" required></label><em>${esc(sufixo)}</em><button type="submit" class="emp-b on">Enviar</button></form>`;
+
+    function desenhaAcoes(r) {
+      const v = jogador.valor || 0;
+      if (!r) { acoes.innerHTML = ""; return; }
+      // tudo que vem da API e vira HTML passa a número (nada de texto da resposta dentro de atributo)
+      const num = (x) => (Number.isFinite(Number(x)) ? Number(x) : 0);
+      r = { fase: r.fase, contra: r.contra == null ? null : num(r.contra), preco: num(r.preco), opcoes: Array.isArray(r.opcoes) ? r.opcoes.map(num).filter((m) => m > 0) : [] };
+      if (r.fase === "taxa") {
+        const pcts = tipo === "renovacao" ? [0.3, 0.35, 0.4] : [0.2, 0.25, 0.3];
+        acoes.innerHTML = `<div class="emp-chips">${r.contra ? botao(`Aceitar ${eur(r.contra)}`, `data-emp-taxa="${r.contra}"`, "on") : ""}${pcts.map((p) => botao(`${Math.round(p * 100)}% · ${eur(arred(v * p))}`, `data-emp-taxa="${arred(v * p)}"`)).join("")}</div>${campo("Outra proposta", "€ mil", "", null)}`;
+        acoes.querySelector("form").dataset.emp = "taxa-mil";
+      } else if (r.fase === "salario") {
+        acoes.innerHTML = `<div class="emp-chips">${r.contra ? botao(`Aceitar ${r.contra}%`, `data-emp-sal="${r.contra}"`, "on") : ""}${[40, 50, 60, 70, 80, 100].filter((p) => p !== r.contra).map((p) => botao(`${p}%`, `data-emp-sal="${p}"`)).join("")}</div>${campo("Outra porcentagem", "% do salário", "", 100)}`;
+        acoes.querySelector("form").dataset.emp = "sal";
+      } else if (r.fase === "prazo") {
+        acoes.innerHTML = `<div class="emp-chips">${(r.opcoes || []).map((m) => botao(`${m} meses`, `data-emp-meses="${m}"`, m === r.contra ? "on" : "")).join("")}</div>`;
+      } else if (r.fase === "obrigacao") {
+        acoes.innerHTML = `<div class="emp-chips">${botao(`Aceitar a compra · ${eur(r.preco)}`, "data-emp-compra", "on")}${botao("Agora não", "data-emp-fechar")}</div>`;
+      } else if (r.fase === "fechado") {
+        acoes.innerHTML = `<div class="emp-chips">${botao("Concluir negócio", "data-emp-concluir", "on")}</div>`;
+      } else {
+        acoes.innerHTML = `<div class="emp-chips">${botao("Fechar", "data-emp-fechar")}</div>`;
+      }
+      acoes.querySelector("button, input")?.focus({ preventScroll: true });
+    }
+
+    async function envia(extra, frase) {
+      if (st.ocupado) return;
+      st.ocupado = true;
+      if (frase) diz("eu", frase);
+      acoes.querySelectorAll("button, input").forEach((b) => { b.disabled = true; });
+      digitando(true);
+      const [r] = await Promise.all([pede({ tipo, clube: cid, jogador: jogador.id, etapa: st.etapa, taxa: st.taxa, salarioPct: st.salarioPct, tentativa: st.tentativa, ...extra }), new Promise((ok) => setTimeout(ok, 650))]);
+      digitando(false);
+      st.ocupado = false;
+      if (r.erro) { diz("sis", r.erro); desenhaAcoes(st.ultima || { fase: "encerrada" }); return; }
+      diz("ele", r.mensagem);
+      st.ultima = r;
+      // aceito: a etapa seguinte começa do zero; recusa ou contraproposta: conta a tentativa
+      if (r.resultado === "aceito") st.tentativa = 0; else if (r.tentativa != null) st.tentativa = r.tentativa;
+      st.etapa = r.fase === "obrigacao" ? "obrigacao" : r.fase;
+      if (r.fase === "fechado") st.fechado = r;
+      desenhaAcoes(r);
+    }
+
+    dlg.addEventListener("click", (ev) => {
+      const b = ev.target.closest("button");
+      if (!b || b.disabled) return;
+      const d = b.dataset;
+      if ("empFechar" in d) return dlg.close();
+      if ("empConcluir" in d) { const r = st.fechado; dlg.close(); if (r && typeof aoFechar === "function") aoFechar(r); return; }
+      if (d.empTaxa) { const v = +d.empTaxa; st.taxa = v; return envia({ etapa: "taxa", taxa: v }, `Ofereço ${eur(v)}.`); }
+      if (d.empSal) { const p = +d.empSal; st.salarioPct = p; return envia({ etapa: "salario", salarioPct: p }, `Pagamos ${p}% do salário.`); }
+      if (d.empMeses) return envia({ etapa: "prazo", meses: +d.empMeses }, `Por ${d.empMeses} meses.`);
+      if ("empCompra" in d) return envia({ etapa: "obrigacao", aceita: true }, "Aceito a compra.");
+    });
+    dlg.addEventListener("submit", (ev) => {
+      ev.preventDefault();
+      const f = ev.target, n = Number(String(f.querySelector("input").value).replace(",", "."));
+      if (!Number.isFinite(n) || n < 0) return;
+      if (f.dataset.emp === "taxa-mil") { const v = Math.round(n * 1000); st.taxa = v; return envia({ etapa: "taxa", taxa: v }, `Ofereço ${eur(v)}.`); }
+      if (f.dataset.emp === "sal") { const p = Math.round(n); st.salarioPct = p; return envia({ etapa: "salario", salarioPct: p }, `Pagamos ${p}% do salário.`); }
+    });
+    dlg.addEventListener("close", () => setTimeout(() => dlg.remove(), 0));
+    dlg.showModal();
+    diz("eu", tipo === "renovacao" ? `Queremos renovar o empréstimo de ${jogador.nome}.` : `Queremos ${jogador.nome} emprestado.`);
+    envia({ etapa: "abrir" });
+  }
+
+  window.EMPRESTIMO = { abre, disponivel: () => !!base() };
+})();

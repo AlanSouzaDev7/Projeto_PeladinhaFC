@@ -100,6 +100,9 @@ jobs:
       - name: Escudos da Série A guardados no site (não podem sumir)
         timeout-minutes: 1
         run: node tests/escudos.mjs
+      - name: Mesa de empréstimos (lance de 25%/35%, salário, prazo, obrigação de compra pelos últimos 10 jogos)
+        timeout-minutes: 2
+        run: node tests/emprestimo.mjs
       - name: Histórico de jogos (conversão e carga das temporadas)
         timeout-minutes: 2
         run: python -X utf8 tests/historico_casos.py

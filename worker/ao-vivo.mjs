@@ -46,6 +46,7 @@ import { provaDoRobo } from "./oidc.mjs";
 import { inscrever, verificaGols, enviaPushes, golsRecentes, limpaGols } from "./alertas.mjs";
 import { agenda } from "./agenda.mjs";
 import { rotaAssistente } from "./assistente.mjs";
+import { rotaEmprestimo } from "./emprestimo.mjs";
 import { guardaCompartilhado, rotaEspn, repassaEspn, contaBuscaD1, emAltaD1, registraErro, limpaAntigos, disparaRobo, roboAutorizado, gravaArquivo, listaArquivos, serveArquivo, gravaJogos, consultaJogos } from "./plataforma.mjs";
 
 const BASE = "https://v3.football.api-sports.io";
@@ -436,6 +437,7 @@ const app = {
     }
     // API do assistente do clube: temporadas passadas (ESPN, com a conta conferida) e pesquisa em assunto amplo (Wikipédia)
     if (path === "/assistente/temporada" || path === "/assistente/pesquisa") return rotaAssistente(req, env, cors);
+    if (path.startsWith("/emprestimo/")) return rotaEmprestimo(req, env, cors);
     if (path === "/saude") return json({ ok: !!env.API_FOOTBALL_KEY, restantes, esgotado: Date.now() < bloqueadoAte });
     if (path !== "/ao-vivo") return json({ erro: "rota desconhecida" }, 404);
     if (!env.API_FOOTBALL_KEY) return json({ erro: "chave API_FOOTBALL_KEY não configurada", games: [] }, 503);

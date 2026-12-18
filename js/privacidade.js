@@ -29,7 +29,7 @@
     ],
     ["Wikimedia Commons e Flickr", "só se você tocar no crédito de uma foto (as fotos livres são cópias guardadas no próprio projeto)"],
     ["Cloudflare Pages (entrelinhasfc.pages.dev)", "hospedagem do site e dos arquivos de dados"],
-    ["Cloudflare Workers e D1", 'placar ao vivo, contagem do "Em alta", conta, alertas, agenda e bolão'],
+    ["Cloudflare Workers e D1", 'placar ao vivo, contagem do "Em alta", conta, alertas, agenda, bolão, consultas do assistente e mesa de empréstimos da janela'],
     ["Google (accounts.google.com)", "só ao tocar em Entrar com Google"],
     ["Transfermarkt e ogol (img.a.transfermarkt.technology, www.ogol.com.br)", "escudos de clubes e fotos de jogadores e técnicos"],
     ["Serviço de voz do navegador (Google no Chrome e no Edge, Apple no Safari)", "só ao usar o microfone do assistente: o navegador transcreve o áudio e o site recebe apenas o texto"],
@@ -65,7 +65,8 @@
           <ul class="priv-lista">${li(TERCEIROS)}</ul>
           <p>Links de notícias abrem o site do veículo, fora do Entre Linhas.</p></div></section>
         <section class="card"><div class="card-h">Assistente do clube, microfone e PDF</div><div class="card-b">
-          <p>O assistente do clube do coração responde <b>no seu próprio aparelho</b>, por regras, com os dados do site: as perguntas não são enviadas a servidor nenhum nem a inteligência artificial de terceiros. A memória da conversa fica só na aba aberta e some ao fechá-la.</p>
+          <p>O assistente do clube do coração responde <b>no seu próprio aparelho</b>, por regras, com os dados do site. Só quando a pergunta é sobre outra temporada ou um assunto mais amplo (a história do clube, por exemplo), ele consulta a API do próprio Entre Linhas, que busca a resposta na ESPN ou na Wikipédia: vão apenas o clube, o ano e o texto da pergunta, sem nada da sua conta. Nenhuma pergunta vai para inteligência artificial de terceiros. A memória da conversa fica só na aba aberta e some ao fechá-la.</p>
+          <p>Na janela de transferências, a <b>mesa de empréstimos</b> manda para a API do Entre Linhas só o clube, o jogador e os valores da proposta (taxa, porcentagem do salário e prazo). A API responde e não guarda nada: o acordo fica salvo na sua janela, neste aparelho (e na sua conta, se você entrou).</p>
           <p><b>Microfone (opcional).</b> Só é usado quando você toca no botão do microfone e o navegador pede a sua permissão. A transcrição da fala é feita pelo serviço de voz do navegador; o Entre Linhas recebe apenas o texto e não grava áudio.</p>
           <p><b>PDF.</b> O relatório da última escalação é montado no seu aparelho, com dados públicos das súmulas, e não sai dele.</p>
         </div></section>

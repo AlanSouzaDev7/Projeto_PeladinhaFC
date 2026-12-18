@@ -13,6 +13,7 @@ import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { geraPaginas, clubesDoSite } from "./paginas-busca.mjs";
+import { gravaEmprestimos } from "./emprestimos-dados.mjs";
 
 const RAIZ = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const SAIDA = path.resolve(RAIZ, process.argv[2] || "_site");
@@ -35,6 +36,9 @@ fs.writeFileSync(path.join(SAIDA, "index.html"), html);
 const PAGINAS = geraPaginas({ raiz: RAIZ, saida: SAIDA, site: SITE, html });
 // widget para outros sites: nome curto, sigla e cores de cada clube (widget/widget.js)
 fs.writeFileSync(path.join(SAIDA, "widget", "clubes.json"), JSON.stringify(Object.fromEntries(clubesDoSite(RAIZ).map((c) => [c.id, { a: c.abbr, s: c.short, c: c.colors }]))));
+
+// mesa de empréstimos da API (worker/emprestimo.mjs): valores, salários e os últimos 10 jogos de cada jogador
+gravaEmprestimos(RAIZ, path.join(SAIDA, "dados", "mercado", "emprestimos"));
 
 // política de conteúdo também no cabeçalho (vale antes do HTML ser lido e permite frame-ancestors, que a <meta> não
 // aceita): a mesma do index.html, para nunca divergirem
