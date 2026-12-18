@@ -31,30 +31,33 @@ const CLUBS = [
   { id: "vitoria", name: "Vitória", short: "VIT", abbr: "Vitória", city: "Salvador", uf: "BA", founded: 1899, stadium: "Barradão", nick: "Leão da Barra", idol: null, colors: ["#e30613", "#111111", "#ffffff"], kit: "hoops", rival: "bahia" },
 ];
 
-/* Escudos oficiais (Wikimedia, os mesmos usados na Wikipédia em português).
+/* Escudos oficiais (Wikimedia, os mesmos usados na Wikipédia em português), GUARDADOS NO PRÓPRIO SITE.
+   Antes o site apontava direto para a Wikimedia; em 13/12/2026 ela renomeou o arquivo do Athletico, o link deu 404 e o
+   escudo sumiu. Agora a cópia fica em img/escudos/serie-a/ (fonte e crédito de cada um em fontes.json; atualizar com
+   scripts/baixar-escudos.mjs). Cada escudo tem duas versões: <id>.png (330 px) e <id>-120.png (listas).
    São marcas registradas dos clubes. DESLIGADOS por padrão: o site mostra o escudo desenhado por ele (cores + sigla).
    Só aparecem com PLACAR_CONFIG.escudosOficiais = true (js/config.js), depois de haver licença. A revisar por advogado. */
 const CRESTS = {
-  "athletico-pr": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/43/Athletico_Paranaense_%28Logo_2019%29.svg/330px-Athletico_Paranaense_%28Logo_2019%29.svg.png",
-  "atletico-mg": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/27/Clube_Atl%C3%A9tico_Mineiro_logo.svg/330px-Clube_Atl%C3%A9tico_Mineiro_logo.svg.png",
-  "bahia": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2c/Esporte_Clube_Bahia_logo.svg/330px-Esporte_Clube_Bahia_logo.svg.png",
-  "botafogo": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/52/Botafogo_de_Futebol_e_Regatas_logo.svg/330px-Botafogo_de_Futebol_e_Regatas_logo.svg.png",
-  "bragantino": "https://thumb.wikimedia.org/wikipedia/pt/thumb/9/9e/RedBullBragantino.png/330px-RedBullBragantino.png",
-  "chapecoense": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4e/Logo_Associa%C3%A7%C3%A3o_Chapecoense_de_Futebol.svg/330px-Logo_Associa%C3%A7%C3%A3o_Chapecoense_de_Futebol.svg.png",
-  "corinthians": "https://thumb.wikimedia.org/wikipedia/pt/thumb/b/b4/Corinthians_simbolo.png/330px-Corinthians_simbolo.png",
-  "coritiba": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bd/Coritiba_Foot_Ball_Club_logo.svg/330px-Coritiba_Foot_Ball_Club_logo.svg.png",
-  "cruzeiro": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/90/Cruzeiro_Esporte_Clube_%28logo%29.svg/330px-Cruzeiro_Esporte_Clube_%28logo%29.svg.png",
-  "flamengo": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/96/Clube_de_Regatas_do_Flamengo_logo.svg/330px-Clube_de_Regatas_do_Flamengo_logo.svg.png",
-  "fluminense": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/12/Fluminense_Football_Club.svg/330px-Fluminense_Football_Club.svg.png",
-  "gremio": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/08/Gremio_logo.svg/330px-Gremio_logo.svg.png",
-  "internacional": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c5/Sport_Club_Internacional_logo.svg/330px-Sport_Club_Internacional_logo.svg.png",
-  "mirassol": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fd/Mirassol_Futebol_Clube_logo_%283_stars%29.png/330px-Mirassol_Futebol_Clube_logo_%283_stars%29.png",
-  "palmeiras": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/68/Sociedade_Esportiva_Palmeiras_logo_%281_red_star%29.svg/330px-Sociedade_Esportiva_Palmeiras_logo_%281_red_star%29.svg.png",
-  "remo": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/70/Clube_do_Remo.svg/330px-Clube_do_Remo.svg.png",
-  "santos": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0e/Santos_Futebol_Clube_logo_%28with_stars_and_crown%29.png/330px-Santos_Futebol_Clube_logo_%28with_stars_and_crown%29.png",
-  "sao-paulo": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f4/S%C3%A3o_Paulo_Futebol_Clube_logo_%282022%29.svg/330px-S%C3%A3o_Paulo_Futebol_Clube_logo_%282022%29.svg.png",
-  "vasco": "https://thumb.wikimedia.org/wikipedia/pt/thumb/8/8b/EscudoDoVascoDaGama.svg/330px-EscudoDoVascoDaGama.svg.png",
-  "vitoria": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/15/Esporte_Clube_Vit%C3%B3ria_%282024%29.svg/330px-Esporte_Clube_Vit%C3%B3ria_%282024%29.svg.png"
+  "athletico-pr": "img/escudos/serie-a/athletico-pr.png",
+  "atletico-mg": "img/escudos/serie-a/atletico-mg.png",
+  "bahia": "img/escudos/serie-a/bahia.png",
+  "botafogo": "img/escudos/serie-a/botafogo.png",
+  "bragantino": "img/escudos/serie-a/bragantino.png",
+  "chapecoense": "img/escudos/serie-a/chapecoense.png",
+  "corinthians": "img/escudos/serie-a/corinthians.png",
+  "coritiba": "img/escudos/serie-a/coritiba.png",
+  "cruzeiro": "img/escudos/serie-a/cruzeiro.png",
+  "flamengo": "img/escudos/serie-a/flamengo.png",
+  "fluminense": "img/escudos/serie-a/fluminense.png",
+  "gremio": "img/escudos/serie-a/gremio.png",
+  "internacional": "img/escudos/serie-a/internacional.png",
+  "mirassol": "img/escudos/serie-a/mirassol.png",
+  "palmeiras": "img/escudos/serie-a/palmeiras.png",
+  "remo": "img/escudos/serie-a/remo.png",
+  "santos": "img/escudos/serie-a/santos.png",
+  "sao-paulo": "img/escudos/serie-a/sao-paulo.png",
+  "vasco": "img/escudos/serie-a/vasco.png",
+  "vitoria": "img/escudos/serie-a/vitoria.png",
 };
 // calculado na hora do uso (js/config.js carrega depois deste arquivo): sem a opção ligada, todo lugar que usa
 // club.logo (escudo, GOL!, cenas, cartaz da janela) recebe "nada" e cai no escudo desenhado

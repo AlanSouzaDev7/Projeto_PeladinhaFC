@@ -65,8 +65,8 @@
   function crest(club, size = 28, vt = false) {
     if (!club.logo) return svgCrest(club, size, vt);
     const style = vt ? ` style="view-transition-name: crest-${club.id}"` : "";
-    // escudos pequenos (listas) usam a miniatura de 120 px da Wikimedia: ~5 KB em vez de ~50 KB
-    const src = size <= 56 ? club.logo.replace("/330px-", "/120px-") : club.logo;
+    // escudos pequenos (listas) usam a versão de 120 px guardada no site (img/escudos/serie-a/<id>-120.png): ~12 KB em vez de ~50 KB
+    const src = size <= 56 ? club.logo.replace(/^(img\/escudos\/serie-a\/[a-z-]+)\.png$/, "$1-120.png") : club.logo;
     return `<img class="crest" src="${esc(window.SEG.url(src))}" alt="Escudo do ${esc(club.name)}" width="${size}" height="${size}" loading="lazy" decoding="async" data-club="${club.id}" data-size="${size}"${vt ? " data-vt" : ""}${style}/>`;
   }
   /* ---------- escudo de outro time (adversário fora da Série A: estaduais, copas, Libertadores) ----------
