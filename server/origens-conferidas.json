@@ -1,0 +1,740 @@
+{
+ "jogadores": {
+  "athletico-pr:417506": {
+   "nome": "Murilo Camargo",
+   "c": "Athletico",
+   "s": "athletico-pr",
+   "prova": "https://www.ogol.com.br/jogador/murilo-camargo/1064853",
+   "em": "2026-12-18"
+  },
+  "athletico-pr:3128428": {
+   "nome": "Daniel Troiano",
+   "c": "Joinville",
+   "s": null,
+   "prova": "https://www.ogol.com.br/jogador/daniel-troiano/1004836",
+   "em": "2026-12-18"
+  },
+  "athletico-pr:emp-mateogamarra": {
+   "nome": "Mateo Gamarra",
+   "c": "Independiente FBC",
+   "s": null,
+   "prova": "https://www.ogol.com.br/jogador/mateo-gamarra/655676",
+   "em": "2026-12-18"
+  },
+  "athletico-pr:emp-raul": {
+   "nome": "Raul",
+   "c": "Ceará",
+   "s": null,
+   "prova": "https://www.ogol.com.br/jogador/raul/469402",
+   "em": "2026-12-18"
+  },
+  "athletico-pr:emp-isaac": {
+   "nome": "Isaac",
+   "c": "Fluminense",
+   "s": "fluminense",
+   "prova": "https://www.ogol.com.br/jogador/isaac/842790",
+   "em": "2026-12-18"
+  },
+  "athletico-pr:emp-gonzalomastriani": {
+   "nome": "Gonzalo Mastriani",
+   "c": "CA Cerro",
+   "s": null,
+   "prova": "https://www.ogol.com.br/jogador/gonzalo-mastriani/221534",
+   "em": "2026-12-18"
+  },
+  "atletico-mg:3144811": {
+   "nome": "Guilherme Pires Soares",
+   "c": "Atlético-MG",
+   "s": "atletico-mg",
+   "prova": "https://www.ogol.com.br/jogador/guilherme-pires/1297496",
+   "em": "2026-12-18"
+  },
+  "atletico-mg:emp-davidkaua": {
+   "nome": "David Kauã",
+   "c": "Atlético-MG",
+   "s": "atletico-mg",
+   "prova": "https://www.ogol.com.br/jogador/david-kaua/889585",
+   "em": "2026-12-18"
+  },
+  "atletico-mg:emp-joaomarcelo": {
+   "nome": "João Marcelo",
+   "c": "Tanabi",
+   "s": null,
+   "prova": "https://www.ogol.com.br/jogador/joao-marcelo/978782",
+   "em": "2026-12-18"
+  },
+  "bahia:422022": {
+   "nome": "Iuri Jean Carlo Neres Dos Santos",
+   "c": "Bahia",
+   "s": "bahia",
+   "prova": "https://www.ogol.com.br/jogador/iuri-jean/1181908",
+   "em": "2026-12-18"
+  },
+  "bahia:emp-vitinho": {
+   "nome": "Vitinho",
+   "c": "Bahia",
+   "s": "bahia",
+   "prova": "https://www.ogol.com.br/jogador/vitinho/1046388",
+   "em": "2026-12-18"
+  },
+  "botafogo:3102502": {
+   "nome": "Victor Hugo Gonçalves Dos Santos",
+   "c": "Botafogo",
+   "s": "botafogo",
+   "prova": "https://www.ogol.com.br/jogador/victor-hugo/1543941",
+   "em": "2026-12-18"
+  },
+  "botafogo:269843": {
+   "nome": "Júnior Santos",
+   "c": "Osvaldo Cruz",
+   "s": null,
+   "prova": "https://www.ogol.com.br/jogador/junior-santos/582618",
+   "em": "2026-12-18"
+  },
+  "botafogo:emp-kauanlindes": {
+   "nome": "Kauan Lindes",
+   "c": "Coimbra-MG",
+   "s": null,
+   "prova": "https://www.ogol.com.br/jogador/kauan-lindes/715309",
+   "em": "2026-12-18"
+  },
+  "botafogo:emp-kayke": {
+   "nome": "Kayke",
+   "c": "Botafogo",
+   "s": "botafogo",
+   "prova": "https://www.ogol.com.br/jogador/kayke/969390",
+   "em": "2026-12-18"
+  },
+  "bragantino:421627": {
+   "nome": "Chrystian Delfino",
+   "c": "Bragantino",
+   "s": "bragantino",
+   "prova": "https://www.ogol.com.br/jogador/chrystian/1182557",
+   "em": "2026-12-18"
+  },
+  "bragantino:404204": {
+   "nome": "Luis Gustavo",
+   "c": "Bragantino",
+   "s": "bragantino",
+   "prova": "https://www.ogol.com.br/jogador/luis-gustavo/1334423",
+   "em": "2026-12-18"
+  },
+  "bragantino:emp-guilhermelopes": {
+   "nome": "Guilherme Lopes",
+   "c": "Red Bull Brasil",
+   "s": null,
+   "prova": "https://www.ogol.com.br/jogador/guilherme-lopes/717073",
+   "em": "2026-12-18"
+  },
+  "bragantino:emp-sergiopalacios": {
+   "nome": "Sergio Palacios",
+   "c": "Once Caldas",
+   "s": null,
+   "prova": "https://www.ogol.com.br/jogador/sergio-palacios/1245226",
+   "em": "2026-12-18"
+  },
+  "bragantino:emp-alexandrepena": {
+   "nome": "Alexandre Pena",
+   "c": "Bragantino",
+   "s": "bragantino",
+   "prova": "https://www.ogol.com.br/jogador/alexandre-pena/893379",
+   "em": "2026-12-18"
+  },
+  "bragantino:emp-andrecardoso": {
+   "nome": "André Cardoso",
+   "c": "Monte Azul",
+   "s": null,
+   "prova": "https://www.ogol.com.br/jogador/andre-cardoso/711320",
+   "em": "2026-12-18"
+  },
+  "bragantino:emp-arthursousa": {
+   "nome": "Arthur Sousa",
+   "c": "Corinthians",
+   "s": "corinthians",
+   "prova": "https://www.ogol.com.br/jogador/arthur-sousa/720334",
+   "em": "2026-12-18"
+  },
+  "bragantino:emp-filipinho": {
+   "nome": "Filipinho",
+   "c": "Bragantino",
+   "s": "bragantino",
+   "prova": "https://www.ogol.com.br/jogador/filipinho/942277",
+   "em": "2026-12-18"
+  },
+  "bragantino:emp-nacholaquintana": {
+   "nome": "Nacho Laquintana",
+   "c": "Defensor Sporting",
+   "s": null,
+   "prova": "https://www.ogol.com.br/jogador/nacho-laquintana/655112",
+   "em": "2026-12-18"
+  },
+  "bragantino:emp-yurileles": {
+   "nome": "Yuri Leles",
+   "c": "Bragantino",
+   "s": "bragantino",
+   "prova": "https://www.ogol.com.br/jogador/yuri-leles/1183446",
+   "em": "2026-12-18"
+  },
+  "chapecoense:421903": {
+   "nome": "Iago",
+   "c": "Chapecoense",
+   "s": "chapecoense",
+   "prova": "https://www.ogol.com.br/jogador/iago/1188314",
+   "em": "2026-12-18"
+  },
+  "chapecoense:421906": {
+   "nome": "Márcio Kalebe",
+   "c": "Chapecoense",
+   "s": "chapecoense",
+   "prova": "https://www.ogol.com.br/jogador/marcio-kalebe/1049860",
+   "em": "2026-12-18"
+  },
+  "chapecoense:3093160": {
+   "nome": "Ígor Rampazzo",
+   "c": "Chapecoense",
+   "s": "chapecoense",
+   "prova": "https://www.ogol.com.br/jogador/igor/1188315",
+   "em": "2026-12-18"
+  },
+  "chapecoense:421904": {
+   "nome": "Kauan Godoy",
+   "c": "Chapecoense",
+   "s": "chapecoense",
+   "prova": "https://www.ogol.com.br/jogador/kauan-godoy/1191295",
+   "em": "2026-12-18"
+  },
+  "chapecoense:3097100": {
+   "nome": "Rosivan Macedo Soares",
+   "c": "Tuna Luso",
+   "s": null,
+   "prova": "https://www.ogol.com.br/jogador/rosivan/837190",
+   "em": "2026-12-18"
+  },
+  "chapecoense:3106017": {
+   "nome": "Juan Ferreira Leite",
+   "c": "Chapecoense",
+   "s": "chapecoense",
+   "prova": "https://www.ogol.com.br/jogador/juan-ferreira/1016358",
+   "em": "2026-12-18"
+  },
+  "chapecoense:3108270": {
+   "nome": "Túlio Eduardo Silva De Oliveira",
+   "c": "Retrô FC",
+   "s": null,
+   "prova": "https://www.ogol.com.br/jogador/tulio-eduardo/944130",
+   "em": "2026-12-18"
+  },
+  "chapecoense:421898": {
+   "nome": "Matheus Milani",
+   "c": "Fernandópolis",
+   "s": null,
+   "prova": "https://www.ogol.com.br/jogador/matheus-milani/973348",
+   "em": "2026-12-18"
+  },
+  "chapecoense:421899": {
+   "nome": "Alberto",
+   "c": "Concórdia",
+   "s": null,
+   "prova": "https://www.ogol.com.br/jogador/alberto/1028942",
+   "em": "2026-12-18"
+  },
+  "chapecoense:421908": {
+   "nome": "Talison",
+   "c": "Chapecoense",
+   "s": "chapecoense",
+   "prova": "https://www.ogol.com.br/jogador/talison-ferreira/1023444",
+   "em": "2026-12-18"
+  },
+  "chapecoense:3096758": {
+   "nome": "Luciano Bertolo Ludwig",
+   "c": "Chapecoense",
+   "s": "chapecoense",
+   "prova": "https://www.ogol.com.br/jogador/luciano/1001586",
+   "em": "2026-12-18"
+  },
+  "chapecoense:emp-cadu": {
+   "nome": "Cadu",
+   "c": "Chapecoense",
+   "s": "chapecoense",
+   "prova": "https://www.ogol.com.br/jogador/cadu/927231",
+   "em": "2026-12-18"
+  },
+  "chapecoense:emp-italo": {
+   "nome": "Ítalo",
+   "c": "Hercílio Luz",
+   "s": null,
+   "prova": "https://www.ogol.com.br/jogador/italo-vargas/892028",
+   "em": "2026-12-18"
+  },
+  "corinthians:421612": {
+   "nome": "Gustavo Milani",
+   "c": "Corinthians",
+   "s": "corinthians",
+   "prova": "https://www.ogol.com.br/jogador/gustavo-milani/1047765",
+   "em": "2026-12-18"
+  },
+  "corinthians:421613": {
+   "nome": "Pedro Thomas",
+   "c": "Corinthians",
+   "s": "corinthians",
+   "prova": "https://www.ogol.com.br/jogador/pedro-thomas/1047774",
+   "em": "2026-12-18"
+  },
+  "corinthians:3126748": {
+   "nome": "Lucca Caramico",
+   "c": "Corinthians",
+   "s": "corinthians",
+   "prova": "https://www.ogol.com.br/jogador/lucca-caramico/1060144",
+   "em": "2026-12-18"
+  },
+  "corinthians:emp-diegopalacios": {
+   "nome": "Diego Palacios",
+   "c": "Norte América",
+   "s": null,
+   "prova": "https://www.ogol.com.br/jogador/diego-palacios/504927",
+   "em": "2026-12-18"
+  },
+  "corinthians:emp-ryan": {
+   "nome": "Ryan",
+   "c": "Corinthians",
+   "s": "corinthians",
+   "prova": "https://www.ogol.com.br/jogador/ryan/716458",
+   "em": "2026-12-18"
+  },
+  "corinthians:emp-lucasmolina": {
+   "nome": "Lucas Molina",
+   "c": "Avaí",
+   "s": null,
+   "prova": "https://www.ogol.com.br/jogador/lucas-molina/1042054",
+   "em": "2026-12-18"
+  },
+  "corinthians:emp-favela": {
+   "nome": "Favela",
+   "c": "Capivariano",
+   "s": null,
+   "prova": "https://www.ogol.com.br/jogador/favela/1017140",
+   "em": "2026-12-18"
+  },
+  "coritiba:3139449": {
+   "nome": "Gabriel Ibson Evangelista Da Silva",
+   "c": "Coritiba",
+   "s": "coritiba",
+   "prova": "https://www.ogol.com.br/jogador/gabriel-ibson/1476439",
+   "em": "2026-12-18"
+  },
+  "coritiba:5334106": {
+   "nome": "Vitor Gabriel Boteon Martinelli",
+   "c": "Coritiba",
+   "s": "coritiba",
+   "prova": "https://www.ogol.com.br/jogador/vitor-martinelli/1047771",
+   "em": "2026-12-18"
+  },
+  "coritiba:384026": {
+   "nome": "Thiago Azaf",
+   "c": "Coritiba",
+   "s": "coritiba",
+   "prova": "https://www.ogol.com.br/jogador/thiago-azaf/1028779",
+   "em": "2026-12-18"
+  },
+  "coritiba:417362": {
+   "nome": "Miguel Silva",
+   "c": "Coritiba",
+   "s": "coritiba",
+   "prova": "https://www.ogol.com.br/jogador/miguel-silva/1182224",
+   "em": "2026-12-18"
+  },
+  "coritiba:emp-felipeguimaraes": {
+   "nome": "Felipe Guimarães",
+   "c": "Coritiba",
+   "s": "coritiba",
+   "prova": "https://www.ogol.com.br/jogador/felipe-guimaraes/873951",
+   "em": "2026-12-18"
+  },
+  "coritiba:emp-guilhermeaquino": {
+   "nome": "Guilherme Aquino",
+   "c": "Coritiba",
+   "s": "coritiba",
+   "prova": "https://www.ogol.com.br/jogador/guilherme-aquino/941778",
+   "em": "2026-12-18"
+  },
+  "coritiba:emp-lucasperez": {
+   "nome": "Lucas Perez",
+   "c": "Coritiba",
+   "s": "coritiba",
+   "prova": "https://www.ogol.com.br/jogador/lucas-perez/1023421",
+   "em": "2026-12-18"
+  },
+  "coritiba:emp-geovanemeurer": {
+   "nome": "Geovane Meurer",
+   "c": "Coritiba",
+   "s": "coritiba",
+   "prova": "https://www.ogol.com.br/jogador/geovane-meurer/716123",
+   "em": "2026-12-18"
+  },
+  "coritiba:emp-matheusbianqui": {
+   "nome": "Matheus Bianqui",
+   "c": "Londrina",
+   "s": null,
+   "prova": "https://www.ogol.com.br/jogador/matheus-bianqui/583861",
+   "em": "2026-12-18"
+  },
+  "coritiba:emp-enzovagner": {
+   "nome": "Enzo Vagner",
+   "c": "Sport",
+   "s": null,
+   "prova": "https://www.ogol.com.br/jogador/enzo-vagner/992682",
+   "em": "2026-12-18"
+  },
+  "coritiba:emp-iurycastilho": {
+   "nome": "Iury Castilho",
+   "c": "Avaí",
+   "s": null,
+   "prova": "https://www.ogol.com.br/jogador/iury-castilho/448592",
+   "em": "2026-12-18"
+  },
+  "cruzeiro:emp-guimeira": {
+   "nome": "Gui Meira",
+   "c": "Cruzeiro",
+   "s": "cruzeiro",
+   "prova": "https://www.ogol.com.br/jogador/gui-meira/887488",
+   "em": "2026-12-18"
+  },
+  "cruzeiro:emp-ruanindio": {
+   "nome": "Ruan Índio",
+   "c": "Cruzeiro",
+   "s": "cruzeiro",
+   "prova": "https://www.ogol.com.br/jogador/ruan-indio/970624",
+   "em": "2026-12-18"
+  },
+  "flamengo:421508": {
+   "nome": "Juan Sayago",
+   "c": "River Plate",
+   "s": null,
+   "prova": "https://www.ogol.com.br/jogador/juan-sayago/3505896",
+   "em": "2026-12-18"
+  },
+  "flamengo:emp-gusttavo": {
+   "nome": "Gusttavo",
+   "c": "Flamengo",
+   "s": "flamengo",
+   "prova": "https://www.ogol.com.br/jogador/gusttavo-sousa/969539",
+   "em": "2026-12-18"
+  },
+  "fluminense:3125447": {
+   "nome": "Zafir Morais",
+   "c": "Fluminense",
+   "s": "fluminense",
+   "prova": "https://www.ogol.com.br/jogador/zafir/2489211",
+   "em": "2026-12-18"
+  },
+  "fluminense:3125131": {
+   "nome": "Andrey Oliveira Carneiro",
+   "c": "Fluminense",
+   "s": "fluminense",
+   "prova": "https://www.ogol.com.br/jogador/andrey/2544276",
+   "em": "2026-12-18"
+  },
+  "fluminense:emp-gustavocintra": {
+   "nome": "Gustavo Cintra",
+   "c": "Fluminense",
+   "s": "fluminense",
+   "prova": "https://www.ogol.com.br/jogador/gustavo-cintra/872696",
+   "em": "2026-12-18"
+  },
+  "fluminense:emp-miguelsampaio": {
+   "nome": "Miguel Sampaio",
+   "c": "Santa Cruz-RJ",
+   "s": null,
+   "prova": "https://www.ogol.com.br/jogador/miguel-sampaio/870526",
+   "em": "2026-12-18"
+  },
+  "fluminense:emp-rubenlezcano": {
+   "nome": "Rubén Lezcano",
+   "c": "Deportivo Capiatá",
+   "s": null,
+   "prova": "https://www.ogol.com.br/jogador/ruben-lezcano/931760",
+   "em": "2026-12-18"
+  },
+  "fluminense:emp-luisfernando": {
+   "nome": "Luis Fernando",
+   "c": "Fluminense",
+   "s": "fluminense",
+   "prova": "https://www.ogol.com.br/jogador/luis-fernando/865582",
+   "em": "2026-12-18"
+  },
+  "fluminense:emp-marlon": {
+   "nome": "Marlon",
+   "c": "Fluminense",
+   "s": "fluminense",
+   "prova": "https://www.ogol.com.br/jogador/marlon-almeida/966414",
+   "em": "2026-12-18"
+  },
+  "gremio:402659": {
+   "nome": "João Victor Castelo",
+   "c": "Grêmio",
+   "s": "gremio",
+   "prova": "https://www.ogol.com.br/jogador/joao-victor/992097",
+   "em": "2026-12-18"
+  },
+  "gremio:421523": {
+   "nome": "Vagner",
+   "c": "Grêmio",
+   "s": "gremio",
+   "prova": "https://www.ogol.com.br/jogador/vagner/1532533",
+   "em": "2026-12-18"
+  },
+  "internacional:3106016": {
+   "nome": "Filipe Borba Sirio",
+   "c": "Internacional",
+   "s": "internacional",
+   "prova": "https://www.ogol.com.br/jogador/filipe/1251422",
+   "em": "2026-12-18"
+  },
+  "internacional:422158": {
+   "nome": "Gabriel Vinicius Oliveira Da Silva",
+   "c": "Internacional",
+   "s": "internacional",
+   "prova": "https://www.ogol.com.br/jogador/gabriel-vinicius/1025731",
+   "em": "2026-12-18"
+  },
+  "internacional:422159": {
+   "nome": "Fabricio Prado",
+   "c": "Internacional",
+   "s": "internacional",
+   "prova": "https://www.ogol.com.br/jogador/fabricio-prado/1140300",
+   "em": "2026-12-18"
+  },
+  "internacional:emp-claytonsampaio": {
+   "nome": "Clayton Sampaio",
+   "c": "EC São Bernardo",
+   "s": null,
+   "prova": "https://www.ogol.com.br/jogador/clayton-sampaio/555448",
+   "em": "2026-12-18"
+  },
+  "internacional:emp-gustavoprado": {
+   "nome": "Gustavo Prado",
+   "c": "Internacional",
+   "s": "internacional",
+   "prova": "https://www.ogol.com.br/jogador/gustavo-prado/890344",
+   "em": "2026-12-18"
+  },
+  "mirassol:emp-rodrigorodrigues": {
+   "nome": "Rodrigo Rodrigues",
+   "c": "Grêmio Novorizontino",
+   "s": null,
+   "prova": "https://www.ogol.com.br/jogador/rodrigo-rodrigues/548391",
+   "em": "2026-12-18"
+  },
+  "palmeiras:421505": {
+   "nome": "Luiz Fernando",
+   "c": "Palmeiras",
+   "s": "palmeiras",
+   "prova": "https://www.ogol.com.br/jogador/luiz-fernando/1023417",
+   "em": "2026-12-18"
+  },
+  "palmeiras:402697": {
+   "nome": "Robson",
+   "c": "Flamengo-SP",
+   "s": null,
+   "prova": "https://www.ogol.com.br/jogador/robson/1052508",
+   "em": "2026-12-18"
+  },
+  "palmeiras:emp-romulo": {
+   "nome": "Rômulo",
+   "c": "Matonense",
+   "s": null,
+   "prova": "https://www.ogol.com.br/jogador/romulo/689147",
+   "em": "2026-12-18"
+  },
+  "remo:400948": {
+   "nome": "Alexandre",
+   "c": "Remo",
+   "s": "remo",
+   "prova": "https://www.ogol.com.br/jogador/marcos-alexandre/974848",
+   "em": "2026-12-18"
+  },
+  "remo:3096158": {
+   "nome": "Kerlon Ormerode Brito Da Cruz",
+   "c": "Remo",
+   "s": "remo",
+   "prova": "https://www.ogol.com.br/jogador/kerlon/1222229",
+   "em": "2026-12-18"
+  },
+  "remo:3096162": {
+   "nome": "Kauan Garcia Ferreira",
+   "c": "Remo",
+   "s": "remo",
+   "prova": "https://www.ogol.com.br/jogador/kauan-ferreira/2474326",
+   "em": "2026-12-18"
+  },
+  "remo:421942": {
+   "nome": "Paulo Henrique",
+   "c": "Remo",
+   "s": "remo",
+   "prova": "https://www.ogol.com.br/jogador/paulo-henrique/2474334",
+   "em": "2026-12-18"
+  },
+  "remo:3122297": {
+   "nome": "Juan Isaza Osorio",
+   "c": "XV de Jaú",
+   "s": null,
+   "prova": "https://www.ogol.com.br/jogador/juan-isaza/891685",
+   "em": "2026-12-18"
+  },
+  "remo:emp-kadu": {
+   "nome": "Kadu",
+   "c": "Remo",
+   "s": "remo",
+   "prova": "https://www.ogol.com.br/jogador/kadu-santos/975321",
+   "em": "2026-12-18"
+  },
+  "remo:emp-dodo": {
+   "nome": "Dodô",
+   "c": "Atlético-MG",
+   "s": "atletico-mg",
+   "prova": "https://www.ogol.com.br/jogador/dodo/364441",
+   "em": "2026-12-18"
+  },
+  "sao-paulo:5335314": {
+   "nome": "Lucas Miranda De Souza",
+   "c": "São Paulo",
+   "s": "sao-paulo",
+   "prova": "https://www.ogol.com.br/jogador/lucas-miranda/1701044",
+   "em": "2026-12-18"
+  },
+  "sao-paulo:421412": {
+   "nome": "Robert William",
+   "c": "São Paulo",
+   "s": "sao-paulo",
+   "prova": "https://www.ogol.com.br/jogador/robert-william/1139802",
+   "em": "2026-12-18"
+  },
+  "sao-paulo:emp-jandrei": {
+   "nome": "Jandrei",
+   "c": "Internacional",
+   "s": "internacional",
+   "prova": "https://www.ogol.com.br/jogador/jandrei/155937",
+   "em": "2026-12-18"
+  },
+  "sao-paulo:emp-mailton": {
+   "nome": "Maílton",
+   "c": "Palmeiras",
+   "s": "palmeiras",
+   "prova": "https://www.ogol.com.br/jogador/mailton/547298",
+   "em": "2026-12-18"
+  },
+  "sao-paulo:emp-patrycklanza": {
+   "nome": "Patryck Lanza",
+   "c": "São Paulo",
+   "s": "sao-paulo",
+   "prova": "https://www.ogol.com.br/jogador/patryck/704617",
+   "em": "2026-12-18"
+  },
+  "vasco:421394": {
+   "nome": "Wanyson Nogueira",
+   "c": "Vasco",
+   "s": "vasco",
+   "prova": "https://www.ogol.com.br/jogador/wanyson/974216",
+   "em": "2026-12-18"
+  },
+  "vasco:398524": {
+   "nome": "Melim",
+   "c": "Vasco",
+   "s": "vasco",
+   "prova": "https://www.ogol.com.br/jogador/lucas-melim/1177612",
+   "em": "2026-12-18"
+  },
+  "vasco:421395": {
+   "nome": "Breno Sales",
+   "c": "Vasco",
+   "s": "vasco",
+   "prova": "https://www.ogol.com.br/jogador/breno-sales/1062929",
+   "em": "2026-12-18"
+  },
+  "vasco:421398": {
+   "nome": "Lucca Guima",
+   "c": "Vasco",
+   "s": "vasco",
+   "prova": "https://www.ogol.com.br/jogador/guima/972460",
+   "em": "2026-12-18"
+  },
+  "vasco:421399": {
+   "nome": "Léo Félix",
+   "c": "Vasco",
+   "s": "vasco",
+   "prova": "https://www.ogol.com.br/jogador/leo-felix/1177623",
+   "em": "2026-12-18"
+  },
+  "vasco:421397": {
+   "nome": "Luiz Lócio",
+   "c": "Vasco",
+   "s": "vasco",
+   "prova": "https://www.ogol.com.br/jogador/luiz-locio/1173235",
+   "em": "2026-12-18"
+  },
+  "vasco:emp-guilhermeestrella": {
+   "nome": "Guilherme Estrella",
+   "c": "Vasco",
+   "s": "vasco",
+   "prova": "https://www.ogol.com.br/jogador/guilherme-estrella/876303",
+   "em": "2026-12-18"
+  },
+  "vitoria:3097346": {
+   "nome": "Darlan Silva Dutra",
+   "c": "Tupan",
+   "s": null,
+   "prova": "https://www.ogol.com.br/jogador/darlan-dutra/890795",
+   "em": "2026-12-18"
+  },
+  "vitoria:3138214": {
+   "nome": "Hiago Fernandes Da Costa",
+   "c": "Vitória",
+   "s": "vitoria",
+   "prova": "https://www.ogol.com.br/jogador/hiago-costa/1816622",
+   "em": "2026-12-18"
+  },
+  "vitoria:emp-lucaslohan": {
+   "nome": "Lucas Lohan",
+   "c": "Osasco Audax",
+   "s": null,
+   "prova": "https://www.ogol.com.br/jogador/lucas-lohan/969576",
+   "em": "2026-12-18"
+  },
+  "vitoria:emp-pepe": {
+   "nome": "Pepê",
+   "c": "Flamengo",
+   "s": "flamengo",
+   "prova": "https://www.ogol.com.br/jogador/pepe/547767",
+   "em": "2026-12-18"
+  },
+  "vitoria:emp-lawan": {
+   "nome": "Lawan",
+   "c": "Vitória",
+   "s": "vitoria",
+   "prova": "https://www.ogol.com.br/jogador/lawan/843076",
+   "em": "2026-12-18"
+  },
+  "vitoria:emp-luismiguel": {
+   "nome": "Luis Miguel",
+   "c": "Vitória",
+   "s": "vitoria",
+   "prova": "https://www.ogol.com.br/jogador/luis-miguel/923355",
+   "em": "2026-12-18"
+  },
+  "vitoria:emp-ruangabriel": {
+   "nome": "Ruan Gabriel",
+   "c": "Vitória",
+   "s": "vitoria",
+   "prova": "https://www.ogol.com.br/jogador/ruan-gabriel/1168700",
+   "em": "2026-12-18"
+  },
+  "vitoria:emp-wellingtonrato": {
+   "nome": "Wellington Rato",
+   "c": "Osasco Audax",
+   "s": null,
+   "prova": "https://www.ogol.com.br/jogador/wellington-rato/264017",
+   "em": "2026-12-18"
+  }
+ },
+ "sobre": "Origem conferida um a um (a ficha do jogador mostra o clube atual). Gerado por server/origens_ogol.py; pode ser completado à mão."
+}

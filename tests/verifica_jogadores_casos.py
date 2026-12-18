@@ -107,7 +107,7 @@ assert V.base_da_carreira(pedro, "flamengo") == (["fluminense"], True)
 # homônimo no ogol: a temporada mais recente é em outro clube, então a base não vale para este jogador
 assert V.base_da_carreira(cria, "flamengo")[1] is False
 assert V.rotulo_base("cruzeiro") == "Cria da Toca" and V.rotulo_base("flamengo") == "Cria do Ninho" and V.rotulo_base("palmeiras") == "Cria da Academia"
-assert V.rotulo_base("mirassol") == "Cria da base"
+assert V.rotulo_base("mirassol") == "Cria do Mirassol"
 caso("base: Cria da Toca, Cria do Ninho e revelado em outro clube")
 
 # --- 6b) base pela Wikipédia (youth_clubs em ordem; o último é o formador), usada quando o ogol recusa o acesso --------

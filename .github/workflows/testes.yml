@@ -115,6 +115,9 @@ jobs:
         run: python -X utf8 tests/selecao_casos.py
       - name: Verificação dos jogadores (homônimos, fotos e cria da base)
         run: python -X utf8 tests/verifica_jogadores_casos.py
+      - name: Saídas confirmadas em duas fontes, livres no mercado e clube revelador
+        timeout-minutes: 2
+        run: python -X utf8 tests/movimentos_casos.py
       - name: Valores do Transfermarkt (quem é quem, valor real e estimativa calibrada)
         run: python -X utf8 tests/valores_tm_casos.py
       - name: Busca de imagem do Brave (conferência do título, cota e cache)

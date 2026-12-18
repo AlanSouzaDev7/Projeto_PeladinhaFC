@@ -137,6 +137,18 @@ ok(pw.status === 400, `POST /emprestimo/negociar chega à mesa (${pw.status}; 40
 const gw = await worker.fetch(new Request("https://w.test/emprestimo/regras"), {});
 ok(gw.status === 200 && (await gw.json()).regras?.taxaNovo === 0.25, "GET /emprestimo/regras pelo Worker");
 
+console.log("\nCaixa: nada fecha acima do que o clube ainda pode gastar");
+r = await negocia({ tipo: "renovacao", clube: "cruzeiro", jogador: idBruno, etapa: "obrigacao", aceita: true, caixa: 1000000 });
+ok(r.d.semCaixa === true && r.d.fase === "obrigacao" && !r.d.acordo, "compra obrigatória de € 1,2 mi com € 1 mi no caixa: não fecha");
+r = await negocia({ ...base, etapa: "taxa", taxa: 880000, caixa: 500000 });
+ok(r.d.semCaixa === true && r.d.fase === "taxa", "taxa acima do caixa: não passa ao salário");
+r = await negocia({ ...base, etapa: "prazo", taxa: 880000, salarioPct: 70, meses: 12, caixa: 500000 });
+ok(!r.d.acordo, "nem pulando para a última etapa");
+r = await negocia({ ...base, etapa: "taxa", taxa: 880000, caixa: 880000 });
+ok(r.d.fase === "salario", "com o dinheiro exato, fecha");
+const livre = Object.keys(JSON.parse(fs.readFileSync(path.join(pasta, "clubes.json"), "utf8")).livres || {})[0];
+if (livre) ok((await negocia({ tipo: "novo", clube: "mirassol", jogador: livre, etapa: "abrir" })).status === 409, "quem está livre no mercado não se pede emprestado");
+
 fs.rmSync(pasta, { recursive: true, force: true });
 if (process.argv.includes("--conversa")) console.log(`\nConversa de exemplo:\n${conversa.join("\n\n")}`);
 console.log(`\n${n - falhas}/${n} conferências passaram.`);

@@ -537,3 +537,38 @@ a.jt-nome:hover { color: var(--ink); text-decoration: underline; text-underline-
 .emp-campo em { flex: none; max-width: 5.5em; padding-bottom: 6px; line-height: 1.2; font: 600 12px var(--font); font-style: normal; color: var(--text-2); }
 .emp-regra { margin: 0; padding: 8px 14px 12px; font: 500 11.5px/1.4 var(--font); color: var(--text-3); }
 @media (prefers-reduced-motion: reduce) { .emp-mesa[open] { animation: none; } .emp-dig i { animation: none; } }
+
+/* ---------- negócios fechados, tarja de origem e livres no mercado ---------- */
+.jt-selo { display: grid; justify-items: end; gap: 3px; padding: 8px 12px; border-radius: 14px; border: 1px solid color-mix(in srgb, #19c37d 45%, var(--line)); background: color-mix(in srgb, #19c37d 12%, transparent); }
+.jt-selo b { font: 800 14px/1.2 var(--font); }
+.jt-selo small { font: 600 12px/1.3 var(--font); color: var(--text-2); font-variant-numeric: tabular-nums; }
+.jt-selo button, .jt-desfaz { min-height: 32px; padding: 4px 12px; border-radius: 999px; border: 1px solid var(--line); background: var(--surface-2); color: var(--text); font: 600 12px var(--font); cursor: pointer; }
+.jt-selo button:hover, .jt-desfaz:hover { background: var(--surface-3); }
+.jt-feitos { margin-bottom: 16px; }
+.jt-feitos ul { display: grid; gap: 10px; margin: 0; padding: 14px; list-style: none; }
+.jt-feito-li { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: 14px; padding: 12px 14px; border-radius: 14px; border: 1px solid var(--line); background: var(--surface-2); }
+.jt-feito-txt > b { display: inline-block; margin-right: 10px; font: 800 16px/1.3 var(--font); }
+.jt-feito-t { font: 700 12.5px/1.3 var(--font); color: #19c37d; }
+:root[data-theme="light"] .jt-feito-t { color: #0d7a4a; }
+.jt-feito-li dl { display: flex; flex-wrap: wrap; gap: 8px 22px; margin: 8px 0 0; }
+.jt-feito-li dt { font: 500 11.5px/1.3 var(--font); color: var(--text-2); }
+.jt-feito-li dd { margin: 1px 0 0; font: 700 13.5px/1.3 var(--font); font-variant-numeric: tabular-nums; }
+.jt-sit.cria.fora { --cria: var(--surface-3); --cria2: var(--surface-2); }
+.jt-sit.origem.nd { color: var(--text-3); }
+.jt-sit.livre { background: #ffd200; color: #1a1300; font-weight: 800; }
+.jt-quem .jt-sits, .jt-as-j .jt-sits { margin-top: 4px; }
+.emp-caixa { margin: 0; padding: 8px 16px; border-bottom: 1px solid var(--line); font: 500 12.5px/1.4 var(--font); color: var(--text-2); }
+.emp-caixa b { color: var(--text); font-variant-numeric: tabular-nums; }
+.emp-conta { display: grid; gap: 10px; margin: 0; padding: 16px; }
+.emp-conta > div { display: flex; justify-content: space-between; gap: 16px; font: 500 14px/1.4 var(--font); }
+.emp-conta dt { color: var(--text-2); }
+.emp-conta dd { margin: 0; font-weight: 800; font-variant-numeric: tabular-nums; }
+.emp-conta .ok dd { color: #19c37d; } .emp-conta .neg dd { color: var(--live); }
+:root[data-theme="light"] .emp-conta .ok dd { color: #0d7a4a; }
+.emp-conf .emp-acoes { padding-bottom: 16px; }
+@media (max-width: 640px) {
+  .jt-feito-li { grid-template-columns: auto minmax(0, 1fr); }
+  .jt-feito-li .jt-desfaz { grid-column: 2; justify-self: start; min-height: 44px; }
+  .jt-selo { justify-items: start; }
+  .jt-selo button { min-height: 44px; }
+}

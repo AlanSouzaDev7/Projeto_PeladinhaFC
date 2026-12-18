@@ -64,14 +64,16 @@ export function geraEmprestimos(raiz) {
       global[id] = [n, valor, idade ?? null, g.times?.[tid]?.[0] || "", contrato || null];
     }
   }
-  return { v: 1, gerado: new Date().toISOString(), clubes, global };
+  // sem clube (server/movimentos.py): não há de quem pegar emprestado
+  const livres = Object.fromEntries((ler(path.join(dir, "livres.json"))?.jogadores || []).map((j) => [j.id, j.nome]));
+  return { v: 1, gerado: new Date().toISOString(), clubes, global, livres };
 }
 
 // grava em <pasta>/clubes.json e <pasta>/g-00.json … g-3f.json
 export function gravaEmprestimos(raiz, pasta) {
   const d = geraEmprestimos(raiz);
   fs.mkdirSync(pasta, { recursive: true });
-  fs.writeFileSync(path.join(pasta, "clubes.json"), JSON.stringify({ v: d.v, gerado: d.gerado, clubes: d.clubes }));
+  fs.writeFileSync(path.join(pasta, "clubes.json"), JSON.stringify({ v: d.v, gerado: d.gerado, clubes: d.clubes, livres: d.livres }));
   const ped = {};
   for (const [id, x] of Object.entries(d.global)) (ped[pedacoDe(id)] = ped[pedacoDe(id)] || {})[id] = x;
   for (let i = 0; i < PEDACOS; i++) { const k = i.toString(16).padStart(2, "0"); fs.writeFileSync(path.join(pasta, `g-${k}.json`), JSON.stringify(ped[k] || {})); }

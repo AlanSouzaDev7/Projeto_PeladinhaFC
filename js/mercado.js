@@ -58,7 +58,33 @@
       g.jogadores = g.jogadores.concat(x.jogadores);
       g._comTm = true;
       return g;
+    }).then(async (g) => {
+      if (!g || g._livres) return g;
+      const [liv, ori] = await Promise.all([DADOS.carrega("mercado/livres").catch(() => null), DADOS.carrega("mercado/origens").catch(() => null)]);
+      g.origens = ori;
+      juntaLivres(g, liv);
+      return g;
     }));
+  /* quem está sem clube (server/movimentos.py: a saída noticiada por dois veículos confiáveis) entra no mercado num "time"
+     próprio, na liga "Livres no mercado": aparece em qualquer clube, sem custo de transferência e com a prova */
+  function juntaLivres(g, liv) {
+    g._livres = new Map();
+    const L = (liv?.jogadores || []).filter((j) => j?.id && j.nome);
+    if (!L.length) return;
+    g.times.livre = ["Sem clube", null, "livre"];
+    g.ligas.livre = ["Livres no mercado", "sem clube", 0.7];
+    for (const j of L) {
+      const id = String(j.id), tm = String(j.tm?.id || "");
+      // o id da ESPN manda; o do Transfermarkt só serve para quem não tem linha da ESPN (há dois atletas com o mesmo código lá)
+      const porId = g.jogadores.findIndex((r) => String(r[0]) === id);
+      const i = porId >= 0 || !tm ? porId : g.jogadores.findIndex((r) => String(r[0]) === `tm-${tm}`);
+      const velha = i >= 0 ? g.jogadores[i] : null;
+      const r = velha ? [...velha] : [id, j.nome, j.idade, j.pos, j.pais, "", "", "", j.valor, 0, j.valorReal ? 1 : 0, j.funcao || "", j.tm?.f || "", "", tm || null, null, "", ""];
+      r[6] = "livre"; r[7] = ""; r[13] = "";
+      if (velha) g.jogadores[i] = r; else g.jogadores.push(r);
+      g._livres.set(String(r[0]), j);
+    }
+  }
   // detalhes do Transfermarkt e perfis da Série A: só quando alguém abre a ficha de um jogador nos reforços
   const carregaDetalhes = () => (prom.det = prom.det || DADOS.carrega("mercado/global-detalhes").catch(() => null));
   const carregaFichas = () => (prom.fichas = prom.fichas || DADOS.carrega("mercado/fichas").catch(() => null));
@@ -94,6 +120,7 @@
   /* ---------- estado (por clube, neste aparelho) ---------- */
   const chave = (cid) => `placar:janela-${cid}`;
   const ler = (cid) => { try { return SEG.le(localStorage.getItem(chave(cid)) || "null"); } catch { return null; } };
+  const hojeISO = () => new Date().toISOString().slice(0, 10);
   const novo = () => ({ modo: null, dec: {}, chegadas: [], form: "4-2-3-1", esc: {}, pos: {}, caixa: null, emp: {} });
   function estado(cid) { const e = { ...novo(), ...(ler(cid) || {}) }; e.dec = e.dec || {}; e.emp = e.emp && typeof e.emp === "object" ? e.emp : {}; e.chegadas = e.chegadas || []; e.esc = e.esc || {}; e.pos = e.pos || {}; if (!FORMACOES[e.form]) e.form = "4-2-3-1"; return e; }
   function grava(cid, e) { try { const { _ultimaAplicada, _tit, ...g } = e; localStorage.setItem(chave(cid), JSON.stringify(g)); } catch { /* sem armazenamento: vale só nesta visita */ } }
@@ -129,6 +156,18 @@
   // salário que o clube paga: num empréstimo fechado na mesa, só a parte combinada (salarioPct)
   const salarioPago = (e, j) => { const a = e.emp?.[j.id]; return a?.salarioPct != null ? Math.round((j.salario || 0) * a.salarioPct / 100) : j.salario || 0; };
 
+  /* negócio fechado com quem está emprestado ao clube: renovação ou compra. Depois de fechado não se negocia de novo (o
+     cartão mostra o acordo no lugar dos botões); só "Desfazer" devolve o dinheiro e reabre a conversa. */
+  const fechado = (e, j) => {
+    if (tipoDe(j) !== "dentro") return null;
+    const d = e.dec[j.id], a = e.emp?.[j.id];
+    if (d === "comprar") return { compra: true, preco: a?.preco ?? j.valor, obrigatoria: !!a?.compra && a.tipo === "renovacao", em: a?.em };
+    return d === "renovar" && a?.meses ? { ...a, compra: false } : null;
+  };
+  // quanto um reforço tira do caixa: a taxa do empréstimo, nada (livre no mercado) ou o valor de mercado
+  const custo = (e, c) => e.emp?.[c.id]?.taxa ?? (c.livre ? 0 : c.valor || 0);
+  const custoFechado = (a) => (a.compra ? a.preco : a.taxa) || 0;
+
   /* ---------- contas da janela ---------- */
   function contas(cid, D, e, G) {
     const todos = [...D.elenco, ...D.emprestados.map((x) => ({ ...x, fora: true }))];
@@ -142,7 +181,7 @@
       if (d === "renovar") gasto += e.emp?.[j.id]?.taxa || 0;
     }
     // reforço que veio emprestado custa a taxa de empréstimo, não o valor de mercado
-    for (const c of chegadas) gasto += e.emp?.[c.id]?.taxa ?? c.valor;
+    for (const c of chegadas) gasto += custo(e, c);
     const elencoFinal = [...todos.filter((j) => fica(e, j)), ...chegadas];
     const folha = elencoFinal.reduce((s, j) => s + salarioPago(e, j), 0);
     const cambio = D.financas?.cambio?.valor || D.eurBrl || 6;
@@ -176,7 +215,10 @@
     const [jid, nome, idade, pos, pais, nac, tid, num, valor, lesao, real, sub, foto, contrato, tm, def, zona, tat] = r, t = G.times[tid] || ["", null, ""];
     const cambio = D?.financas?.cambio?.valor || G.eurBrl || 6;
     const sal = Math.max(15000, Math.round((valor * (pesoLiga(G, t[2]) <= 0.3 ? 0.15 : pesoLiga(G, t[2]) <= 0.6 ? 0.10 : 0.09) * cambio) / 12 / 1000) * 1000);
-    const cidT = cidDoTime(G, tid);
+    const livre = G._livres?.get(String(jid)), cidT = livre ? null : cidDoTime(G, tid);
+    if (livre) return { id: jid, nome, idade, pos, pais, nac: nac || G.paises?.[pais] || "", time: tid, timeNome: "Sem clube", timeLogo: null, lg: t[2], num: "", valor, lesao: !!lesao, reforco: true, livre,
+      salario: livre.salario || sal, funcao: sub && CP.NOME[sub] ? sub : CP.PADRAO[pos], sub: sub || "", real: !!real, contrato: "", tm, def, zona, tat: tat || "", cidSerieA: null,
+      fotos: fotosGlobal(G, r, livre.exClube), fotoPrivada: livre.fotoPrivada || undefined, origem: livre.origem };
     return { id: jid, nome, idade, pos, pais, nac: nac || G.paises?.[pais] || "", time: tid, timeNome: t[0], timeLogo: t[1], lg: t[2], num, valor, lesao: !!lesao, salario: sal, reforco: true,
       funcao: sub && CP.NOME[sub] ? sub : CP.PADRAO[pos], sub: sub || "", real: !!real, contrato, tm, def, zona, tat: tat || "", cidSerieA: cidT, fotos: fotosGlobal(G, r, cidT) };
   }
@@ -343,8 +385,53 @@
     const txt = `Conferido no elenco: ${v.fontes.join(", ")}`;
     return `<span class="jt-conf" role="img" aria-label="${esc(txt)}" title="${esc(txt)}"><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M8 1.2l1.7 1.3 2.1-.2.7 2 1.8 1.1-.5 2.1.5 2.1-1.8 1.1-.7 2-2.1-.2L8 14.8l-1.7-1.3-2.1.2-.7-2-1.8-1.1.5-2.1-.5-2.1 1.8-1.1.7-2 2.1.2z" fill="currentColor"/><path d="M5.3 8.2l1.8 1.8 3.6-3.7" fill="none" stroke="var(--surface)" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></span>`;
   };
+  /* tarja de origem: onde ele foi revelado (server/origem.py). Cria do clube: o apelido da base com o escudo; revelado
+     fora: o clube, com o escudo. Sem prova em nenhuma fonte, a tarja diz isso, em vez de arriscar um clube. */
+  const FONTE_ORIGEM = { base: "base registrada na Wikipédia ou no ogol.com.br", Transfermarkt: "transferências do Transfermarkt", carreira: "primeiro clube da carreira", conferido: "ficha do jogador no ogol.com.br" };
+  function tarjaOrigem(o) {
+    if (!o) return "";
+    if (!o.c) return `<span class="jt-sit origem nd" title="Nenhuma das fontes consultadas registra o clube formador dele">Origem não confirmada</span>`;
+    const c = o.s && byId[o.s];
+    const cor = c ? ` style="--cria:${c.colors[0]};--cria2:${c.colors[1] || c.colors[0]}"` : "";
+    return `<span class="jt-sit cria origem${c ? "" : " fora"}"${cor} title="${esc(`Clube que o revelou: ${c ? c.name : o.c} (${FONTE_ORIGEM[o.f] || "Transfermarkt"})`)}">${c ? crest(c, 14) : crestOutro(o.c, o.l, 14)}${esc(o.r)}</span>`;
+  }
+  // a origem de quem está no mercado global (dados/mercado/origens.json): pelo id da ESPN ou do Transfermarkt
+  function origemGlobal(G, j) {
+    if (j.origem) return j.origem;
+    const O = G?.origens, i = O?.e?.[j.id] ?? O?.j?.[j.tm], x = i != null && O.clubes[i];
+    if (!x) return O ? { c: null } : null;
+    const cria = !!x[1] && x[1] === j.cidSerieA;
+    return { c: x[0], s: x[1], l: x[2], r: cria ? O.rotulos?.[x[1]] || x[3] : x[3], cria, f: "Transfermarkt" };
+  }
+  // livre no mercado: de onde saiu, quando e quem noticiou
+  function tarjaLivre(j) {
+    const l = j.livre;
+    if (!l) return "";
+    const ex = byId[l.exClube], prova = (l.fontes || []).slice(0, 2).map((f) => f.f).join(" e ");
+    return `<span class="jt-sit livre" title="${esc(`Sem clube desde ${data(l.desde)}${ex ? `, quando deixou o ${ex.name}` : ""}. Noticiado por ${prova}. Sem custo de transferência: você paga só o salário.`)}">Livre no mercado</span>`;
+  }
+  // negócios fechados nesta janela, com todos os termos (renovações, compras, empréstimos e contratações)
+  function negociosFechados(cid, D, e, k) {
+    const linhas = [...D.elenco.map((j) => [j, fechado(e, j)]).filter(([, a]) => a).map(([j, a]) => ({ j, a, de: j.emprestadoDe })),
+      ...k.chegadas.map((j) => ({ j, a: e.emp?.[j.id] || { contratado: true }, de: j.livre ? "Sem clube" : j.timeNome, chegada: true }))];
+    if (!linhas.length) return "";
+    const total = linhas.reduce((s, { j, a, chegada }) => s + (chegada ? custo(e, j) : custoFechado(a)), 0);
+    const item = ({ j, a, de, chegada }) => {
+      const compra = !!(a.compra || a.contratado);
+      const titulo = chegada ? (a.contratado ? (j.livre ? "Contratado sem custo (estava livre)" : "Contratação definitiva") : "Chegou por empréstimo")
+        : a.compra ? (a.obrigatoria ? "Compra obrigatória exercida" : "Comprado em definitivo") : "Empréstimo renovado";
+      const termos = [["Clube de origem", esc(de || "—")], [compra ? "Valor da compra" : "Taxa de empréstimo", eur(chegada ? custo(e, j) : custoFechado(a))],
+        a.meses ? ["Prazo", `${a.meses} meses${a.ateMes ? `, até ${esc(a.ateMes.split("-").reverse().join("/"))}` : ""}`] : ["Vínculo", "definitivo"],
+        ["Salário pago por você", a.salarioPct != null ? `${a.salarioPct}% (${brl(salarioPago(e, j))} por mês)` : "100%"], a.em ? ["Fechado em", data(a.em)] : null].filter(Boolean);
+      return `<li class="jt-feito-li ${compra ? "compra" : "emp"}">${avatar(j, byId[cid], 48)}
+        <div class="jt-feito-txt"><b>${esc(j.nome)}</b><span class="jt-feito-t">${titulo}</span><dl>${termos.map(([t, v]) => `<div><dt>${t}</dt><dd>${v}</dd></div>`).join("")}</dl></div>
+        <button type="button" class="jt-desfaz" ${chegada ? `data-jt-del="${esc(j.id)}"` : `data-jt-desfaz="${esc(j.id)}"`} aria-label="Desfazer o negócio de ${esc(j.nome)}">Desfazer</button></li>`;
+    };
+    return `<div class="jt-bloco jt-feitos"><div class="jt-bloco-h"><h3>Negócios fechados</h3><span>${linhas.length} · ${eur(total)} gastos · ${k.real ? `${eur(k.caixa)} ainda disponíveis` : "modo manager, sem limite"}</span></div>
+      <ul>${linhas.map(item).join("")}</ul></div>`;
+  }
   function cartaoJogador(cid, j, e, D) {
-    const c = byId[cid], tipo = tipoDe(j), d = decisao(e, j), opc = OPC[tipo];
+    const c = byId[cid], tipo = tipoDe(j), d = decisao(e, j), opc = OPC[tipo], feito = fechado(e, j);
     const f = j.funcao || CP.origem(j), maxMin = Math.max(1, (D.jogosTime || 40) * 90);
     let sub, uso = "", status = "";
     if (tipo === "fora") {
@@ -362,29 +449,28 @@
       const s = j.situacao;
       if (s) status = `<span class="jt-sit ${s.st === "titular" ? "tit" : s.st === "reserva" ? "res" : "pou"}" title="${esc((s.fontes || []).join(" · "))}">${s.st}${s.st === "titular" ? ` · ${s.conf}/${s.de} fontes` : ""}</span>`;
       if (tipo === "dentro") {
-        const a = e.emp?.[j.id];
-        status += a?.ateMes && d === "renovar" ? `<span class="jt-sit emp ok" title="Renovação fechada na mesa de empréstimos: taxa de ${esc(eur(a.taxa))}, ${a.salarioPct}% do salário">renovado com o ${esc(j.emprestadoDe)} até ${esc(a.ateMes.split("-").reverse().join("/"))}</span>`
-          : a?.compra && d === "comprar" ? `<span class="jt-sit emp ok" title="O ${esc(j.emprestadoDe)} exerceu a obrigação de compra (bom desempenho nos últimos 10 jogos)">compra obrigatória · ${esc(eur(a.preco))}</span>`
+        status += feito?.compra ? `<span class="jt-sit emp ok" title="${esc(feito.obrigatoria ? `O ${j.emprestadoDe} exerceu a obrigação de compra (bom desempenho nos últimos 10 jogos)` : `Comprado do ${j.emprestadoDe}`)}">${feito.obrigatoria ? "compra obrigatória" : "comprado"} · ${esc(eur(feito.preco))}</span>`
+          : feito ? `<span class="jt-sit emp ok" title="Renovação fechada: taxa de ${esc(eur(feito.taxa))}, ${feito.salarioPct}% do salário">renovado com o ${esc(j.emprestadoDe)}${feito.ateMes ? ` até ${esc(feito.ateMes.split("-").reverse().join("/"))}` : ""}</span>`
           : `<span class="jt-sit emp">emprestado pelo ${esc(j.emprestadoDe)}${j.ateQuando ? ` até ${data(j.ateQuando)}` : ""}</span>`;
       }
       if (j.lesao) status += `<span class="jt-sit les">lesionado</span>`;
+      if (j.chegou) status += `<span class="jt-sit ok" title="${esc(`Noticiado por ${(j.chegou.fontes || []).slice(0, 2).map((x) => x.f).join(" e ")}, ${data(j.chegou.desde)}`)}">veio do ${esc(byId[j.chegou.de]?.abbr || j.chegou.de)}</span>`;
     }
-    // cria da base (carreira no ogol, conferida pelo robô): o rótulo do clube, na cor dele; revelado fora, com o escudo de lá
-    const b = j.base, cb = b && byId[b.clube];
-    if (cb) status = `<span class="jt-sit cria" style="--cria:${cb.colors[0]};--cria2:${cb.colors[1] || cb.colors[0]}" title="Formado nas categorias de base do ${esc(cb.name)} (carreira no ogol.com.br)">${b.clube === cid ? esc(b.rotulo) : `${crest(cb, 14)}Revelado pelo ${esc(cb.name)}`}</span>` + status;
-    return `<li class="jt-card d-${d}" data-jt-j="${esc(j.id)}">
+    status = tarjaOrigem(j.origem) + status;
+    return `<li class="jt-card d-${d}${feito ? " feito" : ""}" data-jt-j="${esc(j.id)}">
       ${avatar(j, c)}
       <div class="jt-card-txt"><span class="jt-nome-l">${ficha(j, cid) ? `<a class="jt-nome" href="${ficha(j, cid)}" title="Ficha técnica: mapa de calor, jogos e notas">${esc(j.nome)}</a>` : `<b class="jt-nome">${esc(j.nome)}</b>`}${conferido(j)}</span><span class="jt-sub">${sub}</span><span class="jt-uso">${uso}</span>${status ? `<span class="jt-sits">${status}</span>` : ""}</div>
       <div class="jt-card-dir"><span class="jt-valor">${eur(j.valor)}${j.valorReal ? `<small class="jt-real" title="Valor de mercado do Transfermarkt${j.tm?.vd ? `, avaliação de ${data(j.tm.vd)}` : ""}">Transfermarkt</small>` : ""}${salFaixa(j.salario)}</span>
-        <div class="jt-seg" role="radiogroup" aria-label="Decisão sobre ${esc(j.nome)}">${opc.map(([v, l]) => `<button type="button" role="radio" aria-checked="${v === d}" class="${v === d ? "on" : ""} o-${v}" data-jt-dec="${v}">${l}</button>`).join("")}</div></div></li>`;
+        ${feito ? `<div class="jt-selo" role="status"><b>${feito.compra ? "Comprado" : "Renovado"}</b><small>${eur(custoFechado(feito))}${feito.meses ? ` · ${feito.meses} meses` : ""}</small><button type="button" data-jt-desfaz="${esc(j.id)}" aria-label="Desfazer o negócio de ${esc(j.nome)}">Desfazer</button></div>`
+          : `<div class="jt-seg" role="radiogroup" aria-label="Decisão sobre ${esc(j.nome)}">${opc.map(([v, l]) => `<button type="button" role="radio" aria-checked="${v === d}" class="${v === d ? "on" : ""} o-${v}" data-jt-dec="${v}">${l}</button>`).join("")}</div>`}</div></li>`;
   }
-  function etapaElenco(cid, D, e) {
+  function etapaElenco(cid, D, e, k) {
     const porGrupo = GRUPOS.map(([nome, cods]) => [nome, D.elenco.filter((j) => cods.includes(j.funcao || CP.origem(j))).sort((a, b) => (b.min || 0) - (a.min || 0))]);
     const usados = new Set(porGrupo.flatMap(([, js]) => js.map((j) => j.id)));
     const resto = D.elenco.filter((j) => !usados.has(j.id));
     if (resto.length) porGrupo.push(["Outros", resto]);
     const fin = D.financas;
-    return `<div class="jt-bloco">
+    return `${negociosFechados(cid, D, e, k)}<div class="jt-bloco">
         <div class="jt-bloco-h"><h3>Elenco atual</h3><span>${D.elenco.length} jogadores · valor estimado ${eur(D.valorTotal)} · folha ${brl(D.folhaMensal)}/mês</span></div>
         <div class="jt-atalhos"><button type="button" class="chip" data-jt-auto="limpa">Todos ficam</button><button type="button" class="chip" data-jt-auto="veteranos">Liberar quem tem 34+</button><button type="button" class="chip" data-jt-auto="base">Emprestar a base sem minutos</button></div>
         ${porGrupo.filter(([, js]) => js.length).map(([nome, js]) => `<section class="jt-grupo"><h4>${nome} <small>${js.length}</small></h4><ul class="jt-cards">${js.map((j) => cartaoJogador(cid, j, e, D)).join("")}</ul></section>`).join("")}
@@ -461,7 +547,7 @@
     return L.sort(ord);
   }
   const conversas = {}; // conversa do assistente por clube (só nesta visita)
-  function assistente(cid, D, G, k) {
+  function assistente(cid, D, G, k, e) {
     const c = conversas[cid] || [], A = AS();
     if (!A) return "";
     const fala = (m) => {
@@ -469,9 +555,9 @@
       const linhas = (m.ids || []).map((id) => {
         const j = jogadorGlobal(G, id, D);
         if (!j) return "";
-        const ja = k.chegadas.some((x) => x.id === id), semDinheiro = k.real && !ja && j.valor > k.caixa;
-        return `<li class="jt-as-j">${avatar(j, byId[cid], 34)}<div><b>${esc(j.nome)}</b><small>${j.timeLogo ? crestOutro(j.timeNome, j.timeLogo, 14) : ""} ${esc(j.timeNome)} · ${esc(SUB_NOME[j.sub] || POS_CURTO[j.pos] || "")} · ${j.idade ?? "—"} anos</small>${etiquetas(j.tat) ? `<span class="jt-perfil">${etiquetas(j.tat)}</span>` : ""}</div>
-          <span class="jt-as-v">${eur(j.valor)}</span><span class="jt-as-acoes"><button type="button" class="jt-contratar ${ja ? "ja" : ""}" data-jt-add="${esc(id)}" ${semDinheiro ? `disabled title="Sem caixa no modo real"` : ""}>${ja ? "Contratado" : semDinheiro ? "Sem caixa" : "Contratar"}</button><button type="button" class="jt-ver" data-jt-as-ver="${esc(id)}">Ficha</button></span></li>`;
+        const ja = k.chegadas.some((x) => x.id === id), semDinheiro = k.real && !ja && custo(e, j) > k.caixa;
+        return `<li class="jt-as-j">${avatar(j, byId[cid], 34)}<div><b>${esc(j.nome)}</b><small>${j.timeLogo ? crestOutro(j.timeNome, j.timeLogo, 14) : ""} ${esc(j.timeNome)} · ${esc(SUB_NOME[j.sub] || POS_CURTO[j.pos] || "")} · ${j.idade ?? "—"} anos</small><span class="jt-sits">${tarjaLivre(j)}${tarjaOrigem(origemGlobal(G, j))}</span>${etiquetas(j.tat) ? `<span class="jt-perfil">${etiquetas(j.tat)}</span>` : ""}</div>
+          <span class="jt-as-v">${j.livre ? "sem custo" : eur(j.valor)}</span><span class="jt-as-acoes"><button type="button" class="jt-contratar ${ja ? "ja" : ""}" data-jt-add="${esc(id)}" ${semDinheiro ? `disabled title="Sem caixa no modo real"` : ""}>${ja ? "Contratado" : semDinheiro ? "Sem caixa" : "Contratar"}</button><button type="button" class="jt-ver" data-jt-as-ver="${esc(id)}">Ficha</button></span></li>`;
       }).join("");
       return `<li class="jt-as-bot"><p>${m.texto}</p>${linhas ? `<ol class="jt-as-lista">${linhas}</ol>` : ""}${m.aplicar ? `<button type="button" class="chip" data-jt-as-aplica="${m.i}">Ver todos na lista do mercado</button>` : ""}</li>`;
     };
@@ -534,22 +620,22 @@
   function etapaReforcos(cid, D, e, k, G) {
     if (!G) return `<div class="jt-bloco"><div class="empty" style="padding:40px">Carregando o mercado global…</div></div>`;
     const c = byId[cid], f = fil(cid), { L, escolhidos, escondidos } = resultados(cid, D, G, e);
-    const nomePais = G.paises || {};
+    const nomePais = G.paises || {}, nLigas = Object.keys(G.ligas).filter((l) => l !== "livre").length;
     const contPais = {};
     for (const r of G.jogadores) if (r[4]) contPais[r[4]] = (contPais[r[4]] || 0) + 1;
     const topPaises = Object.entries(contPais).sort((a, b) => b[1] - a[1]).slice(0, 24).map(([p]) => p).sort((a, b) => (nomePais[a] || a).localeCompare(nomePais[b] || b, "pt-BR"));
     const sel = (nome, v, ops) => `<select data-jt-f="${nome}">${ops.map(([x, l]) => `<option value="${esc(x)}"${String(x) === String(v) ? " selected" : ""}>${esc(l)}</option>`).join("")}</select>`;
     const linhas = L.slice(0, f.n).map((r) => {
-      const j = jogadorGlobal(G, r[0], D), ja = escolhidos.has(j.id), semDinheiro = k.real && !ja && j.valor > k.caixa;
+      const j = jogadorGlobal(G, r[0], D), ja = escolhidos.has(j.id), semDinheiro = k.real && !ja && custo(e, j) > k.caixa;
       const aberta = fichaAberta[cid] === j.id, z = zonaDe(r);
       const setor = j.sub ? SUB_SETOR[j.sub] : j.pos;
       const perfil = etiquetas(j.tat)
         + (z ? `<em class="jt-zona" title="${z.real ? "Onde mais age, pelos lances reais no Brasileirão" : "Estimado pela posição"}">${TERCO[z.t]} ${LADO[z.l]}${z.real ? "" : "*"}</em>` : "");
-      return `<tr class="${ja ? "jt-ja" : ""}${aberta ? " jt-aberta" : ""}"><td class="jt-quem">${avatar(j, c, 34)}<div><b>${esc(j.nome)}</b><small>${j.timeLogo ? crestOutro(j.timeNome, j.timeLogo, 14) : ""} ${esc(j.timeNome)} · ${esc(G.ligas[j.lg]?.[0] || "")}</small>${perfil ? `<span class="jt-perfil">${perfil}</span>` : ""}</div></td>
+      return `<tr class="${ja ? "jt-ja" : ""}${aberta ? " jt-aberta" : ""}"><td class="jt-quem">${avatar(j, c, 34)}<div><b>${esc(j.nome)}</b><small>${j.livre ? `${byId[j.livre.exClube] ? crest(byId[j.livre.exClube], 14) : ""} Ex-${esc(byId[j.livre.exClube]?.name || "")}, desde ${data(j.livre.desde)}` : `${j.timeLogo ? crestOutro(j.timeNome, j.timeLogo, 14) : ""} ${esc(j.timeNome)} · ${esc(G.ligas[j.lg]?.[0] || "")}`}</small><span class="jt-sits">${tarjaLivre(j)}${tarjaOrigem(origemGlobal(G, j))}</span>${perfil ? `<span class="jt-perfil">${perfil}</span>` : ""}</div></td>
         <td class="jt-pos"><span class="jt-pos-t p-${setor}" title="${esc(SUB_NOME[j.sub] || "")}">${j.sub || POS_CURTO[j.pos]}</span></td><td class="hide-sm">${j.idade ?? "—"}</td><td class="hide-sm">${BANDEIRA(j.pais)}</td>
-        <td class="jt-v">${eur(j.valor)}${j.real ? `<small class="jt-real" title="Valor de mercado do Transfermarkt">Transfermarkt</small>` : `<small class="jt-est" title="Sem o jogador no Transfermarkt: estimativa do Entre Linhas, calibrada pelos valores reais da mesma liga">estimativa</small>`}${salFaixa(j.salario)}</td>
+        <td class="jt-v">${j.livre ? `Sem custo<small class="jt-est" title="Livre no mercado: não há clube a quem pagar">valor de mercado ${eur(j.valor)}</small>` : eur(j.valor)}${j.livre ? "" : j.real ? `<small class="jt-real" title="Valor de mercado do Transfermarkt">Transfermarkt</small>` : `<small class="jt-est" title="Sem o jogador no Transfermarkt: estimativa do Entre Linhas, calibrada pelos valores reais da mesma liga">estimativa</small>`}${salFaixa(j.salario)}</td>
         <td class="jt-acao"><button type="button" class="jt-contratar ${ja ? "ja" : ""}" data-jt-add="${esc(j.id)}" ${semDinheiro ? `disabled title="Sem caixa no modo real"` : ""}>${ja ? (e.emp?.[j.id] ? "Emprestado" : "Contratado") : semDinheiro ? "Sem caixa" : "Contratar"}</button>
-          ${ja || !window.EMPRESTIMO?.disponivel() ? "" : `<button type="button" class="jt-emprestar" data-jt-emp="${esc(j.id)}" title="Negociar um empréstimo com o ${esc(j.timeNome)}: taxa a partir de 25% do valor">Pedir emprestado</button>`}
+          ${ja || j.livre || !window.EMPRESTIMO?.disponivel() ? "" : `<button type="button" class="jt-emprestar" data-jt-emp="${esc(j.id)}" title="Negociar um empréstimo com o ${esc(j.timeNome)}: taxa a partir de 25% do valor">Pedir emprestado</button>`}
           <button type="button" class="jt-ver" data-jt-ficha="${esc(j.id)}" aria-expanded="${aberta}" aria-controls="jt-mini-${esc(j.id)}">${aberta ? "Fechar" : "Ficha"}</button></td></tr>
         ${aberta ? `<tr class="jt-mini-tr"><td colspan="6"><div class="jt-mini" id="jt-mini-${esc(j.id)}" data-jt-mini="${esc(j.id)}"><div class="empty" style="padding:16px">Abrindo a ficha…</div></div></td></tr>` : ""}`;
     }).join("");
@@ -570,14 +656,15 @@
         </details>
       </aside>
       <div>
-        <div class="jt-bloco"><div class="jt-bloco-h"><h3>Chegadas</h3><span>${k.chegadas.length} · ${eur(k.chegadas.reduce((s, j) => s + (e.emp?.[j.id]?.taxa ?? j.valor), 0))}</span></div>
+        <div class="jt-bloco"><div class="jt-bloco-h"><h3>Chegadas</h3><span>${k.chegadas.length} · ${eur(k.chegadas.reduce((s, j) => s + custo(e, j), 0))}</span></div>
           ${k.chegadas.length ? `<ul class="jt-negocios">${k.chegadas.map((j) => negocio(cid, j, G, e)).join("")}</ul>` : `<div class="empty" style="padding:18px">Nenhum reforço ainda. Contrate na lista abaixo: cada negócio fechado aparece aqui.</div>`}</div>
-        ${assistente(cid, D, G, k)}
-        <div class="jt-bloco jt-tab-card"><div class="jt-bloco-h"><h3>Mercado global</h3><span>${L.length.toLocaleString("pt-BR")} jogadores · ${Object.keys(G.ligas).length} ligas</span></div>
+        ${assistente(cid, D, G, k, e)}
+        <div class="jt-bloco jt-tab-card"><div class="jt-bloco-h"><h3>Mercado global</h3><span>${L.length.toLocaleString("pt-BR")} jogadores · ${nLigas} ligas</span></div>
+          ${G._livres?.size ? `<div class="jt-atalhos"><button type="button" class="chip ${f.lg === "livre" ? "on" : ""}" data-jt-livres aria-pressed="${f.lg === "livre"}">Livres no mercado (${G._livres.size})</button></div>` : ""}
           <div class="jt-scroll"><table class="table jt-tabela"><thead><tr><th>Jogador</th><th>Pos.</th><th class="hide-sm">Idade</th><th class="hide-sm">Nac.</th><th>Valor · salário</th><th></th></tr></thead><tbody>${linhas || `<tr><td colspan="6"><div class="empty" style="padding:24px">Nenhum jogador com esses filtros.</div></td></tr>`}</tbody></table></div>
           ${escondidos.length ? `<p class="jt-escondidos" role="status">${escondidos.length === 1 ? `<b>${esc(escondidos[0][1])}</b> (${esc(G.times[escondidos[0][6]]?.[0] || "")}) tem esse nome mas está escondido pelos filtros` : `${escondidos.length} jogadores com esse nome estão escondidos pelos filtros`} (posição, idade, liga, valor, nacionalidade ou lesionados). <button type="button" class="chip" data-jt-limpa-f>Limpar os filtros</button></p>` : ""}
           ${L.length > f.n ? `<button type="button" class="jt-mais" data-jt-mais>Mostrar mais ${Math.min(25, L.length - f.n)}</button>` : ""}
-          <p class="source">Elencos de ${Object.keys(G.ligas).length} ligas pela ESPN (atualizados toda semana). Valor de mercado, contrato, posição e foto: Transfermarkt, pelo conjunto público transfermarkt-datasets (CC0)${G.valores?.arquivo ? `, versão de ${esc(dataHttp(G.valores.arquivo))}` : ""}, conferido a cada rodada do robô; ${(G.valores?.casados || 0).toLocaleString("pt-BR")} de ${(G.valores?.total || G.jogadores.length).toLocaleString("pt-BR")} jogadores achados lá. Quem não está lá tem valor estimado. Salário: estimativa (nenhuma fonte pública tem o salário de cada um). Etiquetas: lances reais da Série A; * pela ficha de escalações do Transfermarkt (outras ligas); zona com * estimada pela posição. ${esc(G.updated || "")}</p></div>
+          <p class="source">Elencos de ${nLigas} ligas pela ESPN (atualizados toda semana). Valor de mercado, contrato, posição e foto: Transfermarkt, pelo conjunto público transfermarkt-datasets (CC0)${G.valores?.arquivo ? `, versão de ${esc(dataHttp(G.valores.arquivo))}` : ""}, conferido a cada rodada do robô. Livres no mercado: saída noticiada por dois veículos confiáveis. Onde foi revelado: Transfermarkt, Wikipédia e ogol.com.br; ${(G.valores?.casados || 0).toLocaleString("pt-BR")} de ${(G.valores?.total || G.jogadores.length).toLocaleString("pt-BR")} jogadores achados lá. Quem não está lá tem valor estimado. Salário: estimativa (nenhuma fonte pública tem o salário de cada um). Etiquetas: lances reais da Série A; * pela ficha de escalações do Transfermarkt (outras ligas); zona com * estimada pela posição. ${esc(G.updated || "")}</p></div>
         <div class="jt-seguir"><a class="jt-btn sec" href="#/clube/${cid}/mercado/elenco">Voltar ao elenco</a><a class="jt-btn" href="#/clube/${cid}/mercado/escalacao">Montar a escalação</a></div>
       </div></div>`;
   }
@@ -587,18 +674,19 @@
     return `<li class="jt-negocio">${avatar(j, c, 48)}
       <div class="jt-neg-txt"><b>${esc(j.nome)}</b><small>${POS_CURTO[j.pos]} · ${j.idade ?? "—"} anos ${BANDEIRA(j.pais)}</small></div>
       <div class="jt-neg-rota" aria-label="De ${esc(j.timeNome)} para ${esc(c.name)}">${j.timeLogo ? crestOutro(j.timeNome, j.timeLogo, 26) : ""}<svg viewBox="0 0 24 12" width="26" height="13" aria-hidden="true"><path d="M1 6h19m-5-5 6 5-6 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>${crest(c, 26)}</div>
-      <b class="jt-neg-v">${a ? `${eur(a.taxa)}<small class="jt-neg-emp">empréstimo · ${a.meses} meses · ${a.salarioPct}% do salário</small>` : eur(j.valor)}</b>
+      <b class="jt-neg-v">${a ? `${eur(a.taxa)}<small class="jt-neg-emp">empréstimo · ${a.meses} meses · ${a.salarioPct}% do salário</small>` : j.livre ? `sem custo<small class="jt-neg-emp">estava livre no mercado</small>` : eur(j.valor)}</b>
       <button type="button" class="jt-tirar" data-jt-del="${esc(j.id)}" aria-label="Desfazer a contratação de ${esc(j.nome)}">×</button></li>`;
   }
   // carimbo de negócio fechado, por cima de tudo, por um instante
-  function carimbo(cid, j) {
+  const clubePeloNome = (n) => Object.values(byId).find((c) => [c.name, c.abbr].some((x) => norm(x) === norm(n)));
+  function carimbo(cid, j, { valor = eur(j?.valor), titulo = "Negócio fechado", de = j?.timeNome, escudo = j?.timeLogo } = {}) {
     if (!j) return;
     const c = byId[cid], d = document.createElement("div");
     d.className = "jt-fechado";
     d.setAttribute("role", "status");
     d.innerHTML = `<div class="jt-fechado-c" style="--c1:${c.colors[0]};--c2:${c.colors[1]}">${avatar(j, c, 72)}<b>${esc(j.nome)}</b>
-      <span class="jt-neg-rota">${j.timeLogo ? crestOutro(j.timeNome, j.timeLogo, 30) : ""}<svg viewBox="0 0 24 12" width="30" height="15" aria-hidden="true"><path d="M1 6h19m-5-5 6 5-6 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>${crest(c, 30)}</span>
-      <small>${eur(j.valor)}</small><em>Negócio fechado</em></div>`;
+      <span class="jt-neg-rota">${escudo ? crestOutro(de, escudo, 30) : de && clubePeloNome(de) ? crest(clubePeloNome(de), 30) : ""}<svg viewBox="0 0 24 12" width="30" height="15" aria-hidden="true"><path d="M1 6h19m-5-5 6 5-6 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>${crest(c, 30)}</span>
+      <small>${valor}</small><em>${titulo}</em></div>`;
     document.body.appendChild(d);
     setTimeout(() => d.classList.add("sai"), reduz() ? 900 : 1500);
     setTimeout(() => d.remove(), reduz() ? 1100 : 1900);
@@ -832,7 +920,7 @@
     let px = 206;
     px += pilula(e.form, px, 198, "rgba(255,255,255,.14)", "#fff");
     px += pilula(e.modo === "manager" ? "MODO MANAGER" : "MODO REAL", px, 198, e.modo === "manager" ? "#ffd200" : "rgba(255,255,255,.14)", e.modo === "manager" ? "#111" : "#fff");
-    if (k.chegadas.length) pilula(`${k.chegadas.length} ${k.chegadas.length === 1 ? "REFORÇO" : "REFORÇOS"} · ${eur(k.chegadas.reduce((s, j) => s + j.valor, 0))}`, px, 198, "rgba(255,255,255,.14)", "#fff");
+    if (k.chegadas.length) pilula(`${k.chegadas.length} ${k.chegadas.length === 1 ? "REFORÇO" : "REFORÇOS"} · ${eur(k.chegadas.reduce((s, j) => s + custo(e, j), 0))}`, px, 198, "rgba(255,255,255,.14)", "#fff");
 
     /* ---------- meio campo: retângulo de cantos arredondados, gramado cortado na cor do clube ---------- */
     const cx0 = 36, cy0 = 262, cw = W - 72, ch = 870;
@@ -899,7 +987,7 @@
         p0 += w + 10;
       }
     };
-    faixa("CHEGADAS", k.chegadas, 1186, "#ffd200", (j) => `${j.nome} · ${eur(j.valor)}`);
+    faixa("CHEGADAS", k.chegadas, 1186, "#ffd200", (j) => `${j.nome} · ${j.livre ? "livre" : `${eur(custo(e, j))}${e.emp?.[j.id] ? " (emp.)" : ""}`}`);
     faixa("SAÍDAS", k.saidas, 1232, "#ff8a8a", (j) => j.nome);
 
     /* ---------- rodapé: a marca e o resumo ---------- */
@@ -935,7 +1023,7 @@
     const a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = nome; document.body.appendChild(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 1500); }
 
   /* ---------- link para os amigos ---------- */
-  const LETRA = { fica: "f", emprestar: "e", liberar: "l", manter: "k", comprar: "c", devolver: "d", segue: "s", reintegrar: "r", vender: "v" };
+  const LETRA = { fica: "f", emprestar: "e", liberar: "l", manter: "k", renovar: "n", comprar: "c", devolver: "d", segue: "s", reintegrar: "r", vender: "v" };
   const DE_LETRA = Object.fromEntries(Object.entries(LETRA).map(([k, v]) => [v, k]));
   function codifica(D, e, k) {
     const todos = [...D.elenco, ...D.emprestados.map((x) => ({ ...x, fora: true }))];
@@ -943,7 +1031,10 @@
     const ch = e.chegadas.map((id) => (/^tm-\d+$/.test(id) ? "_" + (+id.slice(3)).toString(36) : (+id).toString(36))).join("-");
     const esc2 = escalacaoValida(e, k, D.clube), ordem = k.elencoFinal.map((j) => j.id);
     const tit = FORMACOES[e.form].map((_, i) => { const n = ordem.indexOf(esc2[i]); return n < 0 ? "zz" : n.toString(36).padStart(2, "0"); }).join("");
-    return `v${e.modo === "manager" ? "m" : "r"}${Object.keys(FORMACOES).indexOf(e.form)}${dec}-${tit}${ch ? `-${ch}` : ""}`;
+    // termos dos empréstimos: .id.taxa(mil).%salário.meses
+    const emp = Object.entries(e.emp || {}).filter(([id, a]) => a?.meses && /^(tm-)?\d+$/.test(id)).map(([id, a]) => `.${id[0] === "t" ? "_" : ""}${(+id.replace("tm-", "")).toString(36)}.${Math.round((a.taxa || 0) / 1e3).toString(36)}.${a.salarioPct}.${a.meses}`);
+    const cauda = [ch, ...emp].filter(Boolean).join("-");
+    return `v${e.modo === "manager" ? "m" : "r"}${Object.keys(FORMACOES).indexOf(e.form)}${dec}-${tit}${cauda ? `-${cauda}` : ""}`;
   }
   function decodifica(D, cod) {
     const m = /^v([mr])(\d)([a-z]*)-([0-9a-z]*)(?:-(.*))?$/.exec(cod || "");
@@ -951,7 +1042,14 @@
     const e = novo(); e.modo = m[1] === "m" ? "manager" : "real"; e.form = Object.keys(FORMACOES)[+m[2]] || "4-2-3-1";
     const todos = [...D.elenco, ...D.emprestados.map((x) => ({ ...x, fora: true }))];
     [...m[3]].forEach((l, i) => { if (todos[i] && DE_LETRA[l]) e.dec[todos[i].id] = DE_LETRA[l]; });
-    e.chegadas = (m[5] || "").split("-").filter(Boolean).map((x) => (x[0] === "_" ? `tm-${parseInt(x.slice(1), 36)}` : String(parseInt(x, 36))));
+    const id36 = (x) => (x[0] === "_" ? `tm-${parseInt(x.slice(1), 36)}` : String(parseInt(x, 36)));
+    const partes = (m[5] || "").split("-").filter(Boolean);
+    e.chegadas = partes.filter((x) => x[0] !== ".").map(id36);
+    for (const x of partes.filter((y) => y[0] === ".")) {
+      const [, id, tx, pct, meses] = x.split(".");
+      const n = { taxa: parseInt(tx, 36) * 1e3, salarioPct: +pct, meses: +meses };
+      if (id && Object.values(n).every(Number.isFinite)) e.emp[id36(id)] = { tipo: e.chegadas.includes(id36(id)) ? "novo" : "renovacao", ...n };
+    }
     e._tit = m[4];
     return e;
   }
@@ -1007,7 +1105,8 @@
         <section><h4>Valor e contrato</h4>
           ${linhaDado("Valor de mercado", eur(j.valor), j.real ? `Transfermarkt${x.vd ? `, avaliação de ${data(x.vd)}` : ""}` : "estimativa do Entre Linhas (sem o jogador no Transfermarkt)")}
           ${x.vm ? linhaDado("Maior valor da carreira", eur(x.vm), "Transfermarkt") : ""}
-          ${x.ct ? linhaDado("Contrato até", data(x.ct)) : ""}
+          ${j.livre ? linhaDado("Situação", `livre desde ${data(j.livre.desde)}`, (j.livre.fontes || []).slice(0, 3).map((n) => `<a href="${esc(window.SEG.url(n.l))}" target="_blank" rel="noopener noreferrer">${esc(n.f)}</a>`).join(" · ")) : ""}
+          ${x.ct && !j.livre ? linhaDado("Contrato até", data(x.ct)) : ""}
           ${t ? linhaDado("Última transferência", pago, `${esc(/^without club$/i.test(t[1]) ? "Sem clube" : t[1])} → ${esc(t[2])}, ${data(t[0])}`) : ""}
           ${linhaDado("Salário", salFaixa(j.salario).replace(/<[^>]+>/g, "").replace(/ · estimativa$/, ""), "estimativa: nenhuma fonte pública tem o salário de cada jogador")}
           ${clubeTm ? `<p class="jt-mini-obs">${clubeTm}</p>` : ""}
@@ -1111,7 +1210,7 @@
       const k = contas(cid, D, e, G);
       if (ver && e._tit) aplicaTitulares(e, k);
       if ((!e.modo || perguntar) && !ver) { el.innerHTML = painel(cid, D, { ...e, modo: e.modo || "real" }, k, G) + escolhaModo(cid, e); animaNumeros(el); return; }
-      const corpo = ver || etapa === "compartilhar" ? etapaCompartilhar(cid, D, e, k, ver) : etapa === "reforcos" ? etapaReforcos(cid, D, e, k, G) : etapa === "escalacao" ? etapaEscalacao(cid, D, e, k) : etapaElenco(cid, D, e);
+      const corpo = ver || etapa === "compartilhar" ? etapaCompartilhar(cid, D, e, k, ver) : etapa === "reforcos" ? etapaReforcos(cid, D, e, k, G) : etapa === "escalacao" ? etapaEscalacao(cid, D, e, k) : etapaElenco(cid, D, e, k);
       const foco = document.activeElement?.dataset?.jtF;
       // âncora da rolagem: o primeiro bloco visível (filtros, chegadas, lista...) volta para a mesma altura depois do redesenho
       const topoTela = (document.querySelector(".header")?.offsetHeight || 64);
@@ -1161,27 +1260,48 @@
       if ("jtCaixa" in d) { editandoCaixa = true; pinta(); el.querySelector("[data-jt-caixa-v]")?.select(); return; }
       if (d.jtDec) {
         const id = t.closest("[data-jt-j]").dataset.jtJ;
+        const j = D.elenco.find((x) => x.id === id), kk = k();
+        if (j && fechado(e, j)) return destaca(`[data-jt-j="${CSS.escape(id)}"]`); // negócio fechado não se repete: só desfazendo
+        const limite = kk.real ? Math.max(0, kk.caixa) : null;
+        const conclui = (acordo, dec, titulo) => {
+          // confere de novo na hora de gravar: outro negócio pode ter mudado o caixa
+          const agora = k(), valor = custoFechado(acordo);
+          if (fechado(e, j) || (agora.real && valor > agora.caixa)) return;
+          e.emp[id] = { ...acordo, em: hojeISO() }; e.dec[id] = dec; salva(); pinta();
+          carimbo(cid, j, { valor: eur(valor), titulo, de: j.emprestadoDe, escudo: null });
+          el.querySelector(".jt-feitos")?.scrollIntoView({ block: "center", behavior: reduz() ? "auto" : "smooth" });
+        };
+        const pessoa = j && { id, nome: j.nome, valor: j.valor, origem: j.emprestadoDe };
         // renovar o empréstimo é uma conversa com o dono do jogador: a decisão só muda quando o negócio fecha
-        if (d.jtDec === "renovar" && e.dec[id] !== "renovar") {
-          const j = D.elenco.find((x) => x.id === id);
-          if (j && window.EMPRESTIMO?.disponivel()) window.EMPRESTIMO.abre({ cid, tipo: "renovacao", cores: byId[cid].colors, jogador: { id, nome: j.nome, valor: j.valor, origem: j.emprestadoDe },
-            aoFechar: (r) => { const a = r.acordo || {}; e.emp[id] = a.compra ? { tipo: "renovacao", compra: true, preco: a.preco } : { tipo: "renovacao", ...a }; e.dec[id] = a.compra ? "comprar" : "renovar"; salva(); pinta(); destaca(`[data-jt-j="${CSS.escape(id)}"]`); } });
+        if (d.jtDec === "renovar") {
+          if (j && window.EMPRESTIMO?.disponivel()) window.EMPRESTIMO.abre({ cid, tipo: "renovacao", cores: byId[cid].colors, caixa: limite, jogador: pessoa,
+            aoFechar: (r) => { const a = r.acordo || {}; if (a.compra) conclui({ tipo: "renovacao", compra: true, preco: a.preco }, "comprar", "Compra fechada"); else conclui({ ...a, tipo: "renovacao" }, "renovar", "Empréstimo renovado"); } });
           return;
         }
-        // a compra obrigatória exercida pelo dono não se desfaz trocando o botão: só desfazendo tudo
-        if (e.emp?.[id]?.compra && d.jtDec !== "comprar") return destaca(`[data-jt-j="${CSS.escape(id)}"]`);
-        if (d.jtDec !== "renovar" && !e.emp?.[id]?.compra) delete e.emp[id];
+        if (d.jtDec === "comprar" && j) {
+          window.EMPRESTIMO?.confirma({ cores: byId[cid].colors, caixa: limite, jogador: pessoa, aoFechar: () => conclui({ tipo: "compra", compra: true, preco: j.valor }, "comprar", "Compra fechada") });
+          return;
+        }
+        delete e.emp[id];
         e.dec[id] = d.jtDec; salva(); pinta(); return destaca(`[data-jt-j="${CSS.escape(id)}"]`);
       }
+      if (d.jtDesfaz) { delete e.emp[d.jtDesfaz]; delete e.dec[d.jtDesfaz]; salva(); pinta(); return destaca(`[data-jt-j="${CSS.escape(d.jtDesfaz)}"]`); }
+      if ("jtLivres" in d) { filtros[cid] = fil(cid).lg === "livre" ? { ...FILTRO_PADRAO } : { ...FILTRO_PADRAO, lg: "livre", idMax: 45, semLes: false }; sessaoGrava(cid, { filtros: filtros[cid] }); return pinta(); }
       if (d.jtEmp && G) {
-        const j = jogadorGlobal(G, d.jtEmp, D);
-        if (j) window.EMPRESTIMO?.abre({ cid, tipo: "novo", cores: byId[cid].colors, jogador: { id: j.id, nome: j.nome, valor: j.valor, origem: j.timeNome, logo: j.timeLogo },
-          aoFechar: (r) => { e.emp[j.id] = { tipo: "novo", ...(r.acordo || {}) }; if (!e.chegadas.includes(j.id)) e.chegadas = [...e.chegadas, j.id]; salva(); pinta(); carimbo(cid, j); } });
+        const j = jogadorGlobal(G, d.jtEmp, D), kk = k();
+        if (j && !j.livre && !e.chegadas.includes(j.id)) window.EMPRESTIMO?.abre({ cid, tipo: "novo", cores: byId[cid].colors, caixa: kk.real ? Math.max(0, kk.caixa) : null, jogador: { id: j.id, nome: j.nome, valor: j.valor, origem: j.timeNome, logo: j.timeLogo },
+          aoFechar: (r) => {
+            const a = r.acordo || {}, agora = k();
+            if (e.chegadas.includes(j.id) || (agora.real && (a.taxa || 0) > agora.caixa)) return;
+            e.emp[j.id] = { ...a, tipo: "novo", em: hojeISO() }; e.chegadas = [...e.chegadas, j.id]; salva(); pinta(); carimbo(cid, j, { valor: eur(a.taxa), titulo: "Empréstimo fechado" });
+          } });
         return;
       }
       if (d.jtAuto) {
-        if (d.jtAuto === "limpa") e.dec = {};
-        if (d.jtAuto === "veteranos") D.elenco.forEach((j) => { if ((j.idade || 0) >= 34) e.dec[j.id] = tipoDe(j) === "dentro" ? "devolver" : "liberar"; });
+        // os atalhos não mexem em negócio fechado (renovação ou compra): esse só se desfaz no próprio cartão
+        const presos = new Set(D.elenco.filter((j) => fechado(e, j)).map((j) => j.id));
+        if (d.jtAuto === "limpa") e.dec = Object.fromEntries(Object.entries(e.dec).filter(([id]) => presos.has(id)));
+        if (d.jtAuto === "veteranos") D.elenco.forEach((j) => { if (!presos.has(j.id) && (j.idade || 0) >= 34) e.dec[j.id] = tipoDe(j) === "dentro" ? "devolver" : "liberar"; });
         if (d.jtAuto === "base") D.elenco.forEach((j) => { if ((j.idade || 99) <= 21 && !j.min && tipoDe(j) === "elenco") e.dec[j.id] = "emprestar"; });
         salva(); return pinta();
       }
@@ -1195,11 +1315,12 @@
       if ("jtLimpaF" in d) { filtros[cid] = { ...FILTRO_PADRAO, q: fil(cid).q, semLes: false }; sessaoGrava(cid, { filtros: filtros[cid] }); return pinta(); }
       if ("jtMais" in d) { fil(cid).n += 25; sessaoGrava(cid, { filtros: fil(cid) }); return pinta(); }
       if (d.jtAdd) {
-        const novoReforco = !e.chegadas.includes(d.jtAdd);
+        const novoReforco = !e.chegadas.includes(d.jtAdd), jn = jogadorGlobal(G, d.jtAdd, D), kk = k();
+        if (novoReforco && (!jn || (kk.real && custo(e, jn) > kk.caixa))) return pinta();
         e.chegadas = novoReforco ? [...e.chegadas, d.jtAdd] : e.chegadas.filter((x) => x !== d.jtAdd);
         if (!novoReforco) delete e.emp[d.jtAdd];
         salva(); pinta();
-        if (novoReforco) carimbo(cid, jogadorGlobal(G, d.jtAdd, D));
+        if (novoReforco) carimbo(cid, jn, jn.livre ? { valor: "sem custo de transferência", de: byId[jn.livre.exClube]?.name } : {});
         return;
       }
       if (d.jtDel) { e.chegadas = e.chegadas.filter((x) => x !== d.jtDel); delete e.emp[d.jtDel]; salva(); return pinta(); }

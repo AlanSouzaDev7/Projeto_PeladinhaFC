@@ -768,6 +768,9 @@ import fotos_artilharia as FART  # noqa: E402
 VAL.P = BI.P = sys.modules[__name__]
 FART.P, FART.FOTO, FART.BI = sys.modules[__name__], FOTO, BI
 VER.ligar(sys.modules[__name__], FOTO, CAR_OGOL)
+import origem as ORI  # noqa: E402
+import movimentos as MOV  # noqa: E402
+ORI.P = MOV.P = sys.modules[__name__]
 MERC.FE, MERC.FIN, MERC.FOTO = FE, FIN, FOTO
 import wiki_series as WIKI  # noqa: E402
 ESC.P = sys.modules[__name__]
@@ -850,6 +853,17 @@ def update_verificacao():
     """Verificação dos jogadores e das fotos (server/verifica_jogadores.py): o jogador está no clube, a foto é dele, é cria
     da base? Em toda rodada do robô (~10 min) e a cada 10 min no servidor ao vivo, sempre depois do monitor de fotos."""
     VER.rodar()
+    with lock:
+        mc = state.get("mercado") or {}
+    if not mc:
+        return
+    # onde cada um foi revelado (a tarja) e quem deixou o clube segundo dois veículos confiáveis (sai do elenco; quem está
+    # sem clube vai para dados/mercado/livres.json). Uma falha aqui não derruba a verificação
+    for nome, fn in (("origem", lambda: ORI.rodar(mc)), ("movimentos", lambda: MOV.rodar(mc, VER.aparicoes(VER.datas_jogos())))):
+        try:
+            fn()
+        except Exception as ex:
+            log("verificação:", nome, ex)
 
 
 def update_escalacoes():
@@ -968,6 +982,7 @@ def gravar_elenco():
             j = d[aid]
             rows.append([j.get("num"), j.get("n"), j.get("pos") or "M", j.get("idade"), aid]); ids.add(aid)
         out[cid] = rows
+    MOV.ajusta_squads(out)  # quem deixou o clube (duas fontes) sai; quem chegou entra
     camisas_unicas(out)  # um número por clube também no que volta do arquivo antigo e de quem jogou há pouco
     for cid in CLUBS:
         if cid not in last and cid in last_antigo:

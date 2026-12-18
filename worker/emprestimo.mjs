@@ -85,11 +85,17 @@ export function rodada(j, p, agora = new Date()) {
   const minTaxa = taxaMinima(j, tipo), minSal = salarioMinimo(j, tipo), maxMeses = prazoMaximo(j, tipo, agora);
   const lista = (tipo === "renovacao" ? REGRAS.mesesRenovacao : REGRAS.mesesNovo).filter((m) => m <= maxMeses);
 
+  // o que o clube do usuário ainda pode gastar (ausente no modo manager): nenhuma proposta fecha acima disso
+  const caixa = p.caixa == null || !Number.isFinite(Number(p.caixa)) ? null : Number(p.caixa);
+  const semCaixa = (v, fase) => (caixa != null && v > caixa ? { ...base, fase, resultado: "recusado", semCaixa: true, mensagem: `O seu clube só tem ${eur(Math.max(0, caixa))} para gastar; este negócio custa ${eur(v)}.` } : null);
+
   // renovação: primeiro o monitor olha os últimos 10 jogos
   if (tipo === "renovacao") {
     const d = desempenhoPositivo(j.u10);
     base.desempenho = { ...d, ultimos10: j.u10 || null };
     if (d.positivo) {
+      const falta = p.etapa === "obrigacao" && p.aceita === true && semCaixa(arred(j.v), "obrigacao");
+      if (falta) return { ...falta, preco: arred(j.v) };
       if (p.etapa === "obrigacao" && p.aceita === true) return { ...base, fase: "fechado", resultado: "aceito", acordo: { compra: true, preco: arred(j.v) }, mensagem: `Fechado. A compra definitiva de ${j.n} por ${eur(arred(j.v))} está registrada. Ele é seu.` };
       return { ...base, fase: "obrigacao", resultado: null, preco: arred(j.v),
         mensagem: `Acompanhamos os últimos 10 jogos de ${j.n} pelo seu clube: ${d.resumo}. O desempenho foi positivo, e isso aciona a cláusula do contrato: o ${dono} exerce a obrigação de compra. Não há renovação de empréstimo; o seu clube compra o jogador por ${eur(arred(j.v))}, o valor de mercado dele.` };
@@ -122,6 +128,8 @@ export function rodada(j, p, agora = new Date()) {
       encerra: `Três propostas abaixo do mínimo. Vamos encerrar a conversa por aqui; se quiser, volte depois com outra proposta.`,
     });
   }
+  const falta = semCaixa(taxa, "taxa");
+  if (falta) return falta;
   if (etapa === "taxa") return { ...base, fase: "salario", resultado: "aceito", minimoSalario: null,
     mensagem: `Taxa de ${eur(taxa)} aceita. Agora o salário: ${j.n} ganha ${brl(j.s)} por mês aqui. Quanto desse salário o seu clube paga? (de 0% a 100%)` };
 
@@ -158,10 +166,12 @@ async function lerJson(url, fetcher) {
   if (!r.ok) throw new Error(`dados ${r.status}`);
   return r.json();
 }
+let livres = {}; // {id: nome}: quem está sem clube não se pede emprestado
 async function clubes(fetcher, agora = Date.now()) {
   if (memo.clubes && agora < memo.ate) return memo.clubes;
   const d = await lerJson(`${SITE}/dados/mercado/emprestimos/clubes.json`, fetcher);
   memo = { ate: agora + 10 * 60e3, clubes: d.clubes || {} };
+  livres = d.livres || {};
   return memo.clubes;
 }
 async function doGlobal(id, fetcher) {
@@ -180,6 +190,7 @@ export async function achaJogador(cid, id, tipo, fetcher) {
     return { ...j, id, origem: j.de };
   }
   if (C[cid].jogadores[id]) return { erro: "o jogador já é do seu clube", status: 409 };
+  if (livres[id]) return { erro: `${livres[id]} está livre no mercado: contrate direto, sem pagar a outro clube`, status: 409 };
   for (const [outro, c] of Object.entries(C)) {
     const j = c.jogadores[id];
     if (j && !j.de) return { ...j, id, origem: c.nome || outro };

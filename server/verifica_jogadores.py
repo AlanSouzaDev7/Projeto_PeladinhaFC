@@ -42,13 +42,14 @@ RECENTE_DIAS = 60  # "jogou pelo clube há pouco" nas súmulas
 SOBREPOE_DIAS = 21  # dois clubes jogando com o mesmo id por mais que isso ao mesmo tempo: duas pessoas
 
 # como a torcida chama quem veio da base de cada clube. As do Cruzeiro, Flamengo e Palmeiras foram pedidas pelo dono;
-# as outras são os apelidos mais usados pela imprensa e pela torcida. Onde não há um consagrado, "Cria da base".
+# as outras são os apelidos mais usados pela imprensa e pela torcida. Onde não há um consagrado, o nome do clube.
 APELIDO_BASE = {
     "cruzeiro": "Cria da Toca", "flamengo": "Cria do Ninho", "palmeiras": "Cria da Academia",
     "sao-paulo": "Made in Cotia", "santos": "Menino da Vila", "fluminense": "Cria de Xerém",
     "corinthians": "Cria do Terrão", "internacional": "Cria do Celeiro", "atletico-mg": "Cria do Galo",
     "vasco": "Cria da Colina", "bahia": "Cria do Fazendão", "athletico-pr": "Cria do Caju",
-    "vitoria": "Cria da Toca do Leão", "coritiba": "Cria do Coxa",
+    "vitoria": "Cria da Toca do Leão", "coritiba": "Cria do Coxa", "gremio": "Cria do Grêmio", "botafogo": "Cria do Botafogo",
+    "bragantino": "Cria do Bragantino", "chapecoense": "Cria da Chape", "mirassol": "Cria do Mirassol", "remo": "Cria do Remo",
 }
 
 
