@@ -5,6 +5,7 @@ import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
 import { gravaEmprestimos } from "../scripts/emprestimos-dados.mjs";
+import worker from "../worker/ao-vivo.mjs";
 import { rotaEmprestimo, desempenhoPositivo, salarioMinimo, prazoMaximo, taxaMinima, _emprestimo, SITE } from "../worker/emprestimo.mjs";
 
 const pasta = fs.mkdtempSync(path.join(os.tmpdir(), "emprestimo-"));
@@ -128,6 +129,13 @@ ok((await negocia({ tipo: "novo", clube: "cruzeiro", jogador: "999999999", etapa
 _emprestimo.reset();
 const fora = await rotaEmprestimo(new Request("https://api.test/emprestimo/monitor?clube=cruzeiro"), {}, cors, { fetcher: async () => new Response("", { status: 500 }) });
 ok(fora.status === 503, "dados do site fora do ar: 503 com mensagem, sem quebrar");
+
+console.log("\nPelo Worker inteiro (a rota precisa passar pelas travas de método e de proteção)");
+// em 18/12/2026 a rota ficou atrás da trava que recusa todo POST: os testes de cima passavam e o site não negociava
+const pw = await worker.fetch(new Request("https://w.test/emprestimo/negociar", { method: "POST", body: JSON.stringify({ tipo: "novo", clube: "<x>", jogador: "1" }) }), {});
+ok(pw.status === 400, `POST /emprestimo/negociar chega à mesa (${pw.status}; 405 seria a trava de método)`);
+const gw = await worker.fetch(new Request("https://w.test/emprestimo/regras"), {});
+ok(gw.status === 200 && (await gw.json()).regras?.taxaNovo === 0.25, "GET /emprestimo/regras pelo Worker");
 
 fs.rmSync(pasta, { recursive: true, force: true });
 if (process.argv.includes("--conversa")) console.log(`\nConversa de exemplo:\n${conversa.join("\n\n")}`);

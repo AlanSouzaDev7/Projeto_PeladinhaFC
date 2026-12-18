@@ -419,6 +419,9 @@ const app = {
       if (nome === "_lista") return roboAutorizado(req, env) && (await provaDoRobo(req, env)) ? json(await listaArquivos(env)) : json({ erro: "não autorizado" }, 401);
       if (req.method === "GET" || req.method === "HEAD") return serveArquivo(env, nome, req, cors);
     }
+    // mesa de empréstimos da janela (worker/emprestimo.mjs): a negociação é um POST sem login e sem gravação,
+    // por isso entra antes da trava abaixo (que recusa todo método que não seja leitura)
+    if (path.startsWith("/emprestimo/")) return rotaEmprestimo(req, env, cors);
     // fora isso, só leitura: qualquer outro método é recusado
     if (req.method !== "GET" && req.method !== "HEAD") return new Response(null, { status: 405, headers: { ...cors, allow: "GET, HEAD, POST, OPTIONS" } });
     const espn = path.startsWith("/espn/") ? rotaEspn(path, new URL(req.url).search) : null;
@@ -437,7 +440,6 @@ const app = {
     }
     // API do assistente do clube: temporadas passadas (ESPN, com a conta conferida) e pesquisa em assunto amplo (Wikipédia)
     if (path === "/assistente/temporada" || path === "/assistente/pesquisa") return rotaAssistente(req, env, cors);
-    if (path.startsWith("/emprestimo/")) return rotaEmprestimo(req, env, cors);
     if (path === "/saude") return json({ ok: !!env.API_FOOTBALL_KEY, restantes, esgotado: Date.now() < bloqueadoAte });
     if (path !== "/ao-vivo") return json({ erro: "rota desconhecida" }, 404);
     if (!env.API_FOOTBALL_KEY) return json({ erro: "chave API_FOOTBALL_KEY não configurada", games: [] }, 503);
