@@ -1,7 +1,358 @@
 {
- "atualizado": "2026-12-19T17:41:33-0300",
- "total": 0,
- "comFoto": 0,
+ "atualizado": "2026-12-19T17:56:58-0300",
+ "total": 1114,
+ "comFoto": 1079,
  "achadasNestaRodada": 0,
- "faltam": []
+ "faltam": [
+  {
+   "clube": "fluminense",
+   "id": "222955",
+   "nome": "Lima",
+   "nasc": null,
+   "min": 149,
+   "emprestadoA": null,
+   "buscas": 0,
+   "resultado": null
+  },
+  {
+   "clube": "fluminense",
+   "id": "emp-keno",
+   "nome": "Keno",
+   "nasc": null,
+   "min": 124,
+   "emprestadoA": "Coritiba",
+   "buscas": 0,
+   "resultado": null
+  },
+  {
+   "clube": "fluminense",
+   "id": "emp-lima",
+   "nome": "Lima",
+   "nasc": null,
+   "min": 100,
+   "emprestadoA": "Santos",
+   "buscas": 0,
+   "resultado": null
+  },
+  {
+   "clube": "atletico-mg",
+   "id": "398929",
+   "nome": "Eric",
+   "nasc": "2006-01-08",
+   "min": 0,
+   "emprestadoA": null,
+   "buscas": 0,
+   "resultado": null
+  },
+  {
+   "clube": "botafogo",
+   "id": "419140",
+   "nome": "Kauã Serafim",
+   "nasc": "2007-04-19",
+   "min": 0,
+   "emprestadoA": null,
+   "buscas": 0,
+   "resultado": null
+  },
+  {
+   "clube": "botafogo",
+   "id": "3102503",
+   "nome": "Herick Garcia Da Silva Neves",
+   "nasc": null,
+   "min": 0,
+   "emprestadoA": null,
+   "buscas": 0,
+   "resultado": null
+  },
+  {
+   "clube": "bragantino",
+   "id": "3126195",
+   "nome": "João Gabriel Montes Madeira",
+   "nasc": null,
+   "min": 0,
+   "emprestadoA": null,
+   "buscas": 0,
+   "resultado": null
+  },
+  {
+   "clube": "bragantino",
+   "id": "389360",
+   "nome": "Marquinhos",
+   "nasc": "2004-01-15",
+   "min": 0,
+   "emprestadoA": null,
+   "buscas": 0,
+   "resultado": null
+  },
+  {
+   "clube": "chapecoense",
+   "id": "417361",
+   "nome": "Wellington",
+   "nasc": "2007-04-14",
+   "min": 0,
+   "emprestadoA": null,
+   "buscas": 0,
+   "resultado": null
+  },
+  {
+   "clube": "chapecoense",
+   "id": "421906",
+   "nome": "Márcio Kalebe",
+   "nasc": "2007-02-02",
+   "min": 0,
+   "emprestadoA": null,
+   "buscas": 0,
+   "resultado": null
+  },
+  {
+   "clube": "chapecoense",
+   "id": "421902",
+   "nome": "Felipe",
+   "nasc": "2008-02-06",
+   "min": 0,
+   "emprestadoA": null,
+   "buscas": 0,
+   "resultado": null
+  },
+  {
+   "clube": "chapecoense",
+   "id": "421898",
+   "nome": "Matheus Milani",
+   "nasc": "2006-05-25",
+   "min": 0,
+   "emprestadoA": null,
+   "buscas": 0,
+   "resultado": null
+  },
+  {
+   "clube": "chapecoense",
+   "id": "421899",
+   "nome": "Alberto",
+   "nasc": "2006-02-16",
+   "min": 0,
+   "emprestadoA": null,
+   "buscas": 0,
+   "resultado": null
+  },
+  {
+   "clube": "chapecoense",
+   "id": "421908",
+   "nome": "Talison",
+   "nasc": "2007-04-17",
+   "min": 0,
+   "emprestadoA": null,
+   "buscas": 0,
+   "resultado": null
+  },
+  {
+   "clube": "chapecoense",
+   "id": "emp-cadu",
+   "nome": "Cadu",
+   "nasc": null,
+   "min": 0,
+   "emprestadoA": "[[FK Banga Gargždai",
+   "buscas": 0,
+   "resultado": null
+  },
+  {
+   "clube": "corinthians",
+   "id": "415446",
+   "nome": "Yago Veloso",
+   "nasc": "2007-02-06",
+   "min": 0,
+   "emprestadoA": null,
+   "buscas": 0,
+   "resultado": null
+  },
+  {
+   "clube": "coritiba",
+   "id": "emp-brayan",
+   "nome": "Brayan",
+   "nasc": null,
+   "min": 0,
+   "emprestadoA": "Independiente Juniors",
+   "buscas": 0,
+   "resultado": null
+  },
+  {
+   "clube": "flamengo",
+   "id": "106507",
+   "nome": "Luiz Da Silva",
+   "nasc": "1996-12-28",
+   "min": 0,
+   "emprestadoA": null,
+   "buscas": 0,
+   "resultado": null
+  },
+  {
+   "clube": "fluminense",
+   "id": "421385",
+   "nome": "Peter",
+   "nasc": "2008-05-16",
+   "min": 0,
+   "emprestadoA": null,
+   "buscas": 0,
+   "resultado": null
+  },
+  {
+   "clube": "fluminense",
+   "id": "421389",
+   "nome": "Paulo Guilherme",
+   "nasc": "2008-01-31",
+   "min": 0,
+   "emprestadoA": null,
+   "buscas": 0,
+   "resultado": null
+  },
+  {
+   "clube": "fluminense",
+   "id": "357484",
+   "nome": "João Pedro Silverio Lourenco",
+   "nasc": "2005-07-15",
+   "min": 0,
+   "emprestadoA": null,
+   "buscas": 0,
+   "resultado": null
+  },
+  {
+   "clube": "fluminense",
+   "id": "421387",
+   "nome": "Enzo",
+   "nasc": "2005-09-12",
+   "min": 0,
+   "emprestadoA": null,
+   "buscas": 0,
+   "resultado": null
+  },
+  {
+   "clube": "fluminense",
+   "id": "emp-marlon",
+   "nome": "Marlon",
+   "nasc": null,
+   "min": 0,
+   "emprestadoA": "Juazeirense",
+   "buscas": 0,
+   "resultado": null
+  },
+  {
+   "clube": "gremio",
+   "id": "421523",
+   "nome": "Vagner",
+   "nasc": "2008-07-27",
+   "min": 0,
+   "emprestadoA": null,
+   "buscas": 0,
+   "resultado": null
+  },
+  {
+   "clube": "mirassol",
+   "id": "418796",
+   "nome": "Marcelo Barbosa De Santos",
+   "nasc": "2008-07-26",
+   "min": 0,
+   "emprestadoA": null,
+   "buscas": 0,
+   "resultado": null
+  },
+  {
+   "clube": "mirassol",
+   "id": "418797",
+   "nome": "Vinicius Bacchi De Castro",
+   "nasc": "2007-07-12",
+   "min": 0,
+   "emprestadoA": null,
+   "buscas": 0,
+   "resultado": null
+  },
+  {
+   "clube": "mirassol",
+   "id": "421444",
+   "nome": "Felipe Pereira dos",
+   "nasc": "2007-07-01",
+   "min": 0,
+   "emprestadoA": null,
+   "buscas": 0,
+   "resultado": null
+  },
+  {
+   "clube": "palmeiras",
+   "id": "408185",
+   "nome": "Guilherme Nogueira",
+   "nasc": "2006-11-27",
+   "min": 0,
+   "emprestadoA": null,
+   "buscas": 0,
+   "resultado": null
+  },
+  {
+   "clube": "remo",
+   "id": "421943",
+   "nome": "Rafael",
+   "nasc": "2006-03-11",
+   "min": 0,
+   "emprestadoA": null,
+   "buscas": 0,
+   "resultado": null
+  },
+  {
+   "clube": "remo",
+   "id": "3096158",
+   "nome": "Kerlon Ormerode Brito Da Cruz",
+   "nasc": null,
+   "min": 0,
+   "emprestadoA": null,
+   "buscas": 0,
+   "resultado": null
+  },
+  {
+   "clube": "remo",
+   "id": "3096162",
+   "nome": "Kauan Garcia Ferreira",
+   "nasc": null,
+   "min": 0,
+   "emprestadoA": null,
+   "buscas": 0,
+   "resultado": null
+  },
+  {
+   "clube": "remo",
+   "id": "421942",
+   "nome": "Paulo Henrique",
+   "nasc": "2007-08-05",
+   "min": 0,
+   "emprestadoA": null,
+   "buscas": 0,
+   "resultado": null
+  },
+  {
+   "clube": "remo",
+   "id": "3122297",
+   "nome": "Juan Isaza Osorio",
+   "nasc": null,
+   "min": 0,
+   "emprestadoA": null,
+   "buscas": 0,
+   "resultado": null
+  },
+  {
+   "clube": "vitoria",
+   "id": "419116",
+   "nome": "Guilherme Inácio",
+   "nasc": "2008-04-14",
+   "min": 0,
+   "emprestadoA": null,
+   "buscas": 0,
+   "resultado": null
+  },
+  {
+   "clube": "vitoria",
+   "id": "304844",
+   "nome": "Eduardo",
+   "nasc": "2000-06-15",
+   "min": 0,
+   "emprestadoA": null,
+   "buscas": 0,
+   "resultado": null
+  }
+ ]
 }
