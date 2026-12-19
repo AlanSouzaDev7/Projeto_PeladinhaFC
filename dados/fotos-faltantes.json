@@ -1,5 +1,5 @@
 {
- "atualizado": "2026-12-19T18:46:38-0300",
+ "atualizado": "2026-12-19T18:59:35-0300",
  "total": 1099,
  "comFoto": 1067,
  "achadasNestaRodada": 0,
@@ -221,8 +221,8 @@
    "nasc": "2008-07-26",
    "min": 0,
    "emprestadoA": null,
-   "buscas": 0,
-   "resultado": null
+   "buscas": 1,
+   "resultado": "sem-ficha"
   },
   {
    "clube": "mirassol",
@@ -231,8 +231,8 @@
    "nasc": "2007-07-12",
    "min": 0,
    "emprestadoA": null,
-   "buscas": 0,
-   "resultado": null
+   "buscas": 1,
+   "resultado": "sem-ficha"
   },
   {
    "clube": "mirassol",
@@ -241,8 +241,8 @@
    "nasc": "2007-07-01",
    "min": 0,
    "emprestadoA": null,
-   "buscas": 0,
-   "resultado": null
+   "buscas": 1,
+   "resultado": "sem-ficha"
   },
   {
    "clube": "palmeiras",
@@ -251,8 +251,8 @@
    "nasc": "2006-11-27",
    "min": 0,
    "emprestadoA": null,
-   "buscas": 0,
-   "resultado": null
+   "buscas": 1,
+   "resultado": "sem-ficha"
   },
   {
    "clube": "remo",
@@ -261,8 +261,8 @@
    "nasc": "2006-03-11",
    "min": 0,
    "emprestadoA": null,
-   "buscas": 0,
-   "resultado": null
+   "buscas": 1,
+   "resultado": "sem-ficha"
   },
   {
    "clube": "remo",
@@ -271,8 +271,8 @@
    "nasc": null,
    "min": 0,
    "emprestadoA": null,
-   "buscas": 0,
-   "resultado": null
+   "buscas": 1,
+   "resultado": "sem-ficha"
   },
   {
    "clube": "remo",
@@ -281,8 +281,8 @@
    "nasc": null,
    "min": 0,
    "emprestadoA": null,
-   "buscas": 0,
-   "resultado": null
+   "buscas": 1,
+   "resultado": "sem-ficha"
   },
   {
    "clube": "remo",
@@ -291,8 +291,8 @@
    "nasc": "2007-08-05",
    "min": 0,
    "emprestadoA": null,
-   "buscas": 0,
-   "resultado": null
+   "buscas": 1,
+   "resultado": "sem-ficha"
   },
   {
    "clube": "remo",
@@ -301,8 +301,8 @@
    "nasc": null,
    "min": 0,
    "emprestadoA": null,
-   "buscas": 0,
-   "resultado": null
+   "buscas": 1,
+   "resultado": "sem-ficha"
   },
   {
    "clube": "vitoria",
@@ -311,8 +311,8 @@
    "nasc": "2008-04-14",
    "min": 0,
    "emprestadoA": null,
-   "buscas": 0,
-   "resultado": null
+   "buscas": 1,
+   "resultado": "sem-ficha"
   },
   {
    "clube": "vitoria",
@@ -321,8 +321,8 @@
    "nasc": "2000-06-15",
    "min": 0,
    "emprestadoA": null,
-   "buscas": 0,
-   "resultado": null
+   "buscas": 1,
+   "resultado": "sem-ficha"
   }
  ]
 }
