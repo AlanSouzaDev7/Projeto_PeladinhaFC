@@ -120,6 +120,11 @@
    "emp-romeobenitez": {
     "nome": "Romeo Benítez",
     "f": "Transfermarkt"
+   },
+   "418052": {
+    "nome": "Benjamín Brito",
+    "f": "Transfermarkt",
+    "id": "1295869"
    }
   },
   "atletico-mg": {
@@ -198,6 +203,41 @@
     "nome": "João Marcelo",
     "f": "FotMob",
     "id": 1694848
+   },
+   "3126206": {
+    "nome": "Ronaldo Gabriel",
+    "f": "Transfermarkt",
+    "id": "1501432"
+   },
+   "421540": {
+    "nome": "Riquelme Henrique",
+    "f": "Transfermarkt",
+    "id": "1498303"
+   },
+   "413673": {
+    "nome": "Wallysson Da Silva",
+    "f": "O Tempo",
+    "id": "https://www.otempo.com.br/adobe/dynamicmedia/deliver/dm-aid--d0b9006b-d32a-47b0-bc8d-4fd1cee9f374/atl-tico-atletico-mg-mosquito-sub-17-1750886374.png?quality=90&preferwebp=true&width=1920&height=1080"
+   },
+   "3144811": {
+    "nome": "Guilherme Pires Soares",
+    "f": "Lance!",
+    "id": "https://lncimg.lance.com.br/cdn-cgi/image/width=950,quality=60,fit=pad,format=webp/uploads/2026/06/Guilherme-Pires-aspect-ratio-512-320.jpeg"
+   },
+   "emp-kauanguilherme": {
+    "nome": "Kauan Guilherme",
+    "f": "Clube",
+    "id": "https://www.bangu-ac.com.br/wp-content/uploads/Kauan-Guilherme-3.jpeg"
+   },
+   "410938": {
+    "nome": "Pedro Tocantins",
+    "f": "Folha do Jalapão",
+    "id": "https://folhadojalapao.com.br/wp-content/uploads/2025/04/6b05d142-d744-4560-8965-cd9d4c92a13b.png"
+   },
+   "421542": {
+    "nome": "João Teixeira",
+    "f": "Portal Brazuca",
+    "id": "https://portalbrazuca.com.br/wp-content/uploads/2026/04/portalbrazuca.com.br-atleticomg-acerta-renovacao-de-joao-teixeira-e-fixa-multa-de-r-352-milhoes-whatsapp-image-2026-04-23-at-17.45.37-e1776980801795.jpeg"
    }
   },
   "bahia": {
@@ -438,6 +478,16 @@
     "nome": "Vitinho Mota",
     "f": "FotMob",
     "id": 1748316
+   },
+   "421626": {
+    "nome": "Breno de Moraes",
+    "f": "Clube",
+    "id": "https://img.redbullbragantino.com/images/c_fill,g_auto,w_400,h_554/q_auto,f_auto/2026/7/29/retlj6lfgeecj0qn0nmj/breno-moraes-convocado-para-a-selecao-brasileira-sub-20-em-agosto-de-2026"
+   },
+   "421625": {
+    "nome": "Edgar González",
+    "f": "Clube",
+    "id": "https://img.redbullbragantino.com/images/c_crop,w_1280,h_640,x_0,y_0/c_auto,w_1200,h_600/f_auto,q_auto/2026/3/23/izyxwlwfimphqvrckuyp/convocacao-de-ezequiel-gonzalez-para-marco-de-2026"
    }
   },
   "chapecoense": {
@@ -615,6 +665,41 @@
    "emp-caca": {
     "nome": "Cacá",
     "f": "Clube"
+   },
+   "421615": {
+    "nome": "Guilherme Caraguá",
+    "f": "Notícias das Praias",
+    "id": "https://noticiasdaspraias.com/wp-content/uploads/2024/12/caraguacorinthias242-443x440.png"
+   },
+   "emp-luizeduardo": {
+    "nome": "Luiz Eduardo",
+    "f": "Meu Timão",
+    "id": "https://cdn.meutimao.com.br/fotos-do-corinthians/w614/2025/09/26/luiz_eduardo_com_a_bola_contra_o_santos_pelo_wxel.jpg"
+   },
+   "emp-lucasmolina": {
+    "nome": "Lucas Molina",
+    "f": "ge",
+    "id": "https://s2-ge.glbimg.com/Gr3ROxgTue-Pme9aodsiVReL9co=/0x0:1200x1499/984x0/smart/filters:strip_icc()/i.s3.glbimg.com/v1/AUTH_bc8228b6673f488aa253bbcb03c80ec5/internal_photos/bs/2026/V/q/YIOqfGR7OnXIoLMQdXKg/lucas-molina-1-.jpg"
+   },
+   "emp-favela": {
+    "nome": "Favela",
+    "f": "UOL",
+    "id": "https://conteudo.imguol.com.br/c/esporte/2f/2026/09/02/clube-de-malta-anuncia-luiz-fabiano-sampaio-o-favela-1788367343425_v2_684x812.png"
+   },
+   "417419": {
+    "nome": "Luiz Fabio",
+    "f": "UOL",
+    "id": "https://conteudo.imguol.com.br/c/esporte/2f/2026/09/02/clube-de-malta-anuncia-luiz-fabiano-sampaio-o-favela-1788367343425_v2_684x812.png"
+   },
+   "421609": {
+    "nome": "Christian Santos",
+    "f": "Meu Timão",
+    "id": "https://cdn.meutimao.com.br/fotos-do-corinthians/w614/2026/08/08/christian_oliveira_em_momento_de_fe_apos_gol_91u8.jpg"
+   },
+   "421618": {
+    "nome": "Levi Dias",
+    "f": "TMC",
+    "id": "https://tmc.com.br/wp-content/uploads/2026/10/destaque-do-sub-20-acerta-contrato-com-multa-multimilionaria-com-o-corinthians-762x429.jpg.optimal.jpg"
    }
   },
   "coritiba": {
@@ -660,6 +745,11 @@
     "nome": "Thalisson Gabriel",
     "f": "Transfermarkt",
     "id": "874307-1662692858.jpg"
+   },
+   "emp-lucasperez": {
+    "nome": "Lucas Perez",
+    "f": "ge",
+    "id": "https://s2-ge.glbimg.com/nmzazummv6auU6xX3eT7RXaIv6k=/0x0:1129x727/984x0/smart/filters:strip_icc()/i.s3.glbimg.com/v1/AUTH_bc8228b6673f488aa253bbcb03c80ec5/internal_photos/bs/2026/L/7/ey3fK8T1enVE7ISotIVg/captura-de-tela-2026-03-11-161833.png"
    }
   },
   "cruzeiro": {
@@ -738,6 +828,11 @@
    "emp-tevis": {
     "nome": "Tevis",
     "f": "Transfermarkt"
+   },
+   "421404": {
+    "nome": "Danilo Gimenes",
+    "f": "Transfermarkt",
+    "id": "1362030"
    }
   },
   "flamengo": {
@@ -819,6 +914,31 @@
    "emp-allan": {
     "nome": "Allan",
     "f": "Transfermarkt"
+   },
+   "389773": {
+    "nome": "Gusttavo Sousa",
+    "f": "SAPO",
+    "id": "https://thumbs.web.sapo.io/?H=627&W=1200&epic=V2%3A%2B1ab45AFk%2BPlKIr5qiUMfkV2UDFB5zkYuUCLzFXHxSrSjGiPp698x%2BgJ3HpB7B%2B0MD4MD%2BkESE%2FdO5fl%2BPfwHtWkOeelHOY%2Bx5gaFUXCKfG9b2xCHQeqZxgtW3VUMKx57MQ9kVf%2Fqeo7gvvHsCKlIw%3D%3D"
+   },
+   "emp-gusttavo": {
+    "nome": "Gusttavo",
+    "f": "SAPO",
+    "id": "https://thumbs.web.sapo.io/?H=627&W=1200&epic=V2%3A%2B1ab45AFk%2BPlKIr5qiUMfkV2UDFB5zkYuUCLzFXHxSrSjGiPp698x%2BgJ3HpB7B%2B0MD4MD%2BkESE%2FdO5fl%2BPfwHtWkOeelHOY%2Bx5gaFUXCKfG9b2xCHQeqZxgtW3VUMKx57MQ9kVf%2Fqeo7gvvHsCKlIw%3D%3D"
+   },
+   "409577": {
+    "nome": "Kaio Nóbrega",
+    "f": "Lance!",
+    "id": "https://lncimg.lance.com.br/cdn-cgi/image/width=950,quality=60,fit=pad,format=webp/uploads/2026/08/Kaio-Nobrega-Flamengo-e1787754252790.jpg"
+   },
+   "emp-pedrohenrique": {
+    "nome": "Pedro Henrique",
+    "f": "ge",
+    "id": "https://s2-ge.glbimg.com/YNgnjpWpsnkfHwhCYpaJqayHBow=/0x0:1869x1245/984x0/smart/filters:strip_icc()/i.s3.glbimg.com/v1/AUTH_bc8228b6673f488aa253bbcb03c80ec5/internal_photos/bs/2026/T/9/1ADwZBTJuNtkOWFSm6Hw/06a4cbf9-50a0-4333-9133-0c1d9874a4be.jpg"
+   },
+   "3126267": {
+    "nome": "Isaac Gomes",
+    "f": "Venê Casagrande (X)",
+    "id": "https://pbs.twimg.com/media/HPNX49lXMAAs6A3?format=png&name=large"
    }
   },
   "fluminense": {
@@ -924,6 +1044,21 @@
     "nome": "João Neto",
     "f": "FotMob",
     "id": 1268757
+   },
+   "398657": {
+    "nome": "Breno",
+    "f": "Terra",
+    "id": "https://p2.trrsf.com/image/fget/cf/1200/1200/middle/images.terra.com/2026/06/02/1967531515-img-20260602-wa0015-2048x1276.jpg"
+   },
+   "421388": {
+    "nome": "Gorgulho",
+    "f": "Clube",
+    "id": "https://s3.amazonaws.com/assets-fluminense/uploads%2F1741196256813-54367132311_937838de85_k.jpg"
+   },
+   "emp-miguelsampaio": {
+    "nome": "Miguel Sampaio",
+    "f": "Clube",
+    "id": "https://interdelimeira.com/wp-content/uploads/2026/03/MIGUEL-SAMPAIO-scaled.png"
    }
   },
   "gremio": {
@@ -989,6 +1124,16 @@
     "nome": "Adrielson",
     "f": "SofaScore",
     "id": 2075539
+   },
+   "402659": {
+    "nome": "João Victor Castelo",
+    "f": "Transfermarkt",
+    "id": "1221811"
+   },
+   "emp-ygor": {
+    "nome": "Ygor",
+    "f": "O Correio de Hoje",
+    "id": "https://ocorreiodehoje.com.br/wp-content/uploads/2026/11/P08-ygor-pereira-1024x675.jpg"
    }
   },
   "internacional": {
@@ -1226,6 +1371,11 @@
    "emp-kadu": {
     "nome": "Kadu",
     "f": "Clube"
+   },
+   "421939": {
+    "nome": "Andres Gonzalez",
+    "f": "ge",
+    "id": "https://s2-ge.glbimg.com/zhMpVPaqNNfa9Lxsjw8ILyPEvqM=/0x0:1080x940/984x0/smart/filters:strip_icc()/i.s3.glbimg.com/v1/AUTH_bc8228b6673f488aa253bbcb03c80ec5/internal_photos/bs/2026/B/z/uNTiU4QR2kSC0ulbt4Hg/whatsapp-image-2026-10-07-at-13.00.55.jpeg"
    }
   },
   "santos": {
@@ -1292,6 +1442,26 @@
     "nome": "Vinicius Fabri",
     "f": "SofaScore",
     "id": 1888803
+   },
+   "399724": {
+    "nome": "Kaio Ganga",
+    "f": "Costa Norte",
+    "id": "https://costanorte.com.br/media/_versions/2026/10/kaio-ganga-jogador-do-sub-20-do-santos_widelg.jpg"
+   },
+   "421476": {
+    "nome": "Kauan Barreto",
+    "f": "Lance!",
+    "id": "https://lncimg.lance.com.br/cdn-cgi/image/width=950,quality=60,fit=pad,format=webp/uploads/2025/04/Kauan-Pierry.jpg"
+   },
+   "380360": {
+    "nome": "João Victor Dos Santos Alves",
+    "f": "Diário do Peixe",
+    "id": "https://www.diariodopeixe.com.br/wp-content/uploads/2026/07/55412402396_9cdd977557_o-1200x1500.webp"
+   },
+   "421475": {
+    "nome": "Gabriel Follmer",
+    "f": "Diário do Peixe",
+    "id": "https://www.diariodopeixe.com.br/wp-content/uploads/2025/09/IMG_5122.jpeg"
    }
   },
   "sao-paulo": {
@@ -1342,6 +1512,11 @@
    "emp-alisson": {
     "nome": "Alisson",
     "f": "Clube"
+   },
+   "emp-caualucca": {
+    "nome": "Cauã Lucca",
+    "f": "ge",
+    "id": "https://s2-ge.glbimg.com/YPstxxaWXKe5AE8ezhNOQyB7q3Q=/0x0:1280x806/984x0/smart/filters:strip_icc()/i.s3.glbimg.com/v1/AUTH_bc8228b6673f488aa253bbcb03c80ec5/internal_photos/bs/2026/d/R/wgmAARTHCsd3f01WXtoQ/caua-lucca.jpg"
    }
   },
   "vasco": {
@@ -1437,6 +1612,21 @@
     "nome": "Walace Falcão",
     "f": "SofaScore",
     "id": 2028691
+   },
+   "398524": {
+    "nome": "Melim",
+    "f": "Transfermarkt",
+    "id": "1376599"
+   },
+   "421397": {
+    "nome": "Luiz Lócio",
+    "f": "ge",
+    "id": "https://s2-ge.glbimg.com/w8TedHiDP7TZuxZaeQwwPIILioA=/0x0:949x1346/984x0/smart/filters:strip_icc()/i.s3.glbimg.com/v1/AUTH_bc8228b6673f488aa253bbcb03c80ec5/internal_photos/bs/2026/9/q/B7sPGsQbqaKdDH1nEDCg/whatsapp-image-2026-01-01-at-15.01.42.jpeg"
+   },
+   "402639": {
+    "nome": "Anderson Felix",
+    "f": "SofaScore",
+    "id": "https://img.sofascore.com/api/v1/player/1915424/image"
    }
   },
   "vitoria": {
@@ -1538,6 +1728,11 @@
     "nome": "Kauan Santos",
     "f": "FotMob",
     "id": 1764234
+   },
+   "emp-ruangabriel": {
+    "nome": "Ruan Gabriel",
+    "f": "Transfermarkt",
+    "id": "https://img.a.transfermarkt.technology/portrait/header/1498379-1788533693.png"
    }
   }
  }

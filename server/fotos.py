@@ -593,6 +593,9 @@ def foto_clube(cid, aid, c=None, pub=None, elencos=None):
     if t:
         return t
     f = SUBST[(cid, aid)] if (cid, aid) in SUBST else foto_de(aid, c)
+    falta = getattr(P, "FALTA", None)
+    if falta and (not f or f.get("f") == "Wikimedia" or aid.startswith("emp-")):
+        f = falta.achada(cid, aid) or f  # a que a rotina das fotos que faltam achou para ele neste clube
     dono = pasta_de((f or {}).get("u"))
     if f and dono and dono != cid and aid.startswith("emp-"):
         return None  # o id do emprestado é só o nome: o "emp-romulo" do Palmeiras não é o "emp-romulo" do Atlético-MG

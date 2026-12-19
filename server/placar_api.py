@@ -766,6 +766,8 @@ import valores_tm as VAL  # noqa: E402
 import busca_imagem as BI  # noqa: E402
 import fotos_artilharia as FART  # noqa: E402
 VAL.P = BI.P = sys.modules[__name__]
+import fotos_faltantes as FALTA  # noqa: E402
+FALTA.P, FALTA.FOTO = sys.modules[__name__], FOTO
 FART.P, FART.FOTO, FART.BI = sys.modules[__name__], FOTO, BI
 VER.ligar(sys.modules[__name__], FOTO, CAR_OGOL)
 import origem as ORI  # noqa: E402
@@ -833,6 +835,10 @@ def update_fotos():
     """Monitor das fotos dos jogadores (server/fotos.py): confere quem tem foto, procura quem não tem, confere se as
     fotos ainda abrem e renova tudo na virada da temporada. A cada rodada do robô e a cada hora no servidor ao vivo."""
     FOTO.atualizar()
+    try:
+        FALTA.rodar()  # rotina das fotos que faltam: lista quem está sem, procura alguns e grava dados/fotos-faltantes.json
+    except Exception as ex:
+        log("falha na rotina das fotos que faltam", ex)
     FOTO.aplicar_mercado()
 
 

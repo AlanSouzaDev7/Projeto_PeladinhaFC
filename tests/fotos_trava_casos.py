@@ -113,7 +113,7 @@ for arq in (RAIZ / "dados" / "mercado").glob("*.json"):
     if isinstance(d, dict) and "elenco" in d:
         for j in d["elenco"] + d["emprestados"]:
             nomes[(arq.stem, str(j["id"]))] = set(EL.chave(f"{j['nome']} {j.get('nomeCompleto') or ''}").split())
-MESMA = {("sao-paulo", "383041"), ("bragantino", "381286")}  # Paulo Sérgio é o Paulinho; Alexandre Cesar é o Alexandre Pena
+MESMA = {("sao-paulo", "383041"), ("corinthians", "417419"), ("bragantino", "381286")}  # Paulo Sérgio é o Paulinho; Alexandre Cesar é o Alexandre Pena; Luiz Fabio é o Favela
 for c, fs in json.loads((RAIZ / "dados" / "fotos.json").read_text(encoding="utf-8")).items():
     for a, f in fs.items():
         arq = RAIZ / f["u"].split("?")[0]

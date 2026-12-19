@@ -106,6 +106,17 @@ try {
   else ok.push(`fotos: ${amostra.length - ruins.length}/${amostra.length} da amostra ok`);
 } catch { /* sem fotos guardadas */ }
 
+// 9. quem está sem foto (relatório da rotina server/fotos_faltantes.py, refeito pelo robô a cada rodada)
+try {
+  const r = await pega(`${API}/dados/fotos-faltantes.json`);
+  const d = JSON.parse(r.status === 200 ? r.corpo : fs.readFileSync("dados/fotos-faltantes.json", "utf8"));
+  const jogaram = d.faltam.filter((j) => j.min > 0);
+  const dica = "rodar python -X utf8 server/fotos_faltantes.py neste computador (FotMob e elencos de base do Transfermarkt), olhar as fotos novas, testar e publicar";
+  if (jogaram.length) menor("fotos", `${jogaram.length} jogador(es) que já entraram em campo estão sem foto: ${jogaram.slice(0, 8).map((j) => `${j.nome} (${j.clube})`).join(", ")}`, dica);
+  if (Date.now() - new Date(d.atualizado).getTime() > 2 * 864e5) menor("fotos", `a rotina das fotos que faltam não roda desde ${d.atualizado}`, "ver \"fotos que faltam\" no registro de \"Atualizar dados\"");
+  ok.push(`fotos: ${d.comFoto} de ${d.total} jogadores (${d.faltam.length} sem, ${jogaram.length} deles já jogaram)`);
+} catch (e) { menor("fotos", `não deu para ler o relatório de fotos que faltam: ${e.message}`); }
+
 const relatorio = { quando: new Date().toISOString(), site: SITE, graves: achados.filter((a) => a.gravidade === "grave").length, menores: achados.filter((a) => a.gravidade === "menor").length, achados, ok };
 const i = process.argv.indexOf("--json");
 if (i > 0 && process.argv[i + 1]) fs.writeFileSync(process.argv[i + 1], JSON.stringify(relatorio, null, 2));
