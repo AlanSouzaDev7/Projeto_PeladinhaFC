@@ -1,8 +1,8 @@
 {
- "atualizado": "2026-12-19T17:56:58-0300",
+ "atualizado": "2026-12-19T18:29:22-0300",
  "total": 1114,
- "comFoto": 1079,
- "achadasNestaRodada": 0,
+ "comFoto": 1081,
+ "achadasNestaRodada": 2,
  "faltam": [
   {
    "clube": "fluminense",
@@ -11,28 +11,8 @@
    "nasc": null,
    "min": 149,
    "emprestadoA": null,
-   "buscas": 0,
-   "resultado": null
-  },
-  {
-   "clube": "fluminense",
-   "id": "emp-keno",
-   "nome": "Keno",
-   "nasc": null,
-   "min": 124,
-   "emprestadoA": "Coritiba",
-   "buscas": 0,
-   "resultado": null
-  },
-  {
-   "clube": "fluminense",
-   "id": "emp-lima",
-   "nome": "Lima",
-   "nasc": null,
-   "min": 100,
-   "emprestadoA": "Santos",
-   "buscas": 0,
-   "resultado": null
+   "buscas": 1,
+   "resultado": "sem-ficha"
   },
   {
    "clube": "atletico-mg",
@@ -41,8 +21,8 @@
    "nasc": "2006-01-08",
    "min": 0,
    "emprestadoA": null,
-   "buscas": 0,
-   "resultado": null
+   "buscas": 1,
+   "resultado": "sem-ficha"
   },
   {
    "clube": "botafogo",
@@ -51,8 +31,8 @@
    "nasc": "2007-04-19",
    "min": 0,
    "emprestadoA": null,
-   "buscas": 0,
-   "resultado": null
+   "buscas": 1,
+   "resultado": "sem-ficha"
   },
   {
    "clube": "botafogo",
@@ -61,8 +41,8 @@
    "nasc": null,
    "min": 0,
    "emprestadoA": null,
-   "buscas": 0,
-   "resultado": null
+   "buscas": 1,
+   "resultado": "sem-ficha"
   },
   {
    "clube": "bragantino",
@@ -71,8 +51,8 @@
    "nasc": null,
    "min": 0,
    "emprestadoA": null,
-   "buscas": 0,
-   "resultado": null
+   "buscas": 1,
+   "resultado": "sem-ficha"
   },
   {
    "clube": "bragantino",
@@ -81,8 +61,8 @@
    "nasc": "2004-01-15",
    "min": 0,
    "emprestadoA": null,
-   "buscas": 0,
-   "resultado": null
+   "buscas": 1,
+   "resultado": "sem-ficha"
   },
   {
    "clube": "chapecoense",
@@ -91,8 +71,8 @@
    "nasc": "2007-04-14",
    "min": 0,
    "emprestadoA": null,
-   "buscas": 0,
-   "resultado": null
+   "buscas": 1,
+   "resultado": "sem-ficha"
   },
   {
    "clube": "chapecoense",
@@ -101,8 +81,8 @@
    "nasc": "2007-02-02",
    "min": 0,
    "emprestadoA": null,
-   "buscas": 0,
-   "resultado": null
+   "buscas": 1,
+   "resultado": "sem-ficha"
   },
   {
    "clube": "chapecoense",
@@ -111,8 +91,8 @@
    "nasc": "2008-02-06",
    "min": 0,
    "emprestadoA": null,
-   "buscas": 0,
-   "resultado": null
+   "buscas": 1,
+   "resultado": "sem-ficha"
   },
   {
    "clube": "chapecoense",
@@ -121,8 +101,8 @@
    "nasc": "2006-05-25",
    "min": 0,
    "emprestadoA": null,
-   "buscas": 0,
-   "resultado": null
+   "buscas": 1,
+   "resultado": "sem-ficha"
   },
   {
    "clube": "chapecoense",
