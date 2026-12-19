@@ -734,6 +734,524 @@
    "s": null,
    "prova": "https://www.ogol.com.br/jogador/wellington-rato/264017",
    "em": "2026-12-18"
+  },
+  "athletico-pr:emp-romeobenitez": {
+   "nome": "Romeo Benítez",
+   "c": "Guaraní (Paraguai)",
+   "s": null,
+   "prova": "https://es.wikipedia.org/wiki/Romeo_Ben%C3%ADtez",
+   "em": "2026-12-18"
+  },
+  "atletico-mg:emp-juniorsantos": {
+   "nome": "Júnior Santos",
+   "c": "Osvaldo Cruz",
+   "s": null,
+   "prova": "https://www.transfermarkt.com.br/-/profil/spieler/592347",
+   "em": "2026-12-18"
+  },
+  "bragantino:421625": {
+   "nome": "Edgar González",
+   "c": "Cerro Porteño",
+   "s": null,
+   "prova": "https://www.ogol.com.br/jogador/ezequiel-gonzalez/2520289",
+   "em": "2026-12-18"
+  },
+  "bragantino:421629": {
+   "nome": "Vini Krygsman",
+   "c": "Bragantino",
+   "s": "bragantino",
+   "prova": "https://www.cbf.com.br/futebol-brasileiro/atletas/campeonato-brasileiro/serie-a/2026/699606",
+   "em": "2026-12-18"
+  },
+  "bragantino:emp-dija": {
+   "nome": "Dija",
+   "c": "Bragantino",
+   "s": "bragantino",
+   "prova": "https://www.ogol.com.br/jogador/dija/943270",
+   "em": "2026-12-18"
+  },
+  "bragantino:emp-caetano": {
+   "nome": "Caetano",
+   "c": "Botafogo-SP",
+   "s": null,
+   "prova": "https://www.ogol.com.br/jogador/caetano/721481",
+   "em": "2026-12-18"
+  },
+  "bragantino:emp-riquelme": {
+   "nome": "Riquelme",
+   "c": "Bragantino",
+   "s": "bragantino",
+   "prova": "https://www.ogol.com.br/jogador/riquelme-reis/1041075",
+   "em": "2026-12-18"
+  },
+  "bragantino:emp-vitinhomota": {
+   "nome": "Vitinho Mota",
+   "c": "Desportivo Brasil",
+   "s": null,
+   "prova": "https://www.ogol.com.br/jogador/vitinho/712052",
+   "em": "2026-12-18"
+  },
+  "chapecoense:421902": {
+   "nome": "Felipe",
+   "c": "Chapecoense",
+   "s": "chapecoense",
+   "prova": "https://www.ogol.com.br/jogador/felipe-fonseca/1539761",
+   "em": "2026-12-18"
+  },
+  "chapecoense:421900": {
+   "nome": "Bernardo",
+   "c": "Chapecoense",
+   "s": "chapecoense",
+   "prova": "https://www.ogol.com.br/jogador/bernardo-grezel/1001591",
+   "em": "2026-12-18"
+  },
+  "chapecoense:319739": {
+   "nome": "Rafael Cavalheira",
+   "c": "Flamengo",
+   "s": "flamengo",
+   "prova": "https://www.ogol.com.br/jogador/rafael-carvalheira/690611",
+   "em": "2026-12-18"
+  },
+  "chapecoense:165172": {
+   "nome": "Jonathan Palacios",
+   "c": "Amazonas",
+   "s": null,
+   "prova": "https://www.ogol.com.br/jogador/jonathan-palacios/1813265",
+   "em": "2026-12-18"
+  },
+  "corinthians:421618": {
+   "nome": "Levi Dias",
+   "c": "Flamengo",
+   "s": "flamengo",
+   "prova": "https://www.ogol.com.br/jogador/levy-dias/1174087",
+   "em": "2026-12-18"
+  },
+  "coritiba:emp-jamersonbahia": {
+   "nome": "Jamerson Bahia",
+   "c": "Marília",
+   "s": null,
+   "prova": "https://www.transfermarkt.com.br/-/profil/spieler/613641",
+   "em": "2026-12-18"
+  },
+  "fluminense:203693": {
+   "nome": "Keno",
+   "c": "América-SE",
+   "s": null,
+   "prova": "https://www.ogol.com.br/jogador/keno/383888",
+   "em": "2026-12-18"
+  },
+  "fluminense:emp-keno": {
+   "nome": "fluminense:emp-keno",
+   "c": "América-SE",
+   "s": null,
+   "prova": "https://www.ogol.com.br/jogador/keno/383888",
+   "em": "2026-12-18"
+  },
+  "coritiba:203693": {
+   "nome": "coritiba:203693",
+   "c": "América-SE",
+   "s": null,
+   "prova": "https://www.ogol.com.br/jogador/keno/383888",
+   "em": "2026-12-18"
+  },
+  "fluminense:emp-gabrielfuentes": {
+   "nome": "Gabriel Fuentes",
+   "c": "Barranquilla FC",
+   "s": null,
+   "prova": "https://www.ogol.com.br/jogador/gabriel-fuentes/548741",
+   "em": "2026-12-18"
+  },
+  "fluminense:emp-freitas": {
+   "nome": "Freitas",
+   "c": "Fluminense",
+   "s": "fluminense",
+   "prova": "https://www.transfermarkt.com.br/-/profil/spieler/1064930",
+   "em": "2026-12-18"
+  },
+  "fluminense:emp-lele": {
+   "nome": "Lelê",
+   "c": "Itaboraí Profute",
+   "s": null,
+   "prova": "https://www.ogol.com.br/jogador/lele/651035",
+   "em": "2026-12-18"
+  },
+  "fluminense:emp-santimoreno": {
+   "nome": "Santi Moreno",
+   "c": "América de Cali",
+   "s": null,
+   "prova": "https://www.transfermarkt.com.br/-/profil/spieler/654766",
+   "em": "2026-12-18"
+  },
+  "gremio:421529": {
+   "nome": "Lago Menezes",
+   "c": "Grêmio",
+   "s": "gremio",
+   "prova": "https://www.cbf.com.br/futebol-brasileiro/atletas/campeonato-brasileiro/serie-a/2026/717430",
+   "em": "2026-12-18"
+  },
+  "gremio:emp-ygor": {
+   "nome": "Ygor",
+   "c": "Cruzeiro",
+   "s": "cruzeiro",
+   "prova": "https://www.ogol.com.br/jogador/ygor-pereira/887489",
+   "em": "2026-12-18"
+  },
+  "internacional:emp-gabrielbarros": {
+   "nome": "Gabriel Barros",
+   "c": "Ituano",
+   "s": null,
+   "prova": "https://www.ogol.com.br/jogador/gabriel-barros/691558",
+   "em": "2026-12-18"
+  },
+  "palmeiras:421506": {
+   "nome": "Isaac",
+   "c": "Palmeiras",
+   "s": "palmeiras",
+   "prova": "https://www.cbf.com.br/futebol-brasileiro/atletas/campeonato-brasileiro/serie-a/2026/749003",
+   "em": "2026-12-18"
+  },
+  "sao-paulo:421415": {
+   "nome": "Brenno",
+   "c": "São Paulo",
+   "s": "sao-paulo",
+   "prova": "https://www.cbf.com.br/futebol-brasileiro/atletas/campeonato-brasileiro/serie-a/2026/749006",
+   "em": "2026-12-18"
+  },
+  "sao-paulo:emp-ibaly": {
+   "nome": "Iba Ly",
+   "c": "Jamono Fatick",
+   "s": null,
+   "prova": "https://www.ogol.com.br/jogador/iba-ly/1179110",
+   "em": "2026-12-18"
+  },
+  "vasco:emp-lyncon": {
+   "nome": "Lyncon",
+   "c": "Vasco",
+   "s": "vasco",
+   "prova": "https://www.ogol.com.br/jogador/lyncon/738286",
+   "em": "2026-12-18"
+  },
+  "vasco:emp-raybreno": {
+   "nome": "Ray Breno",
+   "c": "Vasco",
+   "s": "vasco",
+   "prova": "https://www.ogol.com.br/jogador/ray-breno/718479",
+   "em": "2026-12-18"
+  },
+  "vitoria:315766": {
+   "nome": "Matheusinho",
+   "c": "CF Rio de Janeiro",
+   "s": null,
+   "prova": "https://www.ogol.com.br/jogador/mateus-silva/518043",
+   "em": "2026-12-18"
+  },
+  "vitoria:131954": {
+   "nome": "Nicolas Celis",
+   "c": "Vitória",
+   "s": "vitoria",
+   "prova": "https://www.ogol.com.br/jogador/nico-celis/1409030",
+   "em": "2026-12-18"
+  },
+  "vitoria:420159": {
+   "nome": "Anderson Bispo Dos Santos",
+   "c": "Galícia",
+   "s": null,
+   "prova": "https://www.ogol.com.br/jogador/anderson-pato/1735916",
+   "em": "2026-12-18"
+  },
+  "vitoria:402661": {
+   "nome": "Marcos Vinicius",
+   "c": "Vitória",
+   "s": "vitoria",
+   "prova": "https://www.cbf.com.br/futebol-brasileiro/atletas/campeonato-brasileiro/serie-a/2026/756655",
+   "em": "2026-12-18"
+  },
+  "vitoria:emp-willeanlepo": {
+   "nome": "Willean Lepo",
+   "c": "Macaé",
+   "s": null,
+   "prova": "https://www.ogol.com.br/jogador/willean-lepo/517787",
+   "em": "2026-12-18"
+  },
+  "vitoria:emp-luisaucelio": {
+   "nome": "Luis Aucélio",
+   "c": "Flamengo",
+   "s": "flamengo",
+   "prova": "https://www.ogol.com.br/jogador/luis-guilherme/1004475",
+   "em": "2026-12-18"
+  },
+  "athletico-pr:382862": {
+   "nome": "Guilherme Back",
+   "c": "Athletico",
+   "s": "athletico-pr",
+   "prova": "https://www.cbf.com.br/futebol-brasileiro/atletas/campeonato-brasileiro/serie-a/2026/631347",
+   "em": "2026-12-18"
+  },
+  "atletico-mg:3126206": {
+   "nome": "Ronaldo Gabriel",
+   "c": "Atlético-MG",
+   "s": "atletico-mg",
+   "prova": "https://www.cbf.com.br/futebol-brasileiro/atletas/campeonato-brasileiro/serie-a/2026/781474",
+   "em": "2026-12-18"
+  },
+  "atletico-mg:5330627": {
+   "nome": "Vinicius Almeida",
+   "c": "Atlético-MG",
+   "s": "atletico-mg",
+   "prova": "https://www.cbf.com.br/futebol-brasileiro/atletas/campeonato-brasileiro/serie-a/2026/718829",
+   "em": "2026-12-18"
+  },
+  "atletico-mg:emp-vitorgabriel": {
+   "nome": "Vitor Gabriel",
+   "c": "Atlético-MG",
+   "s": "atletico-mg",
+   "prova": "https://www.cbf.com.br/futebol-brasileiro/atletas/campeonato-brasileiro/serie-a/2026/671750",
+   "em": "2026-12-18"
+  },
+  "atletico-mg:emp-romulo": {
+   "nome": "Rômulo",
+   "c": "Atlético-MG",
+   "s": "atletico-mg",
+   "prova": "https://www.cbf.com.br/futebol-brasileiro/atletas/campeonato-brasileiro/serie-a/2026/612128",
+   "em": "2026-12-18"
+  },
+  "atletico-mg:emp-kauanguilherme": {
+   "nome": "Kauan Guilherme",
+   "c": "Atlético-MG",
+   "s": "atletico-mg",
+   "prova": "https://www.cbf.com.br/futebol-brasileiro/atletas/campeonato-brasileiro/serie-a/2026/651136",
+   "em": "2026-12-18"
+  },
+  "atletico-mg:emp-patrick": {
+   "nome": "Patrick",
+   "c": "Palmeiras",
+   "s": "palmeiras",
+   "prova": "https://www.cbf.com.br/futebol-brasileiro/atletas/campeonato-brasileiro/serie-a/2026/650872",
+   "em": "2026-12-18"
+  },
+  "atletico-mg:emp-paulovitor": {
+   "nome": "Paulo Vitor",
+   "c": "Atlético-MG",
+   "s": "atletico-mg",
+   "prova": "https://www.cbf.com.br/futebol-brasileiro/atletas/campeonato-brasileiro/serie-a/2026/657735",
+   "em": "2026-12-18"
+  },
+  "atletico-mg:emp-cadu": {
+   "nome": "Cadu",
+   "c": "Atlético-MG",
+   "s": "atletico-mg",
+   "prova": "https://www.cbf.com.br/futebol-brasileiro/atletas/campeonato-brasileiro/serie-a/2026/630099",
+   "em": "2026-12-18"
+  },
+  "atletico-mg:emp-caiomaia": {
+   "nome": "Caio Maia",
+   "c": "Atlético-MG",
+   "s": "atletico-mg",
+   "prova": "https://www.cbf.com.br/futebol-brasileiro/atletas/campeonato-brasileiro/serie-a/2026/646773",
+   "em": "2026-12-18"
+  },
+  "botafogo:419140": {
+   "nome": "Kauã Serafim",
+   "c": "Botafogo",
+   "s": "botafogo",
+   "prova": "https://www.cbf.com.br/futebol-brasileiro/atletas/campeonato-brasileiro/serie-a/2026/752659",
+   "em": "2026-12-18"
+  },
+  "botafogo:3102503": {
+   "nome": "Herick Garcia Da Silva Neves",
+   "c": "Botafogo",
+   "s": "botafogo",
+   "prova": "https://www.cbf.com.br/futebol-brasileiro/atletas/campeonato-brasileiro/serie-a/2026/816344",
+   "em": "2026-12-18"
+  },
+  "botafogo:emp-jpgalvao": {
+   "nome": "JP Galvão",
+   "c": "Vasco",
+   "s": "vasco",
+   "prova": "https://www.cbf.com.br/futebol-brasileiro/atletas/campeonato-brasileiro/serie-a/2026/621854",
+   "em": "2026-12-18"
+  },
+  "botafogo:emp-rwancruz": {
+   "nome": "Rwan Cruz",
+   "c": "Santos",
+   "s": "santos",
+   "prova": "https://www.cbf.com.br/futebol-brasileiro/atletas/campeonato-brasileiro/serie-a/2026/564118",
+   "em": "2026-12-18"
+  },
+  "bragantino:3126195": {
+   "nome": "João Gabriel Montes Madeira",
+   "c": "Bragantino",
+   "s": "bragantino",
+   "prova": "https://www.cbf.com.br/futebol-brasileiro/atletas/campeonato-brasileiro/serie-a/2026/754215",
+   "em": "2026-12-18"
+  },
+  "bragantino:emp-nathancamargo": {
+   "nome": "Nathan Camargo",
+   "c": "Bragantino",
+   "s": "bragantino",
+   "prova": "https://www.cbf.com.br/futebol-brasileiro/atletas/campeonato-brasileiro/serie-a/2026/646521",
+   "em": "2026-12-18"
+  },
+  "chapecoense:417350": {
+   "nome": "Kauê Arno",
+   "c": "Chapecoense",
+   "s": "chapecoense",
+   "prova": "https://www.cbf.com.br/futebol-brasileiro/atletas/campeonato-brasileiro/serie-a/2026/727683",
+   "em": "2026-12-18"
+  },
+  "corinthians:376482": {
+   "nome": "Matheus Corrêa",
+   "c": "Corinthians",
+   "s": "corinthians",
+   "prova": "https://www.cbf.com.br/futebol-brasileiro/atletas/campeonato-brasileiro/serie-a/2026/693871",
+   "em": "2026-12-18"
+  },
+  "corinthians:417419": {
+   "nome": "Luiz Fabio",
+   "c": "Corinthians",
+   "s": "corinthians",
+   "prova": "https://www.cbf.com.br/futebol-brasileiro/atletas/campeonato-brasileiro/serie-a/2026/620838",
+   "em": "2026-12-18"
+  },
+  "corinthians:421615": {
+   "nome": "Guilherme Caraguá",
+   "c": "Corinthians",
+   "s": "corinthians",
+   "prova": "https://www.cbf.com.br/futebol-brasileiro/atletas/campeonato-brasileiro/serie-a/2026/711019",
+   "em": "2026-12-18"
+  },
+  "corinthians:3126749": {
+   "nome": "Léonardo Rodrigues Silva",
+   "c": "Corinthians",
+   "s": "corinthians",
+   "prova": "https://www.cbf.com.br/futebol-brasileiro/atletas/campeonato-brasileiro/serie-a/2026/751120",
+   "em": "2026-12-18"
+  },
+  "corinthians:421609": {
+   "nome": "Christian Santos",
+   "c": "Flamengo",
+   "s": "flamengo",
+   "prova": "https://www.cbf.com.br/futebol-brasileiro/atletas/campeonato-brasileiro/serie-a/2026/669780",
+   "em": "2026-12-18"
+  },
+  "corinthians:emp-luizeduardo": {
+   "nome": "Luiz Eduardo",
+   "c": "Corinthians",
+   "s": "corinthians",
+   "prova": "https://www.cbf.com.br/futebol-brasileiro/atletas/campeonato-brasileiro/serie-a/2026/755154",
+   "em": "2026-12-18"
+  },
+  "coritiba:384025": {
+   "nome": "Matheus Dias",
+   "c": "Coritiba",
+   "s": "coritiba",
+   "prova": "https://www.cbf.com.br/futebol-brasileiro/atletas/campeonato-brasileiro/serie-a/2026/741404",
+   "em": "2026-12-18"
+  },
+  "coritiba:emp-thalissongabriel": {
+   "nome": "Thalisson Gabriel",
+   "c": "Coritiba",
+   "s": "coritiba",
+   "prova": "https://www.cbf.com.br/futebol-brasileiro/atletas/campeonato-brasileiro/serie-a/2026/552216",
+   "em": "2026-12-18"
+  },
+  "coritiba:emp-brayan": {
+   "nome": "Brayan",
+   "c": "Coritiba",
+   "s": "coritiba",
+   "prova": "https://www.cbf.com.br/futebol-brasileiro/atletas/campeonato-brasileiro/serie-a/2026/622924",
+   "em": "2026-12-18"
+  },
+  "cruzeiro:421405": {
+   "nome": "Gustavo Carvalho",
+   "c": "Cruzeiro",
+   "s": "cruzeiro",
+   "prova": "https://www.cbf.com.br/futebol-brasileiro/atletas/campeonato-brasileiro/serie-a/2026/694742",
+   "em": "2026-12-18"
+  },
+  "cruzeiro:421404": {
+   "nome": "Danilo Gimenes",
+   "c": "Cruzeiro",
+   "s": "cruzeiro",
+   "prova": "https://www.cbf.com.br/futebol-brasileiro/atletas/campeonato-brasileiro/serie-a/2026/753642",
+   "em": "2026-12-18"
+  },
+  "flamengo:3126267": {
+   "nome": "Isaac Gomes",
+   "c": "Flamengo",
+   "s": "flamengo",
+   "prova": "https://www.cbf.com.br/futebol-brasileiro/atletas/campeonato-brasileiro/serie-a/2026/742873",
+   "em": "2026-12-18"
+  },
+  "fluminense:422535": {
+   "nome": "Richard Wendel",
+   "c": "Fluminense",
+   "s": "fluminense",
+   "prova": "https://www.cbf.com.br/futebol-brasileiro/atletas/campeonato-brasileiro/serie-a/2026/714888",
+   "em": "2026-12-18"
+  },
+  "fluminense:emp-lucasjusten": {
+   "nome": "Lucas Justen",
+   "c": "Fluminense",
+   "s": "fluminense",
+   "prova": "https://www.cbf.com.br/futebol-brasileiro/atletas/campeonato-brasileiro/serie-a/2026/613379",
+   "em": "2026-12-18"
+  },
+  "internacional:emp-keiller": {
+   "nome": "Keiller",
+   "c": "Internacional",
+   "s": "internacional",
+   "prova": "https://www.cbf.com.br/futebol-brasileiro/atletas/campeonato-brasileiro/serie-a/2026/363886",
+   "em": "2026-12-18"
+  },
+  "mirassol:421444": {
+   "nome": "Felipe Pereira dos",
+   "c": "Mirassol",
+   "s": "mirassol",
+   "prova": "https://www.cbf.com.br/futebol-brasileiro/atletas/campeonato-brasileiro/serie-a/2026/696199",
+   "em": "2026-12-18"
+  },
+  "palmeiras:402698": {
+   "nome": "Thiago Soares",
+   "c": "Palmeiras",
+   "s": "palmeiras",
+   "prova": "https://www.cbf.com.br/futebol-brasileiro/atletas/campeonato-brasileiro/serie-a/2026/671873",
+   "em": "2026-12-18"
+  },
+  "palmeiras:emp-gilberto": {
+   "nome": "Gilberto",
+   "c": "Palmeiras",
+   "s": "palmeiras",
+   "prova": "https://www.cbf.com.br/futebol-brasileiro/atletas/campeonato-brasileiro/serie-a/2026/653061",
+   "em": "2026-12-18"
+  },
+  "palmeiras:emp-sorriso": {
+   "nome": "Sorriso",
+   "c": "Palmeiras",
+   "s": "palmeiras",
+   "prova": "https://www.cbf.com.br/futebol-brasileiro/atletas/campeonato-brasileiro/serie-a/2026/805054",
+   "em": "2026-12-18"
+  },
+  "santos:421476": {
+   "nome": "Kauan Barreto",
+   "c": "Santos",
+   "s": "santos",
+   "prova": "https://www.cbf.com.br/futebol-brasileiro/atletas/campeonato-brasileiro/serie-a/2026/749891",
+   "em": "2026-12-18"
+  },
+  "vasco:402639": {
+   "nome": "Anderson Felix",
+   "c": "Vasco",
+   "s": "vasco",
+   "prova": "https://www.cbf.com.br/futebol-brasileiro/atletas/campeonato-brasileiro/serie-a/2026/673199",
+   "em": "2026-12-18"
+  },
+  "vasco:emp-gb": {
+   "nome": "GB",
+   "c": "Vasco",
+   "s": "vasco",
+   "prova": "https://www.cbf.com.br/futebol-brasileiro/atletas/campeonato-brasileiro/serie-a/2026/647414",
+   "em": "2026-12-18"
   }
  },
  "sobre": "Origem conferida um a um (a ficha do jogador mostra o clube atual). Gerado por server/origens_ogol.py; pode ser completado à mão."

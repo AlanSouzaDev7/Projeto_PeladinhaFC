@@ -169,6 +169,21 @@ for cid in json.loads((pasta / "origens.json").read_text(encoding="utf-8"))["rot
         if not (j.get("origem") or {}).get("r"):
             sem_tarja.append(f"{cid}:{j['nome']}")
         com += bool((j.get("origem") or {}).get("c"))
+# ficha trocada por homônimo na ESPN (Luciano Rodríguez, 18/12/2026): nome e camisa batem, o ano de nascimento não
+import placar_api as P  # noqa: E402
+el = {"competicoes": {"x": {"clubes": {"609": {"jogadores": [["856143", "Luciano Rodríguez", "97", "CA", "2003-07-16"], ["1", "Kaio Jorge", "19", "CA", "2002-01-24"]]}}}}}
+errado = {"id": "118688", "displayName": "Luciano Rodríguez", "jersey": "97", "dateOfBirth": "2007-03-15T07:00Z", "age": 19, "position": {"abbreviation": "D"}}
+certo = {"id": "2", "displayName": "Kaio Jorge", "jersey": "19", "dateOfBirth": "2002-01-25T07:00Z", "age": 24, "position": {"abbreviation": "F"}}
+outra = {**errado, "id": "3", "jersey": "37"}
+assert P.MERC.corrige_homonimos("cruzeiro", [errado, certo, outra], el) == ["118688"]
+assert errado["dateOfBirth"] == "2003-07-16" and errado["age"] >= 23 and errado["position"]["abbreviation"] == "F"
+assert certo["dateOfBirth"] == "2002-01-25T07:00Z" and outra["age"] == 19
+
+# fotos da base: só até 21 anos, nome com duas palavras ou apelido conferido; nome exato ganha do parecido
+base = [{"txt": n, "alt": "", "src": f"https://clube/{i}.png"} for i, n in enumerate(["ISAAC", "ISAAC SOARES", "JOÃO PAULO", "FELIPE MACIEL"])]
+garotos = {"a": {"nome": "Isaac Silva", "apelido": "Isaac", "idade": 18}, "b": {"nome": "João Paulo", "idade": 19}, "c": {"nome": "Felipe", "idade": 18}, "d": {"nome": "João Paulo", "idade": 30}}
+assert P.FOTO.casar_base(base, garotos) == {"a": "https://clube/0.png", "b": "https://clube/2.png"}, P.FOTO.casar_base(base, garotos)
+
 # sem nenhuma tarja: os dados são de uma rodada do robô anterior a esta função; a próxima preenche
 assert not sem_tarja or not com, f"sem tarja: {sem_tarja[:10]}"
 print(f"monitor de saídas e origem: tudo certo ({len(livres)} livres no mercado, {com} jogadores com clube revelador)")

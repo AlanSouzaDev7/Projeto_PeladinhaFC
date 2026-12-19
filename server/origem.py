@@ -36,7 +36,7 @@ RAIZ = Path(__file__).resolve().parent.parent
 CONFERIDAS = RAIZ / "server" / "origens-conferidas.json"
 RESUMO = RAIZ / "server" / "dados-tm" / "origens.json"
 PUBLICO = RAIZ / "dados" / "mercado" / "origens.json"
-VERSAO = 3
+VERSAO = 4
 IDADE_BASE = 19  # time de base em que entrou até essa idade conta como formação
 IDADE_ESTREIA = 21  # primeiro clube da carreira publicada: até essa idade conta como revelação
 IDADE_TM = 23  # a primeira transferência conhecida até essa idade ainda é o começo da carreira
@@ -173,7 +173,7 @@ def pelas_transferencias(transf, nasc, princ):
 
 
 def resumir(bruto, nascimentos, hoje=None):
-    """Resumo do transfers.csv.gz: {clubes: {id: nome}, j: {id TM: [clube revelador, jovens...]}, nomes: {clube do site: {nome: id TM}}}."""
+    """Resumo do transfers.csv.gz: {clubes: {id: nome}, j: {id TM: [clube revelador, jovens...]}, nomes: {clube do site: {nome: [id TM, ano de nascimento]}}}."""
     linhas, quem = {}, {}
     for x in T.linhas_csv(bruto):
         pid, d = str(x.get("player_id") or ""), (x.get("transfer_date") or "")[:10]
@@ -200,7 +200,7 @@ def resumir(bruto, nascimentos, hoje=None):
                     s = T.TM_SITE.get(princ.get(i, i))
                     if s:
                         por_nome[s][_chave(quem[pid])].add(pid)
-    unicos = {s: {n: next(iter(ids)) for n, ids in d.items() if n and len(ids) == 1} for s, d in por_nome.items()}
+    unicos = {s: {n: [next(iter(ids)), _ano(nascimentos.get(next(iter(ids))))] for n, ids in d.items() if n and len(ids) == 1} for s, d in por_nome.items()}
     return {"v": VERSAO, "clubes": clubes, "j": j, "nomes": unicos}
 
 
@@ -258,11 +258,16 @@ def aplicar(mercado, resumo, carreiras, rotulo_base, elencos=None, conferidas=No
     conta = Counter()
     for cid, d in mercado.items():
         for j in (d.get("elenco") or []) + (d.get("emprestados") or []):
-            tid = str((j.get("tm") or {}).get("id") or (nomes.get(cid) or {}).get(_chave(j.get("nome")))
-                      or (nomes.get(cid) or {}).get(_chave(j.get("nomeCompleto"))) or "")
+            tid = str((j.get("tm") or {}).get("id") or "")
+            nasc = _ano(j.get("nasc"), j.get("idade"), hoje)
+            if not tid:  # pelo nome, no mesmo clube: só com a idade batendo (há dois "Vitinho" que passaram pelo Athletico)
+                for n in (j.get("nome"), j.get("nomeCompleto")):
+                    achado = (nomes.get(cid) or {}).get(_chave(n))
+                    if achado and (not nasc or (achado[1] and abs(achado[1] - nasc) <= 1)):
+                        tid = str(achado[0])
+                        break
             if tid in dono_tid and str(j.get("id")).isdigit() and dono_tid[tid][1] != str(j["id"]):
                 tid = ""
-            nasc = _ano(j.get("nasc"), j.get("idade"), hoje)
             base = (j.get("base") or {}).get("clube")
             daqui = carreiras.get(cid) or {}
             car = daqui.get(str(j.get("id"))) or daqui.get(str(j.get("espn")))

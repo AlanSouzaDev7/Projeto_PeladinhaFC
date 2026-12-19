@@ -1250,6 +1250,7 @@ def update_squads():
     order = {"G": 0, "D": 1, "M": 2, "F": 3}
     for cid, c in CLUBS.items():
         d = get_json(f"{ESPN}/site/v2/sports/soccer/bra.1/teams/{c['espn']}/roster")
+        MERC.corrige_homonimos(cid, d.get("athletes", []))
         rows = []
         for a in d.get("athletes", []):
             p = (a.get("position") or {}).get("abbreviation", "M")

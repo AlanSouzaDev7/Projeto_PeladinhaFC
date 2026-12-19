@@ -35,6 +35,17 @@ export const PAGINAS = {
   vitoria: "https://ecvitoria.com.br/elenco/masculino/",
 };
 
+// páginas públicas das categorias de base (conferidas em 18/12/2026): os garotos que a ESPN lista no profissional mas que
+// só têm foto no Sub-20 ou Sub-17. Vão num campo à parte ("base"): server/fotos.py só as usa para quem tem até 21 anos.
+// Grêmio e Santos recusam acesso automático, o Cruzeiro pede login e os outros não publicam o elenco da base.
+export const BASE = {
+  bahia: ["https://www.esporteclubebahia.com.br/elenco/pivetes-de-aco/", "https://www.esporteclubebahia.com.br/elenco/sub-17/"],
+  chapecoense: ["https://chapecoense.com/sub-20/", "https://chapecoense.com/elenco-sub-17/"],
+  coritiba: ["https://www.coritiba.com.br/elenco/sub-20"],
+  internacional: ["https://internacional.com.br/equipes/sub-20-masculino", "https://internacional.com.br/equipes/sub-17-masculino"],
+  palmeiras: ["https://www.palmeiras.com.br/futebol-sub-20/", "https://www.palmeiras.com.br/futebol-sub-17/"],
+};
+
 async function robotsPermite(ctx, url) {
   try {
     const u = new URL(url);
@@ -165,6 +176,11 @@ const resultado = { quando: Date.now() / 1000, clubes: {} };
 for (const [cid, url] of Object.entries(PAGINAS)) {
   if (so.length && !so.includes(cid)) continue;
   const r = await lerClube(ctx, cid, url);
+  for (const u of BASE[cid] || []) {
+    const b = await lerClube(ctx, cid, u);
+    if (b.fotos) (r.base = r.base || []).push(...b.fotos);
+    console.log(`fotos dos clubes: ${cid} (base) ${b.erro ? "ERRO " + b.erro : (b.fotos.length + " fotos")}`);
+  }
   resultado.clubes[cid] = r;
   console.log(`fotos dos clubes: ${cid} ${r.erro ? "ERRO " + r.erro : (r.fotos.length + " fotos")}`);
 }

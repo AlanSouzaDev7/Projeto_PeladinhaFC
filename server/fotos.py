@@ -65,6 +65,21 @@ def bloqueadas():
     return _bloq[0]
 
 
+_apel = [None]
+
+
+def apelidos():
+    """{"clube:id": {"nome", "tm", "prova"}}: quem o clube ou o Transfermarkt publica com outro nome (o "Gustavo Mosquito"
+    da ESPN é o Gustavo Silva no site do Mirassol). Cada um conferido pelo nascimento ou pelo número da camisa."""
+    if _apel[0] is None:
+        try:
+            d = json.load(open(os.path.join(P.ROOT, "server", "fotos-apelidos.json"), encoding="utf-8"))
+            _apel[0] = d.get("jogadores") or {}
+        except Exception:
+            _apel[0] = {}
+    return _apel[0]
+
+
 def bloqueada(aid, src):
     return bool(src) and src in bloqueadas().get(str(aid), set())
 
@@ -183,7 +198,7 @@ def alvos():
         o = out.setdefault(cid, {})
         d = mc.get(cid) or {}
         for j in d.get("elenco", []):
-            o[str(j["id"])] = {"nome": j["nome"], "completo": j.get("nomeCompleto"), "num": j.get("num"), "espn": str(j["id"]), "clubes": [],
+            o[str(j["id"])] = {"nome": j["nome"], "completo": j.get("nomeCompleto"), "num": j.get("num"), "espn": str(j["id"]), "clubes": [], "idade": j.get("idade"),
                                "tmFoto": (j.get("tm") or {}).get("f")}
         for e in d.get("emprestados", []):
             o[str(e["id"])] = {"nome": e["nome"], "espn": str(e.get("espn") or "") if e.get("confirmado") else "",
@@ -192,6 +207,12 @@ def alvos():
         for aid, j in ((jg.get(cid) or {}).get("jogadores") or {}).items():
             if str(aid) not in o and j.get("n"):
                 o[str(aid)] = {"nome": j["n"], "espn": str(aid), "clubes": []}
+        for aid, info in o.items():
+            a = apelidos().get(f"{cid}:{aid}") or {}
+            if a.get("nome"):
+                info["apelido"] = a["nome"]
+            if a.get("tm"):
+                info["tmFoto"] = info.get("tmFoto") or a["tm"]
     return out
 
 
@@ -231,7 +252,7 @@ def ler_sites(forcar=False):
 NOTICIA = re.compile(r"\b\d{1,2}\s+(de\s+)?(jan|fev|mar|abr|mai|jun|jul|ago|set|out|nov|dez)[a-z]*\.?\s+(de\s+)?\d{4}\b|\b\d{1,2}/\d{1,2}/\d{2,4}\b", re.I)
 RUIDO = {"foto", "site", "slider", "sem", "superbet", "santinho", "goleiro", "goleiros", "zagueiro", "zagueiros", "lateral", "direito",
          "esquerdo", "volante", "meia", "meio", "campo", "atacante", "atacantes", "png", "jpg", "jpeg", "webp", "squad", "member", "atleta",
-         "fut", "prof", "masc", "gol", "zag", "lat", "vol", "ata", "mei"}
+         "fut", "prof", "masc", "campista", "jpg", "scaled", "gol", "zag", "lat", "vol", "ata", "mei"}
 
 
 def _tokens(txt):
@@ -260,6 +281,14 @@ def _arquivo(src):
     return re.sub(r"\?.*$", "", str(src or "")).rstrip("/").rsplit("/", 1)[-1].lower()
 
 
+def casar_base(fotos, jogadores):
+    """Fotos das páginas da base (Sub-20, Sub-17) para os garotos sem foto no profissional. Mais exigente que casar(): até
+    21 anos e nome com duas palavras, ou o apelido conferido (num Sub-20 há três "Felipe", e o errado é pior que nenhum)."""
+    def serve(i):
+        return not i.get("fora") and (i.get("idade") or 18) <= 21 and (i.get("apelido") or len(_tokens(i.get("nome"))) >= 2)
+    return casar(fotos, {aid: ({**i, "nome": i["apelido"], "completo": None} if i.get("apelido") else i) for aid, i in jogadores.items() if serve(i)})
+
+
 def casar(fotos, jogadores):
     """{id do jogador: endereço da foto}. Uma foto vale para o jogador quando todas as palavras do nome dele (ou do nome
     completo) estão no cartão; com mais de um cartão possível, ganha o que tem o nome no texto da foto ou no nome do
@@ -270,14 +299,15 @@ def casar(fotos, jogadores):
     for aid, info in jogadores.items():
         if info.get("fora"):
             continue
-        nomes = [n for n in (info.get("nome"), info.get("completo")) if n]
+        nomes = [n for n in (info.get("nome"), info.get("completo"), info.get("apelido")) if n]
         hits = []
         for i, (toks, fortes, nums, _src) in enumerate(cards):
             melhor = 0
             for n in nomes:
                 nt = set(P.JOG._norm(n)) - {"de", "da", "do", "dos", "das", "e"}
                 if nt and nt <= toks:
-                    melhor = max(melhor, len(nt) * 2 + (4 if nt <= fortes else 0) + (3 if info.get("num") and str(info["num"]) in nums else 0))
+                    melhor = max(melhor, len(nt) * 2 + (4 if nt <= fortes else 0) + (3 if info.get("num") and str(info["num"]) in nums else 0)
+                                 + (1 if nt == {x for x in toks if not x.isdigit()} else 0))  # "Isaac" é o cartão "Isaac", não o "Isaac Soares"
             if melhor:
                 hits.append((melhor, i))
         hits.sort(reverse=True)
@@ -383,6 +413,9 @@ def atualizar(max_baixar=400):
     if privadas_ligadas():
         sites = ler_sites(forcar=virada)
         site_por_clube = {cid: casar(((sites.get("clubes") or {}).get(cid) or {}).get("fotos"), jogs) for cid, jogs in alvo.items()}
+        for cid, jogs in alvo.items():
+            da_base = casar_base(((sites.get("clubes") or {}).get(cid) or {}).get("base"), {a: i for a, i in jogs.items() if a not in site_por_clube[cid]})
+            site_por_clube[cid] = {**da_base, **site_por_clube[cid]}
         af_on = bool(os.environ.get("API_FOOTBALL_KEY", "").strip())
         # ESPN: só para quem não tem foto do clube nem do TheSportsDB (um pedido HEAD por jogador, revisto a cada 7 dias)
         testar = []

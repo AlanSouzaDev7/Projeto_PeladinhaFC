@@ -21,6 +21,7 @@ import re
 import time
 import urllib.parse
 from concurrent.futures import ThreadPoolExecutor
+from datetime import date
 
 P = None  # módulo placar_api
 FE = None  # server/fontes_elenco.py (ligado pelo placar_api)
@@ -466,9 +467,45 @@ def _acha_global(nome, pos, glob, destino=None):
     return melhor
 
 
+_POS_TM = {"GOL": "G", "ZAG": "D", "LE": "D", "LD": "D", "VOL": "M", "MC": "M", "ME": "M", "MD": "M", "MEI": "M", "PE": "F", "PD": "F", "SA": "F", "CA": "F"}  # siglas da ESPN
+
+
+def corrige_homonimos(cid, atletas, elencos=None):
+    """A ESPN às vezes troca a ficha de um jogador pela de um homônimo (18/12/2026: o Luciano Rodríguez do Cruzeiro, de 2003,
+    virou o zagueiro de 2007 do Nacional-URU, e com ele foram idade, valor e contrato). Quando nome e número da camisa batem
+    com um só jogador do elenco atual do clube no Transfermarkt e o ano de nascimento não, valem o nascimento, a idade e a
+    posição de lá. Devolve os ids corrigidos."""
+    try:
+        import carreiras_tm as T
+        if elencos is None:
+            with open(os.path.join(P.ROOT, "server", "dados-tm", "elencos.json"), encoding="utf-8") as f:
+                elencos = json.load(f)
+        linhas = [j for c in elencos["competicoes"].values() for t, cl in c["clubes"].items() if T.TM_SITE.get(str(t)) == cid for j in cl.get("jogadores") or []]
+    except Exception as e:
+        P.log("mercado: conferência de homônimos indisponível", e)
+        return []
+    feitos = []
+    for a in atletas:
+        nasc, num = (a.get("dateOfBirth") or "")[:10], str(a.get("jersey") or "")
+        if not nasc or not num:
+            continue
+        iguais = {str(j[0]): j for j in linhas if str(j[2]) == num and _norm(j[1]) == _norm(a.get("displayName") or a.get("fullName") or "")}
+        if len(iguais) != 1:
+            continue
+        j = next(iter(iguais.values()))
+        if not j[4] or j[4][:4] == nasc[:4]:
+            continue
+        a["dateOfBirth"], a["age"] = j[4], int((date.today() - date.fromisoformat(j[4])).days // 365.25)
+        if _POS_TM.get(j[3]):
+            a["position"] = {"abbreviation": _POS_TM[j[3]]}
+        feitos.append(str(a.get("id")))
+    return feitos
+
+
 def elenco_clube(cid, ultimas=None, emp_cache=None):
     espn = P.CLUBS[cid]["espn"]
     r = P.get_json(f"{SB}/bra.1/teams/{espn}/roster")
+    corrige_homonimos(cid, r.get("athletes", []))
     forca = _forcas("bra.1").get(espn, 1.0)
     mins, jogos = _minutos(cid)
     ultimas = ultimas or {}

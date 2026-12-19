@@ -1,0 +1,322 @@
+{
+ "_sobre": "Jogadores que o site do clube ou o Transfermarkt publica com outro nome, conferidos um a um em 18/12/2026. nome = como aparece no site do clube; tm = arquivo do retrato no Transfermarkt. Usado por server/fotos.py.",
+ "jogadores": {
+  "athletico-pr:315789": {
+   "tm": "1115489-1725225408.jpg",
+   "prova": "mesmo nascimento e clube (Felipinho, Club Athletico Paranaense, Transfermarkt 1115489)"
+  },
+  "athletico-pr:361357": {
+   "tm": "1004728-1671048506.jpg",
+   "prova": "mesmo nascimento e clube (Dudu, Club Athletico Paranaense, Transfermarkt 1004728)"
+  },
+  "athletico-pr:361393": {
+   "tm": "1122597-1680440996.jpg",
+   "prova": "mesmo nascimento e clube (Matheus Soares, Club Athletico Paranaense, Transfermarkt 1122597)"
+  },
+  "athletico-pr:emp-habraao": {
+   "tm": "965630-1686620788.jpg",
+   "prova": "mesmo nome, clube dono e clube atual (Habraão, Sport Club do Recife, Transfermarkt 965630)"
+  },
+  "athletico-pr:emp-raul": {
+   "tm": "479587-1561449428.jpg",
+   "prova": "mesmo nome, clube dono e clube atual (Raul, Cuiabá Esporte Clube (MT), Transfermarkt 479587)"
+  },
+  "athletico-pr:emp-romeobenitez": {
+   "tm": "978951-1727450593.jpg",
+   "prova": "mesmo nome, clube dono e clube atual (Romeo Benítez, Club Olimpia, Transfermarkt 978951)"
+  },
+  "atletico-mg:215934": {
+   "nome": "Cassierra",
+   "prova": "mesmo número de camisa e clube",
+   "tm": "362667-1756747129.png"
+  },
+  "atletico-mg:286703": {
+   "nome": "Reinier",
+   "prova": "mesmo número de camisa e clube",
+   "tm": "627226-1698056316.jpg"
+  },
+  "atletico-mg:398946": {
+   "nome": "Índio",
+   "prova": "mesmo número de camisa e clube",
+   "tm": "1339551-1759166458.jpeg"
+  },
+  "bahia:400318": {
+   "nome": "Fredi Lipert",
+   "prova": "mesmo nascimento no registro da CBF e no cadastro do site",
+   "tm": "1254082-1769167388.png"
+  },
+  "bahia:410922": {
+   "nome": "Lyan",
+   "prova": "mesmo nascimento no registro da CBF e no cadastro do site",
+   "tm": "1420525-1769167131.png"
+  },
+  "bahia:417982": {
+   "nome": "Fábio",
+   "prova": "mesmo nascimento no registro da CBF e no cadastro do site"
+  },
+  "bahia:422022": {
+   "nome": "Iuri",
+   "prova": "único com esse nome e a posição"
+  },
+  "botafogo:400952": {
+   "nome": "Carlos Eduardo da Silva Santos",
+   "prova": "a ficha /elenco/futebol/kadu do site do Botafogo; Kadu Santos, mesmo nascimento, no Transfermarkt 1095624"
+  },
+  "bragantino:289910": {
+   "tm": "574765-1662650599.jpg",
+   "prova": "mesmo nascimento e clube (Praxedes, Red Bull Bragantino, Transfermarkt 574765)"
+  },
+  "bragantino:319950": {
+   "tm": "668234-1662648283.jpg",
+   "prova": "mesmo nascimento e clube (Bruninho, Red Bull Bragantino, Transfermarkt 668234)"
+  },
+  "bragantino:357358": {
+   "tm": "1084081-1713627870.jpg",
+   "prova": "mesmo nascimento e clube (Gustavo Neves, Red Bull Bragantino, Transfermarkt 1084081)"
+  },
+  "bragantino:emp-nathancamargo": {
+   "tm": "1015962-1684596833.jpg",
+   "prova": "mesmo nome, clube dono e clube atual (Nathan Camargo, Vila Nova Futebol Clube (GO), Transfermarkt 1015962)"
+  },
+  "chapecoense:3096758": {
+   "nome": "Luciano",
+   "prova": "único com esse nome"
+  },
+  "chapecoense:3102524": {
+   "nome": "Kassio",
+   "prova": "único com esse nome"
+  },
+  "chapecoense:319739": {
+   "tm": "722133-1759511454.jpg",
+   "prova": "mesmo nascimento e clube (Carvalheira, Associação Chapecoense de Futebol, Transfermarkt 722133)"
+  },
+  "chapecoense:400910": {
+   "nome": "Gleidson Lima",
+   "prova": "mesmo nascimento no registro da CBF e no cadastro do site"
+  },
+  "chapecoense:417350": {
+   "nome": "Kauê",
+   "prova": "único com esse nome; registro da CBF"
+  },
+  "chapecoense:418723": {
+   "tm": "1141141-1685726096.jpeg",
+   "prova": "mesmo nascimento e clube (Vinicius Eduardo, Associação Chapecoense de Futebol, Transfermarkt 1141141)"
+  },
+  "chapecoense:421903": {
+   "nome": "Iago Gnoatto",
+   "prova": "mesmo nascimento no registro da CBF e no cadastro do site"
+  },
+  "chapecoense:421904": {
+   "nome": "Godoy",
+   "prova": "único com esse sobrenome"
+  },
+  "corinthians:216098": {
+   "tm": "323934-1774482314.jpg",
+   "prova": "o Matheus Pereira do Corinthians (nascido em 25/02/1998, Transfermarkt 323934) não é o do Cruzeiro (05/05/1996, 225984)"
+  },
+  "corinthians:272533": {
+   "tm": "594226-1725325967.jpg",
+   "prova": "mesmo nascimento e clube (Matheuzinho, Sport Club Corinthians Paulista, Transfermarkt 594226)"
+  },
+  "coritiba:3139449": {
+   "nome": "Gabriel Ibson",
+   "prova": "nome completo no arquivo"
+  },
+  "coritiba:417362": {
+   "nome": "Miguel Kayk",
+   "prova": "nome completo no arquivo (Miguel Kayk da Silva) e ano 2007 na página"
+  },
+  "coritiba:417542": {
+   "nome": "Lucas Crepaldi",
+   "prova": "ano 2007 na página"
+  },
+  "coritiba:417545": {
+   "nome": "Khensane",
+   "prova": "ano 2009 na página"
+  },
+  "coritiba:5334106": {
+   "nome": "Vitor Martinelli",
+   "prova": "nome completo no arquivo"
+  },
+  "cruzeiro:370814": {
+   "tm": "1182665-1737992293.jpeg",
+   "prova": "mesmo nascimento e clube (Néiser Villarreal, Cruzeiro Esporte Clube, Transfermarkt 1182665)"
+  },
+  "cruzeiro:emp-guimeira": {
+   "tm": "1083238-1766503609.jpg",
+   "prova": "mesmo nome, clube dono e clube atual (Gui Meira, CD Feirense, Transfermarkt 1083238)"
+  },
+  "cruzeiro:emp-japa": {
+   "tm": "432157-1708568681.jpg",
+   "prova": "mesmo nome, clube dono e clube atual (Japa, Mirassol Futebol Clube (SP), Transfermarkt 432157)"
+  },
+  "cruzeiro:emp-tevis": {
+   "tm": "1220061-1774737189.JPG",
+   "prova": "mesmo nome, clube dono e clube atual (Tevis, Yokohama F. Marinos, Transfermarkt 1220061)"
+  },
+  "gremio:379334": {
+   "nome": "Thiago Beltrame",
+   "prova": "mesmo nascimento (02/07/2003) e clube no Transfermarkt 959088"
+  },
+  "gremio:380443": {
+   "nome": "Riquelme",
+   "prova": "mesmo nascimento (13/08/2006) e clube no Transfermarkt 1221317"
+  },
+  "internacional:270260": {
+   "nome": "Alerrandro",
+   "prova": "mesmo número de camisa e clube",
+   "tm": "371996-1739819632.png"
+  },
+  "internacional:3106016": {
+   "nome": "Filipe Sírio",
+   "prova": "nome e posição"
+  },
+  "internacional:417351": {
+   "nome": "Denis",
+   "prova": "único com esse nome"
+  },
+  "internacional:422157": {
+   "nome": "Luiz Felipe",
+   "prova": "mesmo nascimento no registro da CBF e no cadastro do site"
+  },
+  "internacional:422158": {
+   "nome": "Gabriel Vinicius",
+   "prova": "nome e categoria"
+  },
+  "mirassol:218913": {
+   "nome": "Fernandinho",
+   "prova": "mesmo número de camisa e clube",
+   "tm": "442818-1748472749.jpg"
+  },
+  "mirassol:250904": {
+   "nome": "Gustavo Silva",
+   "prova": "mesmo número de camisa e clube",
+   "tm": "636314-1770333725.jpg"
+  },
+  "mirassol:269848": {
+   "nome": "Wallisson",
+   "prova": "mesmo número de camisa e clube",
+   "tm": "742073-1661021964.jpg"
+  },
+  "mirassol:299967": {
+   "nome": "Igor Formiga",
+   "prova": "mesmo número de camisa e clube",
+   "tm": "688690-1661023067.jpg"
+  },
+  "mirassol:358337": {
+   "nome": "Japa",
+   "prova": "mesmo número de camisa e clube",
+   "tm": "432157-1708568681.jpg"
+  },
+  "mirassol:emp-rodrigorodrigues": {
+   "tm": "537928-1725061282.jpg",
+   "prova": "mesmo nome, clube dono e clube atual (Rodrigo Rodrigues, Cuiabá Esporte Clube (MT), Transfermarkt 537928)"
+  },
+  "palmeiras:402695": {
+   "nome": "Erick Belé",
+   "prova": "mesmo nascimento no registro da CBF e no cadastro do site",
+   "tm": "1180021-1697290801.jpg"
+  },
+  "palmeiras:402697": {
+   "nome": "Robson",
+   "prova": "mesmo nascimento no registro da CBF e no cadastro do site"
+  },
+  "palmeiras:402698": {
+   "nome": "Thiago",
+   "prova": "único com esse nome e a posição"
+  },
+  "palmeiras:402701": {
+   "nome": "Luis Pacheco",
+   "prova": "mesmo nascimento no registro da CBF e no cadastro do site",
+   "tm": "1268048-1761612108.png"
+  },
+  "palmeiras:413749": {
+   "nome": "Derick",
+   "prova": "mesmo nascimento no registro da CBF e no cadastro do site"
+  },
+  "palmeiras:421487": {
+   "nome": "Koné",
+   "prova": "único com esse nome e a posição"
+  },
+  "palmeiras:421488": {
+   "nome": "Eduardo",
+   "prova": "mesmo nascimento no registro da CBF e no cadastro do site"
+  },
+  "palmeiras:421506": {
+   "nome": "Isaac",
+   "prova": "mesmo nascimento no registro da CBF e no cadastro do site (os outros Isaac têm sobrenome na página)"
+  },
+  "palmeiras:421538": {
+   "nome": "Kauã Nunes",
+   "prova": "mesmo nascimento no registro da CBF e no cadastro do site"
+  },
+  "palmeiras:5334383": {
+   "nome": "Geovanne",
+   "prova": "único com esse nome e a posição"
+  },
+  "palmeiras:emp-micael": {
+   "tm": "867847-1771694541.jpg",
+   "prova": "mesmo nome, clube dono e clube atual (Micael, Inter Miami CF, Transfermarkt 867847)"
+  },
+  "remo:201793": {
+   "nome": "Zé Welison",
+   "prova": "mesmo nascimento no registro da CBF e no cadastro do site",
+   "tm": "323452-1599563317.jpg"
+  },
+  "remo:271706": {
+   "tm": "882916-1706845789.jpg",
+   "prova": "mesmo nascimento e clube (Matheus Felipe, Clube do Remo (PA), Transfermarkt 882916)",
+   "nome": "Matheus Felipe"
+  },
+  "remo:359364": {
+   "nome": "David Braga",
+   "prova": "mesmo nascimento no registro da CBF e no cadastro do site"
+  },
+  "remo:emp-dodo": {
+   "tm": "281837-1553784332.jpg",
+   "prova": "mesmo nome, clube dono e clube atual (Dodô, Vila Nova Futebol Clube (GO), Transfermarkt 281837)"
+  },
+  "santos:330665": {
+   "nome": "Miguelito",
+   "prova": "mesmo nascimento no registro da CBF e no cadastro do site",
+   "tm": "1063811-1674435475.jpg"
+  },
+  "sao-paulo:383041": {
+   "tm": "1219851-1759453311.jpeg",
+   "prova": "mesmo nascimento e clube (Paulinho, São Paulo Futebol Clube, Transfermarkt 1219851)"
+  },
+  "vasco:417752": {
+   "tm": "1355262-1791403497.png",
+   "prova": "mesmo nascimento e clube (JV Fonseca, Clube de Regatas Vasco da Gama, Transfermarkt 1355262)"
+  },
+  "vasco:emp-raybreno": {
+   "tm": "1083974-1768992421.png",
+   "prova": "mesmo nome, clube dono e clube atual (Ray Breno, Esporte Clube Juventude, Transfermarkt 1083974)"
+  },
+  "vitoria:218972": {
+   "nome": "Matheuzinho",
+   "prova": "mesmo número de camisa e clube",
+   "tm": "365368-1785749982.jpg"
+  },
+  "vitoria:285395": {
+   "tm": "642589-1701788278.jpg",
+   "prova": "mesmo nascimento e clube (Fabri, Esporte Clube Vitória, Transfermarkt 642589)"
+  },
+  "vitoria:286694": {
+   "tm": "388519-1590570239.jpg",
+   "prova": "mesmo nascimento e clube (Kike Saverio, Esporte Clube Vitória, Transfermarkt 388519)"
+  },
+  "vitoria:315766": {
+   "tm": "870778-1685711841.jpg",
+   "prova": "mesmo nascimento e clube (Mateus Silva, Esporte Clube Vitória, Transfermarkt 870778)"
+  },
+  "vitoria:emp-pepe": {
+   "tm": "606716-1772151807.png",
+   "prova": "mesmo nome, clube dono e clube atual (Pepê, Cuiabá Esporte Clube (MT), Transfermarkt 606716)"
+  },
+  "vitoria:emp-willeanlepo": {
+   "tm": "544464-1741362388.jpg",
+   "prova": "mesmo nome, clube dono e clube atual (Willean Lepo, Criciúma EC, Transfermarkt 544464)"
+  }
+ }
+}
