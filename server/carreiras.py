@@ -358,6 +358,15 @@ def monta_jogador(aid, nome, idade, cid, nomes_site, qid=None, wikidata=None, bu
     return (candidatas[0][1], candidatas[0][0]) if candidatas else ([], None)
 
 
+def nao_encolhe(antes, novo):
+    """Pesquisa refeita que volta vazia ou com menos clubes, para quem segue no mesmo clube, não troca a carreira que já se
+    tinha: fonte fora do ar não apaga passado (19/12/2026: o ogol passou a exigir desafio anti-robô e, conforme as pesquisas
+    de 30 dias venciam, 55 jogadores perderam a carreira, e com ela a origem, em um dia)."""
+    if antes and antes.get("cid") == novo["cid"] and len(antes.get("lista") or []) > len(novo.get("lista") or []):
+        return {**antes, "t": novo["t"]}
+    return novo
+
+
 def mescla_publicados(jog, publicados, agora):
     """Carreiras já publicadas (dados/carreiras/*.json) entram no cache quando o cache não tem lista para o jogador.
     Assim uma carreira encontrada nunca é trocada por "vazio" (em 19/11 o robô, com um cache antigo, apagou 271 delas).
@@ -366,7 +375,7 @@ def mescla_publicados(jog, publicados, agora):
     for cid, d in publicados.items():
         for aid, lista in (d or {}).items():
             atual = jog.get(str(aid))
-            if lista and (not atual or not atual.get("lista")):
+            if lista and (not atual or not atual.get("lista") or (atual.get("cid") == cid and len(atual["lista"]) < len(lista))):
                 jog[str(aid)] = {"cid": cid, "t": (atual or {}).get("t", agora), "fonte": (atual or {}).get("fonte") or "arquivo", "lista": lista}
                 n += 1
     return n
@@ -533,7 +542,7 @@ def gravar(forcar=False, limite=POR_RODADA, refazer_vazios=False):
             except Exception as ex:
                 P.log("carreiras (jogador)", nome, ex)
                 continue
-            jog[aid] = {"cid": cid, "t": agora, "fonte": fonte, "lista": lista}
+            jog[aid] = nao_encolhe(jog.get(aid), {"cid": cid, "t": agora, "fonte": fonte, "lista": lista})
             feitas += 1
         # progresso gravado a cada clube: se a pesquisa for interrompida, a próxima continua daqui (não recomeça do zero)
         CACHE.parent.mkdir(parents=True, exist_ok=True)

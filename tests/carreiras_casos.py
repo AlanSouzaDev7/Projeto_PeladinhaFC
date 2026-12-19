@@ -59,4 +59,9 @@ caso("emprestado que voltou: o vínculo em aberto conta como clube atual", W.clu
 jog = {"1": {"cid": "sao-paulo", "t": 5, "fonte": None, "lista": []}, "2": {"cid": "cruzeiro", "t": 5, "fonte": "espn", "lista": [{"c": "X"}, {"c": "Y"}]}}
 n = C.mescla_publicados(jog, {"sao-paulo": {"1": [{"c": "São Paulo", "i": 2022}], "3": [{"c": "A"}, {"c": "B"}]}, "cruzeiro": {"2": [{"c": "velho"}]}}, 99)
 caso("carreira publicada volta para o cache vazio; a do cache, quando existe, é mantida", n == 2 and jog["1"]["lista"][0]["c"] == "São Paulo" and jog["3"]["cid"] == "sao-paulo" and jog["2"]["lista"][0]["c"] == "X")
+velha = {"cid": "vasco", "t": 1, "fonte": "ogol", "lista": [{"c": "Atlético-MG"}, {"c": "Vasco"}]}
+caso("pesquisa refeita que volta vazia ou menor não apaga a carreira", C.nao_encolhe(velha, {"cid": "vasco", "t": 9, "fonte": None, "lista": []}) == {**velha, "t": 9}
+     and C.nao_encolhe(velha, {"cid": "vasco", "t": 9, "fonte": "espn", "lista": [{"c": "Vasco"}]})["lista"] == velha["lista"])
+caso("carreira maior ou de outro clube entra", C.nao_encolhe(velha, {"cid": "remo", "t": 9, "fonte": "x", "lista": [{"c": "Remo"}]})["cid"] == "remo"
+     and len(C.nao_encolhe(velha, {"cid": "vasco", "t": 9, "fonte": "x", "lista": [1, 2, 3]})["lista"]) == 3)
 print(f"\n{ok} casos das carreiras passaram")
