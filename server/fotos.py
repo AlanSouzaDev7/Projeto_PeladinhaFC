@@ -517,6 +517,30 @@ def pasta_de(u):
     return m.group(1) if m else None
 
 
+_CONF = [None]
+
+
+def conferidas():
+    """{clube: {id: {"u", "f"}}} de server/fotos-conferidas.json: fotos conferidas à mão. O robô só lê este arquivo: uma
+    rodada que começou antes do envio regrava js/fotos.js por cima (18/12/2026: 101 fotos sumiram do cadastro assim),
+    mas daqui elas voltam sozinhas. Vale também para quem já saiu do clube e ainda aparece nas notas e na seleção."""
+    if _CONF[0] is None:
+        try:
+            with open(os.path.join(P.ROOT, "server", "fotos-conferidas.json"), encoding="utf-8") as f:
+                _CONF[0] = json.load(f).get("clubes") or {}
+        except Exception as ex:
+            P.silencioso("fotos:conferidas", ex)
+            _CONF[0] = {}
+    out = {}
+    for cid, fs in _CONF[0].items():
+        for aid, f in fs.items():
+            rel = f"img/jogadores/{cid}/{aid}.webp"
+            v = _versao(rel)
+            if v:
+                out.setdefault(cid, {})[aid] = {"u": f"{rel}?v={v}", "f": f["f"]}
+    return out
+
+
 _PUB = [None, None]  # (data de modificação de js/fotos.js, {clube: {id: foto}})
 
 
@@ -528,6 +552,8 @@ def publicadas_por_clube():
         if _PUB[0] != mt:
             s = open(arq, encoding="utf-8").read()
             _PUB[0], _PUB[1] = mt, json.JSONDecoder().raw_decode(s[s.index("window.FOTOS = ") + len("window.FOTOS = "):])[0]
+            for cid, fs in conferidas().items():
+                _PUB[1].setdefault(cid, {}).update(fs)
     except Exception as ex:
         P.silencioso("fotos:publicadas-clube", ex)
         return {}
@@ -590,6 +616,7 @@ def do_clube(cid, c=None):
     ids = set(((jg.get(cid) or {}).get("jogadores") or {}).keys())
     d = mc.get(cid) or {}
     ids |= {str(j["id"]) for j in d.get("elenco", []) + d.get("emprestados", [])}
+    ids |= set(conferidas().get(cid) or {})
     out, pub, el = {}, publicadas_por_clube(), elencos_ativos()
     for aid in ids:
         f = foto_clube(cid, aid, c, pub, el)

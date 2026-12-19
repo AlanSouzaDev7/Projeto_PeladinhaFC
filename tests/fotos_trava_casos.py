@@ -84,4 +84,16 @@ caso("foto em fotos-bloqueadas.json não fica travada")
 publica({"cruzeiro": {"1": {"u": "img/jogadores/cruzeiro/1.webp?v=antiga", "f": "TheSportsDB"}}})
 assert F.travada("cruzeiro", "1") and not F.travada("cruzeiro", "999")
 caso("trava reconhecida para o monitor pular o download")
+# 6) as fotos conferidas (server/fotos-conferidas.json) valem mesmo quando outra rodada regravou js/fotos.js sem elas
+RAIZ = Path(__file__).resolve().parent.parent
+raiz_do_teste, F.P.ROOT, F._CONF[0] = F.P.ROOT, str(RAIZ), None
+lista = json.loads((RAIZ / "server" / "fotos-conferidas.json").read_text(encoding="utf-8"))["clubes"]
+conf = F.conferidas()
+faltam = [f"{c}/{a}" for c, fs in lista.items() for a in fs if a not in conf.get(c, {})]
+assert not faltam, f"foto conferida sem arquivo: {faltam}"
+F._PUB[0] = None
+pub = F.publicadas_por_clube()
+assert all(pub[c][a]["u"] == f["u"] for c, fs in conf.items() for a, f in fs.items())
+F.P.ROOT = raiz_do_teste
+caso("fotos conferidas sobrevivem a uma rodada que regrava o cadastro")
 print(f"{casos} casos da trava das fotos passaram")

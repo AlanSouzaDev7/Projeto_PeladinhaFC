@@ -1,0 +1,634 @@
+{
+ "_sobre": "Fotos conferidas uma a uma em 18/12/2026 (arquivo em img/jogadores/<clube>/<id>.webp). O robô só lê: server/fotos.py, conferidas().",
+ "clubes": {
+  "athletico-pr": {
+   "274442": {
+    "nome": "Julimar",
+    "f": "Transfermarkt",
+    "tm": "593205"
+   },
+   "315789": {
+    "nome": "Filipinho",
+    "f": "Transfermarkt"
+   },
+   "361357": {
+    "nome": "Eduardo",
+    "f": "Transfermarkt"
+   },
+   "361393": {
+    "nome": "Matheus Rocha",
+    "f": "Transfermarkt"
+   },
+   "417344": {
+    "nome": "Bruninho",
+    "f": "Transfermarkt",
+    "tm": "1500420"
+   },
+   "emp-habraao": {
+    "nome": "Habraão",
+    "f": "Transfermarkt"
+   },
+   "emp-raul": {
+    "nome": "Raul",
+    "f": "Transfermarkt"
+   },
+   "emp-romeobenitez": {
+    "nome": "Romeo Benítez",
+    "f": "Transfermarkt"
+   }
+  },
+  "atletico-mg": {
+   "181657": {
+    "nome": "Júnior Alonso",
+    "f": "Transfermarkt",
+    "tm": "273000"
+   },
+   "215934": {
+    "nome": "Mateo Casierra",
+    "f": "Clube"
+   },
+   "286703": {
+    "nome": "Reiner",
+    "f": "Clube"
+   },
+   "357697": {
+    "nome": "Iván Román",
+    "f": "Transfermarkt",
+    "tm": "1101447"
+   },
+   "398946": {
+    "nome": "Hendel Dos Santos",
+    "f": "Clube"
+   },
+   "emp-robertsantos": {
+    "nome": "Robert Santos",
+    "f": "Transfermarkt"
+   }
+  },
+  "bahia": {
+   "336604": {
+    "nome": "Gabriel Xavier",
+    "f": "Transfermarkt",
+    "tm": "740501"
+   },
+   "400318": {
+    "nome": "Fredi Lippert",
+    "f": "Clube"
+   },
+   "410922": {
+    "nome": "Lyan Araujo Santos",
+    "f": "Clube"
+   },
+   "417982": {
+    "nome": "Fabio",
+    "f": "Clube"
+   },
+   "418963": {
+    "nome": "Ryan Nascimento",
+    "f": "Clube"
+   },
+   "422022": {
+    "nome": "Iuri Jean Carlo Neres Dos Santos",
+    "f": "Clube"
+   },
+   "82782": {
+    "nome": "Santiago Ramos",
+    "f": "Transfermarkt",
+    "tm": "688593"
+   }
+  },
+  "botafogo": {
+   "138398": {
+    "nome": "Neto",
+    "f": "Transfermarkt",
+    "tm": "111819"
+   },
+   "195638": {
+    "nome": "Joaquín Correa",
+    "f": "Transfermarkt",
+    "tm": "227081"
+   },
+   "233826": {
+    "nome": "Raul",
+    "f": "Transfermarkt",
+    "tm": "520093"
+   },
+   "400952": {
+    "nome": "Kadu",
+    "f": "Clube"
+   },
+   "emp-artur": {
+    "nome": "Artur",
+    "f": "Clube"
+   }
+  },
+  "bragantino": {
+   "202485": {
+    "nome": "Pedro Henrique",
+    "f": "Transfermarkt",
+    "tm": "329720"
+   },
+   "289910": {
+    "nome": "Bruno Conceicão",
+    "f": "Transfermarkt"
+   },
+   "319950": {
+    "nome": "Bruno Gonçalves",
+    "f": "Transfermarkt"
+   },
+   "357358": {
+    "nome": "Gustavinho",
+    "f": "Transfermarkt"
+   },
+   "emp-nathancamargo": {
+    "nome": "Nathan Camargo",
+    "f": "Transfermarkt"
+   }
+  },
+  "chapecoense": {
+   "188034": {
+    "nome": "Walter Clar",
+    "f": "Transfermarkt",
+    "tm": "415843"
+   },
+   "198580": {
+    "nome": "Jean",
+    "f": "Transfermarkt",
+    "tm": "102574"
+   },
+   "236212": {
+    "nome": "Bruno Leonardo",
+    "f": "Transfermarkt",
+    "tm": "729587"
+   },
+   "270674": {
+    "nome": "Neto",
+    "f": "Transfermarkt",
+    "tm": "639751"
+   },
+   "276216": {
+    "nome": "Marcos Vinicius",
+    "f": "Transfermarkt",
+    "tm": "594006"
+   },
+   "301592": {
+    "nome": "Ênio",
+    "f": "Transfermarkt",
+    "tm": "740085"
+   },
+   "3093160": {
+    "nome": "Ígor Rampazzo",
+    "f": "Clube"
+   },
+   "3096758": {
+    "nome": "Luciano Bertolo Ludwig",
+    "f": "Clube"
+   },
+   "3102524": {
+    "nome": "Kássio Da Silva De Jesus",
+    "f": "Clube"
+   },
+   "319739": {
+    "nome": "Rafael Cavalheira",
+    "f": "Transfermarkt"
+   },
+   "400910": {
+    "nome": "Gleidson",
+    "f": "Clube"
+   },
+   "417350": {
+    "nome": "Kauê Arno",
+    "f": "Clube"
+   },
+   "418723": {
+    "nome": "Vinicius Eduardo De Almeida Gomes Da Sil",
+    "f": "Transfermarkt"
+   },
+   "421903": {
+    "nome": "Iago",
+    "f": "Clube"
+   },
+   "421904": {
+    "nome": "Kauan Godoy",
+    "f": "Clube"
+   }
+  },
+  "corinthians": {
+   "216098": {
+    "nome": "Matheus Pereira",
+    "f": "Transfermarkt"
+   },
+   "272533": {
+    "nome": "Mateuzinho",
+    "f": "Transfermarkt"
+   },
+   "emp-caca": {
+    "nome": "Cacá",
+    "f": "Clube"
+   }
+  },
+  "coritiba": {
+   "186589": {
+    "nome": "Willian",
+    "f": "Transfermarkt",
+    "tm": "252900"
+   },
+   "3139449": {
+    "nome": "Gabriel Ibson Evangelista Da Silva",
+    "f": "Clube"
+   },
+   "384025": {
+    "nome": "Matheus Dias",
+    "f": "Clube"
+   },
+   "384026": {
+    "nome": "Thiago Azaf",
+    "f": "Clube"
+   },
+   "417362": {
+    "nome": "Miguel Silva",
+    "f": "Clube"
+   },
+   "417542": {
+    "nome": "Crepaldi",
+    "f": "Clube"
+   },
+   "417545": {
+    "nome": "Khensane",
+    "f": "Clube"
+   },
+   "5334106": {
+    "nome": "Vitor Gabriel Boteon Martinelli",
+    "f": "Clube"
+   }
+  },
+  "cruzeiro": {
+   "205444": {
+    "nome": "Chico",
+    "f": "Transfermarkt",
+    "tm": "559602"
+   },
+   "287788": {
+    "nome": "Christian",
+    "f": "Transfermarkt",
+    "tm": "658678"
+   },
+   "317233": {
+    "nome": "Kaiki",
+    "f": "Transfermarkt",
+    "tm": "879217"
+   },
+   "370814": {
+    "nome": "Neyser Villareal",
+    "f": "Transfermarkt"
+   },
+   "emp-guimeira": {
+    "nome": "Gui Meira",
+    "f": "Transfermarkt"
+   },
+   "emp-japa": {
+    "nome": "Japa",
+    "f": "Transfermarkt"
+   },
+   "emp-tevis": {
+    "nome": "Tevis",
+    "f": "Transfermarkt"
+   }
+  },
+  "flamengo": {
+   "357117": {
+    "nome": "Lorran",
+    "f": "Transfermarkt",
+    "tm": "1009030"
+   },
+   "emp-allan": {
+    "nome": "Allan",
+    "f": "Transfermarkt"
+   }
+  },
+  "fluminense": {
+   "203693": {
+    "nome": "Keno",
+    "f": "Clube"
+   },
+   "333306": {
+    "nome": "Joaquín Lavega",
+    "f": "Clube"
+   },
+   "359912": {
+    "nome": "Facundo Bernal",
+    "f": "Transfermarkt",
+    "tm": "898350"
+   }
+  },
+  "gremio": {
+   "379334": {
+    "nome": "Thiago Stallbaum",
+    "f": "Clube"
+   },
+   "380443": {
+    "nome": "Riquelme Freitas",
+    "f": "Clube"
+   }
+  },
+  "internacional": {
+   "197052": {
+    "nome": "Rafael Borré",
+    "f": "Transfermarkt",
+    "tm": "323831"
+   },
+   "270260": {
+    "nome": "Alerrando",
+    "f": "Clube"
+   },
+   "3106016": {
+    "nome": "Filipe Borba Sirio",
+    "f": "Clube"
+   },
+   "417351": {
+    "nome": "Denis Marfo",
+    "f": "Clube"
+   },
+   "417352": {
+    "nome": "João Bezerra",
+    "f": "Clube"
+   },
+   "417353": {
+    "nome": "João Kempes",
+    "f": "Clube"
+   },
+   "422158": {
+    "nome": "Gabriel Vinicius Oliveira Da Silva",
+    "f": "Clube"
+   },
+   "422159": {
+    "nome": "Fabricio Prado",
+    "f": "Clube"
+   },
+   "emp-keiller": {
+    "nome": "Keiller",
+    "f": "Clube"
+   },
+   "emp-ramon": {
+    "nome": "Ramon",
+    "f": "Clube"
+   }
+  },
+  "mirassol": {
+   "214192": {
+    "nome": "Everton",
+    "f": "Transfermarkt",
+    "tm": "458251"
+   },
+   "218913": {
+    "nome": "Fernando",
+    "f": "Clube"
+   },
+   "250904": {
+    "nome": "Gustavo Mosquito",
+    "f": "Clube"
+   },
+   "269848": {
+    "nome": "Wallison Luiz",
+    "f": "Clube"
+   },
+   "299967": {
+    "nome": "Igor Marques",
+    "f": "Clube"
+   },
+   "358337": {
+    "nome": "João Wellington",
+    "f": "Clube"
+   },
+   "emp-rodrigorodrigues": {
+    "nome": "Rodrigo Rodrigues",
+    "f": "Transfermarkt"
+   }
+  },
+  "palmeiras": {
+   "3105977": {
+    "nome": "Miguel Bilong",
+    "f": "Clube"
+   },
+   "376480": {
+    "nome": "Luighi Hanri",
+    "f": "Transfermarkt",
+    "tm": "1158001"
+   },
+   "382966": {
+    "nome": "Allan Elias",
+    "f": "Transfermarkt",
+    "tm": "1082631"
+   },
+   "402695": {
+    "nome": "Erick Machado",
+    "f": "Clube"
+   },
+   "402697": {
+    "nome": "Robson",
+    "f": "Clube"
+   },
+   "402698": {
+    "nome": "Thiago Soares",
+    "f": "Clube"
+   },
+   "402701": {
+    "nome": "Luis Felipe",
+    "f": "Clube"
+   },
+   "405272": {
+    "nome": "Victor Gabriel",
+    "f": "Clube"
+   },
+   "413749": {
+    "nome": "Derick",
+    "f": "Clube"
+   },
+   "413761": {
+    "nome": "Luccas Ramon",
+    "f": "Clube"
+   },
+   "421486": {
+    "nome": "Luis Saboia",
+    "f": "Clube"
+   },
+   "421487": {
+    "nome": "Kone Zie Mohamed",
+    "f": "Clube"
+   },
+   "421488": {
+    "nome": "Eduardo",
+    "f": "Clube"
+   },
+   "421498": {
+    "nome": "Juan Gabriel",
+    "f": "Clube"
+   },
+   "421503": {
+    "nome": "André Lucas",
+    "f": "Clube"
+   },
+   "421504": {
+    "nome": "Ruan Yago",
+    "f": "Clube"
+   },
+   "421505": {
+    "nome": "Luiz Fernando",
+    "f": "Clube"
+   },
+   "421506": {
+    "nome": "Isaac",
+    "f": "Clube"
+   },
+   "421507": {
+    "nome": "João Paulo",
+    "f": "Clube"
+   },
+   "421538": {
+    "nome": "Kauã",
+    "f": "Clube"
+   },
+   "5334383": {
+    "nome": "Geovanne De Souza Soares",
+    "f": "Clube"
+   },
+   "emp-micael": {
+    "nome": "Micael",
+    "f": "Transfermarkt"
+   }
+  },
+  "remo": {
+   "201793": {
+    "nome": "José Welison",
+    "f": "Clube"
+   },
+   "271706": {
+    "nome": "Matheus Piauí",
+    "f": "Clube"
+   },
+   "290720": {
+    "nome": "João Pedro",
+    "f": "Transfermarkt",
+    "tm": "298410"
+   },
+   "301188": {
+    "nome": "Alef Manga",
+    "f": "Transfermarkt",
+    "tm": "612479"
+   },
+   "301543": {
+    "nome": "Patrick de Paula",
+    "f": "Transfermarkt",
+    "tm": "737821"
+   },
+   "359364": {
+    "nome": "David Francisco",
+    "f": "Clube"
+   },
+   "400948": {
+    "nome": "Alexandre",
+    "f": "Clube"
+   },
+   "emp-dodo": {
+    "nome": "Dodô",
+    "f": "Transfermarkt"
+   },
+   "emp-kadu": {
+    "nome": "Kadu",
+    "f": "Clube"
+   }
+  },
+  "santos": {
+   "201660": {
+    "nome": "Zé Rafael",
+    "f": "Transfermarkt",
+    "tm": "225432"
+   },
+   "234447": {
+    "nome": "Adonis Frias",
+    "f": "Transfermarkt",
+    "tm": "598838"
+   },
+   "292041": {
+    "nome": "Lautaro Díaz",
+    "f": "Transfermarkt",
+    "tm": "720294"
+   },
+   "330665": {
+    "nome": "Miguel Terceros",
+    "f": "Clube"
+   }
+  },
+  "sao-paulo": {
+   "297128": {
+    "nome": "Gonzalo Tapia",
+    "f": "Transfermarkt",
+    "tm": "662739"
+   },
+   "383041": {
+    "nome": "Paulo Sérgio",
+    "f": "Transfermarkt"
+   },
+   "399078": {
+    "nome": "Maik",
+    "f": "Transfermarkt",
+    "tm": "1027026"
+   },
+   "emp-alisson": {
+    "nome": "Alisson",
+    "f": "Clube"
+   }
+  },
+  "vasco": {
+   "269924": {
+    "nome": "Hugo Moura",
+    "f": "Transfermarkt",
+    "tm": "644157"
+   },
+   "417752": {
+    "nome": "Jotavve Fonseca",
+    "f": "Transfermarkt"
+   },
+   "emp-raybreno": {
+    "nome": "Ray Breno",
+    "f": "Transfermarkt"
+   }
+  },
+  "vitoria": {
+   "155156": {
+    "nome": "Gabriel",
+    "f": "Transfermarkt",
+    "tm": "79242"
+   },
+   "218972": {
+    "nome": "Matheus",
+    "f": "Clube"
+   },
+   "229392": {
+    "nome": "Aitor Cantalapiedra",
+    "f": "Transfermarkt",
+    "tm": "323740"
+   },
+   "285395": {
+    "nome": "Fabrício Santos",
+    "f": "Transfermarkt"
+   },
+   "286694": {
+    "nome": "Enrique Saverio",
+    "f": "Transfermarkt"
+   },
+   "315766": {
+    "nome": "Matheusinho",
+    "f": "Transfermarkt"
+   },
+   "emp-pepe": {
+    "nome": "Pepê",
+    "f": "Transfermarkt"
+   },
+   "emp-willeanlepo": {
+    "nome": "Willean Lepo",
+    "f": "Transfermarkt"
+   }
+  }
+ }
+}
