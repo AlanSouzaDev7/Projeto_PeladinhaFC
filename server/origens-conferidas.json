@@ -1252,6 +1252,20 @@
    "s": "vasco",
    "prova": "https://www.cbf.com.br/futebol-brasileiro/atletas/campeonato-brasileiro/serie-a/2026/647414",
    "em": "2026-12-18"
+  },
+  "flamengo:emp-pedrohenrique": {
+   "nome": "Pedro Henrique",
+   "c": "Paysandu",
+   "s": null,
+   "prova": "https://www.oliberal.com/esportes/paysandu/pedro-henrique-deixa-o-paysandu-e-viaja-ao-rio-para-se-apresentar-ao-flamengo-1.1181784",
+   "em": "2026-12-19"
+  },
+  "sao-paulo:emp-caualucca": {
+   "nome": "Cauã Lucca",
+   "c": "São Paulo",
+   "s": "sao-paulo",
+   "prova": "https://en.wikipedia.org/wiki/Cau%C3%A3_Lucca",
+   "em": "2026-12-19"
   }
  },
  "sobre": "Origem conferida um a um (a ficha do jogador mostra o clube atual). Gerado por server/origens_ogol.py; pode ser completado à mão."
