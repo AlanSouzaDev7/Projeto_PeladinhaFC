@@ -1,19 +1,9 @@
 {
- "atualizado": "2026-12-19T18:29:22-0300",
- "total": 1114,
- "comFoto": 1081,
- "achadasNestaRodada": 2,
+ "atualizado": "2026-12-19T18:46:38-0300",
+ "total": 1099,
+ "comFoto": 1067,
+ "achadasNestaRodada": 0,
  "faltam": [
-  {
-   "clube": "fluminense",
-   "id": "222955",
-   "nome": "Lima",
-   "nasc": null,
-   "min": 149,
-   "emprestadoA": null,
-   "buscas": 1,
-   "resultado": "sem-ficha"
-  },
   {
    "clube": "atletico-mg",
    "id": "398929",
@@ -111,8 +101,8 @@
    "nasc": "2006-02-16",
    "min": 0,
    "emprestadoA": null,
-   "buscas": 0,
-   "resultado": null
+   "buscas": 1,
+   "resultado": "sem-ficha"
   },
   {
    "clube": "chapecoense",
@@ -121,8 +111,8 @@
    "nasc": "2007-04-17",
    "min": 0,
    "emprestadoA": null,
-   "buscas": 0,
-   "resultado": null
+   "buscas": 1,
+   "resultado": "sem-ficha"
   },
   {
    "clube": "chapecoense",
@@ -131,8 +121,8 @@
    "nasc": null,
    "min": 0,
    "emprestadoA": "[[FK Banga Gargždai",
-   "buscas": 0,
-   "resultado": null
+   "buscas": 1,
+   "resultado": "sem-ficha"
   },
   {
    "clube": "corinthians",
@@ -141,8 +131,8 @@
    "nasc": "2007-02-06",
    "min": 0,
    "emprestadoA": null,
-   "buscas": 0,
-   "resultado": null
+   "buscas": 1,
+   "resultado": "sem-ficha"
   },
   {
    "clube": "coritiba",
@@ -151,8 +141,8 @@
    "nasc": null,
    "min": 0,
    "emprestadoA": "Independiente Juniors",
-   "buscas": 0,
-   "resultado": null
+   "buscas": 1,
+   "resultado": "sem-ficha"
   },
   {
    "clube": "flamengo",
@@ -161,8 +151,8 @@
    "nasc": "1996-12-28",
    "min": 0,
    "emprestadoA": null,
-   "buscas": 0,
-   "resultado": null
+   "buscas": 1,
+   "resultado": "sem-ficha"
   },
   {
    "clube": "fluminense",
@@ -171,8 +161,8 @@
    "nasc": "2008-05-16",
    "min": 0,
    "emprestadoA": null,
-   "buscas": 0,
-   "resultado": null
+   "buscas": 1,
+   "resultado": "sem-ficha"
   },
   {
    "clube": "fluminense",
@@ -181,8 +171,8 @@
    "nasc": "2008-01-31",
    "min": 0,
    "emprestadoA": null,
-   "buscas": 0,
-   "resultado": null
+   "buscas": 1,
+   "resultado": "sem-ficha"
   },
   {
    "clube": "fluminense",
@@ -191,8 +181,8 @@
    "nasc": "2005-07-15",
    "min": 0,
    "emprestadoA": null,
-   "buscas": 0,
-   "resultado": null
+   "buscas": 1,
+   "resultado": "sem-ficha"
   },
   {
    "clube": "fluminense",
@@ -201,8 +191,8 @@
    "nasc": "2005-09-12",
    "min": 0,
    "emprestadoA": null,
-   "buscas": 0,
-   "resultado": null
+   "buscas": 1,
+   "resultado": "sem-ficha"
   },
   {
    "clube": "fluminense",
@@ -211,8 +201,8 @@
    "nasc": null,
    "min": 0,
    "emprestadoA": "Juazeirense",
-   "buscas": 0,
-   "resultado": null
+   "buscas": 1,
+   "resultado": "sem-foto"
   },
   {
    "clube": "gremio",
@@ -221,8 +211,8 @@
    "nasc": "2008-07-27",
    "min": 0,
    "emprestadoA": null,
-   "buscas": 0,
-   "resultado": null
+   "buscas": 1,
+   "resultado": "sem-ficha"
   },
   {
    "clube": "mirassol",
