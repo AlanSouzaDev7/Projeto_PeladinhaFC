@@ -686,7 +686,9 @@ def atualizar():
 def gravar_js(dados):
     pasta = os.path.join(P.ROOT, "js", "competicoes")
     os.makedirs(pasta, exist_ok=True)
+    import escudos_locais as EL
     for cid, d in dados.items():
+        EL.competicao(d)  # escudos do próprio site no lugar dos externos e de quem não tinha
         txt = (f"/* Entre Linhas · autor: Alan Evangelista de Souza Martins — {d['nome']} {d['temporada']}: fases, jogos, tabelas, chave, artilharia e manchetes. Fonte: ESPN e Google Notícias. "
                f"Gerado por: python server/placar_api.py --snapshot */\nwindow.COMPETICOES = window.COMPETICOES || {{}};\n"
                f"window.COMPETICOES[{json.dumps(cid)}] = " + json.dumps(P.clean_deep(d), ensure_ascii=False, separators=(",", ":")) + ";\n")

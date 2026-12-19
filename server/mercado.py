@@ -442,7 +442,28 @@ def _overview_espn(aid, team_id):
         return None
 
 
-def _acha_global(nome, pos, glob, destino=None):
+def _vindos_do_dono(dono, destino, elencos=None):
+    """{(nome, camisa)} de quem está no DESTINO e, no Transfermarkt, chegou lá vindo do DONO do empréstimo."""
+    import valores_tm as VT
+    try:
+        if elencos is None:
+            with open(os.path.join(P.ROOT, "server", "dados-tm", "elencos.json"), encoding="utf-8") as f:
+                elencos = json.load(f)
+    except (OSError, ValueError):
+        return set()
+    out = set()
+    for c in (elencos.get("competicoes") or {}).values():
+        for cl in (c.get("clubes") or {}).values():
+            if VT.mesmo_clube(cl.get("nome") or "", destino):
+                for j in cl.get("jogadores") or []:
+                    antes = (j[9] or [None])[0] if len(j) > 9 else None
+                    antes = re.sub(r"^Joined from |^On loan from |; date:.*$", "", antes or "")
+                    if antes and VT.mesmo_clube(antes, dono):
+                        out.add((P.norm_txt(j[1]), str(j[2] or "")))
+    return out
+
+
+def _acha_global(nome, pos, glob, destino=None, dono=None, elencos=None):
     """Procura o emprestado no mercado global (elencos da ESPN): confirma onde ele está e traz id, idade, camisa.
     Só vale no time do DESTINO do empréstimo: antes, o primeiro homônimo de qualquer clube servia (o Rodriguinho do
     Cruzeiro, emprestado ao Fortaleza, virava o Rodriguinho do Bragantino, com escudo e foto de lá). Sem destino, ou o
@@ -452,6 +473,15 @@ def _acha_global(nome, pos, glob, destino=None):
         return None
     alvo = P.norm_txt(nome).split()
     melhor = None
+    # dois com o mesmo nome no destino (o Athletico tem o Gilberto, 33 anos, e o Gilberto Junior, 21, que é o do Palmeiras):
+    # vale quem chegou lá vindo do dono do empréstimo
+    vindos = _vindos_do_dono(dono, destino, elencos) if dono else set()
+    if vindos:
+        certos = [(tid, t, j) for tid, t in (glob or {}).get("times", {}).items() if VT.mesmo_clube(t.get("nome") or "", destino)
+                  for j in t["jogadores"] if alvo and set(alvo) <= set(P.norm_txt(j[1]).split()) and (P.norm_txt(j[1]), str(j[7] or "")) in vindos]
+        if len(certos) == 1:
+            tid, t, j = certos[0]
+            return {"id": j[0], "idade": j[2], "pos": j[3], "pais": j[4], "num": j[7], "time": tid, "timeNome": t["nome"], "timeLogo": t["logo"], "lg": t["lg"]}
     for tid, t in (glob or {}).get("times", {}).items():
         if not VT.mesmo_clube(t.get("nome") or "", destino):
             continue
@@ -554,7 +584,7 @@ def elenco_clube(cid, ultimas=None, emp_cache=None):
     glob = _ler("mercado-global.json")
     fora = []
     for x in emp["fora"]:
-        g = _acha_global(x["nome"], x["pos"], glob, x.get("clube"))
+        g = _acha_global(x["nome"], x["pos"], glob, x.get("clube"), (P.CLUBS[cid].get("busca") or cid).replace("-", " "))
         v = valor_estimado(g["idade"] if g else None, x["pos"], LIGAS["bra.1"][2], forca, 0.8)
         reg = {**x, "id": "emp-" + _norm(x["nome"]), "valor": int(v), "salario": salario_mensal_brl(v, LIGAS["bra.1"][2])}
         if g:

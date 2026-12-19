@@ -594,6 +594,8 @@ def foto_clube(cid, aid, c=None, pub=None, elencos=None):
         return t
     f = SUBST[(cid, aid)] if (cid, aid) in SUBST else foto_de(aid, c)
     dono = pasta_de((f or {}).get("u"))
+    if f and dono and dono != cid and aid.startswith("emp-"):
+        return None  # o id do emprestado é só o nome: o "emp-romulo" do Palmeiras não é o "emp-romulo" do Atlético-MG
     if f and dono and dono != cid:
         # a foto própria do homônimo neste clube (<id>-h, guardada quando a verificação achou duas pessoas com o mesmo
         # id) vale sempre mais que uma foto da pasta de outro clube

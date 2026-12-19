@@ -385,6 +385,8 @@ def rodar(mercado, glob=None, arquivo=None):
             times += [(t[0], t[1]) for t in (g.get("times") or {}).values() if len(t) > 1]
     esc = escudos(carreiras, times)
     conta = aplicar(mercado, resumo, carreiras, V.rotulo_base, _ler(RAIZ / "server" / "dados-tm" / "elencos.json"), esc=esc, livres=_ler(RAIZ / "dados" / "mercado" / "livres.json").get("jogadores") or [])
+    import escudos_locais as EL
+    EL.elencos(mercado)
     if resumo.get("j"):
         PUBLICO.write_text(json.dumps(publico(resumo, sorted(ids), esc, mercado, V.rotulo_base), ensure_ascii=False, separators=(",", ":")), encoding="utf-8", newline="\n")
     if P:

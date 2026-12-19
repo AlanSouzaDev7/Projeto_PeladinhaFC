@@ -29,6 +29,8 @@ import unicodedata
 import urllib.parse
 from pathlib import Path
 
+import escudos_locais as EL
+
 P = None  # módulo placar_api, ligado em placar_api.py
 RAIZ = Path(__file__).resolve().parent.parent
 SAIDA = RAIZ / "dados" / "carreiras"
@@ -454,7 +456,7 @@ def refazer_com_tm(arquivo=None, gravar_arquivos=True):
         out[cid] = saida
         if gravar_arquivos:
             SAIDA.mkdir(parents=True, exist_ok=True)
-            (SAIDA / f"{cid}.json").write_text(json.dumps(saida, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
+            (SAIDA / f"{cid}.json").write_text(json.dumps(EL.carreiras(saida), ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
     return out
 
 
@@ -556,7 +558,7 @@ def gravar(forcar=False, limite=POR_RODADA, refazer_vazios=False):
             lista = melhor_com_tm(lista, tm.get(str(r[4])), cid, nomes_site.get(cid, cid), escudos, nomes_site)
             if lista:
                 saida[str(r[4])] = lista
-        (SAIDA / f"{cid}.json").write_text(json.dumps(saida, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
+        (SAIDA / f"{cid}.json").write_text(json.dumps(EL.carreiras(saida), ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
         total += len(saida)
     return total
 

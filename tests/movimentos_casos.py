@@ -184,6 +184,25 @@ base = [{"txt": n, "alt": "", "src": f"https://clube/{i}.png"} for i, n in enume
 garotos = {"a": {"nome": "Isaac Silva", "apelido": "Isaac", "idade": 18}, "b": {"nome": "João Paulo", "idade": 19}, "c": {"nome": "Felipe", "idade": 18}, "d": {"nome": "João Paulo", "idade": 30}}
 assert P.FOTO.casar_base(base, garotos) == {"a": "https://clube/0.png", "b": "https://clube/2.png"}, P.FOTO.casar_base(base, garotos)
 
+# homônimo no clube do empréstimo: o Gilberto do Palmeiras no Athletico é o Gilberto Junior (21), não o Gilberto (33)
+glob = {"times": {"3458": {"nome": "Athletico-PR", "logo": "x", "lg": "bra.1", "jogadores": [["198761", "Gilberto", 33, "D", "bra", "", "3458", 12], ["361454", "Gilberto Junior", 21, "D", "bra", "", "3458", 2]]}}}
+el2 = {"competicoes": {"x": {"clubes": {"679": {"nome": "Club Athletico Paranaense", "jogadores": [
+    ["1093864", "Gilberto Junior", "2", "LD", "2005-03-27", ["Brazil"], 165, "D", "2026-01-07", ["Sociedade Esportiva Palmeiras", None]],
+    ["231614", "Gilberto", "12", "LD", "1993-03-07", ["Brazil"], 181, "D", "2026-07-01", ["Joined from Esporte Clube Bahia; date: 01/07/2026; fee: free transfer", None]]]}}}}}
+assert P.MERC._acha_global("Gilberto", "D", glob, "Athletico Paranaense", "Palmeiras", el2)["id"] == "361454"
+assert P.MERC._acha_global("Gilberto", "D", glob, "Athletico Paranaense", "Bahia", el2)["id"] == "198761"
+
+# escudos do próprio site: homônimo de clube, endereço externo e o clube do histórico do jogador
+import escudos_locais as EL  # noqa: E402
+EL._cad[0] = {"url": {"https://w/x.png": "img/escudos/clubes/x.webp"}, "nome": {"sampaio correa rj": "img/escudos/clubes/rj.webp"}, "clube": {"7|nacional": "img/a.webp", "*|iraty": "img/i.webp"}}
+assert EL.competicao({"a": [{"nome": "Sampaio Correa RJ", "logo": "https://w/x.png"}, {"nome": "Outro", "logo": "https://w/x.png"}, {"nome": "Bahia", "clube": "bahia", "logo": None}]}) == {
+    "a": [{"nome": "Sampaio Correa RJ", "logo": "img/escudos/clubes/rj.webp"}, {"nome": "Outro", "logo": "img/escudos/clubes/x.webp"}, {"nome": "Bahia", "clube": "bahia", "logo": None}]}
+assert EL.trecho({"c": "Nacional", "l": None}, "7")["l"] == "img/a.webp" and EL.trecho({"c": "Nacional", "l": None}, "8")["l"] is None
+EL._cad[0] = None
+cad = EL.cadastro()
+faltam = {v for k in ("url", "nome", "clube") for v in cad[k].values() if not (RAIZ / v).exists()}
+assert not faltam, f"escudo no cadastro sem arquivo: {sorted(faltam)[:5]}"
+
 # sem nenhuma tarja: os dados são de uma rodada do robô anterior a esta função; a próxima preenche
 assert not sem_tarja or not com, f"sem tarja: {sem_tarja[:10]}"
 print(f"monitor de saídas e origem: tudo certo ({len(livres)} livres no mercado, {com} jogadores com clube revelador)")

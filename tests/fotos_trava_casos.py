@@ -96,4 +96,30 @@ pub = F.publicadas_por_clube()
 assert all(pub[c][a]["u"] == f["u"] for c, fs in conf.items() for a, f in fs.items())
 F.P.ROOT = raiz_do_teste
 caso("fotos conferidas sobrevivem a uma rodada que regrava o cadastro")
+# 7) o id do emprestado é só o nome: a foto do "emp-romulo" de um clube nunca vale para o "emp-romulo" de outro
+F._PUB[0], F._CONF[0] = None, {}
+publica({"palmeiras": {}})
+assert F.foto_clube("palmeiras", "emp-fulano", {"j": {"emp-fulano": {"u": "img/jogadores/cruzeiro/1.webp?v=antiga", "f": "Transfermarkt"}}}, {}, {}) is None
+F._CONF[0] = None
+caso("emprestado de mesmo nome em outro clube não empresta a foto")
+
+# 8) a mesma imagem em duas pessoas: só quando o nome é o mesmo (o jogador e o registro dele no clube que o emprestou)
+import hashlib  # noqa: E402
+
+import escudos_locais as EL  # noqa: E402
+nomes, donos = {}, {}
+for arq in (RAIZ / "dados" / "mercado").glob("*.json"):
+    d = json.loads(arq.read_text(encoding="utf-8"))
+    if isinstance(d, dict) and "elenco" in d:
+        for j in d["elenco"] + d["emprestados"]:
+            nomes[(arq.stem, str(j["id"]))] = set(EL.chave(f"{j['nome']} {j.get('nomeCompleto') or ''}").split())
+MESMA = {("sao-paulo", "383041"), ("bragantino", "381286")}  # Paulo Sérgio é o Paulinho; Alexandre Cesar é o Alexandre Pena
+for c, fs in json.loads((RAIZ / "dados" / "fotos.json").read_text(encoding="utf-8")).items():
+    for a, f in fs.items():
+        arq = RAIZ / f["u"].split("?")[0]
+        if (c, a) in nomes and (c, a) not in MESMA and arq.exists():
+            donos.setdefault(hashlib.sha1(arq.read_bytes()).hexdigest(), []).append((c, a))
+cruzadas = [v for v in donos.values() if any(not nomes[x] & nomes[v[0]] for x in v)]
+assert not cruzadas, f"a mesma foto em pessoas diferentes: {cruzadas[:5]}"
+caso("nenhuma foto repetida em pessoas de nomes diferentes")
 print(f"{casos} casos da trava das fotos passaram")

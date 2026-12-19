@@ -7,6 +7,11 @@
     "f": "Transfermarkt",
     "tm": "593205"
    },
+   "3128428": {
+    "nome": "Daniel Troiano",
+    "f": "FotMob",
+    "id": 1797632
+   },
    "315789": {
     "nome": "Filipinho",
     "f": "Transfermarkt"
@@ -19,10 +24,90 @@
     "nome": "Matheus Rocha",
     "f": "Transfermarkt"
    },
+   "380149": {
+    "nome": "Lucas Amorim",
+    "f": "SofaScore",
+    "id": 2436884
+   },
+   "382862": {
+    "nome": "Guilherme Back",
+    "f": "SofaScore",
+    "id": 1631228
+   },
+   "382868": {
+    "nome": "Maksym Voronov",
+    "f": "SofaScore",
+    "id": 1804692
+   },
+   "400904": {
+    "nome": "Bruno Baldini",
+    "f": "SofaScore",
+    "id": 2055361
+   },
+   "401116": {
+    "nome": "Nicolas Azambuja",
+    "f": "SofaScore",
+    "id": 2009425
+   },
+   "403290": {
+    "nome": "Carlos Eduardo",
+    "f": "SofaScore",
+    "id": 2436848
+   },
+   "405455": {
+    "nome": "Vitinho",
+    "f": "SofaScore",
+    "id": 1882417
+   },
    "417344": {
     "nome": "Bruninho",
     "f": "Transfermarkt",
     "tm": "1500420"
+   },
+   "417345": {
+    "nome": "Claudinho",
+    "f": "SofaScore",
+    "id": 1633871
+   },
+   "417346": {
+    "nome": "Gustavo Veiga",
+    "f": "SofaScore",
+    "id": 1804699
+   },
+   "417347": {
+    "nome": "Kauan Stabelini",
+    "f": "SofaScore",
+    "id": 2025640
+   },
+   "417348": {
+    "nome": "Lucas Marezi",
+    "f": "SofaScore",
+    "id": 1804713
+   },
+   "417506": {
+    "nome": "Murilo Camargo",
+    "f": "SofaScore",
+    "id": 2727420
+   },
+   "417618": {
+    "nome": "Alemão",
+    "f": "SofaScore",
+    "id": 2440201
+   },
+   "418051": {
+    "nome": "Juliano Santini",
+    "f": "SofaScore",
+    "id": 1840909
+   },
+   "422534": {
+    "nome": "Arthur Monteiro",
+    "f": "SofaScore",
+    "id": 2067486
+   },
+   "422539": {
+    "nome": "Leonardo Cerci",
+    "f": "SofaScore",
+    "id": 1941551
    },
    "emp-habraao": {
     "nome": "Habraão",
@@ -51,18 +136,68 @@
     "nome": "Reiner",
     "f": "Clube"
    },
+   "3103553": {
+    "nome": "Gutte",
+    "f": "SofaScore",
+    "id": 1829037
+   },
    "357697": {
     "nome": "Iván Román",
     "f": "Transfermarkt",
     "tm": "1101447"
    },
+   "398930": {
+    "nome": "Kaio",
+    "f": "SofaScore",
+    "id": 2033878
+   },
    "398946": {
     "nome": "Hendel Dos Santos",
     "f": "Clube"
    },
+   "401051": {
+    "nome": "Wanderson Junior",
+    "f": "FotMob",
+    "id": 1839370
+   },
+   "410939": {
+    "nome": "Gabriel Veneno",
+    "f": "FotMob",
+    "id": 1823596
+   },
+   "415445": {
+    "nome": "Pedro Fachinetti",
+    "f": "SofaScore",
+    "id": 1883355
+   },
+   "417574": {
+    "nome": "Murillo Fernandes",
+    "f": "SofaScore",
+    "id": 1830289
+   },
+   "421541": {
+    "nome": "Mateus Romero",
+    "f": "SofaScore",
+    "id": 2405628
+   },
+   "422532": {
+    "nome": "Samuel Almeida",
+    "f": "SofaScore",
+    "id": 1822220
+   },
+   "5330627": {
+    "nome": "Vinicius Almeida",
+    "f": "FotMob",
+    "id": 2437695
+   },
    "emp-robertsantos": {
     "nome": "Robert Santos",
     "f": "Transfermarkt"
+   },
+   "emp-joaomarcelo": {
+    "nome": "João Marcelo",
+    "f": "FotMob",
+    "id": 1694848
    }
   },
   "bahia": {
@@ -113,13 +248,93 @@
     "f": "Transfermarkt",
     "tm": "520093"
    },
+   "3102502": {
+    "nome": "Victor Hugo Gonçalves Dos Santos",
+    "f": "SofaScore",
+    "id": 2081972
+   },
+   "381535": {
+    "nome": "Rhyan",
+    "f": "SofaScore",
+    "id": 1819829
+   },
+   "399181": {
+    "nome": "Cauã Zappelini",
+    "f": "SofaScore",
+    "id": 1828970
+   },
+   "399182": {
+    "nome": "Caio Valle",
+    "f": "SofaScore",
+    "id": 2028289
+   },
    "400952": {
     "nome": "Kadu",
     "f": "Clube"
    },
+   "402669": {
+    "nome": "Marcos Vinagre",
+    "f": "SofaScore",
+    "id": 2185481
+   },
+   "407245": {
+    "nome": "Riquelme Felipe",
+    "f": "SofaScore",
+    "id": 2058234
+   },
+   "411889": {
+    "nome": "Gabriel Da Silva Abdias",
+    "f": "SofaScore",
+    "id": 2084595
+   },
+   "414541": {
+    "nome": "Cleber Lucas Chieppe Chagas",
+    "f": "SofaScore",
+    "id": 1831094
+   },
+   "417755": {
+    "nome": "Arthur Novaes",
+    "f": "SofaScore",
+    "id": 1857051
+   },
+   "417757": {
+    "nome": "Miguel Caldas",
+    "f": "SofaScore",
+    "id": 1878740
+   },
+   "417805": {
+    "nome": "Felipe Januário",
+    "f": "SofaScore",
+    "id": 1828961
+   },
+   "417806": {
+    "nome": "Arthur Izaque",
+    "f": "SofaScore",
+    "id": 2428433
+   },
+   "417955": {
+    "nome": "Matheusinho",
+    "f": "SofaScore",
+    "id": 2446049
+   },
    "emp-artur": {
     "nome": "Artur",
     "f": "Clube"
+   },
+   "emp-jpgalvao": {
+    "nome": "JP Galvão",
+    "f": "FotMob",
+    "id": 1478312
+   },
+   "emp-kayke": {
+    "nome": "Kayke",
+    "f": "FotMob",
+    "id": 1706519
+   },
+   "emp-rwancruz": {
+    "nome": "Rwan Cruz",
+    "f": "FotMob",
+    "id": 1350129
    }
   },
   "bragantino": {
@@ -140,12 +355,97 @@
     "nome": "Gustavinho",
     "f": "Transfermarkt"
    },
+   "381282": {
+    "nome": "Gabriel Lopes",
+    "f": "SofaScore",
+    "id": 1591285
+   },
+   "381286": {
+    "nome": "Alexandre Cesar",
+    "f": "SofaScore",
+    "id": 1808042
+   },
+   "400891": {
+    "nome": "Yuri",
+    "f": "SofaScore",
+    "id": 1631403
+   },
+   "404204": {
+    "nome": "Luis Gustavo",
+    "f": "SofaScore",
+    "id": 2082087
+   },
+   "405498": {
+    "nome": "Weimar Vivas",
+    "f": "SofaScore",
+    "id": 2075010
+   },
+   "421416": {
+    "nome": "Jhuan Nunes",
+    "f": "SofaScore",
+    "id": 1828980
+   },
+   "421627": {
+    "nome": "Chrystian Delfino",
+    "f": "SofaScore",
+    "id": 1828981
+   },
+   "421629": {
+    "nome": "Vini Krygsman",
+    "f": "SofaScore",
+    "id": 2726136
+   },
+   "emp-alexandrepena": {
+    "nome": "Alexandre Pena",
+    "f": "SofaScore",
+    "id": 1808042
+   },
+   "emp-caetano": {
+    "nome": "Caetano",
+    "f": "FotMob",
+    "id": 1418761
+   },
+   "emp-dija": {
+    "nome": "Dija",
+    "f": "FotMob",
+    "id": 1416304
+   },
+   "emp-filipinho": {
+    "nome": "Filipinho",
+    "f": "FotMob",
+    "id": 1959876
+   },
+   "emp-nacholaquintana": {
+    "nome": "Nacho Laquintana",
+    "f": "Transfermarkt",
+    "id": "577407-1717523216.jpg"
+   },
    "emp-nathancamargo": {
     "nome": "Nathan Camargo",
     "f": "Transfermarkt"
+   },
+   "emp-riquelme": {
+    "nome": "Riquelme",
+    "f": "FotMob",
+    "id": 1657948
+   },
+   "emp-yurileles": {
+    "nome": "Yuri Leles",
+    "f": "SofaScore",
+    "id": 1808041
+   },
+   "emp-vitinhomota": {
+    "nome": "Vitinho Mota",
+    "f": "FotMob",
+    "id": 1748316
    }
   },
   "chapecoense": {
+   "165172": {
+    "nome": "Jonathan Palacios",
+    "f": "SofaScore",
+    "id": 2055304
+   },
    "188034": {
     "nome": "Walter Clar",
     "f": "Transfermarkt",
@@ -184,13 +484,33 @@
     "nome": "Luciano Bertolo Ludwig",
     "f": "Clube"
    },
+   "3097100": {
+    "nome": "Rosivan Macedo Soares",
+    "f": "SofaScore",
+    "id": 1474329
+   },
    "3102524": {
     "nome": "Kássio Da Silva De Jesus",
     "f": "Clube"
    },
+   "3106017": {
+    "nome": "Juan Ferreira Leite",
+    "f": "SofaScore",
+    "id": 2666138
+   },
+   "3108270": {
+    "nome": "Túlio Eduardo Silva De Oliveira",
+    "f": "SofaScore",
+    "id": 1609859
+   },
    "319739": {
     "nome": "Rafael Cavalheira",
     "f": "Transfermarkt"
+   },
+   "385180": {
+    "nome": "Rodrigo Endrio Azevedo Tiago",
+    "f": "SofaScore",
+    "id": 2537253
    },
    "400910": {
     "nome": "Gleidson",
@@ -204,6 +524,11 @@
     "nome": "Vinicius Eduardo De Almeida Gomes Da Sil",
     "f": "Transfermarkt"
    },
+   "421900": {
+    "nome": "Bernardo",
+    "f": "SofaScore",
+    "id": 2083031
+   },
    "421903": {
     "nome": "Iago",
     "f": "Clube"
@@ -211,6 +536,11 @@
    "421904": {
     "nome": "Kauan Godoy",
     "f": "Clube"
+   },
+   "421907": {
+    "nome": "Miguel",
+    "f": "SofaScore",
+    "id": 2537255
    }
   },
   "corinthians": {
@@ -221,6 +551,66 @@
    "272533": {
     "nome": "Mateuzinho",
     "f": "Transfermarkt"
+   },
+   "3126748": {
+    "nome": "Lucca Caramico",
+    "f": "SofaScore",
+    "id": 2150883
+   },
+   "3126749": {
+    "nome": "Léonardo Rodrigues Silva",
+    "f": "SofaScore",
+    "id": 2035731
+   },
+   "376482": {
+    "nome": "Matheus Corrêa",
+    "f": "SofaScore",
+    "id": 1597268
+   },
+   "379516": {
+    "nome": "Guilherme Pellegrin Almeida",
+    "f": "SofaScore",
+    "id": 1645927
+   },
+   "382961": {
+    "nome": "Luiz Fernando",
+    "f": "SofaScore",
+    "id": 2166174
+   },
+   "399414": {
+    "nome": "Jacaré",
+    "f": "FotMob",
+    "id": 1812271
+   },
+   "400429": {
+    "nome": "Nícollas",
+    "f": "SofaScore",
+    "id": 1892088
+   },
+   "400447": {
+    "nome": "Nicolas Araújo",
+    "f": "SofaScore",
+    "id": 1892087
+   },
+   "421414": {
+    "nome": "Iago Machado",
+    "f": "SofaScore",
+    "id": 2063667
+   },
+   "421612": {
+    "nome": "Gustavo Milani",
+    "f": "SofaScore",
+    "id": 2150737
+   },
+   "421613": {
+    "nome": "Pedro Thomas",
+    "f": "SofaScore",
+    "id": 1922600
+   },
+   "421617": {
+    "nome": "Kayque",
+    "f": "SofaScore",
+    "id": 2150882
    },
    "emp-caca": {
     "nome": "Cacá",
@@ -260,6 +650,16 @@
    "5334106": {
     "nome": "Vitor Gabriel Boteon Martinelli",
     "f": "Clube"
+   },
+   "emp-jamersonbahia": {
+    "nome": "Jamerson Bahia",
+    "f": "Transfermarkt",
+    "id": "613641-1679499822.jpg"
+   },
+   "emp-thalissongabriel": {
+    "nome": "Thalisson Gabriel",
+    "f": "Transfermarkt",
+    "id": "874307-1662692858.jpg"
    }
   },
   "cruzeiro": {
@@ -282,6 +682,51 @@
     "nome": "Neyser Villareal",
     "f": "Transfermarkt"
    },
+   "383088": {
+    "nome": "Alessandro",
+    "f": "SofaScore",
+    "id": 1836907
+   },
+   "403572": {
+    "nome": "Kauã Moraes Silva",
+    "f": "SofaScore",
+    "id": 2057367
+   },
+   "404207": {
+    "nome": "Vitor Hugo",
+    "f": "SofaScore",
+    "id": 1882779
+   },
+   "410897": {
+    "nome": "Gustavo Alves",
+    "f": "SofaScore",
+    "id": 2026388
+   },
+   "413768": {
+    "nome": "Pietro Tavares",
+    "f": "SofaScore",
+    "id": 1882777
+   },
+   "421402": {
+    "nome": "Eduardo Pape",
+    "f": "SofaScore",
+    "id": 2077305
+   },
+   "421403": {
+    "nome": "André Balbino",
+    "f": "SofaScore",
+    "id": 1882772
+   },
+   "421405": {
+    "nome": "Gustavo Carvalho",
+    "f": "SofaScore",
+    "id": 1831097
+   },
+   "421406": {
+    "nome": "Kelvin Coutinho",
+    "f": "SofaScore",
+    "id": 1633799
+   },
    "emp-guimeira": {
     "nome": "Gui Meira",
     "f": "Transfermarkt"
@@ -301,6 +746,76 @@
     "f": "Transfermarkt",
     "tm": "1009030"
    },
+   "386253": {
+    "nome": "Diego Reyes",
+    "f": "SofaScore",
+    "id": 1883955
+   },
+   "400275": {
+    "nome": "Luiz Felipe",
+    "f": "SofaScore",
+    "id": 1883345
+   },
+   "401309": {
+    "nome": "Johnny Góes",
+    "f": "SofaScore",
+    "id": 2063998
+   },
+   "402494": {
+    "nome": "Joshua",
+    "f": "SofaScore",
+    "id": 1883287
+   },
+   "402703": {
+    "nome": "Douglas Telles",
+    "f": "SofaScore",
+    "id": 2747674
+   },
+   "402709": {
+    "nome": "Jhefinho",
+    "f": "SofaScore",
+    "id": 2492140
+   },
+   "414359": {
+    "nome": "Josmar",
+    "f": "SofaScore",
+    "id": 2338346
+   },
+   "415443": {
+    "nome": "Ramires",
+    "f": "SofaScore",
+    "id": 2408576
+   },
+   "415444": {
+    "nome": "Gabriel Werneck",
+    "f": "SofaScore",
+    "id": 2408578
+   },
+   "417653": {
+    "nome": "Alan Santos",
+    "f": "SofaScore",
+    "id": 1883272
+   },
+   "417895": {
+    "nome": "João Vitor",
+    "f": "SofaScore",
+    "id": 1883338
+   },
+   "417897": {
+    "nome": "Daniel Thuram",
+    "f": "SofaScore",
+    "id": 2456574
+   },
+   "419154": {
+    "nome": "Gabriel Amancio",
+    "f": "SofaScore",
+    "id": 2470985
+   },
+   "421508": {
+    "nome": "Juan Sayago",
+    "f": "SofaScore",
+    "id": 2489688
+   },
    "emp-allan": {
     "nome": "Allan",
     "f": "Transfermarkt"
@@ -311,6 +826,16 @@
     "nome": "Keno",
     "f": "Clube"
    },
+   "3125131": {
+    "nome": "Andrey Oliveira Carneiro",
+    "f": "SofaScore",
+    "id": 2204999
+   },
+   "3125447": {
+    "nome": "Zafir Morais",
+    "f": "SofaScore",
+    "id": 1884820
+   },
    "333306": {
     "nome": "Joaquín Lavega",
     "f": "Clube"
@@ -319,6 +844,86 @@
     "nome": "Facundo Bernal",
     "f": "Transfermarkt",
     "tm": "898350"
+   },
+   "379485": {
+    "nome": "Isack Pelé",
+    "f": "SofaScore",
+    "id": 2029454
+   },
+   "398661": {
+    "nome": "Gustavo Felix",
+    "f": "SofaScore",
+    "id": 2075011
+   },
+   "398663": {
+    "nome": "Kaio Borges",
+    "f": "SofaScore",
+    "id": 1884771
+   },
+   "402955": {
+    "nome": "Léo Jance",
+    "f": "SofaScore",
+    "id": 1631686
+   },
+   "403159": {
+    "nome": "Wesley Natã",
+    "f": "SofaScore",
+    "id": 2082072
+   },
+   "403160": {
+    "nome": "Vagno",
+    "f": "SofaScore",
+    "id": 2025579
+   },
+   "403162": {
+    "nome": "Keven Samuel",
+    "f": "SofaScore",
+    "id": 1884778
+   },
+   "404205": {
+    "nome": "Naarã",
+    "f": "SofaScore",
+    "id": 1862242
+   },
+   "421390": {
+    "nome": "Ruan Sales",
+    "f": "SofaScore",
+    "id": 2754465
+   },
+   "422535": {
+    "nome": "Richard Wendel",
+    "f": "SofaScore",
+    "id": 1884802
+   },
+   "emp-freitas": {
+    "nome": "Freitas",
+    "f": "FotMob",
+    "id": 1908925
+   },
+   "emp-gustavocintra": {
+    "nome": "Gustavo Cintra",
+    "f": "SofaScore",
+    "id": 1524117
+   },
+   "emp-joaoloiola": {
+    "nome": "João Loiola",
+    "f": "SofaScore",
+    "id": 1631683
+   },
+   "emp-lucasjusten": {
+    "nome": "Lucas Justen",
+    "f": "FotMob",
+    "id": 1526858
+   },
+   "emp-santimoreno": {
+    "nome": "Santi Moreno",
+    "f": "Transfermarkt",
+    "id": "654766-1774730806.jpg"
+   },
+   "emp-joaoneto": {
+    "nome": "João Neto",
+    "f": "FotMob",
+    "id": 1268757
    }
   },
   "gremio": {
@@ -329,6 +934,61 @@
    "380443": {
     "nome": "Riquelme Freitas",
     "f": "Clube"
+   },
+   "402662": {
+    "nome": "Vitor Ramon",
+    "f": "SofaScore",
+    "id": 2110827
+   },
+   "417484": {
+    "nome": "Jeferson Forneck",
+    "f": "SofaScore",
+    "id": 1588363
+   },
+   "421521": {
+    "nome": "João Borne",
+    "f": "SofaScore",
+    "id": 1920472
+   },
+   "421522": {
+    "nome": "Lucca",
+    "f": "SofaScore",
+    "id": 2137967
+   },
+   "421524": {
+    "nome": "Danillo",
+    "f": "SofaScore",
+    "id": 1922938
+   },
+   "421525": {
+    "nome": "Benjamin",
+    "f": "SofaScore",
+    "id": 2152582
+   },
+   "421526": {
+    "nome": "Emanuel Mariano",
+    "f": "FotMob",
+    "id": 1958478
+   },
+   "421527": {
+    "nome": "Harlley",
+    "f": "SofaScore",
+    "id": 2152881
+   },
+   "421529": {
+    "nome": "Lago Menezes",
+    "f": "SofaScore",
+    "id": 2137969
+   },
+   "421530": {
+    "nome": "Fellipe Magalhães",
+    "f": "SofaScore",
+    "id": 2026332
+   },
+   "421531": {
+    "nome": "Adrielson",
+    "f": "SofaScore",
+    "id": 2075539
    }
   },
   "internacional": {
@@ -357,6 +1017,11 @@
     "nome": "João Kempes",
     "f": "Clube"
    },
+   "422157": {
+    "nome": "Luiz Felipe De Morais Francisco",
+    "f": "SofaScore",
+    "id": 2198867
+   },
    "422158": {
     "nome": "Gabriel Vinicius Oliveira Da Silva",
     "f": "Clube"
@@ -364,6 +1029,11 @@
    "422159": {
     "nome": "Fabricio Prado",
     "f": "Clube"
+   },
+   "emp-gabrielbarros": {
+    "nome": "Gabriel Barros",
+    "f": "FotMob",
+    "id": 1171459
    },
    "emp-keiller": {
     "nome": "Keiller",
@@ -492,9 +1162,24 @@
     "nome": "Geovanne De Souza Soares",
     "f": "Clube"
    },
+   "emp-gilberto": {
+    "nome": "Gilberto",
+    "f": "FotMob",
+    "id": 1815988
+   },
    "emp-micael": {
     "nome": "Micael",
     "f": "Transfermarkt"
+   },
+   "emp-sorriso": {
+    "nome": "Sorriso",
+    "f": "FotMob",
+    "id": 1920166
+   },
+   "emp-romulo": {
+    "nome": "Rômulo",
+    "f": "FotMob",
+    "id": 1414404
    }
   },
   "remo": {
@@ -529,6 +1214,11 @@
     "nome": "Alexandre",
     "f": "Clube"
    },
+   "421940": {
+    "nome": "Miguel",
+    "f": "SofaScore",
+    "id": 2566534
+   },
    "emp-dodo": {
     "nome": "Dodô",
     "f": "Transfermarkt"
@@ -557,6 +1247,51 @@
    "330665": {
     "nome": "Miguel Terceros",
     "f": "Clube"
+   },
+   "374817": {
+    "nome": "Nicola Profeta",
+    "f": "SofaScore",
+    "id": 1482342
+   },
+   "413770": {
+    "nome": "Vinícius Rocha",
+    "f": "SofaScore",
+    "id": 2330986
+   },
+   "417617": {
+    "nome": "Pepê Fermino",
+    "f": "SofaScore",
+    "id": 1888796
+   },
+   "417953": {
+    "nome": "Pedro Assis",
+    "f": "SofaScore",
+    "id": 1831085
+   },
+   "418214": {
+    "nome": "Fernando Pradella Rocha",
+    "f": "SofaScore",
+    "id": 2405585
+   },
+   "421473": {
+    "nome": "Arthur Vale",
+    "f": "SofaScore",
+    "id": 2547482
+   },
+   "421474": {
+    "nome": "David Nogueira",
+    "f": "SofaScore",
+    "id": 1888608
+   },
+   "421478": {
+    "nome": "Samuel Mendes",
+    "f": "SofaScore",
+    "id": 2550839
+   },
+   "421479": {
+    "nome": "Vinicius Fabri",
+    "f": "SofaScore",
+    "id": 1888803
    }
   },
   "sao-paulo": {
@@ -564,6 +1299,16 @@
     "nome": "Gonzalo Tapia",
     "f": "Transfermarkt",
     "tm": "662739"
+   },
+   "371433": {
+    "nome": "Matheus Ferreira",
+    "f": "SofaScore",
+    "id": 1482352
+   },
+   "380969": {
+    "nome": "Juan Potes",
+    "f": "SofaScore",
+    "id": 1805105
    },
    "383041": {
     "nome": "Paulo Sérgio",
@@ -573,6 +1318,26 @@
     "nome": "Maik",
     "f": "Transfermarkt",
     "tm": "1027026"
+   },
+   "421412": {
+    "nome": "Robert William",
+    "f": "SofaScore",
+    "id": 2547501
+   },
+   "421413": {
+    "nome": "Felipe Oliveira",
+    "f": "SofaScore",
+    "id": 1631890
+   },
+   "421415": {
+    "nome": "Brenno",
+    "f": "SofaScore",
+    "id": 2727428
+   },
+   "5335314": {
+    "nome": "Lucas Miranda De Souza",
+    "f": "FotMob",
+    "id": 2492089
    },
    "emp-alisson": {
     "nome": "Alisson",
@@ -585,16 +1350,101 @@
     "f": "Transfermarkt",
     "tm": "644157"
    },
+   "379363": {
+    "nome": "Euder",
+    "f": "SofaScore",
+    "id": 1644844
+   },
+   "398510": {
+    "nome": "Alison",
+    "f": "SofaScore",
+    "id": 2028670
+   },
+   "398722": {
+    "nome": "Riquelme Avellar",
+    "f": "SofaScore",
+    "id": 2026623
+   },
+   "402620": {
+    "nome": "Andrey Fernandes",
+    "f": "SofaScore",
+    "id": 2039991
+   },
+   "402621": {
+    "nome": "Breno Vereza",
+    "f": "SofaScore",
+    "id": 1634143
+   },
+   "407363": {
+    "nome": "Diego Minete",
+    "f": "SofaScore",
+    "id": 2337474
+   },
+   "409768": {
+    "nome": "Bruno André",
+    "f": "SofaScore",
+    "id": 2026626
+   },
+   "417750": {
+    "nome": "Alex Bruno",
+    "f": "SofaScore",
+    "id": 2026092
+   },
    "417752": {
     "nome": "Jotavve Fonseca",
     "f": "Transfermarkt"
    },
+   "421394": {
+    "nome": "Wanyson Nogueira",
+    "f": "SofaScore",
+    "id": 2026615
+   },
+   "421395": {
+    "nome": "Breno Sales",
+    "f": "SofaScore",
+    "id": 2550519
+   },
+   "421396": {
+    "nome": "Gustavo Guimarães",
+    "f": "SofaScore",
+    "id": 2026625
+   },
+   "421398": {
+    "nome": "Lucca Guima",
+    "f": "SofaScore",
+    "id": 2026815
+   },
+   "421399": {
+    "nome": "Léo Félix",
+    "f": "SofaScore",
+    "id": 1857947
+   },
+   "421400": {
+    "nome": "Samuel de Jesus",
+    "f": "SofaScore",
+    "id": 2161941
+   },
+   "421401": {
+    "nome": "Marcão",
+    "f": "SofaScore",
+    "id": 2161940
+   },
    "emp-raybreno": {
     "nome": "Ray Breno",
     "f": "Transfermarkt"
+   },
+   "emp-walacefalcao": {
+    "nome": "Walace Falcão",
+    "f": "SofaScore",
+    "id": 2028691
    }
   },
   "vitoria": {
+   "131954": {
+    "nome": "Nicolas Celis",
+    "f": "SofaScore",
+    "id": 2427206
+   },
    "155156": {
     "nome": "Gabriel",
     "f": "Transfermarkt",
@@ -617,9 +1467,59 @@
     "nome": "Enrique Saverio",
     "f": "Transfermarkt"
    },
+   "3097346": {
+    "nome": "Darlan Silva Dutra",
+    "f": "SofaScore",
+    "id": 1959800
+   },
+   "3098485": {
+    "nome": "Alex Bruno Da Costa Lima",
+    "f": "SofaScore",
+    "id": 1468444
+   },
+   "3138214": {
+    "nome": "Hiago Fernandes Da Costa",
+    "f": "SofaScore",
+    "id": 2797159
+   },
    "315766": {
     "nome": "Matheusinho",
     "f": "Transfermarkt"
+   },
+   "402660": {
+    "nome": "Gean",
+    "f": "SofaScore",
+    "id": 2025513
+   },
+   "402661": {
+    "nome": "Marcos Vinicius",
+    "f": "SofaScore",
+    "id": 2028798
+   },
+   "417834": {
+    "nome": "Ivan",
+    "f": "SofaScore",
+    "id": 2442382
+   },
+   "420159": {
+    "nome": "Anderson Bispo Dos Santos",
+    "f": "SofaScore",
+    "id": 2441013
+   },
+   "emp-lawan": {
+    "nome": "Lawan",
+    "f": "SofaScore",
+    "id": 1587979
+   },
+   "emp-luisaucelio": {
+    "nome": "Luis Aucélio",
+    "f": "FotMob",
+    "id": 1681902
+   },
+   "emp-luismiguel": {
+    "nome": "Luis Miguel",
+    "f": "FotMob",
+    "id": 1661231
    },
    "emp-pepe": {
     "nome": "Pepê",
@@ -628,6 +1528,16 @@
    "emp-willeanlepo": {
     "nome": "Willean Lepo",
     "f": "Transfermarkt"
+   },
+   "emp-dudumiraima": {
+    "nome": "Dudu Miraíma",
+    "f": "FotMob",
+    "id": 1179045
+   },
+   "402428": {
+    "nome": "Kauan Santos",
+    "f": "FotMob",
+    "id": 1764234
    }
   }
  }

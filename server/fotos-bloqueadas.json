@@ -16,5 +16,91 @@
     ],
     "motivo": "A cópia guardada (TheSportsDB, adotada sem o endereço de origem) é de outro jogador, com a camisa do Mirassol. Conferido em 25/11/2026 com a foto do Transfermarkt.",
     "quando": "2026-11-25"
+  },
+  "emp-joaomarcelo": {
+    "nome": "João Marcelo (atletico-mg)",
+    "src": [],
+    "arquivos": [
+      "img/jogadores/atletico-mg/emp-joaomarcelo.webp?v=b1de6d26"
+    ],
+    "motivo": "Foto de homônimo; a ficha certa passou pelo clube dono e pelo do empréstimo",
+    "quando": "2026-12-19"
+  },
+  "emp-dudumiraima": {
+    "nome": "Dudu Miraíma (vitoria)",
+    "src": [
+      "https://img.a.transfermarkt.technology/portrait/header/691811-1683397765.jpg"
+    ],
+    "arquivos": [
+      "img/jogadores/vitoria/emp-dudumiraima.webp?v=15bd099e"
+    ],
+    "motivo": "Foto de homônimo; a ficha certa passou pelo clube dono e pelo do empréstimo",
+    "quando": "2026-12-19"
+  },
+  "emp-vitinhomota": {
+    "nome": "Vitinho Mota (bragantino)",
+    "src": [
+      "https://img.a.transfermarkt.technology/portrait/header/323944-1485420673.jpg"
+    ],
+    "arquivos": [
+      "img/jogadores/bragantino/emp-vitinhomota.webp?v=c413810f"
+    ],
+    "motivo": "Foto de homônimo; a ficha certa passou pelo clube dono e pelo do empréstimo",
+    "quando": "2026-12-19"
+  },
+  "emp-rwancruz": {
+    "nome": "Rwan Cruz (botafogo)",
+    "src": [
+      "https://img.a.transfermarkt.technology/portrait/header/973569-1770442263.png"
+    ],
+    "arquivos": [
+      "img/jogadores/botafogo/emp-rwancruz.webp?v=a9ecdf3d"
+    ],
+    "motivo": "Foto de homônimo; a ficha certa passou pelo clube dono e pelo do empréstimo",
+    "quando": "2026-12-19"
+  },
+  "emp-pedrohenrique": {
+    "nome": "Pedro Henrique (flamengo)",
+    "src": [
+      "https://img.a.transfermarkt.technology/portrait/header/432895-1668696996.jpg"
+    ],
+    "arquivos": [
+      "img/jogadores/flamengo/emp-pedrohenrique.webp?v=9bbfabd9"
+    ],
+    "motivo": "Foto de outra pessoa com parte do nome igual",
+    "quando": "2026-12-19"
+  },
+  "emp-caualucca": {
+    "nome": "Cauã Lucca (sao-paulo)",
+    "src": [
+      "https://img.a.transfermarkt.technology/portrait/header/1269378-1748533346.jpg"
+    ],
+    "arquivos": [
+      "img/jogadores/sao-paulo/emp-caualucca.webp?v=205e3cfc"
+    ],
+    "motivo": "Foto de outra pessoa com parte do nome igual",
+    "quando": "2026-12-19"
+  },
+  "emp-ruangabriel": {
+    "nome": "Ruan Gabriel (vitoria)",
+    "src": [
+      "https://img.a.transfermarkt.technology/portrait/header/79242-1633101492.jpg"
+    ],
+    "arquivos": [
+      "img/jogadores/vitoria/emp-ruangabriel.webp?v=d570b164"
+    ],
+    "motivo": "Foto de outra pessoa com parte do nome igual",
+    "quando": "2026-12-19"
+  },
+  "3126195": {
+    "nome": "João Gabriel Montes Madeira (bragantino)",
+    "src": [
+      "https://img.a.transfermarkt.technology/portrait/header/213606-1542110736.jpg"
+    ],
+    "arquivos": [
+      "img/jogadores/bragantino/3126195.webp?v=ac21c251"
+    ],
+    "motivo": "Foto do Gabriel, 34 anos, também do Bragantino",
+    "quando": "2026-12-19"
   }
 }

@@ -134,6 +134,10 @@ def pontua(alvo, tm, hoje=None):
     nasc_bate = bool(alvo.get("nasc") and alvo["nasc"][:10] == tm.get("d"))
     if len(pt) == 1 and len(pa) > 1 and not bate_clube and not nasc_bate:
         return -99
+    # nome composto aqui e de uma palavra lá, sem idade para conferir: é outra pessoa com mais frequência que a mesma (o
+    # "João Gabriel Montes Madeira" recebia valor, contrato e foto do Gabriel, 34 anos, também do Bragantino)
+    if len(pt) == 1 and len(pa) > 1 and not nasc_bate and (ia is None or it is None):
+        return -99
     if bate_clube:
         s += 4
     elif len(pa) < 2 and not (alvo.get("nasc") and alvo["nasc"][:10] == tm.get("d")):
