@@ -835,11 +835,14 @@ def update_fotos():
     """Monitor das fotos dos jogadores (server/fotos.py): confere quem tem foto, procura quem não tem, confere se as
     fotos ainda abrem e renova tudo na virada da temporada. A cada rodada do robô e a cada hora no servidor ao vivo."""
     FOTO.atualizar()
-    try:
-        FALTA.rodar()  # rotina das fotos que faltam: lista quem está sem, procura alguns e grava dados/fotos-faltantes.json
-    except Exception as ex:
-        log("falha na rotina das fotos que faltam", ex)
     FOTO.aplicar_mercado()
+
+
+def update_fotos_faltantes():
+    """Rotina das fotos que faltam (server/fotos_faltantes.py): lista quem está sem, procura alguns e grava
+    dados/fotos-faltantes.json. Depois da verificação, que tira do elenco quem já saiu e os repetidos."""
+    if FALTA.rodar():
+        FOTO.aplicar_mercado()
 
 
 def update_fotos_artilharia():
@@ -2628,7 +2631,7 @@ def write_snapshot():
         elenco_novo = update_squads_horario()
     except Exception as ex:
         log("falha em elenco", ex)
-    steps = [("tabela e jogos", update_standings_and_fixtures), ("notícias", update_news), ("manchetes", update_headlines), ("arbitragem", update_referees), ("jogadores", update_players), ("raio-x", update_raiox), ("departamento médico", update_dm), ("histórico", update_form), ("jogadores da temporada", update_jogadores), ("competições", update_competicoes), ("mercado", update_mercado), ("fontes do elenco", update_fontes_elenco), ("valores (Transfermarkt)", update_valores), ("fotos dos jogadores", update_fotos), ("fotos da artilharia", update_fotos_artilharia), ("verificação dos jogadores", update_verificacao), ("escalações anunciadas", update_escalacoes), ("técnicos", update_tecnicos)]
+    steps = [("tabela e jogos", update_standings_and_fixtures), ("notícias", update_news), ("manchetes", update_headlines), ("arbitragem", update_referees), ("jogadores", update_players), ("raio-x", update_raiox), ("departamento médico", update_dm), ("histórico", update_form), ("jogadores da temporada", update_jogadores), ("competições", update_competicoes), ("mercado", update_mercado), ("fontes do elenco", update_fontes_elenco), ("valores (Transfermarkt)", update_valores), ("fotos dos jogadores", update_fotos), ("fotos da artilharia", update_fotos_artilharia), ("verificação dos jogadores", update_verificacao), ("fotos que faltam", update_fotos_faltantes), ("escalações anunciadas", update_escalacoes), ("técnicos", update_tecnicos)]
     falhas = []
     for name, fn in steps:  # uma etapa que falhar não impede as outras
         try:

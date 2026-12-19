@@ -84,37 +84,44 @@ def baixa(url):
         return None
 
 
-def indice(agora=None, pedir=baixa):
-    """{"nome-na-ficha": [ids]} do índice público de jogadores do FotMob, relido uma vez por semana."""
-    agora = agora or time.time()
+def indice(agora=None, pedir=baixa, segundos=None):
+    """{"nome-na-ficha": [ids]} do índice público de jogadores do FotMob, relido uma vez por semana. São cerca de 380 partes
+    (no GitHub, 15 minutos de uma vez, e os dados do site esperando): com `segundos`, lê até esse tempo, guarda o ponto e
+    continua na próxima rodada. Enquanto o novo não fica inteiro, vale o anterior: com índice pela metade, quem ficou de fora
+    pareceria "sem ficha"."""
+    agora, t0 = agora or time.time(), time.time()
     d = _ler(INDICE)
     if d.get("j") and agora - d.get("t", 0) < INDICE_DIAS * 86400:
         return d["j"]
-    j, fila, lidos, falhas = {}, [(SITE + "/sitemap/en/players.xml", 0)], 0, []
-    while fila and lidos < 1500:
+    parte = d.get("parte") or {"fila": [[SITE + "/sitemap/en/players.xml", 0]], "j": {}}
+    fila, j, falhas = parte["fila"], parte["j"], 0
+    lidos = 0
+    while fila and not (segundos and lidos and time.time() - t0 > segundos):
+        lidos += 1
         url, vez = fila.pop(0)
         t = pedir(url)
-        lidos += 1
         if not t:
             if vez < 3:
-                fila.append((url, vez + 1))  # volta para o fim da fila
+                fila.append([url, vez + 1])  # volta para o fim da fila
             else:
-                falhas.append(url)
+                falhas += 1
             continue
         for u in re.findall(r"<loc>([^<]+)</loc>", t.decode("utf-8", "ignore")):
             if u.startswith(SITE + "/sitemap/"):
-                fila.append((u, 0))
+                fila.append([u, 0])
                 continue
             m = re.search(r"/players/(\d+)/([^/?]+)", u)
             if m:
                 j.setdefault(m.group(2), []).append(m.group(1))
-    if falhas or fila or len(j) < 1000:
-        # leitura pela metade não serve: quem ficou fora pareceria "sem ficha". Fica a anterior, e a próxima rodada tenta de novo
-        if P:
-            P.log(f"fotos que faltam: índice incompleto ({len(falhas) + len(fila)} partes não abriram); fica o anterior")
+    if falhas or (not fila and len(j) < 1000):
+        P.log(f"fotos que faltam: {falhas} partes do índice não abriram; recomeça na próxima rodada")
+        _gravar({k: v for k, v in d.items() if k != "parte"}, INDICE)
         return d.get("j") or {}
-    for k in j:
-        j[k] = sorted(set(j[k]))
+    if fila:
+        P.log(f"fotos que faltam: índice em leitura, faltam {len(fila)} partes")
+        _gravar({**d, "parte": {"fila": fila, "j": j}}, INDICE)
+        return d.get("j") or {}
+    j = {k: sorted(set(v)) for k, v in j.items()}
     _gravar({"t": agora, "j": j}, INDICE)
     return j
 
@@ -230,16 +237,17 @@ def sem_foto():
     return out, total
 
 
-def rodar(limite=POR_RODADA, agora=None, pedir=baixa, segundos=240):
+def rodar(limite=POR_RODADA, agora=None, pedir=baixa, segundos=150):
     """Uma rodada: procura até `limite` jogadores e grava o relatório. Devolve o relatório."""
     if not FOTO.privadas_ligadas():
         return None
-    agora, t0 = agora or time.time(), time.time()
+    agora = agora or time.time()
     c = _mem()
     reg = c.setdefault("j", {})
     faltam, total = sem_foto()
     vez = [a for a in faltam if agora - (reg.get(f"{a['cid']}:{a['id']}") or {}).get("t", 0) > (2 if a["min"] else 6) * 86400]
-    achou, ind = 0, indice(agora, pedir) if vez else {}
+    achou, ind = 0, indice(agora, pedir, 90 if segundos else None) if vez else {}
+    t0 = time.time()
     for a in (vez if limite is None else vez[:limite]) if ind else []:
         if segundos and time.time() - t0 > segundos:
             break

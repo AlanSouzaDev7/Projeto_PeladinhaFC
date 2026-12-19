@@ -69,4 +69,10 @@ XML[F.SITE + "/sitemap/en/b.xml"] = b"<loc>https://www.fotmob.com/players/9/kayk
 assert F.indice(pedir=lambda u: XML.get(u))["kayke"] == ["9"]
 assert os.path.exists(os.path.join(pasta, "server", "cache", F.INDICE))
 caso("índice incompleto é recusado e tentado de novo")
+os.remove(os.path.join(pasta, "server", "cache", F.INDICE))
+passos = 0
+while not (ind := F.indice(pedir=lambda u: XML.get(u), segundos=1e-9)) and passos < 9:
+    passos += 1
+assert ind.get("kayke") == ["9"] and 1 <= passos <= 4, passos
+caso("índice lido em pedaços continua de onde parou e só vale inteiro")
 print(f"{casos} casos da rotina das fotos que faltam passaram")

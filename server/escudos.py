@@ -201,6 +201,10 @@ def artigo_por_nome(nome, uf=None):
 
 def completar(times, uf=None):
     """Preenche "logo" (e "cores") dos times sem escudo. times: lista de dicts com "nome" (e "artigo" opcional)."""
+    import escudos_locais as EL
+    for t in times:  # o que já está guardado no site não precisa de busca nenhuma
+        if not t.get("logo"):
+            t["logo"] = (EL.cadastro().get("nome") or {}).get(EL.chave(t.get("nome")))
     sem = [t for t in times if not t.get("logo")]
     if not sem:
         return
