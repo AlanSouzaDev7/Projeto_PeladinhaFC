@@ -28,7 +28,7 @@ for (const f of readdirSync(`${ROOT}js/jogadores`).filter((x) => x.endsWith(".js
   const t = readFileSync(`${ROOT}js/jogadores/${f}`, "utf8");
   D[f.slice(0, -3)] = JSON.parse(t.slice(t.indexOf("= {") + 2, t.lastIndexOf("}") + 1));
 }
-if (Object.keys(D).length !== 20) erro(`${Object.keys(D).length} arquivos de clube (esperava 20)`);
+if (Object.keys(D).length !== 24) erro(`${Object.keys(D).length} arquivos de clube (esperava 24: a Série A e os que sobem)`);
 const centro = (txt, gx = 24) => { let s = 0, x = 0; [...txt].forEach((c, k) => { const v = (NIV.indexOf(c) / 61) ** 2; if (v > 0) { s += v; x += v * (((k % gx) + 0.5) / gx) * 100; } }); return s ? x / s : null; };
 const gol = [], ata = [];
 let somaErrada = 0, jogos = 0, comLances = 0, comFoto = 0;

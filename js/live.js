@@ -21,7 +21,7 @@
   ["LIVE_DATA", "PLAYER_STATS", "SQUADS", "SQUADS_LAST", "SQUADS_META", "DM"].forEach((k) => { if (window[k] && window.SEG) window.SEG.limpa(window[k]); });
 
   function apply(s) {
-    PD.REAL.table = s.standings;
+    PD.REAL.table = s.standings; PD.defineSerieA(s.standings); PD.defineAno(s.temporada);
     if (s.scorers) PD.REAL.scorers = s.scorers;
     PD.REAL.updated = s.updated;
     PD.REAL.source = "ESPN";
@@ -41,7 +41,7 @@
   /* sem a API: dados gravados a cada 30 min pelo GitHub Actions (js/live-data.js) */
   function applySnapshot(d) {
     if (!d || !d.standings) return;
-    PD.REAL.table = d.standings;
+    PD.REAL.table = d.standings; PD.defineSerieA(d.standings); PD.defineAno(d.temporada);
     if (d.scorers) PD.REAL.scorers = d.scorers;
     PD.REAL.updated = d.updated;
     PD.REAL.source = "ESPN";
@@ -70,7 +70,8 @@
      Usado sem a API (GitHub Pages): placar ao vivo e jogos das próximas rodadas. */
   // site.web.api libera o acesso a qualquer navegador; site.api bloqueia (CORS) navegadores de computador
   const ESPN_SB = ["https://site.web.api.espn.com", "https://site.api.espn.com"].map((h) => `${h}/apis/site/v2/sports/soccer/bra.1/scoreboard`);
-  const ESPN_CLUB = { 3458: "athletico-pr", 7632: "atletico-mg", 9967: "bahia", 6086: "botafogo", 6079: "bragantino", 9318: "chapecoense", 874: "corinthians", 3456: "coritiba", 2022: "cruzeiro", 819: "flamengo", 3445: "fluminense", 6273: "gremio", 1936: "internacional", 9169: "mirassol", 2029: "palmeiras", 4936: "remo", 2674: "santos", 2026: "sao-paulo", 3454: "vasco", 3457: "vitoria" };
+  const ESPN_CLUB = { 3458: "athletico-pr", 7632: "atletico-mg", 9967: "bahia", 6086: "botafogo", 6079: "bragantino", 9318: "chapecoense", 874: "corinthians", 3456: "coritiba", 2022: "cruzeiro", 819: "flamengo", 3445: "fluminense", 6273: "gremio", 1936: "internacional", 9169: "mirassol", 2029: "palmeiras", 4936: "remo", 2674: "santos", 2026: "sao-paulo", 3454: "vasco", 3457: "vitoria",
+    6272: "fortaleza", 6270: "juventude", 18127: "novorizontino", 9973: "vila-nova" };
   const LAST_ROUND = 38;
   // jogo adiado chega da ESPN como "post" sem estar completo, com 0 a 0: não é resultado, volta a ser jogo por vir
   const estadoJogo = (t) => (t?.state === "post" && t.completed === false ? "pre" : t?.state);
@@ -418,7 +419,7 @@
         if (ordemSt(n) >= ordemSt(g) && JSON.stringify(n) !== JSON.stringify(g)) { g.splice(0, g.length, ...n); mudou = true; }
       }
     }
-    PD.REAL.table = d.standings;
+    PD.REAL.table = d.standings; PD.defineSerieA(d.standings); PD.defineAno(d.temporada);
     if (d.scorers) PD.REAL.scorers = d.scorers;
     PD.REAL.updated = d.updated;
     if (d.arbitragem) window.ARBITRAGEM = d.arbitragem;
@@ -737,15 +738,16 @@
   /* ---------------- Retrospecto (últimos 5 e próximos 5) direto da ESPN ----------------
      Sem a API, a página do clube busca a agenda atualizada das 4 competições (mesma regra da API). */
   // também estaduais e supercopas (a ESPN não cobre Paranaense, Baiano, Catarinense nem Paraense)
-  const LEAGUES = { "bra.1": "Brasileirão", "bra.copa_do_brazil": "Copa do Brasil", "conmebol.libertadores": "Libertadores", "conmebol.sudamericana": "Sul-Americana",
+  const LEAGUES = { "bra.1": "Brasileirão", "bra.2": "Série B", "bra.copa_do_brazil": "Copa do Brasil", "conmebol.libertadores": "Libertadores", "conmebol.sudamericana": "Sul-Americana",
     "conmebol.recopa": "Recopa", "bra.supercopa_do_brazil": "Supercopa", "bra.camp.carioca": "Carioca", "bra.camp.paulista": "Paulistão", "bra.camp.mineiro": "Mineiro", "bra.camp.gaucho": "Gauchão" };
   const STAGE_PT = { Semifinals: "Semifinal", Final: "Final", Finals: "Final", Quarterfinals: "Quartas de final", "Round of 16": "Oitavas de final", "Group Stage": "Fase de grupos", "Knockout Round Playoffs": "Playoffs" };
   const ESPN_ID = Object.fromEntries(Object.entries(ESPN_CLUB).map(([k, v]) => [v, k]));
   const scoreOf = (c) => (c.score && typeof c.score === "object" ? [+c.score.value, c.score.shootoutScore] : [c.score === "" || c.score == null ? null : +c.score, null]);
 
   async function fetchForm(cid) {
-    const espn = ESPN_ID[cid], year = new Date().getFullYear(), past = [], next = [];
-    const urls = Object.keys(LEAGUES).flatMap((lg) => ["", "&fixture=true"].map((fx) => [lg, `https://site.web.api.espn.com/apis/site/v2/sports/soccer/${lg}/teams/${espn}/schedule?season=${year}${fx}`]));
+    const espn = ESPN_ID[cid], past = [], next = [];
+    const anos = [...new Set([PD.ano(), new Date().getFullYear()])]; // em janeiro: a temporada do site e os estaduais do ano novo
+    const urls = Object.keys(LEAGUES).flatMap((lg) => anos.flatMap((ano) => ["", "&fixture=true"].map((fx) => [lg, `https://site.web.api.espn.com/apis/site/v2/sports/soccer/${lg}/teams/${espn}/schedule?season=${ano}${fx}`])));
     const res = await Promise.all(urls.map(([lg, u]) => fetch(u, { cache: "no-store" }).then(SEG.json).then((d) => [lg, d]).catch(() => [lg, null])));
     if (res.every(([, d]) => !d)) return null;
     for (const [lg, d] of res) {

@@ -84,7 +84,7 @@
     const f = familia(id), c = C[id], [e1, e2, e3] = corFaixa(id);
     const serie = c?.serie || (f === "brasileirao" ? "A" : null);
     const nome = f === "brasileirao" ? "Brasileirão" : id === "estaduais" ? "Estaduais" : c?.tipo === "estadual" ? c.nome : c?.longo || "";
-    const sub = f === "brasileirao" ? `Série ${serie} · 2026` : opts.sub || (c?.tipo === "estadual" ? `${c.longo} · 2026` : "Temporada 2026");
+    const sub = f === "brasileirao" ? `Série ${serie} · ${window.PD.ano()}` : opts.sub || (c?.tipo === "estadual" ? `${c.longo} · 2026` : "Temporada 2026");
     const series = f === "brasileirao" ? `<nav class="cpx-series" aria-label="Séries do Brasileirão">${["A", "B", "C", "D"].map((x) => `<a href="${SERIE_HREF[x]}" class="${x === serie ? "on" : ""}"${x === serie ? ' aria-current="page"' : ""}>Série ${x}</a>`).join("")}</nav>` : "";
     return `<section class="cpx-faixa cpx-${f === "brasileirao" ? `bra serie-${serie.toLowerCase()}` : f}${c?.uf ? ` uf-${c.uf.toLowerCase()}` : ""}" style="--e1:${e1};--e2:${e2};--e3:${e3}" data-cpx-faixa="${id}">
       <div class="cpx-campo" aria-hidden="true"><i></i><i></i><i></i></div>
@@ -110,7 +110,7 @@
     if (reduzido()) return;
     const f = ESTADUAIS.includes(id) || SERIES.includes(id) ? id : familia(id), c = C[id], [e1, e2, e3] = corFaixa(id);
     const nome = f === "brasileirao" ? "Brasileirão" : id === "estaduais" ? "Estaduais" : c?.tipo === "estadual" ? c.nome : c?.nome || "";
-    const sub = f === "brasileirao" ? "Série A · 2026" : SERIES.includes(id) ? `${c.longo.replace("Brasileirão ", "")} · 2026` : c?.lema || "Temporada 2026";
+    const sub = f === "brasileirao" ? `Série A · ${window.PD.ano()}` : SERIES.includes(id) ? `${c.longo.replace("Brasileirão ", "")} · 2026` : c?.lema || "Temporada 2026";
     document.querySelector(".cpx-intro")?.remove();
     // abertura completa em TODA troca de competição (antes, da 2ª vez na visita ela vinha curta, sem a taça girando,
     // e parecia que a animação tinha falhado ao voltar para uma competição já aberta)

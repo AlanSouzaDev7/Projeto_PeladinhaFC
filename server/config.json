@@ -548,6 +548,47 @@
         "Rubro-Negro Baiano"
       ],
       "oficial": "ecvitoria.com.br"
+    },
+    "fortaleza": {
+      "espn": "6272",
+      "busca": "Fortaleza EC",
+      "setoristas": [],
+      "apelidos": [
+        "Fortaleza",
+        "Leão do Pici"
+      ],
+      "oficial": "fortalezaec.net"
+    },
+    "juventude": {
+      "espn": "6270",
+      "busca": "Juventude",
+      "setoristas": [],
+      "apelidos": [
+        "Juventude",
+        "Papo"
+      ],
+      "oficial": "juventude.com.br"
+    },
+    "novorizontino": {
+      "espn": "18127",
+      "busca": "Novorizontino",
+      "setoristas": [],
+      "apelidos": [
+        "Novorizontino",
+        "Tigre do Vale"
+      ],
+      "oficial": "gremionovorizontino.com.br"
+    },
+    "vila-nova": {
+      "espn": "9973",
+      "busca": "Vila Nova",
+      "setoristas": [],
+      "apelidos": [
+        "Vila Nova",
+        "Vila Nova-GO",
+        "Tigrão"
+      ],
+      "oficial": "vilanovafc.com.br"
     }
   },
   "fontes_nomes": [

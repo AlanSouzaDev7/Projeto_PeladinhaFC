@@ -38,7 +38,21 @@
     round: ROUND,
     route: null,
   };
-  const rowOf = (id) => state.standings.find((r) => r.id === id);
+  /* Série B no formato da tabela do site (dados/competicoes/serie-b.json): a linha e a tabela dos clubes completos que não
+     estão na Série A (quem sobe, até a virada; quem caiu, depois dela) */
+  const times = {}; // clubes da Série B sem página própria: só nome e escudo, para a tabela
+  function tabelaB() {
+    const D = window.COMPETICOES?.["serie-b"], L = D?.grupos?.length === 1 ? D.grupos[0].linhas : D?.geral;
+    return (L || []).map((r, i) => {
+      const c = byId[r.clube] || window.CLUBES_ACESSO?.deTime(r), id = c?.id || `b${r.id}`;
+      if (!c) times[id] = { id, name: r.nome, abbr: r.nome, short: r.abrev || r.nome.slice(0, 3).toUpperCase(), logo: r.logo || undefined, colors: ["#3a4453", "#ffffff", "#111111"], kit: "solid", espn: r.id };
+      return { id, p: r.p, j: r.j, w: r.v, d: r.e, l: r.d, gf: r.gp, ga: r.gc, sg: r.gp - r.gc, pct: window.PD.aprov(r.p, r.j), ca: r.ca || 0, cv: r.cv || 0, pos: r.pos || i + 1 };
+    });
+  }
+  const naSerieA = (id) => CLUBS.some((c) => c.id === id);
+  const VAZIA = { p: 0, j: 0, w: 0, d: 0, l: 0, gf: 0, ga: 0, sg: 0, pct: 0, ca: 0, cv: 0, pos: 0 };
+  const rowOf = (id) => state.standings.find((r) => r.id === id) || tabelaB().find((r) => r.id === id) || { id, ...VAZIA };
+  const vagaB = (p) => (p <= 4 ? "Acesso à Série A" : p >= 17 ? "Rebaixamento à Série C" : "Meio da tabela");
   /* próximo jogo: o da rodada atual, se ainda não foi disputado; senão o que a CBF indica */
   // próximo adversário: o primeiro jogo do clube ainda não encerrado, em qualquer rodada (inclusive adiados).
   // Assim que o jogo da rodada termina, a tabela já mostra o adversário seguinte; com a bola rolando, o de agora.
@@ -80,7 +94,7 @@
     ball: `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7l4 3-1.5 4.5h-5L8 10z" fill="currentColor"/></svg>`,
   };
   const clubVars = (c) => `--k1:${c.colors[0]};--k2:${c.colors[1]};--k3:${c.colors[2]};--k-on:${onColor(c.colors[0])}`;
-  const clubeDe = (id) => byId[id] || window.CLUBES_EXTRA?.[id]; // clube da Série A de hoje ou que sobe (js/clubes-acesso.js)
+  const clubeDe = (id) => byId[id] || window.CLUBES_EXTRA?.[id] || times[id]; // clube da Série A de hoje ou que sobe (js/clubes-acesso.js)
   const matchVars = (m) => `--h1:${display(clubeDe(m.home))};--a1:${display(clubeDe(m.away))}`;
   const WD = ["Dom", "Seg", "Ter", "Qua", "Qui", "Sex", "Sáb"];
   const dayKey = (d) => d.toLocaleDateString("sv-SE", { timeZone: "America/Sao_Paulo" });
@@ -157,7 +171,7 @@
 
   function standingsTable(rows, highlight = null, compact = false) {
     const hs = (t) => `<th class="hide-sm">${t}</th>`;
-    const Z = rows.some((r) => !byId[r.id]) ? null : vagasDe(rows), // tabela da temporada seguinte: as vagas extras de 2026 não valem
+    const daB = rows.some((r) => r.id === highlight && !naSerieA(r.id)), Z = daB ? { zona: (p) => (p <= 4 ? "lib" : p >= 17 ? "z4" : ""), nome: vagaB } : rows.some((r) => !naSerieA(r.id)) ? null : vagasDe(rows), // tabela da temporada seguinte: as vagas extras de 2026 não valem
       condAberta = new Map((Z?.cond || []).filter((c) => c.estado === "aberta").map((c) => [c.clube, c]));
     return `<table class="table">
       <thead><tr><th>#</th><th>Clube</th><th>P</th><th>J</th>${compact ? "" : ["V", "E", "D", "GP", "GC"].map(hs).join("")}<th>SG</th>${compact ? "" : ["%", "CA", "CV", "Próx."].map(hs).join("")}</tr></thead>
@@ -246,7 +260,7 @@
     ];
     if (window.PD.encerrado()) blocks.splice(0, 1); // campeonato encerrado: ninguém está pendurado
     if (full && window.DM?.clubs?.[id]) blocks.push(dmHistBlock(window.DM.clubs[id], num, fmt, empty));
-    const foot = `<div class="source">Súmulas: ${SEG.esc(d.fontes?.sumulas || "ESPN")} · ${d.jogos} jogos do Brasileirão · ${window.DM ? `departamento médico: imprensa nacional e local, site oficial, setoristas e relacionados da ESPN (atualizado em ${SEG.esc(window.DM.updated)}) · ` : ""}pendurados conferidos em ${(d.fontes?.imprensa || []).length ? SEG.esc(d.fontes.imprensa.join(", ")) : "ge.globo, ESPN, UOL, Lance, Gazeta Esportiva e Terra"} e com os setoristas · atualizado em ${SEG.esc(all.updated)}</div>`;
+    const foot = `<div class="source">Súmulas: ${SEG.esc(d.fontes?.sumulas || "ESPN")} · ${d.jogos} jogos ${naSerieA(id) ? "do Brasileirão" : "da Série B"} · ${window.DM ? `departamento médico: imprensa nacional e local, site oficial, setoristas e relacionados da ESPN (atualizado em ${SEG.esc(window.DM.updated)}) · ` : ""}pendurados conferidos em ${(d.fontes?.imprensa || []).length ? SEG.esc(d.fontes.imprensa.join(", ")) : "ge.globo, ESPN, UOL, Lance, Gazeta Esportiva e Terra"} e com os setoristas · atualizado em ${SEG.esc(all.updated)}</div>`;
     const grid = `<div class="pstats ${full ? "full" : ""}">${blocks.map(([k, t, sub, li]) => `<section class="ps-b ps-${k}"><h4>${t}<small>${sub}</small></h4><ul>${li}</ul></section>`).join("")}</div>`;
     return full ? `<div class="card">${grid}${foot}</div>`
       : `<div class="card reveal"><div class="card-h">Estatísticas do elenco <small><a href="#/clube/${id}/estatisticas" style="color:var(--ink)">ver tudo ›</a></small></div>${grid}${foot}</div>`;
@@ -299,6 +313,10 @@
   const rxNum = (v, d = 1, suf = "") => `<span class="rx-nw"><b class="rx-num" data-num="${v ?? 0}" data-dec="${d}">${rxN(v, d)}</b>${suf ? `<i class="rx-suf">${suf}</i>` : ""}</span>`;
 
   function rxFacts(c, liga, club) {
+    const fatos = rxFatos(c, liga, club);
+    return c.serie === "B" ? fatos.map((f) => ({ ...f, txt: f.txt.replace(/no Brasileirão|no campeonato/g, "na Série B") })) : fatos;
+  }
+  function rxFatos(c, liga, club) {
     const out = [];
     for (const k of Object.keys(RX_M)) {
       const rk = rxRank(c, k, liga), v = rxVal(c, k);
@@ -347,7 +365,7 @@
         ${fx.rotulos.map((r, i) => `<div class="rx-col${i === iMax && fx.pro[i] ? " hot" : ""}" style="--k:${i}"><span class="up"><i style="--h:${((fx.pro[i] / mx) * 100).toFixed(1)}"></i><b>${fx.pro[i]}</b></span><span class="lbl">${r}'</span><span class="dn"><i style="--h:${((fx.contra[i] / mx) * 100).toFixed(1)}"></i><b>${fx.contra[i]}</b></span></div>`).join("")}
       </div>
       <div class="rx-legend"><span><i class="pro"></i>marcados</span><span><i class="contra"></i>sofridos</span><span>1º tempo ${c.tempos.pro[0]} x ${c.tempos.contra[0]} · 2º tempo ${c.tempos.pro[1]} x ${c.tempos.contra[1]}</span></div></section>`;
-    const aneis = `<section class="rx-b rx-rings"><h4>Estilo de jogo<small>médias por jogo no Brasileirão</small></h4><div class="rx-ring-grid">
+    const aneis = `<section class="rx-b rx-rings"><h4>Estilo de jogo<small>médias por jogo ${c.serie === "B" ? "na Série B" : "no Brasileirão"}</small></h4><div class="rx-ring-grid">
       ${ring("posse", c.media.posse, "Posse de bola", `média da liga ${rxN(L.posse?.media, 0)}%`)}
       ${ring("precisaoPasse", c.precisaoPasse, "Passes certos", `${rxN(c.media.passes, 0)} passes por jogo`)}
       ${ring("pontaria", c.pontaria, "Chutes no alvo", `${rxN(c.conversao, 1)}% viram gol`)}
@@ -364,7 +382,7 @@
         <span class="rx-track" title="Liga: de ${rxN(l.min, RX_M[k][4])} a ${rxN(l.max, RX_M[k][4])}, média ${rxN(l.media, RX_M[k][4])}"><i class="avg" style="--x:${xm.toFixed(1)}"></i><i class="me${rk && rk.r >= 15 ? " bad" : ""}" style="--x:${x.toFixed(1)}"></i></span>
         <span class="rx-v">${rxN(v, RX_M[k][4])}<small>liga ${rxN(l.media, RX_M[k][4])}</small></span></li>`;
     }).join("");
-    const liga = `<section class="rx-b rx-comp"><h4>Comparado com a liga<small>a bolinha é ${rxO(club)}; o traço, a média dos 20 clubes</small></h4><ul>${comp}</ul></section>`;
+    const liga = `<section class="rx-b rx-comp"><h4>Comparado com a liga<small>a bolinha é ${rxO(club)}; o traço, a média ${c.serie === "B" ? "da Série A" : "dos 20 clubes"}</small></h4><ul>${comp}</ul></section>`;
     // reação ao placar
     const stack = (o, t) => {
       const n = o.V + o.E + o.D;
@@ -393,7 +411,7 @@
       ${lb("Minutos por gol", d.minutosPorGol, (p) => `${p.mpg}'`, (p) => `${p.gols} gols em ${p.min} minutos`)}
       ${lb("Garçons", d.garcons, (p) => p.assist, (p) => `${p.jogos} jogos`)}</div></section>`;
     return `<div class="card rx" data-rx>
-      <div class="card-h">Raio-X ${rxDo(club)}<small>Brasileirão · ${c.jogos} jogos · ${c.pontos} pontos (${rxN(c.aprov, 0)}%)</small></div>
+      <div class="card-h">Raio-X ${rxDo(club)}<small>${c.serie === "B" ? `Série B · ${c.jogos} jogos${c.jogos > 38 ? ", com o playoff do acesso" : ""}` : `Brasileirão · ${c.jogos} jogos · ${c.pontos} pontos (${rxN(c.aprov, 0)}%)`}</small></div>
       ${top}<div class="rx-grid">${faixas}${aneis}${liga}${placar}${seqs}${sabia}${indiv}</div>
       <div class="source">Números calculados pelo Entre Linhas a partir das ${SEG.esc(all.fonte || "súmulas da ESPN")} · posição entre os 20 clubes ao lado de cada número · atualizado em ${SEG.esc(all.updated)}</div></div>
       ${torcidaHTML(id)}`;
@@ -498,12 +516,12 @@
   function compararClubes(a, b) {
     const A = byId[a], B = byId[b], ra = rowOf(a), rb = rowOf(b);
     const fa = window.CLUB_FORM?.clubs?.[a], fb = window.CLUB_FORM?.clubs?.[b];
-    const esc = `<div class="card"><div class="card-h">Comparar o ${A.abbr} com <small>qualquer clube da Série A</small></div>
-      <div class="cc-esc">${CLUBS.filter((x) => x.id !== a).map((x) => `<a href="#/clube/${a}/comparar/${x.id}" class="${x.id === b ? "on" : ""}">${crest(x, 24)}${x.abbr}</a>`).join("")}</div></div>`;
+    const esc = `<div class="card"><div class="card-h">Comparar o ${A.abbr} com <small>qualquer clube</small></div>
+      <div class="cc-esc">${window.PD.TODOS.filter((x) => x.id !== a).map((x) => `<a href="#/clube/${a}/comparar/${x.id}" class="${x.id === b ? "on" : ""}">${crest(x, 24)}${x.abbr}</a>`).join("")}</div></div>`;
     const temp = (f) => {
       const ps = (f?.all || []).filter((e) => e.state === "post");
       const n = (r) => ps.filter((e) => e.res === r).length;
-      const br = ps.filter((e) => e.comp === "Brasileirão"), casa = br.filter((e) => e.home), fora = br.filter((e) => !e.home);
+      const br = ps.filter((e) => e.lg === "bra.1" || e.lg === "bra.2"), casa = br.filter((e) => e.home), fora = br.filter((e) => !e.home);
       const pts = (l) => l.reduce((t, e) => t + (e.res === "V" ? 3 : e.res === "E" ? 1 : 0), 0);
       return { j: ps.length, v: n("V"), e: n("E"), d: n("D"), gp: ps.reduce((t, e) => t + (e.gf || 0), 0), gc: ps.reduce((t, e) => t + (e.ga || 0), 0),
         casa: casa.length ? Math.round((pts(casa) / (casa.length * 3)) * 100) : null, fora: fora.length ? Math.round((pts(fora) / (fora.length * 3)) * 100) : null,
@@ -532,7 +550,7 @@
     return esc + `<div class="card"><div class="cc-top">${lado(A, ra, ta)}<span class="jg-vs">×</span>${lado(B, rb, tb)}</div>
         <ul class="jg-cmp-l">${L.map(linha).join("")}</ul>
         ${!fa || !fb ? `<p class="source">Carregando a temporada dos dois clubes…</p>` : ""}
-        <div class="source">Brasileirão: tabela ${SEG.esc(REAL.source)} · temporada (todas as competições), casa e fora: ESPN · em verde, o melhor número de cada linha</div></div>
+        <div class="source">${naSerieA(a) !== naSerieA(b) ? "Um está na Série A e o outro na Série B: os números são de campeonatos diferentes. " : ""}Brasileirão: tabela ${SEG.esc(REAL.source)} · temporada (todas as competições), casa e fora: ESPN · em verde, o melhor número de cada linha</div></div>
       <div class="grid-2 even">
         <div class="card"><div class="card-h">Confrontos na temporada <small>${A.abbr} x ${B.abbr}</small></div>
           <ul class="cc-h2h fm-list">${h2h.map((e) => `<li class="fm-row"><span class="fm-date"><b>${e.date.slice(8, 10)}/${e.date.slice(5, 7)}</b><small>${SEG.esc(e.comp)}</small></span><span>${e.home ? `${A.abbr} x ${B.abbr}` : `${B.abbr} x ${A.abbr}`}</span><span class="fm-score"><b>${e.state === "post" ? (e.home ? `${e.gf}–${e.ga}` : `${e.ga}–${e.gf}`) : e.time || "a definir"}</b></span>${e.res ? `<span class="fm-res ${e.res}">${e.res}</span>` : ""}</li>`).join("") || `<li class="empty" style="padding:14px">Os dois ainda não se enfrentaram nesta temporada.</li>`}</ul></div>
@@ -691,7 +709,7 @@
     if (clubId) {
       const list = clubTop(clubId, limit), c = byId[clubId];
       if (!list.length) return "";
-      return `<div class="card reveal" data-live="art-clube"><div class="card-h">Artilheiros do ${c.abbr} <small>Brasileirão</small></div>
+      return `<div class="card reveal" data-live="art-clube"><div class="card-h">Artilheiros do ${c.abbr} <small>${naSerieA(clubId) ? "Brasileirão" : "Série B"}</small></div>
         <ul class="squad-list">${list.map((p) => `<li${scorerAttrs(p.name, clubId)}><span class="n">${p.rank}º</span><div style="flex:1;min-width:0"><b>${SEG.esc(p.name)}</b>${golHoje(p.vivo, p.rolando)}${p.pos || p.saiu ? `<small class="sl-sub">${[p.pos ? `${p.pos}º na artilharia` : "", p.saiu ? "saiu do clube" : ""].filter(Boolean).join(" · ")}</small>` : ""}<div class="bar" style="height:5px;margin-top:5px"><i data-w="${(p.gols / list[0].gols) * 100}" style="background:${display(c)}"></i></div></div><b class="goals">${p.gols}</b>${scorerOf(p.name, clubId) ? `<span class="sc-more" aria-hidden="true">›</span>` : ""}</li>`).join("")}</ul>
         ${list.some((p) => scorerOf(p.name, clubId)) ? `<div class="source">Clique (ou toque) no jogador para ver a ficha; clique de novo para fechar</div>` : ""}</div>`;
     }
@@ -863,18 +881,20 @@
 
   /* pontos de todos os clubes, com o clube atual em destaque */
   function pointsChart(id) {
-    const rows = state.standings, w = 640, h = 220, pb = 26, pt = 14, bw = w / rows.length;
+    const daB = !naSerieA(id), rows = daB ? tabelaB() : state.standings;
+    if (rows.length < 17) return `<div class="empty" style="padding:24px">A tabela desta série ainda não começou.</div>`;
+    const w = 640, h = 220, pb = 26, pt = 14, bw = w / rows.length;
     const max = rows[0].p;
     const Y = (p) => pt + (1 - p / max) * (h - pt - pb);
     // linha da zona de Libertadores pelas vagas reais (js/vagas.js: G-7 com o Palmeiras campeão da Libertadores)
-    const nL = Math.min(rows.length, vagasDe(rows)?.nLib || 4), lib = rows[nL - 1];
+    const nL = daB ? 4 : Math.min(rows.length, vagasDe(rows)?.nLib || 4), lib = rows[nL - 1];
     return `<svg class="chart pts-chart" viewBox="0 0 ${w} ${h}" preserveAspectRatio="none">
       <line x1="0" x2="${w}" y1="${Y(lib.p)}" y2="${Y(lib.p)}" stroke="#1f6feb" stroke-dasharray="4 4"/>
       <line x1="0" x2="${w}" y1="${Y(rows[16].p)}" y2="${Y(rows[16].p)}" stroke="#ff4d5e" stroke-dasharray="4 4"/>
       <text x="${w - 4}" y="${Y(lib.p) - 4}" text-anchor="end">G-${nL} · ${lib.p}</text>
       <text x="${w - 4}" y="${Y(rows[16].p) - 4}" text-anchor="end">Z4 · ${rows[16].p}</text>
       ${rows.map((r, i) => {
-        const me = r.id === id, c = byId[r.id];
+        const me = r.id === id, c = clubeDe(r.id);
         return `<g><rect x="${i * bw + 3}" y="${Y(r.p)}" width="${bw - 6}" height="${h - pb - Y(r.p)}" rx="3" fill="${me ? display(c) : "var(--surface-3)"}" style="animation-delay:${i * 30}ms"/>
           ${me ? `<text x="${i * bw + bw / 2}" y="${Y(r.p) - 5}" text-anchor="middle" style="fill:var(--text);font-weight:800">${r.p}</text>` : ""}
           <text x="${i * bw + bw / 2}" y="${h - 9}" text-anchor="middle" style="${me ? "fill:var(--text);font-weight:800" : ""}">${c.short}</text></g>`;
@@ -918,7 +938,7 @@
       state.filter === "fav" ? state.favs.has(m.home) || state.favs.has(m.away) :
       state.filter === "ft" ? m.status === "ft" : m.status !== "ft");
     const feats = featuredList(), fi = featIndex(feats), featured = feats[fi];
-    const favClubs = CLUBS.filter((c) => state.favs.has(c.id));
+    const favClubs = window.PD.TODOS.filter((c) => state.favs.has(c.id));
     const round = state.round;
     const ri = ROUNDS.indexOf(round);
     // agrupa por dia, como nos apps de resultados
@@ -933,7 +953,7 @@
       <aside class="left sticky">
         <div class="card">
           <div class="card-h">Favoritos <small>${favClubs.length}</small></div>
-          <div class="side-list">${favClubs.length ? favClubs.map((c) => `<a href="#/clube/${c.id}" style="--club:${display(c)}">${crest(c, 30)}${c.abbr}<span class="count">${rowOf(c.id).pos}º</span></a>`).join("") : `<p class="empty" style="padding:16px">Toque na ★ de uma partida para favoritar.</p>`}</div>
+          <div class="side-list">${favClubs.length ? favClubs.map((c) => `<a href="#/clube/${c.id}" style="--club:${display(c)}">${crest(c, 30)}${c.abbr}<span class="count">${rowOf(c.id).pos ? `${rowOf(c.id).pos}º` : ""}</span></a>`).join("") : `<p class="empty" style="padding:16px">Toque na ★ de uma partida para favoritar.</p>`}</div>
         </div>
         <div class="card">
           <div class="card-h">Competições</div>
@@ -955,13 +975,13 @@
       </aside>
 
       <section>
-        <h2 class="sr-only">Placar ao vivo do Brasileirão Série A 2026 — ${round}ª rodada</h2>
+        <h2 class="sr-only">Placar ao vivo do Brasileirão Série A ${window.PD.ano()} — ${round}ª rodada</h2>
         ${window.PERGUNTE ? PERGUNTE.atalho() : ""}
         ${window.TEMPORADA ? TEMPORADA.cartao() : ""}
         <div class="card">
           <div class="round-nav">
             <button data-round="${ROUNDS[ri - 1] ?? ""}" ${ri > 0 ? "" : "disabled"} aria-label="Rodada anterior">‹</button>
-            <div><b>${round}ª rodada</b><small>Brasileirão Série A 2026${list.some((m) => m.status === "ft") ? ` · <a href="#/rodada/${round}">Resumo da rodada</a>` : ""}</small></div>
+            <div><b>${round}ª rodada</b><small>Brasileirão Série A ${window.PD.ano()}${list.some((m) => m.status === "ft") ? ` · <a href="#/rodada/${round}">Resumo da rodada</a>` : ""}</small></div>
             <button data-round="${ROUNDS[ri + 1] ?? ""}" ${ri < ROUNDS.length - 1 ? "" : "disabled"} aria-label="Próxima rodada">›</button>
           </div>
           <div class="tabs" data-tabs>
@@ -999,24 +1019,25 @@
       return `<div class="page-head"><div><div class="eyebrow">Brasileirão · ${c.nome}</div><h1>Clubes da<br/>${c.nome}</h1><p>${c.lema}. Toque num clube para ver a campanha dele na competição.</p></div></div>
         ${seriesTabs(sid)}<div class="card" data-clubes-serie="${sid}"><div class="empty" style="padding:40px">Carregando os clubes da ${c.nome}…</div></div>`;
     }
-    const regions = { Todos: null, Sudeste: ["SP", "RJ", "MG"], Sul: ["PR", "RS", "SC"], "Norte/Nordeste": ["BA", "PA"] };
+    const regions = { Todos: null, Sudeste: ["SP", "RJ", "MG"], Sul: ["PR", "RS", "SC"], "Norte/Nordeste": ["BA", "PA", "CE"], "Centro-Oeste": ["GO"] };
     const cur = state.region || "Todos";
-    const list = CLUBS.filter((c) => !regions[cur] || regions[cur].includes(c.uf));
+    const daqui = (c) => !regions[cur] || regions[cur].includes(c.uf), list = CLUBS.filter(daqui), foraDaA = window.PD.TODOS.filter((c) => !naSerieA(c.id) && daqui(c));
     return `<div class="page-head">
         <div><div class="eyebrow">Brasileirão · ${CLUBS.length} clubes</div><h1>Escolha seu<br/>clube</h1><p>Cada clube ganha uma página própria com as cores da camisa e uma aparição animada do escudo, inspirada no que ele significa.</p></div>
         <div class="chips">${Object.keys(regions).map((r) => `<button class="chip ${r === cur ? "on" : ""}" data-region="${r}">${r}</button>`).join("")}</div>
       </div>
       ${seriesTabs("")}
-      <div class="clubs">${list.map((c, i) => `
+      <div class="clubs">${list.map(cartaoClube).join("")}</div>${foraDaA.length ? `<h2 class="cl-sobem">${window.PD.ano() < 2027 ? "Na Série A em 2027" : "Também no site"}</h2><div class="clubs">${foraDaA.map(cartaoClube).join("")}</div>` : ""}`;
+  }
+  const cartaoClube = (c, i) => `
         <a class="club-card" href="#/clube/${c.id}" style="${clubVars(c)};--i:${i}" data-tilt>
           <div class="kit-bg" style="background:${kitBg(c)}"></div>
           <div class="card-scene">${SCENES.scene(c, "card")}</div>
           <div class="crest-wrap">${crest(c, 80, true)}</div>
-          <span class="rank">${rowOf(c.id).pos}º</span>
-          <div class="info"><h3>${c.abbr}</h3><p><span>${SCENES.caption(c.id)}</span><span>${c.city} · ${c.uf}</span></p></div>
+          ${naSerieA(c.id) ? `<span class="rank">${rowOf(c.id).pos}º</span>` : ""}
+          <div class="info"><h3>${c.abbr}</h3><p><span>${SCENES.caption(c.id) || c.nick}</span><span>${c.city} · ${c.uf}</span></p></div>
           <span class="go">${ICON.arrow}</span>
-        </a>`).join("")}</div>`;
-  }
+        </a>`;
 
   // crédito da foto da cidade que aparece ao fundo da cena (licença livre do Wikimedia Commons)
   function fotoCidade(id) {
@@ -1033,28 +1054,38 @@
   const SCRIM = { bahia: 0.8, mirassol: 0.84, chapecoense: 0.62, coritiba: 0.6 };
   // temporada encerrada: no lugar da previsão, como o clube terminou
   function fimCard(id) {
-    const r = rowOf(id), t = window.VAGAS?.REGRAS?.temporada || "";
+    const r = rowOf(id), t = window.PD.ano();
+    if (!naSerieA(id)) {
+      if (!r.j) return `<div class="card pv-card" data-fim-temporada><div class="card-h">Série B ${t}</div><div class="card-b"><p class="tc-txt">A Série B ainda não começou. A tabela e os números entram aqui na 1ª rodada.</p></div></div>`;
+      const sobe = window.CLUBES_ACESSO?.sobemParaA?.includes(id) && t === window.CLUBES_ACESSO.temporada - 1;
+      return `<div class="card pv-card" data-fim-temporada><div class="card-h">${sobe ? `Na Série A em ${t + 1}` : `Série B ${t}`}</div><div class="card-b"><b style="font-size:20px">${r.pos === 1 ? "Campeão" : `${r.pos}º lugar`} da Série B ${t}</b><p class="tc-txt">${r.p} pontos em ${r.j} jogos: ${r.w} vitórias, ${r.d} empates e ${r.l} derrotas (${r.pct}% de aproveitamento).${sobe ? ` A estreia é em 27/01: <a href="#/brasileirao-${t + 1}">veja os jogos</a>.` : ""}</p></div></div>`;
+    }
     return `<div class="card pv-card" data-fim-temporada><div class="card-h">Brasileirão ${t} encerrado</div><div class="card-b"><b style="font-size:20px">${r.pos === 1 ? `Campeão brasileiro de ${t}` : `${r.pos}º lugar`}</b><p class="tc-txt">${r.p} pontos em ${r.j} jogos: ${r.w} vitórias, ${r.d} empates e ${r.l} derrotas (${r.pct}% de aproveitamento).</p></div></div>`;
   }
   function pageClub(id, tab = "geral", extra) {
     const c = byId[id];
     if (!c) return pageNotFound();
-    const r = rowOf(id);
+    const naA = naSerieA(id);
+    if (!naA && !window.COMPETICOES?.["serie-b"]) { // a campanha vem da Série B: baixa antes de desenhar
+      COPA.carrega("serie-b").then(() => { if (state.route?.page === "clube" && state.route.id === id) render(); });
+      return `<div class="card"><div class="empty" style="padding:60px">Carregando o ${c.abbr}…</div></div>`;
+    }
+    const r = rowOf(id), tabC = naA ? state.standings : tabelaB();
     const words = c.name.split(" ");
     const m = state.matches.find((x) => x.home === id || x.away === id);
-    const rival = byId[c.rival];
+    const rival = clubeDe(c.rival);
     const tabs = [["geral", "Visão geral"], ["partidas", "Partidas"], ["escalacoes", "Escalações"], ["historico", "Histórico"], ["elenco", "Elenco"], ["mercado", "Janela"], ["estatisticas", "Estatísticas"], ["comparar", "Comparar"], ["tabela", "Tabela"]];
     let body = "";
 
     if (tab === "geral") {
       body = `<div class="kpis" data-live="kpis">
-          <div class="kpi" style="--i:0"><small>Posição</small><b data-count="${r.pos}">0</b><em>${vagasDe(state.standings)?.nome(r.pos) || (r.pos <= 4 ? "Zona de Libertadores" : r.pos <= 6 ? "Pré-Libertadores" : r.pos <= 12 ? "Zona de Sul-Americana" : r.pos >= 17 ? "Zona de rebaixamento" : "Meio da tabela")}</em></div>
+          <div class="kpi" style="--i:0"><small>Posição</small><b data-count="${r.pos}">0</b><em>${!naA ? (r.j ? `Série B · ${vagaB(r.pos)}` : "Série B") : vagasDe(state.standings)?.nome(r.pos) || (r.pos <= 4 ? "Zona de Libertadores" : r.pos <= 6 ? "Pré-Libertadores" : r.pos <= 12 ? "Zona de Sul-Americana" : r.pos >= 17 ? "Zona de rebaixamento" : "Meio da tabela")}</em></div>
           <div class="kpi" style="--i:1"><small>Pontos</small><b data-count="${r.p}">0</b><em>${r.pct}% de aproveitamento</em></div>
           <div class="kpi" style="--i:2"><small>Vitórias</small><b data-count="${r.w}">0</b><em>${r.d} empates · ${r.l} derrotas</em></div>
           <div class="kpi" style="--i:3"><small>Saldo</small><b data-count="${r.sg}" data-sign>0</b><em>${r.gf} marcados · ${r.ga} sofridos</em></div>
         </div>
         ${calendarCard(id)}
-        ${window.PD.encerrado() ? fimCard(id) : window.PREVISAO ? PREVISAO.cardClube(id) : ""}
+        ${window.PD.encerrado() || !naA ? fimCard(id) : window.PREVISAO ? PREVISAO.cardClube(id) : ""}
         <div class="grid-2">
           <div>
             <div class="card reveal">
@@ -1077,12 +1108,12 @@
               })()}
             </div>
             <div class="card reveal">
-              <div class="card-h">Temporada <small>${r.j} jogos · dados reais</small></div>
+              <div class="card-h">Temporada <small>${naA ? "" : "Série B · "}${r.j} jogos · dados reais</small></div>
               <div class="card-b season-grid">
-                <div><b>${(r.gf / r.j).toFixed(2).replace(".", ",")}</b><small>gols por jogo</small></div>
-                <div><b>${(r.ga / r.j).toFixed(2).replace(".", ",")}</b><small>sofridos por jogo</small></div>
-                <div><b>${r.pos === 1 ? "Líder" : state.standings[0].p - r.p}</b><small>${r.pos === 1 ? `${r.p - state.standings[1].p} pts à frente` : "pts atrás do líder"}</small></div>
-                <div><b>${r.p - state.standings[16].p > 0 ? "+" : ""}${r.p - state.standings[16].p}</b><small>pts sobre o Z4</small></div>
+                <div><b>${(r.gf / (r.j || 1)).toFixed(2).replace(".", ",")}</b><small>gols por jogo</small></div>
+                <div><b>${(r.ga / (r.j || 1)).toFixed(2).replace(".", ",")}</b><small>sofridos por jogo</small></div>
+                ${tabC.length > 16 ? `<div><b>${r.pos === 1 ? "Líder" : tabC[0].p - r.p}</b><small>${r.pos === 1 ? `${r.p - tabC[1].p} pts à frente` : "pts atrás do líder"}</small></div>
+                <div><b>${r.p - tabC[16].p > 0 ? "+" : ""}${r.p - tabC[16].p}</b><small>pts sobre o Z4</small></div>` : ""}
                 <div><b>${r.ca}</b><small>cartões amarelos</small></div>
                 <div><b>${r.cv}</b><small>cartões vermelhos</small></div>
               </div>
@@ -1102,7 +1133,7 @@
               </div>
             </div>
             ${rival ? `<div class="card reveal"><div class="card-h">Grande rival</div>
-              <a class="derby" href="#/clube/${rival.id}">${crest(c, 46)}<span class="vs">VS</span>${crest(rival, 46)}<div style="margin-left:6px"><b>${rival.name}</b><br/><small style="color:var(--text-3)">${rowOf(rival.id).pos}º na tabela · ${rowOf(rival.id).p} pts</small></div></a></div>` : ""}
+              <a class="derby" href="${byId[rival.id] ? `#/clube/${rival.id}` : `#/copa/serie-b/clube/${rival.espn}`}">${crest(c, 46)}<span class="vs">VS</span>${crest(rival, 46)}<div style="margin-left:6px"><b>${rival.name}</b><br/><small style="color:var(--text-3)">${rowOf(rival.id).pos}º na tabela · ${rowOf(rival.id).p} pts</small></div></a></div>` : ""}
           </div>
         </div>`;
     }
@@ -1116,9 +1147,9 @@
     if (tab === "estatisticas") body = `<div data-raiox="${id}">${raioxHTML(id)}</div>${playerStatsHTML(id, true)}`;
 
     if (tab === "tabela") {
-      body = `<div class="card">${standingsTable(state.standings, id)}${legendaDe(state.standings)}</div>`;
+      body = `<div class="card">${standingsTable(tabC, id)}${naA ? legendaDe(state.standings) : `<div class="legend"><span><i style="background:var(--zona-lib)"></i>1º a 4º Acesso à Série A</span><span><i style="background:var(--zona-z4)"></i>17º a 20º Rebaixamento à Série C</span></div>`}</div>`;
     }
-    if (tab === "comparar") body = `<div data-comparar="${id}|${byId[extra] && extra !== id ? extra : c.rival}">${compararClubes(id, byId[extra] && extra !== id ? extra : c.rival)}</div>`;
+    if (tab === "comparar") { const outro = byId[extra] && extra !== id ? extra : byId[c.rival] ? c.rival : CLUBS.find((x) => x.id !== id).id; body = `<div data-comparar="${id}|${outro}">${compararClubes(id, outro)}</div>`; }
 
     return `<div class="club-page">
       <section class="hero hero--gb ${HERO_SCENES.has(id) ? "hero--canvas" : ""}" data-short="${c.short}"${SCRIM[id] ? ` style="--scrim:${SCRIM[id]}"` : ""}>
@@ -1390,7 +1421,7 @@
         <small>${RANKINGS[key].kpi}</small><b>${value}</b><em>${c ? `<span style="display:inline-flex;align-items:center;gap:6px">${crest(c, 22)}${sub}</span>` : sub}</em>
         <span class="kpi-more">Ver ranking <svg viewBox="0 0 24 24" width="14" height="14"><path d="M9 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a>`;
     return `<div class="kpis league-kpis" data-live="liga">
-      ${tile(0, "gols", goals, `${(goals / games).toFixed(2).replace(".", ",")} por jogo · ${games} jogos`)}
+      ${tile(0, "gols", goals, `${games ? `${(goals / games).toFixed(2).replace(".", ",")} por jogo · ` : ""}${games} jogos`)}
       ${tile(1, "ataque", att.gf, byId[att.id].abbr, byId[att.id])}
       ${tile(2, "defesa", def.ga, `${byId[def.id].abbr} · gols sofridos`, byId[def.id])}
       ${tile(3, "amarelos", yel.ca, byId[yel.id].abbr, byId[yel.id])}
@@ -2455,7 +2486,7 @@
     const q = norm(input.value.trim());
     if (!q) return painelVazio();
     // clubes: só os que começam com o que foi digitado (nome ou forma curta), em ordem alfabética
-    const clubes = CLUBS.filter((c) => [c.name, c.abbr].some((n) => norm(n).startsWith(q))).sort((x, y) => x.name.localeCompare(y.name, "pt-BR")).slice(0, 6);
+    const clubes = window.PD.TODOS.filter((c) => [c.name, c.abbr].some((n) => norm(n).startsWith(q))).sort((x, y) => x.name.localeCompare(y.name, "pt-BR")).slice(0, 6);
     const jogs = JOGADOR.busca(q, clubes.length ? 5 : 8);
     const html = (clubes.length ? `<div class="sr-sec"><span>Clubes</span></div>${clubes.map((c, i) => itemClube(c, i)).join("")}` : "") +
       (jogs.length ? `<div class="sr-sec"><span>Jogadores</span></div>${jogs.map((p, i) => itemJog(p, clubes.length ? 99 : i)).join("")}` : "");

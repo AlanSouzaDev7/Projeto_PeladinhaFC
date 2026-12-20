@@ -17,7 +17,7 @@ for (const [nome, opts] of [["PC", { viewport: { width: 1366, height: 800 } }], 
   page.on("pageerror", (e) => erros.push(e.message));
   await page.goto(`${BASE}/?v=${Date.now()}#/`, { waitUntil: "load" });
   await page.waitForSelector(".match");
-  const clubes = await page.evaluate(() => window.PD.CLUBS.map((c) => ({ name: c.name, abbr: c.abbr })));
+  const clubes = await page.evaluate(() => window.PD.TODOS.map((c) => ({ name: c.name, abbr: c.abbr })));
   const esperado = (q) => clubes.filter((c) => [c.name, c.abbr].some((n) => norm(n).startsWith(norm(q)))).map((c) => c.name).sort((a, b) => a.localeCompare(b, "pt-BR")).slice(0, 8);
   const consultas = [..."abcdefghijklmnopqrstuvwxyz", "fl", "fla", "flu", "sao", "são", "SÃO P", "atl", "ath", "vas", "gr", "co", "cor", "cr", "bo", "x", "zz", "remo", "Grêmio"];
   const input = page.locator("#search");
@@ -35,7 +35,7 @@ for (const [nome, opts] of [["PC", { viewport: { width: 1366, height: 800 } }], 
   }
   await input.fill("f");
   const f = await page.evaluate(() => [...document.querySelectorAll('#search-results a[data-busca^="c|"] b')].map((b) => b.textContent));
-  if (f.join() !== "Flamengo,Fluminense") falhas.push(`${nome}: "f" deu ${f.join(", ")}`);
+  if (f.join() !== "Flamengo,Fluminense,Fortaleza") falhas.push(`${nome}: "f" deu ${f.join(", ")}`);
   // Enter abre o primeiro resultado
   await input.press("Enter");
   await page.waitForTimeout(400);

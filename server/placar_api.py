@@ -65,8 +65,8 @@ CLUBS = CONFIG["clubes"]
 ARTILHARIA_VALIDACAO = {}  # última conferência da artilharia com o ge (server/artilharia.py)
 BY_ESPN = {v["espn"]: k for k, v in CLUBS.items()}
 ESPN = "https://site.api.espn.com/apis"
-LEAGUES = ["bra.1", "bra.copa_do_brazil", "conmebol.libertadores", "conmebol.sudamericana"]
-COMP_NAME = {"bra.1": "Brasileirão", "bra.copa_do_brazil": "Copa do Brasil", "conmebol.libertadores": "Libertadores", "conmebol.sudamericana": "Sul-Americana",
+LEAGUES = ["bra.1", "bra.2", "bra.copa_do_brazil", "conmebol.libertadores", "conmebol.sudamericana"]
+COMP_NAME = {"bra.1": "Brasileirão", "bra.2": "Série B", "bra.copa_do_brazil": "Copa do Brasil", "conmebol.libertadores": "Libertadores", "conmebol.sudamericana": "Sul-Americana",
              "conmebol.recopa": "Recopa", "bra.supercopa_do_brazil": "Supercopa", "bra.camp.carioca": "Carioca", "bra.camp.paulista": "Paulistão",
              "bra.camp.mineiro": "Mineiro", "bra.camp.gaucho": "Gauchão"}
 # histórico da temporada: também estaduais e supercopas (a ESPN não cobre Paranaense, Baiano, Catarinense nem Paraense)
@@ -326,11 +326,19 @@ def vigia_jogos(fixtures):
 
 def update_standings_and_fixtures():
     real, fixtures = seed()
+    ano = TEMP.ano_brasileirao()
     with lock:
         fixtures = state["fixtures"] or fixtures
     # tabela (ESPN): pontos, jogos, V/E/D e gols; cartões e próximo jogo vêm da última tabela da CBF
     old = {r[0]: r for r in real["table"]}
-    d = get_json(f"{ESPN}/v2/sports/soccer/bra.1/standings")
+    if ano != TEMP.PRIMEIRA:  # a base da CBF é de 2026: nas outras temporadas os cartões saem só das súmulas
+        old = {}
+        if not any(str(g[4] or "").startswith(str(ano)) for gs in fixtures.values() for g in gs):
+            novas = TEMP.rodadas_do_site(ano)
+            if len(novas) == LAST_ROUND:
+                log(f"virada de temporada: entram as 38 rodadas de {ano}")
+                fixtures = novas
+    d = get_json(f"{ESPN}/v2/sports/soccer/bra.1/standings?season={ano}")  # com o ano: sem ele, a ESPN troca de temporada quando quer
     rows = []
     for e in d["children"][0]["standings"]["entries"]:
         cid = BY_ESPN.get(e["team"]["id"])
@@ -341,12 +349,16 @@ def update_standings_and_fixtures():
         rows.append([int(s.get("rank") or 99), [cid, int(s["points"]), int(s["gamesPlayed"]), int(s["wins"]), int(s["ties"]), int(s["losses"]), int(s["pointsFor"]), int(s["pointsAgainst"]), o[8], o[9], o[10]]])
     rows.sort(key=lambda x: x[0])
     table = [r for _, r in rows]
+    if {r[0] for r in table} != set(TEMP.serie_a()):  # tabela de outra temporada ou pela metade: fica a anterior
+        raise ValueError(f"tabela da ESPN com {len(table)} clubes que não são os da Série A {ano}")
+    if ano != TEMP.PRIMEIRA:
+        cartoes_das_sumulas(table)
 
     # placares: procura cada jogo da rodada no placar da ESPN do dia
     days = {}
     for rd, games in fixtures.items():
         for g in games:
-            if g[4]:
+            if g[4] and perto(g):
                 days.setdefault(g[4], None)
     for day in list(days):
         try:
@@ -375,7 +387,8 @@ def update_standings_and_fixtures():
                     if st["state"] == "in":  # ainda em andamento: placar parcial, não final
                         g[8]["live"] = True
     vigia_jogos(fixtures)
-    add_new_cards(table, old, fixtures)
+    if old:
+        add_new_cards(table, old, fixtures)
     try:
         add_upcoming_rounds(fixtures)
     except Exception as ex:  # sem as próximas rodadas, o resto continua
@@ -384,6 +397,30 @@ def update_standings_and_fixtures():
     with lock:
         state.update(standings=table, fixtures=fixtures, round=rnd, scorers=state.get("scorersValidados") or real["scorers"], updated=time.strftime("%d/%m/%Y às %H:%M"))
     log("tabela e jogos atualizados")
+
+
+def perto(g, agora=None):
+    """Jogo que ainda pode mudar no placar do dia: não encerrado até 15 dias à frente, ou encerrado há até 4 dias. A
+    temporada tem mais de 100 dias de jogo: ler todos a cada rodada do robô seria um pedido por dia, sempre igual."""
+    agora = agora or time.time()
+    try:
+        dias = (calendar.timegm(time.strptime(g[4], "%Y-%m-%d")) - agora) / 86400
+    except (TypeError, ValueError):
+        return True
+    return dias > -5 if finished(g) else dias < 15
+
+
+def cartoes_das_sumulas(table):
+    """Amarelos e vermelhos de cada clube somados das súmulas já guardadas (sem pedido novo)."""
+    soma = {}
+    for m in load_matches().values():
+        for tid, rows in (m.get("teams") or {}).items():
+            s = soma.setdefault(BY_ESPN.get(tid), [0, 0])
+            for r in rows:
+                s[0] += r[4] or 0
+                s[1] += r[5] or 0
+    for row in table:
+        row[8], row[9] = soma.get(row[0], (0, 0))
 
 
 cards_by_event = {}  # cartões de cada jogo encerrado (não mudam mais, então ficam guardados)
@@ -561,13 +598,25 @@ def form_event(ev, espn_id, lg):
     return out
 
 
+def forma_publicada(cid):
+    try:
+        with open(os.path.join(ROOT, "dados", "club-form.json"), encoding="utf-8") as f:
+            return ((json.load(f).get("clubs") or {}).get(cid) or {}).get("all") or []
+    except (OSError, ValueError):
+        return []
+
+
 def club_form(cid):
     espn = CLUBS[cid]["espn"]
     past, nxt = [], []
+    este = int(time.strftime("%Y"))
+    anos = [a for a in TEMP.anos_jogos() if a >= este]
+    if len(anos) < len(TEMP.anos_jogos()):  # janeiro: os jogos do ano que acabou não mudam mais; vêm do arquivo já publicado
+        past += [e for e in forma_publicada(cid) if e.get("state") == "post" and e["date"][:4] < str(este)]
     for lg in FORM_LEAGUES:
-        for fx in ("", "&fixture=true"):
+        for ano, fx in ((a, f) for a in anos for f in ("", "&fixture=true")):
             try:
-                d = get_json(f"{ESPN_WEB}/site/v2/sports/soccer/{lg}/teams/{espn}/schedule?season={time.strftime('%Y')}{fx}")
+                d = get_json(f"{ESPN_WEB}/site/v2/sports/soccer/{lg}/teams/{espn}/schedule?season={ano}{fx}")
             except Exception as ex:
                 silencioso("placar_api:492", ex)
                 continue
@@ -926,7 +975,7 @@ def update_mercado():
     mc = state.get("mercado") or {}
     # cache feito por uma versão anterior do código (sem o elenco conferido): relê já
     # (ou o balancete com uma regra antiga: folha e caixa só do ge/ESPN, server/financas.py VERSAO)
-    if time.time() - ult < 20 * 3600 and mc and all((d or {}).get("v", 1) >= MERC.VERSAO and ((d or {}).get("financas") or {}).get("v") == FIN.VERSAO for d in mc.values()):
+    if time.time() - ult < 20 * 3600 and set(mc) >= set(CLUBS) and all((d or {}).get("v", 1) >= MERC.VERSAO and ((d or {}).get("financas") or {}).get("v") == FIN.VERSAO for d in mc.values()):
         return
     cl = MERC.atualizar_clubes()
     g = MERC.atualizar_global()
@@ -1291,7 +1340,7 @@ def update_squads():
     squads, last = {}, {}
     order = {"G": 0, "D": 1, "M": 2, "F": 3}
     for cid, c in CLUBS.items():
-        d = get_json(f"{ESPN}/site/v2/sports/soccer/bra.1/teams/{c['espn']}/roster")
+        d = get_json(f"{ESPN}/site/v2/sports/soccer/{TEMP.liga_de(cid)}/teams/{c['espn']}/roster")
         MERC.corrige_homonimos(cid, d.get("athletes", []))
         rows = []
         for a in d.get("athletes", []):
@@ -1301,10 +1350,10 @@ def update_squads():
             rows.append([int(n) if n and n.isdigit() else None, a.get("displayName"), p, a.get("age"), a.get("id")])
         rows.sort(key=lambda r: (order[r[2]], r[0] if r[0] is not None else 999, r[1]))
         squads[cid] = rows
-    # último jogo de cada clube, olhando 21 dias para trás em 4 competições
+    # último jogo de cada clube, olhando até 45 dias para trás
     seen = {}
     today = time.time()
-    for back in range(0, 21):
+    for back in range(0, 45):  # nas férias, o último jogo de quem está na Série B tem mais de 3 semanas
         day = time.strftime("%Y%m%d", time.localtime(today - back * 86400))
         for lg in LEAGUES:
             try:
@@ -1367,6 +1416,7 @@ HEADLINE_NAMES = {
     "fluminense": ["Fluminense", "Flu"], "gremio": ["Grêmio", "Gremio"], "internacional": ["Internacional", "Inter", "Colorado"], "mirassol": ["Mirassol"],
     "palmeiras": ["Palmeiras", "Verdão"], "remo": ["Remo", "Leão Azul"], "santos": ["Santos", "Peixe"], "sao-paulo": ["São Paulo", "Tricolor Paulista", "SPFC"],
     "vasco": ["Vasco"], "vitoria": ["Vitória", "Leão da Barra"],
+    "fortaleza": ["Fortaleza", "Leão do Pici"], "juventude": ["Juventude"], "novorizontino": ["Novorizontino"], "vila-nova": ["Vila Nova"],
 }
 
 
@@ -1427,20 +1477,23 @@ def match_extract(eid, lg="bra.1"):
 
 def load_matches():
     try:
-        return datas_certas(json.load(open(MATCHES_FILE, encoding="utf-8")))
+        ano = str(TEMP.ano_brasileirao())  # só a temporada do site: a anterior fica em arquivo/<ano>/
+        return {k: m for k, m in datas_certas(json.load(open(MATCHES_FILE, encoding="utf-8"))).items() if str(m.get("date") or ano).startswith(ano)}
     except Exception as ex:
         silencioso("placar_api:1223", ex)
         return {}
 
 
 def club_player_stats(cid, matches, squad_names, news):
-    espn = CLUBS[cid]["espn"]
-    sched = get_json(f"{ESPN}/site/v2/sports/soccer/bra.1/teams/{espn}/schedule?season={time.strftime('%Y')}")
+    espn, lg = CLUBS[cid]["espn"], TEMP.liga_de(cid)
+    sched = get_json(f"{ESPN}/site/v2/sports/soccer/{lg}/teams/{espn}/schedule?season={TEMP.ano_brasileirao()}")
     evs = sorted((e for e in sched.get("events", []) if e["competitions"][0]["status"]["type"].get("completed")), key=lambda e: e["date"])
     for e in evs:
         if e["id"] not in matches or matches[e["id"]].get("v", 1) < MATCH_VERSION:
             try:
-                matches[e["id"]] = match_extract(e["id"])
+                matches[e["id"]] = match_extract(e["id"], lg)
+                if lg != "bra.1":  # mesmo formato de server/jogadores.py, que guarda as súmulas das outras competições
+                    matches[e["id"]].update(lg=lg, comp=COMP_NAME[lg], vivo=False)
                 time.sleep(0.25)
             except Exception as ex:
                 log("súmula", e["id"], ex)
@@ -2022,7 +2075,7 @@ def dm_load():
     try:
         src = open(DM_FILE, encoding="utf-8").read()
         d = json.loads(src[src.index("{"):src.rindex("}") + 1])
-        return d if d.get("temporada") == int(time.strftime("%Y")) else None
+        return d if d.get("temporada") == TEMP.ano_brasileirao() else None
     except Exception as ex:
         silencioso("placar_api:1773", ex)
         return None
@@ -2318,7 +2371,7 @@ def update_dm():
             log("DM", cid, ex)
             if (old.get("clubs") or {}).get(cid):
                 out[cid] = old["clubs"][cid]
-    dm = {"updated": time.strftime("%d/%m %H:%M"), "temporada": int(time.strftime("%Y")), "clubs": out,
+    dm = {"updated": time.strftime("%d/%m %H:%M"), "temporada": TEMP.ano_brasileirao(), "clubs": out,
           "fontes": "imprensa nacional e local, sites oficiais dos clubes, setoristas e súmulas da ESPN (relacionados e quem entrou em campo)"}
     with lock:
         state["dm"] = dm
@@ -2576,6 +2629,11 @@ def update_raiox():
         src = open(os.path.join(ROOT, "js", "squads.js"), encoding="utf-8").read()
         squads = json.loads(src[src.index("window.SQUADS = ") + 16:src.index("window.SQUADS_LAST")].strip().rstrip(";"))
     rx = raio_x(load_matches(), squads)
+    # quem está na Série B (os promovidos, até a virada): os mesmos números, sem a posição entre os 20 da Série A
+    fora_a = [c for c in CLUBS if c not in TEMP.serie_a()]
+    rxb = raio_x(sumulas_b(), squads)["clubs"]
+    rx["clubs"] = {c: d for c, d in rx["clubs"].items() if c not in fora_a}
+    rx["clubs"].update({c: dict({k: v for k, v in rxb[c].items() if k != "ranks"}, serie="B") for c in fora_a if rxb.get(c, {}).get("jogos")})
     try:
         rx["torcida"] = paginas_torcida()
     except Exception as ex:
@@ -2588,6 +2646,37 @@ def update_raiox():
     return rx
 
 
+def sumulas_b():
+    """Súmulas da Série B da temporada do site, do cache das outras competições (server/jogadores.py)."""
+    ano = str(TEMP.ano_brasileirao())
+    return {k: m for k, m in datas_certas(JOG._ler("partidas-outras.json")).items() if m.get("lg") == "bra.2" and str(m.get("date") or "").startswith(ano)}
+
+
+def artilheiros_b(matches, squads):
+    """Os 5 que mais marcaram por cada clube que está na Série B e a lista de gols, no formato da artilharia da Série A."""
+    clubes, gols = {}, {}
+    for cid in (c for c in CLUBS if c not in TEMP.serie_a()):
+        espn, P = CLUBS[cid]["espn"], {}
+        elenco = {r[4]: r for r in squads.get(cid, []) if r[4]}
+        for m in sorted(matches.values(), key=lambda m: m["date"]):
+            for pid, nm, starter, mins, yc, rc, g, a, sh, sot, pen, *_ in (m.get("teams") or {}).get(espn, []):
+                q = P.setdefault(pid, {"id": pid, "name": nm, "club": cid, "gols": 0, "jogos": 0, "titular": 0, "min": 0, "assist": 0, "chutes": 0, "noAlvo": 0, "pen": 0,
+                                       "amarelos": 0, "vermelhos": 0, "jogosComGol": 0, "ultimoGol": None, "pos": None, "adversarios": []})
+                for k, v in (("gols", g), ("jogos", 1), ("titular", starter), ("min", mins), ("assist", a), ("chutes", sh), ("noAlvo", sot), ("pen", pen), ("amarelos", yc), ("vermelhos", rc)):
+                    q[k] += v
+                if g:
+                    q["jogosComGol"] += 1
+                    q["ultimoGol"] = m["date"]
+        lst = sorted((q for q in P.values() if q["gols"]), key=lambda q: (-q["gols"], q["min"]))
+        for q in lst:
+            r = elenco.get(q["id"])
+            q.update(golsSumulas=q["gols"], golsClube=q["gols"], noClube=r is not None, camisa=r[0] if r else None, posicao=r[2] if r else None, idade=r[3] if r else None,
+                     clubes=[[cid, q["jogos"], q["gols"]]])
+        clubes[cid] = [dict(q, rank=k) for k, q in enumerate(lst[:5], 1)]
+        gols[cid] = [[q["id"], q["name"], q["gols"]] for q in lst]
+    return clubes, gols
+
+
 def update_players():
     with lock:
         squads = state["squads"] or {}
@@ -2596,6 +2685,8 @@ def update_players():
         src = open(os.path.join(ROOT, "js", "squads.js"), encoding="utf-8").read()
         squads = json.loads(src[src.index("window.SQUADS = ") + 16:src.index("window.SQUADS_LAST")].strip().rstrip(";"))
     matches = load_matches()
+    b_antes = JOG._ler("partidas-outras.json")
+    b_jogos, b_tinha = dict(sumulas_b()), len(b_antes)
     out = {}
     for cid, c in CLUBS.items():
         names = {row[4]: row[1] for row in squads.get(cid, []) if row[4]}
@@ -2605,11 +2696,14 @@ def update_players():
             log("notícias de lesão", cid, ex)
             news = club_news.get(cid, [])
         try:
-            out[cid] = club_player_stats(cid, matches, names, news)
+            out[cid] = club_player_stats(cid, matches if TEMP.liga_de(cid) == "bra.1" else b_jogos, names, news)
         except Exception as ex:
             log("jogadores", cid, ex)
         time.sleep(0.5)
     os.makedirs(os.path.dirname(MATCHES_FILE), exist_ok=True)
+    b_antes.update(b_jogos)
+    if len(b_antes) > b_tinha:
+        JOG._gravar("partidas-outras.json", b_antes)
     json.dump(matches, open(MATCHES_FILE, "w", encoding="utf-8"), ensure_ascii=False)
     with lock:
         scorers = state.get("scorers") or []
@@ -2624,6 +2718,12 @@ def update_players():
     except Exception as ex:
         log("artilheiros", ex)
         artilheiros, art_clubes, gols_clubes, sumulas = [], {}, {}, []
+    try:
+        cb, gb = artilheiros_b(b_jogos, squads)
+        art_clubes.update(cb)
+        gols_clubes.update(gb)
+    except Exception as ex:
+        log("artilheiros da Série B", ex)
     try:
         posicoes = position_profiles(matches)
     except Exception as ex:
@@ -2681,6 +2781,7 @@ def write_snapshot():
         log("avisos registrados nesta rodada:", ", ".join(f"{k} ({v}x)" for k, v in sorted(_silenciosos.items())))
     with lock:
         live = {k: state.get(k) for k in ("updated", "standings", "round", "fixtures", "scorers")}
+        live["temporada"] = TEMP.ano_brasileirao()
         live["manchetes"] = state.get("manchetes")
         live["arbitragem"] = state.get("arbitragem")
         live["news"] = {cid: [{k: x.get(k) for k in ("title", "link", "source", "ts", "tag")} for x in items[:8]] for cid, items in (state.get("news") or {}).items()}
@@ -2825,6 +2926,11 @@ def about_club(cid, title):
                 continue
             # "ex-Flamengo" e também "ex-Flamengo e Atlético-MG" (o "ex" vale para os dois)
             if re.search(r"ex-(?:[\wÀ-ÿ-]+(?:,| e) )*$", t[:m.start()], re.I):
+                continue
+            # "Fortaleza" cidade ("em Fortaleza") e "juventude" palavra ("juventude do elenco", "da juventude")
+            if cid == "fortaleza" and re.search(r"\b(em|capital|aeroporto de|cidade de)\s+$", t[:m.start()], re.I):
+                continue
+            if cid == "juventude" and (not t[m.start()].isupper() or re.match(r"\s+(d[aeo]s?|e experiência|transviada)\b", t[m.end():], re.I)):
                 continue
             # "vitória" como palavra: só conta o clube quando não é "vitória do/da/de/sobre..." (a vitória de alguém)
             if cid == "vitoria" and re.match(r"\s+(d[oae]s?|sobre|no|na|em|por|contra|fora|em casa|magra|suada|histórica)\b", t[m.end():], re.I):

@@ -18,6 +18,7 @@
     internacional: ["inter", "colorado"], gremio: ["tricolor gaucho", "imortal"], botafogo: ["fogao", "glorioso"], "athletico-pr": ["furacao", "cap", "athletico paranaense"],
     bahia: ["bahea", "esquadrao", "tricolor baiano"], vitoria: ["leao da barra"], coritiba: ["coxa", "coxa branca"], chapecoense: ["chape", "verdao do oeste"],
     remo: ["leao azul"], bragantino: ["massa bruta", "red bull bragantino", "braga"], mirassol: ["leao caipira"],
+    fortaleza: ["leao do pici", "fortaleza ec"], juventude: ["papo", "ju"], novorizontino: ["tigre do vale", "novo horizonte"], "vila-nova": ["tigrao", "vila nova go"],
   };
   function nomesDe(c) {
     // a sigla de 3 letras (COR, VIT, REM...) fica de fora: confunde com palavras comuns ("cor", "rem"); as usadas pela torcida estão nos apelidos

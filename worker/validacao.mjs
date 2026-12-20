@@ -22,6 +22,9 @@ import { CLUBES_OFICIAIS } from "./clubes-oficiais.mjs";
    do Cruzeiro) mesmo com credenciais válidas. */
 const normNome = (t) => String(t || "").normalize("NFKD").replace(/[̀-ͯ]/g, "").toLowerCase().replace(/[^a-z0-9]/g, "");
 const OFICIAIS = Object.fromEntries(Object.entries(CLUBES_OFICIAIS).map(([id, c]) => [id, { clube: c.clube, nomes: new Set(c.nomes.map(normNome)) }]));
+// quem subiu para 2027 entrou na lista em 19/12/2026: os arquivos de antes trazem o time sem a ligação ao clube (clube: null).
+// Ligado a OUTRO clube ou com outro nome continua recusado
+const RECEM = new Set(["fortaleza", "juventude", "novorizontino", "vila-nova"]);
 const idDoEscudo = (u) => (/\/teamlogos\/soccer\/500\/(\d+)\.png/.exec(String(u || "")) || [])[1];
 export function procuraNomeTrocado(valor) {
   const pilha = [[valor, "$", 0]];
@@ -35,7 +38,7 @@ export function procuraNomeTrocado(valor) {
     if (of) {
       const nome = "abrev" in v ? v.nome : v.timeNome;
       if (nome != null && !of.nomes.has(normNome(nome))) return { onde, trecho: `${of.clube}: ${String(nome).slice(0, 40)}` };
-      if ("clube" in v && v.clube !== of.clube && !("timeNome" in v && v.clube == null)) return { onde, trecho: `${of.clube} desligado do clube (${String(v.clube).slice(0, 20)})` };
+      if ("clube" in v && v.clube !== of.clube && !(v.clube == null && ("timeNome" in v || RECEM.has(of.clube)))) return { onde, trecho: `${of.clube} desligado do clube (${String(v.clube).slice(0, 20)})` };
     }
     for (const [k, x] of Object.entries(v)) if (x && typeof x === "object") pilha.push([x, `${onde}.${k.slice(0, 40)}`, prof + 1]);
   }

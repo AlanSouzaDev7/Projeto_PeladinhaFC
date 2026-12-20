@@ -73,6 +73,10 @@ const CLUBES = {
   "sao-paulo": ["sao paulo"],
   vasco: ["vasco da gama", "vasco"],
   vitoria: ["vitoria"],
+  fortaleza: ["fortaleza ec", "fortaleza"],
+  juventude: ["juventude"],
+  novorizontino: ["novorizontino", "gremio novorizontino"],
+  "vila-nova": ["vila nova"],
 };
 const norm = (s) => (s || "").normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase().replace(/[^a-z0-9]+/g, " ").trim();
 const NOME = Object.fromEntries(Object.entries(CLUBES).flatMap(([id, ns]) => ns.map((n) => [n, id])));

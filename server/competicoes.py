@@ -674,11 +674,40 @@ def montar_espn(cid):
             "fonte": "ESPN (jogos, tabelas, gols e cartões) · Google Notícias (manchetes)"}
 
 
+ANTES_DE_COMECAR = 15  # dias: só então a edição nova substitui a anterior no site
+
+
+def fica_a_anterior(nova, publicada, hoje=None):
+    """Em janeiro o ano muda, mas a Série B só começa em março e a Libertadores em fevereiro: até 15 dias antes do 1º jogo
+    vale a edição que terminou, e não uma página vazia. publicada = dados/competicoes/<id>.json de agora."""
+    if not publicada.get("jogos") and not publicada.get("grupos"):
+        return False
+    if int(str(publicada.get("temporada") or 0)) >= int(str(nova.get("temporada") or 0)):
+        return False
+    if any(j["estado"] in ("in", "post") for j in nova.get("jogos") or []):
+        return False
+    hoje = hoje or time.strftime("%Y-%m-%d", time.gmtime(time.time() - 3 * 3600))
+    limite = time.strftime("%Y-%m-%d", time.gmtime(cal.timegm(time.strptime(hoje, "%Y-%m-%d")) + ANTES_DE_COMECAR * 86400))
+    datas = [j["data"] for j in nova.get("jogos") or [] if j.get("data")]
+    return not datas or min(datas) > limite
+
+
+def _publicada(cid):
+    try:
+        with open(os.path.join(P.ROOT, "dados", "competicoes", f"{cid}.json"), encoding="utf-8") as f:
+            return json.load(f)
+    except (OSError, ValueError):
+        return {}
+
+
 def atualizar():
     out = {}
     for cid in COMPETICOES:
         try:
             out[cid] = montar(cid)
+            pub = _publicada(cid)
+            if fica_a_anterior(out[cid], pub):
+                out[cid] = pub
         except Exception as ex:
             P.log("competição", cid, ex)
     return out

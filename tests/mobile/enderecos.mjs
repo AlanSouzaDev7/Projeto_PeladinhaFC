@@ -59,10 +59,10 @@ for (const [dev, viewport] of [["PC", { width: 1366, height: 900 }], ["celular",
     await p.waitForSelector(".sim-grid");
     const linhas = () => p.evaluate(() => [...document.querySelectorAll("[data-sim-tabela] tbody tr")].map((tr) => [tr.querySelector("td.club a").getAttribute("href"), tr.children[2].textContent]));
     const s0 = await linhas();
-    ok(s0.length === 20 && s0.every((x) => x[1] === "0") && s0.some((x) => x[0].includes("6272")) && !s0.some((x) => x[0].endsWith("/remo")), `${dev}: simulador 2027 com 20 clubes zerados, com quem subiu e sem quem caiu`);
+    ok(s0.length === 20 && s0.every((x) => x[1] === "0") && s0.some((x) => x[0].endsWith("/fortaleza")) && !s0.some((x) => x[0].endsWith("/remo")), `${dev}: simulador 2027 com 20 clubes zerados, com quem subiu e sem quem caiu`);
     await p.click('.sim-j[data-k="vila-nova-x-flamengo"] [data-rap="h"]');
     const s1 = await linhas();
-    ok(s1[0][0].includes("9973") && s1[0][1] === "3", `${dev}: vitória do Vila Nova leva o clube à liderança`, JSON.stringify(s1[0]));
+    ok(s1[0][0].endsWith("/vila-nova") && s1[0][1] === "3", `${dev}: vitória do Vila Nova leva o clube à liderança`, JSON.stringify(s1[0]));
     ok(await largura(), `${dev}: simulador cabe na largura da tela`);
   }
   ok(!ruins.length, `${dev}: nenhum 404 no próprio site`, ruins.slice(0, 3).join(" "));

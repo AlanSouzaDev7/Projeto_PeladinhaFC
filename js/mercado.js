@@ -235,7 +235,7 @@
     const t = G.times[tid];
     // a ESPN usa siglas ("Atlético-MG", "Athletico-PR"): confere o nome, a abreviação e o id do clube do site
     const n = t ? norm(t[0]) : "", bate = (x) => [x.name, x.abbr, x.id.replace(/-/g, " ")].filter(Boolean).map(norm).some((m) => m === n || n.includes(m) || m.includes(n) || m === n.replace(/-/g, " "));
-    const c = t && t[2] === "bra.1" ? Object.values(byId).find((x) => norm(x.name) === n) || Object.values(byId).find(bate) : null;
+    const c = t && (t[2] === "bra.1" || t[2] === "bra.2") ? Object.values(byId).find((x) => norm(x.name) === n) || Object.values(byId).find(bate) : null;
     return (G.cidTime[tid] = c ? c.id : null);
   }
   /* as fotos possíveis do jogador, na ordem: a guardada pelo monitor (Série A), a do Transfermarkt, a da ESPN, a do

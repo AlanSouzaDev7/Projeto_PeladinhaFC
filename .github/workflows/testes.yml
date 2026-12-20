@@ -203,7 +203,7 @@ jobs:
         run: node tests/replay.mjs
       - name: Pergunte ao Entre Linhas (perguntas e respostas com dados reais)
         run: node tests/pergunte.mjs
-      - name: Temporada seguinte (38 rodadas, divisões e mudança de data)
+      - name: Temporada seguinte (38 rodadas, divisões, mudança de data e virada do ano)
         run: python -X utf8 tests/temporada_casos.py
       - name: Assistente de reforços (a pergunta vira filtros; continentes)
         run: node tests/assistente-reforcos.mjs

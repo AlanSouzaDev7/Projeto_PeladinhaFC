@@ -166,5 +166,40 @@ export const CLUBES_OFICIAIS = {
    "Vitoria",
    "Vitória"
   ]
+ },
+ "6272": {
+  "clube": "fortaleza",
+  "nomes": [
+   "Fortaleza",
+   "Fortaleza EC",
+   "Fortaleza Esporte Clube",
+   "Leão do Pici"
+  ]
+ },
+ "6270": {
+  "clube": "juventude",
+  "nomes": [
+   "EC Juventude",
+   "Juventude",
+   "Papo"
+  ]
+ },
+ "18127": {
+  "clube": "novorizontino",
+  "nomes": [
+   "Furia Novorizontino",
+   "Grêmio Novorizontino",
+   "Novorizontino",
+   "Tigre do Vale"
+  ]
+ },
+ "9973": {
+  "clube": "vila-nova",
+  "nomes": [
+   "Tigrão",
+   "Vila Nova",
+   "Vila Nova FC",
+   "Vila Nova-GO"
+  ]
  }
 };

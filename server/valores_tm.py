@@ -550,9 +550,9 @@ def enriquecer_elencos(mercado, ind, hoje=None):
     for cid, d in mercado.items():
         nome_clube = (P.CLUBS.get(cid) or {}).get("busca") or cid
         for j in d.get("elenco", []):
-            tm_id = casa({"nome": j.get("nome"), "idade": j.get("idade"), "nasc": j.get("nasc"), "clube": nome_clube, "liga": "bra.1"}, ind, hoje)
+            tm_id = casa({"nome": j.get("nome"), "idade": j.get("idade"), "nasc": j.get("nasc"), "clube": nome_clube, "liga": P.TEMP.liga_de(cid)}, ind, hoje)
             if not tm_id:
-                tm_id = casa({"nome": j.get("nomeCompleto") or "", "idade": j.get("idade"), "nasc": j.get("nasc"), "clube": nome_clube, "liga": "bra.1"}, ind, hoje)
+                tm_id = casa({"nome": j.get("nomeCompleto") or "", "idade": j.get("idade"), "nasc": j.get("nasc"), "clube": nome_clube, "liga": P.TEMP.liga_de(cid)}, ind, hoje)
             x = ind["j"].get(tm_id) if tm_id else None
             if not x:
                 j.pop("tm", None)
@@ -565,7 +565,7 @@ def enriquecer_elencos(mercado, ind, hoje=None):
                 j["valorReal"] = True
         # emprestados a outros clubes: no Transfermarkt eles continuam no clube dono, então o clube do site confirma
         for e in d.get("emprestados", []):
-            tm_id = casa({"nome": e.get("nome"), "idade": e.get("idade"), "clube": nome_clube, "liga": "bra.1"}, ind, hoje)
+            tm_id = casa({"nome": e.get("nome"), "idade": e.get("idade"), "clube": nome_clube, "liga": P.TEMP.liga_de(cid)}, ind, hoje)
             x = ind["j"].get(tm_id) if tm_id else None
             if not x:
                 e.pop("tm", None)

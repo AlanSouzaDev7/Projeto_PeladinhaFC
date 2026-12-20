@@ -31,6 +31,18 @@ FOLHA_BASE = {
     "remo": 5.5e6, "chapecoense": 3.8e6,
 }
 FOLHA_BASE_DATA = "2026-10-14"
+# quem sobe para a Série A de 2027 não está no ranking do ge: vale a folha prevista para 2027 que a imprensa publicou (o meio
+# da faixa, quando é faixa; o teto que o presidente do Vila Nova deu como orçamento mensal). O caixa deles é a estimativa de sempre: duas folhas.
+FOLHA_2027 = {
+    "fortaleza": {"valor": 6.5e6, "fonte": "Diário do Nordeste (previsão do elenco para 2027)", "data": "2026-12-16",
+                  "link": "https://diariodonordeste.verdesmares.com.br/jogada/alto-salario-pedido-por-vojvoda-deixa-treinador-distante-do-fortaleza-para-2027-1.3812307"},
+    "juventude": {"valor": 4.5e6, "fonte": "Rádio Caxias (previsão de R$ 4 a 5 milhões para 2027)", "data": "2026-12-04",
+                  "link": "https://www.radiocaxias.com.br/juventude-define-teto-salarial-para-a-proxima-temporada/"},
+    "novorizontino": {"valor": 4.5e6, "fonte": "Bolavip, com informação do UOL (previsão para 2027)", "data": "2026-12-12",
+                      "link": "https://br.bolavip.com/futebol/novorizontino-na-serie-a-em-2027-o-que-esperar-do-clube-no-brasileirao"},
+    "vila-nova": {"valor": 4e6, "fonte": "Mais Goiás (presidente: de R$ 3,5 a 4 milhões em 2027)", "data": "2026-12-07",
+                  "link": "https://www.maisgoias.com.br/esportes/futebol/futebol-goiano/vila-nova/presidente-do-vila-nova-projeta-folha-salarial-semelhante-a-do-mirassol-classificado-para-a-libertadores/"},
+}
 
 # janelas de transferência (calendário da CBF de 2027, publicado pelo ge em 09/10/2026)
 CALENDARIO = "https://ge.globo.com/futebol/noticia/2026/10/09/cbf-divulga-calendario-de-2027-veja-detalhes.ghtml"
@@ -243,6 +255,8 @@ def do_clube(cid, folha_estimada_brl=None):
         folha = {**reg["folha"], "tipo": "noticia"}
     elif cid in FOLHA_BASE:
         folha = {"valor": FOLHA_BASE[cid], "fonte": "ge (ranking das folhas da Série A)", "link": GE_RANKING, "data": FOLHA_BASE_DATA, "tipo": "levantamento"}
+    elif cid in FOLHA_2027:
+        folha = {**FOLHA_2027[cid], "tipo": "levantamento"}
     else:
         folha = {"valor": folha_estimada_brl or 0, "fonte": "estimativa do PLACAR", "link": None, "data": None, "tipo": "estimativa"}
     if valida(reg.get("orcamento")):

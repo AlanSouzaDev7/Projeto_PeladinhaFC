@@ -29,7 +29,10 @@
   }
   const SQ = new Proxy({}, { get: (_, k) => window.SQUADS[k] || timeExtra(k)?.jogadores });
   const LAST = new Proxy({}, { get: (_, k) => { const L = (window.SQUADS_LAST || {})[k]; if (L) return L; const t = timeExtra(k); return t ? { formation: t.formation, xi: t.xi, bench: t.bench, date: t.data, vs: t.vs } : undefined; } });
-  const rowOf = (id) => buildStandings().find((r) => r.id === id) || (() => { const t = timeExtra(id); return t ? { gf: t.gp || 1, ga: t.gc || 1, j: Math.max(1, t.j || 1), pct: t.pct ?? 50 } : null; })();
+  // sem jogo na temporada (antes da 1ª rodada, ou clube que sobe): a campanha da Série B, se já veio; senão, um time médio
+  const campanhaB = (id) => { const D = window.COMPETICOES?.["serie-b"], r = (D?.grupos?.[0]?.linhas || []).find((x) => x.clube === id || (byId[id]?.espn && String(x.id) === byId[id].espn)); return r ? { gf: r.gp, ga: r.gc, j: r.j, pct: window.PD.aprov(r.p, r.j) } : null; };
+  const MEDIO = { gf: 1.25, ga: 1.25, j: 1, pct: 45, semJogos: true };
+  const rowOf = (id) => buildStandings().find((r) => r.id === id && r.j) || (byId[id] ? campanhaB(id) || MEDIO : null) || (() => { const t = timeExtra(id); return t ? { gf: t.gp || 1, ga: t.gc || 1, j: Math.max(1, t.j || 1), pct: t.pct ?? 50 } : null; })();
   const dec = (v, n = 2) => v.toFixed(n).replace(".", ","); // vírgula decimal
 
   /* ---------- formações ----------
@@ -339,7 +342,7 @@
       : [`${mA > mB ? ca : cb} manda no meio`, `${Math.max(mA, mB)} x ${Math.min(mA, mB)} homens no meio-campo dão superioridade para circular a bola por dentro.`]);
     const wa = wide(fa), wb = wide(fb);
     notes.push([wa === wb ? "Amplitude parecida" : `${wa > wb ? ca : cb} joga mais aberto`, `${ca} ataca com ${wa} jogador${wa === 1 ? "" : "es"} pelas pontas; ${cb} com ${wb}. ${wa > wb && backs(fb) >= 3 ? `Contra 3 zagueiros, os corredores do ${ca} são a chave.` : wb > wa && backs(fa) >= 3 ? `Contra 3 zagueiros, os corredores do ${cb} são a chave.` : "Quem vencer o duelo pelos lados cria mais cruzamentos."}`]);
-    notes.push([`Ataque x defesa`, `${ca} marca ${dec(A.gf / A.j)} gols por jogo e encara uma defesa que sofre ${dec(B.ga / B.j)}; ${cb} marca ${dec(B.gf / B.j)} contra ${dec(A.ga / A.j)} sofridos.`]);
+    if (!A.semJogos && !B.semJogos) notes.push([`Ataque x defesa`, `${ca} marca ${dec(A.gf / A.j)} gols por jogo e encara uma defesa que sofre ${dec(B.ga / B.j)}; ${cb} marca ${dec(B.gf / B.j)} contra ${dec(A.ga / A.j)} sofridos.`]);
     if (fwA !== fwB) notes.push([`${fwA > fwB ? ca : cb} mais agressivo`, `${Math.max(fwA, fwB)} atacantes contra ${Math.min(fwA, fwB)}: mais presença na área, mas mais espaço para o contra-ataque adversário.`]);
     return { xA, xB, win: win / tot, draw: draw / tot, loss: loss / tot, poss, notes };
   }

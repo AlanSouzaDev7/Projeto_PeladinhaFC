@@ -43,7 +43,7 @@ EMPRESTIMO_DIAS_SEM_VALOR = 740  # sem valor pago na ida nem na volta: até ~2 a
 TM_SITE = {"614": "flamengo", "1023": "palmeiras", "609": "cruzeiro", "199": "corinthians", "978": "vasco", "537": "botafogo",
            "10010": "bahia", "2462": "fluminense", "221": "santos", "330": "atletico-mg", "679": "athletico-pr", "8793": "bragantino",
            "585": "sao-paulo", "210": "gremio", "6600": "internacional", "2125": "vitoria", "776": "coritiba", "3876": "mirassol",
-           "10997": "remo", "17776": "chapecoense"}
+           "10997": "remo", "17776": "chapecoense", "10870": "fortaleza", "10492": "juventude", "37474": "novorizontino", "5677": "vila-nova"}
 
 NAO_CLUBE = re.compile(r"^(without club|retired|career break|unknown|ban|banned|suspended|vereinslos|pause|karriereende|\?+)$", re.I)
 # base e reservas: "Sub-20", "U19", "Yth.", "Youth", "Juvenil", "Jong Ajax", "RM Castilla", "Barça Atlètic", "Sevilla Atl.",

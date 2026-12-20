@@ -18,9 +18,10 @@
 // id do time na ESPN -> clube do site (os 20 da Série A)
 export const CLUBE_POR_ESPN = { 3458: "athletico-pr", 7632: "atletico-mg", 9967: "bahia", 6086: "botafogo", 6079: "bragantino", 9318: "chapecoense",
   874: "corinthians", 3456: "coritiba", 2022: "cruzeiro", 819: "flamengo", 3445: "fluminense", 6273: "gremio", 1936: "internacional", 9169: "mirassol",
-  2029: "palmeiras", 4936: "remo", 2674: "santos", 2026: "sao-paulo", 3454: "vasco", 3457: "vitoria" };
+  2029: "palmeiras", 4936: "remo", 2674: "santos", 2026: "sao-paulo", 3454: "vasco", 3457: "vitoria",
+  6272: "fortaleza", 6270: "juventude", 18127: "novorizontino", 9973: "vila-nova" }; // os que sobem para a Série A de 2027
 const CLUBES = new Set(Object.values(CLUBE_POR_ESPN));
-const LIGAS = ["bra.1", "bra.copa_do_brazil", "conmebol.libertadores", "conmebol.sudamericana"];
+const LIGAS = ["bra.1", "bra.2", "bra.copa_do_brazil", "conmebol.libertadores", "conmebol.sudamericana"];
 const ESTADUAIS = ["bra.camp.paulista", "bra.camp.carioca", "bra.camp.mineiro", "bra.camp.gaucho"]; // de janeiro a abril
 // destinos aceitos: só os serviços de push dos navegadores (ninguém usa o Worker para chamar outro site)
 export const PUSH_OK = /^https:\/\/(fcm\.googleapis\.com|updates\.push\.services\.mozilla\.com|[a-z0-9.-]+\.notify\.windows\.com|web\.push\.apple\.com|[a-z0-9.-]+\.push\.apple\.com)\//;

@@ -86,7 +86,24 @@ CLUBS.forEach((c) => {
   if (f) c.idolPhoto = `img/livres/idolos/${c.id}.webp`;
 });
 
-const byId = Object.assign(Object.create(null), Object.fromEntries(CLUBS.map((c) => [c.id, c])));
+/* Clubes completos que não estão na Série A do momento: os quatro que sobem para 2027 (e, depois da virada, os que caíram).
+   CLUBS é sempre a Série A da temporada no site; byId tem todos. Quem está em CLUBS sai da tabela (defineSerieA, abaixo):
+   na virada basta o robô mandar a tabela nova. Escudo: o mesmo que o site já usa para eles (js/clubes-acesso.js). */
+const PROMOVIDOS = [
+  { id: "fortaleza", name: "Fortaleza", short: "FOR", abbr: "Fortaleza", city: "Fortaleza", uf: "CE", founded: 1918, stadium: "Arena Castelão", nick: "Leão do Pici", idol: null, colors: ["#d2232a", "#0b3c8c", "#ffffff"], kit: "hoops", rival: "ceara", espn: "6272" },
+  { id: "juventude", name: "Juventude", short: "JUV", abbr: "Juventude", city: "Caxias do Sul", uf: "RS", founded: 1913, stadium: "Alfredo Jaconi", nick: "Papo", idol: null, colors: ["#00843d", "#ffffff", "#0b3d1f"], kit: "vstripes", rival: null, espn: "6270" },
+  { id: "novorizontino", name: "Novorizontino", short: "NOV", abbr: "Novorizontino", city: "Novo Horizonte", uf: "SP", founded: 2010, stadium: "Jorjão (Jorge Ismael de Biasi)", nick: "Tigre do Vale", idol: null, colors: ["#ffd200", "#111111", "#ffffff"], kit: "solid", rival: "mirassol", espn: "18127" },
+  { id: "vila-nova", name: "Vila Nova", short: "VIL", abbr: "Vila Nova", city: "Goiânia", uf: "GO", founded: 1943, stadium: "Onésio Brasileiro Alvarenga", nick: "Tigrão", idol: null, colors: ["#d2001f", "#ffffff", "#5a000d"], kit: "solid", rival: "goias", espn: "9973" },
+];
+PROMOVIDOS.forEach((c) => Object.defineProperty(c, "logo", { enumerable: true, configurable: true, get: () => (window.PLACAR_CONFIG?.escudosOficiais === true ? `https://a.espncdn.com/i/teamlogos/soccer/500/${c.espn}.png` : undefined) }));
+const TODOS = [...CLUBS, ...PROMOVIDOS];
+const byId = Object.assign(Object.create(null), Object.fromEntries(TODOS.map((c) => [c.id, c])));
+// a Série A do site é quem está na tabela: trocou a temporada, trocam os clubes (a lista é a mesma, só muda o conteúdo)
+function defineSerieA(tabela) {
+  const ids = new Set((tabela || []).map((r) => r[0]));
+  if (ids.size === 20 && [...ids].every((id) => byId[id])) CLUBS.splice(0, CLUBS.length, ...TODOS.filter((c) => ids.has(c.id)).sort((a, b) => a.name.localeCompare(b.name, "pt-BR")));
+}
+let anoBR = 2026; // temporada do Brasileirão no site (vem do robô: dados/live-data.json)
 
 /* ---------- gerador pseudoaleatório com semente (mulberry32) ---------- */
 function rng(seed) {
@@ -203,4 +220,4 @@ function realMatches(round = ROUND, now = Date.now()) {
 
 /* campeonato encerrado: todos os clubes jogaram as 38 rodadas (some a previsão, os pendurados e a coluna "Próx.") */
 const encerrado = (linhas = REAL.table) => linhas.length > 0 && linhas.every((r) => (Array.isArray(r) ? r[2] : r.j) >= 38);
-window.PD = { aprov, encerrado, CLUBS, byId, rng, ROUND, ROUNDS, REAL, FIXTURES, buildStandings, realMatches };
+window.PD = { aprov, encerrado, TODOS, defineSerieA, ano: () => anoBR, defineAno: (a) => { if (a >= 2026 && a < 2100) anoBR = +a; }, CLUBS, byId, rng, ROUND, ROUNDS, REAL, FIXTURES, buildStandings, realMatches };

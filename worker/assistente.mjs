@@ -27,14 +27,16 @@ const AGENTE = "EntreLinhas/1.0 (+https://entrelinhasfc.pages.dev)";
 // id do site -> id da ESPN (os 20 da Série A)
 export const ESPN_DO_CLUBE = Object.fromEntries(Object.entries(CLUBES_OFICIAIS).map(([espn, v]) => [v.clube, espn]));
 const UF = { "athletico-pr": "PR", "atletico-mg": "MG", bahia: "BA", botafogo: "RJ", bragantino: "SP", chapecoense: "SC", corinthians: "SP", coritiba: "PR", cruzeiro: "MG", flamengo: "RJ", fluminense: "RJ",
-  gremio: "RS", internacional: "RS", mirassol: "SP", palmeiras: "SP", remo: "PA", santos: "SP", "sao-paulo": "SP", vasco: "RJ", vitoria: "BA" };
+  gremio: "RS", internacional: "RS", mirassol: "SP", palmeiras: "SP", remo: "PA", santos: "SP", "sao-paulo": "SP", vasco: "RJ", vitoria: "BA",
+  fortaleza: "CE", juventude: "RS", novorizontino: "SP", "vila-nova": "GO" };
 const ESTADUAL = { SP: ["Paulista", "bra.camp.paulista"], RJ: ["Carioca", "bra.camp.carioca"], MG: ["Mineiro", "bra.camp.mineiro"], RS: ["Gaúcho", "bra.camp.gaucho"] };
-const COPAS = [["Brasileirão", "bra.1"], ["Copa do Brasil", "bra.copa_do_brazil"], ["Libertadores", "conmebol.libertadores"], ["Sul-Americana", "conmebol.sudamericana"]];
+const COPAS = [["Brasileirão", "bra.1"], ["Série B", "bra.2"], ["Copa do Brasil", "bra.copa_do_brazil"], ["Libertadores", "conmebol.libertadores"], ["Sul-Americana", "conmebol.sudamericana"]];
 // nome do clube para a pesquisa na Wikipédia (o artigo do clube)
 const ARTIGO = { "athletico-pr": "Club Athletico Paranaense", "atletico-mg": "Clube Atlético Mineiro", bahia: "Esporte Clube Bahia", botafogo: "Botafogo de Futebol e Regatas", bragantino: "Red Bull Bragantino",
   chapecoense: "Associação Chapecoense de Futebol", corinthians: "Sport Club Corinthians Paulista", coritiba: "Coritiba Foot Ball Club", cruzeiro: "Cruzeiro Esporte Clube", flamengo: "Clube de Regatas do Flamengo",
   fluminense: "Fluminense Football Club", gremio: "Grêmio Foot-Ball Porto Alegrense", internacional: "Sport Club Internacional", mirassol: "Mirassol Futebol Clube", palmeiras: "Sociedade Esportiva Palmeiras",
-  remo: "Clube do Remo", santos: "Santos Futebol Clube", "sao-paulo": "São Paulo Futebol Clube", vasco: "Club de Regatas Vasco da Gama", vitoria: "Esporte Clube Vitória" };
+  remo: "Clube do Remo", santos: "Santos Futebol Clube", "sao-paulo": "São Paulo Futebol Clube", vasco: "Club de Regatas Vasco da Gama", vitoria: "Esporte Clube Vitória",
+  fortaleza: "Fortaleza Esporte Clube", juventude: "Esporte Clube Juventude", novorizontino: "Grêmio Novorizontino", "vila-nova": "Vila Nova Futebol Clube" };
 
 // consulta externa com tempo-limite e teto de tamanho; erro vira null (o assistente segue com o que tem)
 async function busca(url, { fetcher = fetch, ms = 9000, max = 4e6, wiki = false } = {}) {

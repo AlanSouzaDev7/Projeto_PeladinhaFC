@@ -12,7 +12,7 @@
 (function () {
   "use strict";
   const GE = "https://ge.globo.com/futebol/noticia/2026/11/28/com-titulo-do-palmeiras-brasileirao-tera-mais-uma-vaga-para-a-libertadores-2027.ghtml";
-  const REGRAS = Object.freeze({
+  const REGRAS_2026 = Object.freeze({
     temporada: 2026, rodadas: 38, times: 20,
     grupos: 4, base: 6, sul: 6, queda: 4,
     extras: Object.freeze([
@@ -22,6 +22,11 @@
       Object.freeze({ clube: "gremio", nome: "Grêmio", motivo: "tem vaga na fase de grupos por chegar à final da Copa do Brasil, mas time rebaixado não pode disputar a Libertadores", fonte: "ge", data: "24/11/2026", url: "https://ge.globo.com/mg/futebol/libertadores/noticia/2026/11/24/libertadores-2027-veja-os-classificados-e-quem-pode-ainda-garantir-vaga.ghtml" }),
     ]),
   });
+
+  // nas outras temporadas valem as vagas de base até as copas decidirem as extras (acrescentar aqui, com fonte e data)
+  const POR_ANO = { 2026: REGRAS_2026 };
+  const regrasDo = (ano) => POR_ANO[ano] || Object.freeze({ ...REGRAS_2026, temporada: ano, extras: Object.freeze([]), condicionais: Object.freeze([]) });
+  let REGRAS = REGRAS_2026;
 
   // pontos máximos que um time ainda pode fazer
   const maximo = (r) => (r.p || 0) + 3 * Math.max(0, REGRAS.rodadas - (r.j || 0));
@@ -45,6 +50,7 @@
   const nomeDo = (id) => (typeof byId !== "undefined" && byId[id] ? byId[id].name : id);
 
   function situacao(linhas) {
+    REGRAS = regrasDo((typeof window !== "undefined" && window.PD?.ano?.()) || 2026);
     const L = (linhas || []).slice().sort((a, b) => (a.pos || 0) - (b.pos || 0));
     const campeao = campeaoDecidido(L);
     let nLib = REGRAS.base + REGRAS.extras.reduce((s, e) => s + e.vagas, 0);
@@ -76,9 +82,9 @@
       ];
       const fontes = [...new Map([...REGRAS.extras, ...cond].map((x) => [x.url, x])).values()];
       return `<div class="legend">${itens.map(([cor, t]) => `<span><i style="${cor}"></i>${esc(t)}</span>`).join("")}</div>`
-        + `<p class="legend-nota">${notas.map(esc).join(" ")} Fonte: ${fontes.map((f) => `<a href="${esc(typeof window !== "undefined" && window.SEG ? window.SEG.url(f.url) : f.url)}" target="_blank" rel="noopener noreferrer">${esc(f.fonte)} (${esc(f.data)})</a>`).join(", ")}.</p>`;
+        + `<p class="legend-nota">${notas.map(esc).join(" ")} ${fontes.length ? `Fonte: ${fontes.map((f) => `<a href="${esc(typeof window !== "undefined" && window.SEG ? window.SEG.url(f.url) : f.url)}" target="_blank" rel="noopener noreferrer">${esc(f.fonte)} (${esc(f.data)})</a>`).join(", ")}.` : ""}</p>`;
     }
     return { nLib, cond, zona, nome, legenda, campeao, regras: REGRAS };
   }
-  window.VAGAS = Object.freeze({ situacao, rebaixamento, campeaoDecidido, REGRAS });
+  window.VAGAS = Object.freeze({ situacao, rebaixamento, campeaoDecidido, get REGRAS() { return regrasDo(window.PD?.ano?.() || 2026); } });
 })();

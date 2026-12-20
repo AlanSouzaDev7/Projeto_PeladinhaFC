@@ -47,14 +47,17 @@ FEMININO = re.compile(r"^(ponte preta|portuguesa|chapecoense|inter de limeira|fe
 NOME_SITE = {"athletico-pr": "Athletico", "atletico-mg": "Atlético-MG", "bahia": "Bahia", "botafogo": "Botafogo", "bragantino": "Bragantino",
              "chapecoense": "Chapecoense", "corinthians": "Corinthians", "coritiba": "Coritiba", "cruzeiro": "Cruzeiro", "flamengo": "Flamengo",
              "fluminense": "Fluminense", "gremio": "Grêmio", "internacional": "Internacional", "mirassol": "Mirassol", "palmeiras": "Palmeiras",
-             "remo": "Remo", "santos": "Santos", "sao-paulo": "São Paulo", "vasco": "Vasco", "vitoria": "Vitória"}
+             "remo": "Remo", "santos": "Santos", "sao-paulo": "São Paulo", "vasco": "Vasco", "vitoria": "Vitória",
+             "fortaleza": "Fortaleza", "juventude": "Juventude", "novorizontino": "Novorizontino", "vila-nova": "Vila Nova"}
 # o conjunto usa o mesmo nome curto para clubes diferentes (conferido pelos clubes com que cada id troca jogadores)
 POR_ID = {"19309": "Independiente del Valle", "28218": "Independiente (Panamá)", "2419": "River Plate (Uruguai)", "866": "Nacional (Uruguai)", "7098": "Nacional (Paraguai)",
           "982": "Nacional da Madeira", "3631": "América do México", "10663": "Liverpool (Uruguai)", "7020": "Everton (Chile)"}
 OUTROS_NOMES = {"athletico paranaense": "athletico-pr", "atletico paranaense": "athletico-pr", "atletico pr": "athletico-pr", "club athletico paranaense": "athletico-pr",
                 "clube atletico mineiro": "atletico-mg", "atletico mineiro": "atletico-mg", "sao paulo fc": "sao-paulo", "santos fc": "santos", "rb bragantino": "bragantino",
                 "red bull bragantino": "bragantino", "vasco da gama": "vasco", "clube do remo": "remo", "esporte clube bahia": "bahia", "ec bahia": "bahia", "ec vitoria": "vitoria",
-                "esporte clube vitoria": "vitoria", "sc internacional": "internacional", "botafogo fr": "botafogo", "botafogo de futebol e regatas": "botafogo"}
+                "esporte clube vitoria": "vitoria", "sc internacional": "internacional", "botafogo fr": "botafogo", "botafogo de futebol e regatas": "botafogo",
+                "fortaleza esporte clube": "fortaleza", "fortaleza ec": "fortaleza", "esporte clube juventude": "juventude", "ec juventude": "juventude",
+                "gremio novorizontino": "novorizontino", "vila nova futebol clube go": "vila-nova", "vila nova futebol clube": "vila-nova", "vila nova fc": "vila-nova"}
 EXTENSO = {"IDV": "Independiente del Valle", "Novorizont.": "Novorizontino", "CA Progreso": "Progreso", "Vélez": "Vélez Sarsfield", "Ibrachina": "Ibrachina",
            "Taboão Serra": "Taboão da Serra", "RB Brasil": "Red Bull Brasil", "Red Bull": "Red Bull Brasil", "Desp. Brasil": "Desportivo Brasil", "CD América": "América de Cali", "Defensor SC": "Defensor Sporting", "Estudiantes LP": "Estudiantes de La Plata",
            "Atl. Rafaela": "Atlético de Rafaela", "Atl. Sorocaba": "Atlético Sorocaba", "Atl. Tembetary": "Atlético Tembetary", "Boston Riv.": "Boston River",

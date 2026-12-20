@@ -44,7 +44,7 @@
   const APP = !!window.PLACAR_APP;
   let ultimoErro = null;
   const API = ((window.PLACAR_CONFIG && window.PLACAR_CONFIG.api) || "").replace(/\/+$/, "");
-  const BANCO = API ? `${API}/dados/` : "";
+  const BANCO = API && !window.PLACAR_CONFIG.semBanco ? `${API}/dados/` : ""; // semBanco: prévia que mostra os dados da própria cópia, e não os do site oficial
   let falhasBanco = 0;
   // de onde ler, na ordem: o banco (enquanto responde) e a cópia estática
   const origens = () => (BANCO && falhasBanco < 2 ? [BANCO, DADOS.base] : [DADOS.base]);

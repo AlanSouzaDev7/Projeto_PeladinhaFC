@@ -18,9 +18,13 @@ PASTA = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "dados", 
 RODADAS, CLUBES_N = 38, 20
 CADA = 6 * 3600  # a tabela muda pouco: relê no máximo a cada 6 h
 
-# id do site -> id na ESPN dos clubes que sobem (js/clubes-acesso.js); os outros vêm de placar_api.CLUBS
-SOBEM = {"novorizontino": ("18127", "Novorizontino"), "juventude": ("6270", "Juventude"), "vila-nova": ("9973", "Vila Nova"), "fortaleza": ("6272", "Fortaleza")}
+# dia em que o site troca de campeonato. Até lá valem a tabela, os números e os clubes do ano anterior: usar o ano do
+# calendário apagaria a temporada inteira em 1º de janeiro, quase um mês antes da 1ª rodada
+VIRADA = {2027: "2027-01-25"}
+PRIMEIRA = 2026
 DIVISOES = {
+    2026: {"a": ["athletico-pr", "atletico-mg", "bahia", "botafogo", "bragantino", "chapecoense", "corinthians", "coritiba", "cruzeiro", "flamengo",
+                 "fluminense", "gremio", "internacional", "mirassol", "palmeiras", "remo", "santos", "sao-paulo", "vasco", "vitoria"]},
     2027: {
         "inicio": "2027-01-27", "fim": "2027-12-01",
         "pausa": {"de": "2027-06-24", "ate": "2027-07-25", "motivo": "Copa do Mundo Feminina no Brasil"},
@@ -36,8 +40,38 @@ DIVISOES = {
 }
 
 
+def ano_brasileirao(hoje=None):
+    """Ano do campeonato que está no site hoje (muda na VIRADA, não no réveillon)."""
+    hoje = hoje or time.strftime("%Y-%m-%d", time.gmtime(time.time() - 3 * 3600))
+    return max([PRIMEIRA] + [a for a, d in VIRADA.items() if hoje >= d])
+
+
+def anos_jogos(hoje=None):
+    """Temporadas lidas no calendário de cada clube: a do Brasileirão do site e a do ano corrente (estaduais de janeiro)."""
+    hoje = hoje or time.strftime("%Y-%m-%d", time.gmtime(time.time() - 3 * 3600))
+    return sorted({ano_brasileirao(hoje), int(hoje[:4])})
+
+
+def serie_a(hoje=None):
+    return DIVISOES[ano_brasileirao(hoje)]["a"]
+
+
+def liga_de(cid, hoje=None):
+    """Campeonato nacional do clube na temporada do site: quem não está na Série A disputa a Série B."""
+    return "bra.1" if cid in serie_a(hoje) else "bra.2"
+
+
+def rodadas_do_site(ano):
+    """As 38 rodadas no formato de live-data: {rodada: [[casa, fora, gols, gols, data, hora, estádio, id, situação]]}."""
+    out = {}
+    for j in _ler(ano).get("jogos") or []:
+        g = j.get("gols") or [None, None]
+        out.setdefault(str(j["rodada"]), []).append([j["casa"], j["fora"], g[0], g[1], j["data"], j["hora"], j["local"], j["id"], {"state": j["estado"], "gols": []} if j["estado"] != "pre" else None])
+    return out
+
+
 def _ids():
-    return {**{c: d["espn"] for c, d in P.CLUBS.items()}, **{c: i for c, (i, _) in SOBEM.items()}}
+    return {c: d["espn"] for c, d in P.CLUBS.items()}
 
 
 def _ler(ano):

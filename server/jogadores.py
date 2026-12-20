@@ -176,10 +176,10 @@ def jogos_temporada():
     """[(eid, lg, comp, ao_vivo)] dos jogos encerrados e em andamento dos 20 clubes, em todas as competições."""
     with P.lock:
         fm = (P.state.get("form") or {}).get("clubs") or {}
-    vistos = {}
+    vistos, ano = {}, str(P.TEMP.ano_brasileirao())  # os estaduais de janeiro entram quando o site vira de temporada
     for c in fm.values():
         for e in c.get("all", []):
-            if e.get("state") in ("post", "in") and e.get("lg") and re.fullmatch(r"\d{4,12}", str(e.get("id"))):
+            if str(e.get("date") or "").startswith(ano) and e.get("state") in ("post", "in") and e.get("lg") and re.fullmatch(r"\d{4,12}", str(e.get("id"))):
                 vistos[e["id"]] = (e["id"], e["lg"], e["comp"], e.get("state") == "in")
     return sorted(vistos.values())
 
@@ -228,7 +228,10 @@ def atualizar_partidas(matches):
     P.log(f"jogadores: {len(falta_sum)} súmulas e {len(falta_lan)} jogos de lances baixados ({len(vivos)} ao vivo)")
     comp_de = {e: c for e, _, c, _ in jogos}
     todas = {e: dict(m, comp="Brasileirão", lg="bra.1") for e, m in matches.items()}
+    ano = str(P.TEMP.ano_brasileirao())
     for e, m in outras.items():
+        if not str(m.get("date") or ano).startswith(ano):
+            continue  # temporada anterior: guardada em arquivo/<ano>/
         todas[e] = dict(m, comp=m.get("comp") or comp_de.get(e, "Outros"))
     return todas, lan
 
@@ -256,7 +259,8 @@ NOME_OFICIAL = {"cruzeiro": "Cruzeiro Esporte Clube", "flamengo": "Clube de Rega
                 "vitoria": "Esporte Clube Vitória", "remo": "Clube do Remo", "mirassol": "Mirassol Futebol Clube", "coritiba": "Coritiba Foot Ball Club",
                 "fluminense": "Fluminense Football Club", "corinthians": "Sport Club Corinthians Paulista", "sao-paulo": "São Paulo Futebol Clube",
                 "atletico-mg": "Clube Atlético Mineiro", "athletico-pr": "Club Athletico Paranaense", "bragantino": "Red Bull Bragantino",
-                "chapecoense": "Associação Chapecoense de Futebol"}
+                "chapecoense": "Associação Chapecoense de Futebol", "fortaleza": "Fortaleza Esporte Clube", "juventude": "Esporte Clube Juventude",
+                "novorizontino": "Grêmio Novorizontino", "vila-nova": "Vila Nova Futebol Clube"}
 
 
 def qid_clube(cid):

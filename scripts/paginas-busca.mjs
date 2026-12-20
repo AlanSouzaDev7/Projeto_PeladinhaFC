@@ -30,7 +30,7 @@ export function clubesDoSite(raiz) {
   const ctx = { window: {}, console };
   ctx.globalThis = ctx;
   vm.createContext(ctx);
-  vm.runInContext(`${fs.readFileSync(path.join(raiz, "js/data.js"), "utf8")}\n;globalThis.__CLUBS = CLUBS;`, ctx);
+  vm.runInContext(`${fs.readFileSync(path.join(raiz, "js/data.js"), "utf8")}\n;globalThis.__CLUBS = TODOS;`, ctx);
   return ctx.__CLUBS;
 }
 
@@ -65,6 +65,9 @@ export function geraPaginas({ raiz, saida, site, html }) {
   const linhasTab = (live.standings || []).map((r, i) => ({ id: r[0], pos: i + 1, p: r[1], j: r[2], v: r[3], e: r[4], d: r[5], gp: r[6], gc: r[7] }));
   const tabela = new Map(linhasTab.map((r) => [r.id, r]));
   const TEMPORADA = /\/(20\d\d) /.exec(live.updated || "")?.[1] || String(new Date().getFullYear());
+  // quem ainda não está na Série A do site (os que sobem, até a virada) tem a campanha da Série B
+  const sb = dado("competicoes/serie-b"), linhasB = (sb.grupos?.length === 1 ? sb.grupos[0].linhas : sb.geral) || [], ESPN_B = { fortaleza: "6272", juventude: "6270", novorizontino: "18127", "vila-nova": "9973" };
+  const tabelaB = new Map(linhasB.map((r) => [r.clube || Object.keys(ESPN_B).find((c) => ESPN_B[c] === String(r.id)), r]));
   const jogadores = Object.fromEntries(CLUBS.map((c) => [c.id, dado(`jogadores/${c.id}`)]));
   const ctx = {
     nome: (c) => byId[c]?.abbr || c,
@@ -186,10 +189,10 @@ export function geraPaginas({ raiz, saida, site, html }) {
   const art = dado("player-stats").artilheiros || [], golsClube = dado("player-stats").artilhariaClubes || {}, dm = dado("departamento-medico").clubs || {};
   const hoje = new Date(Date.now() - 3 * 3600e3).toISOString().slice(0, 10);
   for (const c of CLUBS) {
-    const t = tabela.get(c.id), url = `${site}clube/${c.id}`, f = c.id === "chapecoense";
+    const t = tabela.get(c.id) || tabelaB.get(c.id), serie = tabela.has(c.id) ? "no Brasileirão" : `na Série B de ${sb.temporada}`, url = `${site}clube/${c.id}`, f = c.id === "chapecoense";
     const prox = (forma[c.id]?.all || []).filter((e) => e.state !== "post" && e.date >= hoje).slice(0, 5);
     const ult = (forma[c.id]?.all || []).filter((e) => e.state === "post" && e.res).slice(-8).reverse();
-    const campanha = t ? `${c.name} é ${t.pos}${f ? "ª" : "º"} no Brasileirão, com ${t.p} pontos em ${t.j} jogos (${t.v} vitórias, ${t.e} empates e ${t.d} derrotas; ${t.gp} gols marcados e ${t.gc} sofridos).` : "";
+    const campanha = t ? `${c.name} é ${t.pos}${f ? "ª" : "º"} ${serie}, com ${t.p} pontos em ${t.j} jogos (${t.v} vitórias, ${t.e} empates e ${t.d} derrotas; ${t.gp} gols marcados e ${t.gc} sofridos).` : "";
     const adv = (e) => (byId[e.oppId] ? linkC(e.oppId) : escH(e.opp || "a definir"));
     const elenco = (squads[c.id] || []).filter((r) => r[1]);
     const partes = [`<p>${escH(`${c.nick} · ${c.city} (${c.uf}) · fundado em ${c.founded} · ${c.stadium}`)}</p>`];
@@ -206,7 +209,7 @@ export function geraPaginas({ raiz, saida, site, html }) {
     grava(`clube/${c.id}`, pagina(html, {
       titulo: `${c.name}: elenco, jogos e estatísticas no Brasileirão | Entre Linhas`, h1: c.name, descricao: curta(`${campanha} Próximos jogos, últimos resultados, elenco e artilheiros.`), url, imagem,
       dados: [{ "@context": "https://schema.org", "@type": "SportsTeam", name: c.name, alternateName: c.nick, sport: "Futebol", url, foundingDate: String(c.founded),
-        location: { "@type": "Place", name: `${c.city}, ${c.uf}` }, memberOf: { "@type": "SportsOrganization", name: "Campeonato Brasileiro Série A" } }, trilha(site, [["Início", ""], [c.name, `clube/${c.id}`]])],
+        location: { "@type": "Place", name: `${c.city}, ${c.uf}` }, memberOf: { "@type": "SportsOrganization", name: `Campeonato Brasileiro Série ${tabela.has(c.id) ? "A" : "B"}` } }, trilha(site, [["Início", ""], [c.name, `clube/${c.id}`]])],
       corpo: partes.join(""),
     }));
   }

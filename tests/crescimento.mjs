@@ -38,8 +38,8 @@ t("crônica: empate e goleada", () => {
 const saida = fs.mkdtempSync(path.join(os.tmpdir(), "cazestats-paginas-"));
 const html = fs.readFileSync(path.join(RAIZ, "index.html"), "utf8");
 const urls = geraPaginas({ raiz: RAIZ, saida, site: "https://exemplo.test/", html });
-t("uma página por clube (20), por jogo da janela e por jogador do elenco", () => {
-  assert.equal(urls.filter((u) => u.includes("/clube/")).length, 20);
+t("uma página por clube (24: a Série A e os 4 que sobem), por jogo da janela e por jogador do elenco", () => {
+  assert.equal(urls.filter((u) => u.includes("/clube/")).length, 24);
   assert.ok(urls.filter((u) => u.includes("/jogo/")).length >= 10);
   assert.ok(urls.filter((u) => u.includes("/jogador/")).length >= 500);
 });

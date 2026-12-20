@@ -50,6 +50,7 @@ APELIDO_BASE = {
     "vasco": "Cria da Colina", "bahia": "Cria do Fazendão", "athletico-pr": "Cria do Caju",
     "vitoria": "Cria da Toca do Leão", "coritiba": "Cria do Coxa", "gremio": "Cria do Grêmio", "botafogo": "Cria do Botafogo",
     "bragantino": "Cria do Bragantino", "chapecoense": "Cria da Chape", "mirassol": "Cria do Mirassol", "remo": "Cria do Remo",
+    "fortaleza": "Cria do Pici", "juventude": "Cria do Juventude", "novorizontino": "Cria do Novorizontino", "vila-nova": "Cria do Vila Nova",
 }
 
 
@@ -127,7 +128,7 @@ def rosters_espn():
     out = {}
     for cid, c in P.CLUBS.items():
         try:
-            d = P.get_json(f"{P.ESPN}/site/v2/sports/soccer/bra.1/teams/{c['espn']}/roster")
+            d = P.get_json(f"{P.ESPN}/site/v2/sports/soccer/{P.TEMP.liga_de(cid)}/teams/{c['espn']}/roster")
             out[cid] = {str(a.get("id")) for a in d.get("athletes", [])} or None
         except Exception as ex:
             P.silencioso("verifica:roster", ex)

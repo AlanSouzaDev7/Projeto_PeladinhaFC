@@ -534,9 +534,10 @@ def corrige_homonimos(cid, atletas, elencos=None):
 
 def elenco_clube(cid, ultimas=None, emp_cache=None):
     espn = P.CLUBS[cid]["espn"]
-    r = P.get_json(f"{SB}/bra.1/teams/{espn}/roster")
+    lg = P.TEMP.liga_de(cid)
+    r = P.get_json(f"{SB}/{lg}/teams/{espn}/roster")
     corrige_homonimos(cid, r.get("athletes", []))
-    forca = _forcas("bra.1").get(espn, 1.0)
+    forca = _forcas(lg).get(espn, 1.0)
     mins, jogos = _minutos(cid)
     ultimas = ultimas or {}
     falta = [str(a.get("id")) for a in r.get("athletes", []) if str(a.get("id")) not in ultimas]
@@ -558,11 +559,11 @@ def elenco_clube(cid, ultimas=None, emp_cache=None):
         pos = POS.get(((a.get("position") or {}).get("abbreviation") or "M")[:1], "M")
         mi, nj, foto = mins.get(aid, (0, 0, None))
         papel = 0.25 + 1.15 * min(1.0, mi / (jogos * 90 * 0.8))  # 0,25 (não joga) a 1,4 (titular absoluto)
-        v = valor_estimado(a.get("age"), pos, LIGAS["bra.1"][2], forca, papel)
+        v = valor_estimado(a.get("age"), pos, LIGAS[lg][2], forca, papel)
         emp_in = dentro.get(_norm(a.get("displayName") or "")) or dentro.get(_norm(a.get("fullName") or ""))  # só nome idêntico ("Wesley" não é "Wesley Ribeiro")
         elenco.append({"id": aid, "nome": P.clean_text(a.get("displayName") or "", 40), "nomeCompleto": P.clean_text(a.get("fullName") or "", 60), "idade": a.get("age"),
                        "nasc": (a.get("dateOfBirth") or "")[:10], "pos": pos, "num": a.get("jersey"), "pais": _sigla_pais(a.get("flag")), "nac": P.clean_text(a.get("citizenship") or "", 30),
-                       "lesao": bool(a.get("injuries")), "min": mi, "jogos": nj, "valor": int(v), "salario": salario_mensal_brl(v, LIGAS["bra.1"][2]),
+                       "lesao": bool(a.get("injuries")), "min": mi, "jogos": nj, "valor": int(v), "salario": salario_mensal_brl(v, LIGAS[lg][2]),
                        "foto": foto, "ultima": ultimas.get(aid), "emprestadoDe": emp_in.get("de") if emp_in else None, "ateQuando": emp_in.get("ate") if emp_in else None})
     # quem a ESPN tirou do cadastro mas segue no clube (jogou nos últimos 45 dias: js/squads.js) entra também
     ids = {j["id"] for j in elenco}
@@ -575,18 +576,18 @@ def elenco_clube(cid, ultimas=None, emp_cache=None):
         pos = POS.get(str(pe or "M")[:1], "M")
         mi, nj, foto = mins.get(aid, (0, 0, None))
         papel = 0.25 + 1.15 * min(1.0, mi / (jogos * 90 * 0.8))
-        v = valor_estimado(idade, pos, LIGAS["bra.1"][2], forca, papel)
+        v = valor_estimado(idade, pos, LIGAS[lg][2], forca, papel)
         emp_in = dentro.get(_norm(nome))
         elenco.append({"id": aid, "nome": P.clean_text(nome, 40), "nomeCompleto": P.clean_text(nome, 60), "idade": idade, "nasc": "", "pos": pos, "num": str(num) if num else None,
-                       "pais": "bra", "nac": "", "lesao": False, "min": mi, "jogos": nj, "valor": int(v), "salario": salario_mensal_brl(v, LIGAS["bra.1"][2]), "foto": foto,
+                       "pais": "bra", "nac": "", "lesao": False, "min": mi, "jogos": nj, "valor": int(v), "salario": salario_mensal_brl(v, LIGAS[lg][2]), "foto": foto,
                        "ultima": None, "emprestadoDe": emp_in.get("de") if emp_in else None, "ateQuando": emp_in.get("ate") if emp_in else None, "cadastro": "súmulas recentes"})
     elenco.sort(key=lambda j: ("GDMA".index(j["pos"]), -j["valor"]))
     glob = _ler("mercado-global.json")
     fora = []
     for x in emp["fora"]:
         g = _acha_global(x["nome"], x["pos"], glob, x.get("clube"), (P.CLUBS[cid].get("busca") or cid).replace("-", " "))
-        v = valor_estimado(g["idade"] if g else None, x["pos"], LIGAS["bra.1"][2], forca, 0.8)
-        reg = {**x, "id": "emp-" + _norm(x["nome"]), "valor": int(v), "salario": salario_mensal_brl(v, LIGAS["bra.1"][2])}
+        v = valor_estimado(g["idade"] if g else None, x["pos"], LIGAS[lg][2], forca, 0.8)
+        reg = {**x, "id": "emp-" + _norm(x["nome"]), "valor": int(v), "salario": salario_mensal_brl(v, LIGAS[lg][2])}
         if g:
             reg.update({"espn": g["id"], "idade": g["idade"], "pais": g["pais"], "num": g["num"], "clubeEspn": g["timeNome"], "clubeLogo": g["timeLogo"], "lgClube": g["lg"],
                         "confirmado": bool(x.get("clube")) and (P.norm_txt(x["clube"])[:5] in P.norm_txt(g["timeNome"]) or P.norm_txt(g["timeNome"])[:5] in P.norm_txt(x["clube"]))})
@@ -638,7 +639,7 @@ def enriquecer(cid, d):
     for e in d.get("emprestados", []):
         if not e.get("espn"):
             continue
-        destino = next((c for c, v in P.CLUBS.items() if e.get("lgClube") == "bra.1" and str(v.get("espn")) and _forca_nome(c, e.get("clubeEspn"))), None)
+        destino = next((c for c, v in P.CLUBS.items() if e.get("lgClube") == P.TEMP.liga_de(c) and str(v.get("espn")) and _forca_nome(c, e.get("clubeEspn"))), None)
         if destino:
             jd, _ = _jogadores_clube(destino)
             xx = jd.get(str(e["espn"]))
