@@ -1047,8 +1047,8 @@
     const e = (x) => (window.SEG ? SEG.esc(x) : String(x).replace(/[&<>"']/g, ""));
     const txtFoto = `Foto: ${f.autor} · ${f.licenca} · Wikimedia Commons`;
     // com o vídeo da cidade (Pexels): o crédito é do vídeo; se o vídeo não tocar, volta o da foto
-    const v = window.HERO_SCENES?.video?.(id), semVideo = matchMedia("(prefers-reduced-motion: reduce)").matches || new URLSearchParams(location.search).has("estatico");
-    if (v && !semVideo) return `<a class="hero-credit" href="${e(v.pagina)}" target="_blank" rel="noopener noreferrer" title="${e(v.titulo)} — vídeo no Pexels" data-foto="${e(txtFoto)}" data-foto-href="${e(f.pagina)}">Vídeo: ${e(v.autor)} · Pexels</a>`;
+    const v = window.HERO_SCENES?.video?.(id); // null sem vídeo, com movimento reduzido ou em internet lenta
+    if (v) return `<a class="hero-credit" href="${e(v.pagina)}" target="_blank" rel="noopener noreferrer" title="${e(v.titulo)} — vídeo no Pexels" data-foto="${e(txtFoto)}" data-foto-href="${e(f.pagina)}">Vídeo: ${e(v.autor)} · Pexels</a>`;
     return `<a class="hero-credit" href="${e(f.pagina)}" target="_blank" rel="noopener noreferrer" title="${e(f.nome)} — foto no Wikimedia Commons">${e(txtFoto)}</a>`;
   }
   // cenas de dia (mais claras) pedem uma sombra mais forte atrás do texto do topo

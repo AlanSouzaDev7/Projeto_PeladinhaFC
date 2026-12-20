@@ -37,13 +37,16 @@ if (process.env.SO !== "fps") for (const [tela, eng, opts] of [["PC", chromium, 
 
 // 1b) vídeo da cidade: toca nos clubes que têm vídeo (720p no PC, 540p no celular), com o crédito do autor;
 //     com "reduzir movimento" fica a foto; se o vídeo não carregar, volta a foto com o crédito dela
+const SEM_VIDEO = new Set(["bragantino", "chapecoense", "mirassol"]); // sem vídeo da cidade no Pexels
 if (process.env.SO !== "fps") for (const [tela, opts, res] of [["PC", { viewport: { width: 1440, height: 900 } }, 720], ["celular", devices["Pixel 7"], 540]]) {
   const b = await chromium.launch({ channel: "chrome" });
   const p = await (await b.newContext(opts)).newPage();
   const erros = []; p.on("pageerror", (e) => erros.push(e.message));
   for (const c of CLUBES) {
     await p.goto(`${BASE}/?v=${Date.now()}#/clube/${c}`, { waitUntil: "load" });
+    await p.waitForFunction(() => window.HERO_SCENES?.video && document.querySelector(".hero-credit"), null, { timeout: 20000 });
     const tem = await p.evaluate((c) => !!window.HERO_SCENES.video(c), c);
+    if (!tem) ok(SEM_VIDEO.has(c), `${tela} · ${c}: só fica sem vídeo quem não tem vídeo no site`);
     let r = null;
     for (let i = 0; i < 30; i++) { r = await p.evaluate(() => { const v = document.querySelector(".hero-video"); return { on: !!v?.classList.contains("on"), src: v?.currentSrc.split("/").pop() || "", t: v?.currentTime || 0, cred: document.querySelector(".hero-credit")?.textContent || "" }; }); if (!tem || (r.on && r.t > 0.5)) break; await p.waitForTimeout(250); }
     if (tem) ok(r.on && r.t > 0.5 && r.src.endsWith(`-${res}.mp4`) && /^Vídeo: .+ · Pexels$/.test(r.cred), `${tela} · ${c}: vídeo da cidade tocando (${r.src}), crédito "${r.cred}"`);
@@ -74,7 +77,8 @@ async function fps(nome, eng, opts, launch, lento, clube) {
   // controle: a mesma máquina numa página sem cena (mostra o limite do próprio ambiente)
   await p.waitForTimeout(800);
   const controle = await p.evaluate(() => new Promise((r) => { let n = 0; const t0 = performance.now(); const f = () => { n++; performance.now() - t0 < 1500 ? requestAnimationFrame(f) : r(Math.round(n / 1.5)); }; requestAnimationFrame(f); }));
-  await p.evaluate((cl) => { const f = window.HERO_SCENES.foto && window.HERO_SCENES.foto(cl); if (f) { const i = new Image(); i.src = innerWidth < 1100 ? f.w960 : f.w1920; } }, clube);
+  await p.evaluate(() => window.MODULOS?.carrega?.(["hero-scenes", "hero-scenes-clubes"]));
+  await p.evaluate((cl) => { const f = window.HERO_SCENES?.foto && window.HERO_SCENES.foto(cl); if (f) { const i = new Image(); i.src = innerWidth < 1100 ? f.w960 : f.w1920; } }, clube);
   await p.waitForTimeout(1500);
   await p.evaluate(() => { window.__q = []; let t0 = null; const fim = performance.now() + 5500; const f = (t) => { if (t0 != null) window.__q.push(t - t0); t0 = t; if (t < fim) requestAnimationFrame(f); }; requestAnimationFrame(f); });
   await p.evaluate((cl) => (location.hash = `#/clube/${cl}`), clube);

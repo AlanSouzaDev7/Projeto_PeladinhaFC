@@ -723,7 +723,22 @@
     "titulo": "Aerial View of Santos Beachfront Skyline"
    }
   };
-  const semVideo = () => matchMedia("(prefers-reduced-motion: reduce)").matches || new URLSearchParams(location.search).has("estatico");
+  /* internet lenta: fica a foto da cidade, sem baixar o vídeo (300 a 900 KB que atrasavam a página em até 10 s no 4G ruim).
+     A velocidade sai dos arquivos do próprio site que acabaram de chegar (vale em qualquer navegador). Decidido uma vez por visita: o crédito e o fundo não mudam no meio. */
+  const MINIMO = 3; // Mbps
+  function redeLenta() {
+    const c = navigator.connection;
+    if (c?.saveData || /2g|3g/.test(c?.effectiveType || "")) return true;
+    const l = performance.getEntriesByType("resource").filter((r) => r.transferSize > 1000 && r.responseStart > 0 && r.responseEnd > r.responseStart);
+    // vários arquivos dividem a mesma internet: em cada trecho soma o que chegou de todos, e vale o melhor trecho.
+    // Só conta trecho com volume (40 KB ou mais): arquivo pequeno que demora um pouco não diz nada da velocidade
+    const trecho = (a, b) => l.reduce((s, r) => s + r.transferSize * Math.max(0, Math.min(b, r.responseEnd) - Math.max(a, r.responseStart)) / (r.responseEnd - r.responseStart), 0); // bytes
+    const v = l.map((r) => [trecho(r.responseStart, r.responseEnd), r.responseEnd - r.responseStart]).filter(([bytes]) => bytes > 40000).map(([bytes, ms]) => (bytes * 8) / 1000 / ms); // Mbps
+    if (v.length) return Math.max(...v) < MINIMO;
+    return false; // quase tudo veio do cache: sem medida, fica o vídeo (a estimativa connection.downlink erra muito: 1,5 Mbps numa rede rápida)
+  }
+  let lenta = null;
+  const semVideo = () => matchMedia("(prefers-reduced-motion: reduce)").matches || new URLSearchParams(location.search).has("estatico") || (lenta ??= redeLenta());
   function ligaVideo(st, d) {
     if (d.vid !== undefined) return d.vid;
     const id = st.club.id, V = VIDEOS[id], hero = st.c.closest(".hero"), el = hero && hero.querySelector("video.hero-video");
@@ -900,7 +915,7 @@
   HERO_SCENES.foto = (id) => FOTOS[id] || null;
   // a cena do Cruzeiro (js/hero-scenes.js) usa as mesmas peças
   HERO_SCENES.kit.cidade = { carregaFoto, camadaFoto, naFoto, nevoa, vinheta, videoQuadro, FOTOS };
-  HERO_SCENES.video = (id) => VIDEOS[id] || null;
+  HERO_SCENES.video = (id) => (semVideo() ? null : VIDEOS[id] || null); // null: a página mostra a foto e o crédito dela
 
   /* ======================================================================
      Flamengo — o urubu sobre o Rio
