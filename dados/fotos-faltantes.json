@@ -1,8 +1,8 @@
 {
- "atualizado": "2026-12-20T00:15:47-0300",
- "total": 950,
- "comFoto": 878,
- "achadasNestaRodada": 4,
+ "atualizado": "2026-12-20T01:04:34-0300",
+ "total": 943,
+ "comFoto": 873,
+ "achadasNestaRodada": 2,
  "faltam": [
   {
    "clube": "vila-nova",
@@ -91,18 +91,8 @@
    "nasc": "2001-05-13",
    "min": 264,
    "emprestadoA": null,
-   "buscas": 0,
-   "resultado": null
-  },
-  {
-   "clube": "vila-nova",
-   "id": "399021",
-   "nome": "Gustavo Puskas Pinheiro Lemos",
-   "nasc": "2008-02-26",
-   "min": 175,
-   "emprestadoA": null,
-   "buscas": 0,
-   "resultado": null
+   "buscas": 1,
+   "resultado": "sem-ficha"
   },
   {
    "clube": "juventude",
@@ -111,8 +101,8 @@
    "nasc": "2002-04-21",
    "min": 131,
    "emprestadoA": null,
-   "buscas": 0,
-   "resultado": null
+   "buscas": 1,
+   "resultado": "sem-foto"
   },
   {
    "clube": "novorizontino",
@@ -121,8 +111,8 @@
    "nasc": "2000-10-24",
    "min": 98,
    "emprestadoA": null,
-   "buscas": 0,
-   "resultado": null
+   "buscas": 1,
+   "resultado": "sem-ficha"
   },
   {
    "clube": "fortaleza",
@@ -131,8 +121,8 @@
    "nasc": "2005-05-23",
    "min": 77,
    "emprestadoA": null,
-   "buscas": 0,
-   "resultado": null
+   "buscas": 1,
+   "resultado": "sem-ficha"
   },
   {
    "clube": "juventude",
@@ -141,8 +131,8 @@
    "nasc": "2007-09-10",
    "min": 29,
    "emprestadoA": null,
-   "buscas": 0,
-   "resultado": null
+   "buscas": 1,
+   "resultado": "sem-ficha"
   },
   {
    "clube": "vila-nova",
@@ -151,18 +141,8 @@
    "nasc": "2008-04-17",
    "min": 15,
    "emprestadoA": null,
-   "buscas": 0,
-   "resultado": null
-  },
-  {
-   "clube": "vila-nova",
-   "id": "422048",
-   "nome": "Samuel Lucas De Oliveira Souza",
-   "nasc": "2007-08-13",
-   "min": 6,
-   "emprestadoA": null,
-   "buscas": 0,
-   "resultado": null
+   "buscas": 1,
+   "resultado": "sem-foto"
   },
   {
    "clube": "botafogo",
@@ -331,8 +311,8 @@
    "nasc": "2006-02-08",
    "min": 0,
    "emprestadoA": null,
-   "buscas": 0,
-   "resultado": null
+   "buscas": 1,
+   "resultado": "sem-ficha"
   },
   {
    "clube": "fortaleza",
@@ -341,8 +321,8 @@
    "nasc": "2005-06-11",
    "min": 0,
    "emprestadoA": null,
-   "buscas": 0,
-   "resultado": null
+   "buscas": 1,
+   "resultado": "sem-ficha"
   },
   {
    "clube": "fortaleza",
@@ -351,8 +331,8 @@
    "nasc": "2007-05-12",
    "min": 0,
    "emprestadoA": null,
-   "buscas": 0,
-   "resultado": null
+   "buscas": 1,
+   "resultado": "sem-ficha"
   },
   {
    "clube": "juventude",
@@ -361,8 +341,8 @@
    "nasc": "2006-06-07",
    "min": 0,
    "emprestadoA": null,
-   "buscas": 0,
-   "resultado": null
+   "buscas": 1,
+   "resultado": "sem-ficha"
   },
   {
    "clube": "juventude",
