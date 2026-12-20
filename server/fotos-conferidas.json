@@ -125,6 +125,26 @@
     "nome": "Benjamín Brito",
     "f": "Transfermarkt",
     "id": "1295869"
+   },
+   "382859": {
+    "nome": "Fábio Lucas",
+    "f": "Transfermarkt",
+    "id": "1219124"
+   },
+   "382865": {
+    "nome": "João Vigolo",
+    "f": "Transfermarkt",
+    "id": "1105187"
+   },
+   "382867": {
+    "nome": "Kauê Sestrem",
+    "f": "Transfermarkt",
+    "id": "1263455"
+   },
+   "385232": {
+    "nome": "Kayke Santos",
+    "f": "Transfermarkt",
+    "id": "1273513"
    }
   },
   "atletico-mg": {
@@ -488,6 +508,11 @@
     "nome": "Edgar González",
     "f": "Clube",
     "id": "https://img.redbullbragantino.com/images/c_crop,w_1280,h_640,x_0,y_0/c_auto,w_1200,h_600/f_auto,q_auto/2026/3/23/izyxwlwfimphqvrckuyp/convocacao-de-ezequiel-gonzalez-para-marco-de-2026"
+   },
+   "338979": {
+    "nome": "Nathan",
+    "f": "Transfermarkt",
+    "id": "1015962"
    }
   },
   "chapecoense": {
@@ -1733,6 +1758,44 @@
     "nome": "Ruan Gabriel",
     "f": "Transfermarkt",
     "id": "https://img.a.transfermarkt.technology/portrait/header/1498379-1788533693.png"
+   }
+  },
+  "fortaleza": {
+   "314640": {
+    "nome": "Maurício Júnior",
+    "f": "Transfermarkt",
+    "id": "874699"
+   },
+   "3116601": {
+    "nome": "Kaio Henrique Diogo Domingos",
+    "f": "Transfermarkt",
+    "id": "1221826"
+   }
+  },
+  "vila-nova": {
+   "236225": {
+    "nome": "Willian Prado Camargo",
+    "f": "Transfermarkt",
+    "id": "477621"
+   },
+   "3102189": {
+    "nome": "Breno Augusto De Azevedo Bora",
+    "f": "ge",
+    "id": "https://s2-ge.glbimg.com/bmhITMLfoq4_Qys9JdxOuAhPm8I=/0x0:1280x963/984x0/smart/filters:strip_icc()/i.s3.glbimg.com/v1/AUTH_bc8228b6673f488aa253bbcb03c80ec5/internal_photos/bs/2026/V/9/jQoQHASpiQCmaqOb8iyA/whatsapp-image-2026-08-20-at-18.05.19.jpeg"
+   }
+  },
+  "novorizontino": {
+   "3093312": {
+    "nome": "Francisco Reidiney Duarte Gomes",
+    "f": "Clube",
+    "id": "https://www.gremionovorizontino.com.br/wp-content/uploads/2026/06/REIDINEY.png"
+   }
+  },
+  "juventude": {
+   "403002": {
+    "nome": "Luan Martins Gonçalves",
+    "f": "Clube",
+    "id": "https://r2.juventude.com.br/Juventude/posts/01KKWP8TES2A2R1WHGHWJ0EFNV.jpg"
    }
   }
  }
