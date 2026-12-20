@@ -1,19 +1,9 @@
 {
- "atualizado": "2026-12-19T23:08:52-0300",
- "total": 911,
- "comFoto": 891,
+ "atualizado": "2026-12-19T23:20:50-0300",
+ "total": 780,
+ "comFoto": 764,
  "achadasNestaRodada": 0,
  "faltam": [
-  {
-   "clube": "atletico-mg",
-   "id": "398929",
-   "nome": "Eric",
-   "nasc": "2006-01-08",
-   "min": 0,
-   "emprestadoA": null,
-   "buscas": 1,
-   "resultado": "sem-ficha"
-  },
   {
    "clube": "botafogo",
    "id": "419140",
@@ -29,26 +19,6 @@
    "id": "3102503",
    "nome": "Herick Garcia Da Silva Neves",
    "nasc": null,
-   "min": 0,
-   "emprestadoA": null,
-   "buscas": 1,
-   "resultado": "sem-ficha"
-  },
-  {
-   "clube": "bragantino",
-   "id": "3126195",
-   "nome": "João Gabriel Montes Madeira",
-   "nasc": null,
-   "min": 0,
-   "emprestadoA": null,
-   "buscas": 1,
-   "resultado": "sem-ficha"
-  },
-  {
-   "clube": "bragantino",
-   "id": "389360",
-   "nome": "Marquinhos",
-   "nasc": "2004-01-15",
    "min": 0,
    "emprestadoA": null,
    "buscas": 1,
@@ -143,16 +113,6 @@
    "emprestadoA": "Juazeirense",
    "buscas": 1,
    "resultado": "sem-foto"
-  },
-  {
-   "clube": "gremio",
-   "id": "421523",
-   "nome": "Vagner",
-   "nasc": "2008-07-27",
-   "min": 0,
-   "emprestadoA": null,
-   "buscas": 1,
-   "resultado": "sem-ficha"
   },
   {
    "clube": "remo",
