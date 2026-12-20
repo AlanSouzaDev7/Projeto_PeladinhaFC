@@ -1359,7 +1359,9 @@
       if ("jtPdf" in d && cv) { baixa(pdfDeJpeg(cv.toDataURL("image/jpeg", 0.92), cv.width, cv.height), `elenco-${cid}-2027.pdf`); if (msg) msg.textContent = "Cartaz em PDF baixado."; return; }
       if ("jtLink" in d) {
         // no app o endereço da página é https://localhost: o link para os amigos aponta sempre para o site publicado
-        const url = `${window.SITE_URL || location.origin + location.pathname}#/clube/${cid}/mercado/${codifica(D, e, contas(cid, D, e, G))}`;
+        // no site publicado, endereço próprio com prévia do clube (/elenco/flamengo/<código>); em outro lugar, o link com #
+        const cod = codifica(D, e, contas(cid, D, e, G)), curtoOk = window.APP_NATIVO || /(^|\.)pages\.dev$/.test(location.hostname);
+        const url = curtoOk ? `${window.APP_NATIVO ? "https://entrelinhasfc.pages.dev" : location.origin}/elenco/${cid}/${cod}` : `${location.origin}/#/clube/${cid}/mercado/${cod}`;
         const texto = `Montei o ${byId[cid].name} de 2027 na janela de transferências do Entre Linhas. Monte o seu!`;
         try {
           const b0 = window.APP_NATIVO && cv ? await new Promise((r) => cv.toBlob(r, "image/png")) : null;

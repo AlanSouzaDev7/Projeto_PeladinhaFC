@@ -442,6 +442,7 @@
         </div>
         <p class="board-cap"></p>
       </div>
+      ${window.COMPARTILHAR ? `<div class="cp-wrap">${COMPARTILHAR.botao("bora", `${a}|${b}`)}</div>` : ""}
       <div class="grid-2" style="margin-top:16px">
         <div>
           <div class="card"><div class="card-h">Leitura tática <small>estimativa a partir das formações e dos números reais</small></div>
@@ -611,5 +612,6 @@
     }
   }
 
-  window.LINEUP = { builder, pageBora, mount, load, players, FORMS, F, last: (cid) => LAST[cid], contexto, deJogo, fromLastMatch, clubeDe };
+  window.LINEUP = { builder, pageBora, mount, load, players, FORMS, F, last: (cid) => LAST[cid], contexto, deJogo, fromLastMatch, clubeDe,
+    escalado: (cid) => (clubeDe(cid) ? { clube: clubeDe(cid), formacao: load(cid).f, onze: shape(cid).map((s) => s.p?.name || "") } : null) };
 })();

@@ -62,7 +62,14 @@ t("conteúdo no HTML, sem JavaScript: jogo com gols, escalações e números; cl
   for (const h of ["Campanha", "Próximos jogos", "Últimos resultados", "Elenco", "Artilheiros", "Departamento médico"]) assert.ok(clube.includes(`<h2>${h}</h2>`), h);
   assert.match(le("jogador/235017-flamengo.html"), /<h2>Estatísticas em 20\d\d<\/h2><table>/);
   assert.ok(jogosU.length >= 380, "todos os jogos da temporada, um por mando");
-  for (const f of ["tabela-brasileirao-serie-a", "artilharia-brasileirao", "brasileirao-2027", "jogos-de-hoje", "estaduais/rio-de-janeiro", "flamengo/proximo-jogo"]) assert.ok(urls.includes(`https://exemplo.test/${f}`), f);
+  for (const f of ["tabela-brasileirao-serie-a", "artilharia-brasileirao", "brasileirao-2027", "jogos-de-hoje", "estaduais/rio-de-janeiro", "flamengo/proximo-jogo", "comparar/flamengo-x-vasco", "elenco/flamengo"]) assert.ok(urls.includes(`https://exemplo.test/${f}`), f);
+});
+t("confrontos: uma página por par, a ordem invertida redireciona, e nenhum clube fica de fora", () => {
+  const l = fs.readdirSync(path.join(saida, "comparar")), clubes = fs.readdirSync(path.join(saida, "clube")).length;
+  assert.equal(l.length, (clubes * (clubes - 1)) / 2);
+  assert.ok(l.every((f) => { const [a, b] = f.replace(".html", "").split("-x-"); return a < b; }));
+  const h = fs.readFileSync(path.join(saida, "comparar/flamengo-x-vasco.html"), "utf8");
+  assert.ok(/Campanha em/.test(h) && /Títulos/.test(h) && !/undefined|NaN/.test(/<article[^]*?<\/article>/.exec(h)[0]));
 });
 t("código adiantado da página com endereço a partir da raiz (sem depender do <base>)", () => {
   const l = [...fs.readFileSync(path.join(saida, "clube/flamengo.html"), "utf8").matchAll(/rel="preload" as="script" href="([^"]+)"/g)].map((m) => m[1]);

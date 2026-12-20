@@ -21,7 +21,7 @@
     partida: [...ELENCO, "taticas", "confronto", ...CARTAO, "previsao", "bolao", "torcida", "pressao", "pressao-card", "chutes", "chutes-card", "replay", ...DRONE],
     jogador: [...ELENCO, ...CARTAO],
     copa: [...CENAS, "heatmap", "escolhe-clube", "confronto", ...CARTAO, ...DRONE],
-    "bora-pro-jogo": [...CENAS, ...ELENCO],
+    "bora-pro-jogo": [...CENAS, ...ELENCO, ...CARTAO],
     tabela: CARTAO,
     bolao: ["bolao", ...CARTAO],
     xg: ["xg"], previsao: ["chance", "previsao"], rodada: ["chutes", "rodada", ...CARTAO], pergunte: ["chance", "previsao", "pergunte"],

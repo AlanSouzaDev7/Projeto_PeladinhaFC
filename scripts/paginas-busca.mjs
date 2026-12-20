@@ -10,6 +10,8 @@
    departamento médico, mercado) e jogador (temporada e últimos jogos). A descrição só promete o que está na página.
    Temporada encerrada: arquivo/<ano>/ guarda todos os jogos; os que saíram da janela de rodadas do robô ficam em
    /jogo/<ano>/<mandante>-x-<visitante> e não somem quando a temporada seguinte começa.
+   Confrontos: /comparar/<a>-x-<b> (ordem alfabética; a invertida redireciona). Elenco montado na Janela: /elenco/<clube>,
+   que responde também por /elenco/<clube>/<código> (regra em _redirects, sem servidor).
    Páginas de entrada: /brasileirao-<ano>, /tabela-brasileirao-serie-a (b, c, d) e /artilharia-brasileirao.
    Escala: são arquivos estáticos na borda da Cloudflare, sem servidor no meio. Atualizam a cada publicação do robô.
    ========================================================================== */
@@ -93,6 +95,7 @@ export function geraPaginas({ raiz, saida, site, html }) {
     urls.push(`${site}${rel}`);
     if (/^\d{4}-\d{2}-\d{2}$/.test(quando || "")) urls.quando[`${site}${rel}`] = quando;
   };
+  urls.redireciona = []; // [endereço invertido, endereço certo] dos confrontos
   urls.quando = {}; // endereço -> dia em que o conteúdo mudou pela última vez (sitemap)
   const ehJogador = new Set(Object.entries(squads).filter(([cid]) => byId[cid]).flatMap(([cid, l]) => l.filter((r) => r[4] && r[1]).map((r) => `${r[4]}-${cid}`)));
   const linkJ = (aid, cid, nome) => (ehJogador.has(`${aid}-${cid}`) ? `<a href="/jogador/${aid}-${cid}">${escH(nome)}</a>` : escH(nome));
@@ -215,7 +218,8 @@ export function geraPaginas({ raiz, saida, site, html }) {
     partes.push(`<h2>Departamento médico</h2>${fora.length ? `<ul>${fora.map((x) => `<li>${linkJ(x.id, c.id, x.name)}: ${escH(x.status)}${x.parte ? ` (${escH(x.parte)})` : ""}, desde ${dataBR(x.desde)}</li>`).join("")}</ul>` : "<p>Nenhuma lesão confirmada por duas fontes.</p>"}`);
     if (elenco.length) partes.push(`<h2>Elenco</h2><ul>${elenco.map((r) => `<li>${linkJ(r[4], c.id, r[1])}${POS[r[2]] ? `, ${POS[r[2]].toLowerCase()}` : ""}${r[3] ? `, ${r[3]} anos` : ""}</li>`).join("")}</ul>`);
     const mc = dado(`mercado/${c.id}`), vt = mc.valorTotal;
-    if (vt) partes.push(`<h2>Mercado</h2><p>Valor estimado do elenco: € ${num(vt / 1e6, 1)} milhões. <a href="/#/clube/${c.id}/mercado">Monte a janela de transferências</a>.</p>`);
+    if (vt) partes.push(`<h2>Mercado</h2><p>Valor estimado do elenco: € ${num(vt / 1e6, 1)} milhões. <a href="/elenco/${c.id}">Monte a janela de transferências</a>.</p>`);
+    partes.push(`<h2>Comparar com outro clube</h2><ul>${CLUBS.filter((x) => x.id !== c.id).map((x) => `<li><a href="/comparar/${[c.id, x.id].sort().join("-x-")}">${escH(`${c.abbr} x ${x.abbr}`)}</a></li>`).join("")}</ul>`);
     grava(`clube/${c.id}`, pagina(htmlClube, {
       titulo: `${c.name}: elenco, jogos e estatísticas no Brasileirão | Entre Linhas`, h1: c.name, descricao: curta(`${campanha} Próximos jogos, últimos resultados, elenco e artilheiros.`), url, imagem,
       dados: [{ "@context": "https://schema.org", "@type": "SportsTeam", name: c.name, alternateName: c.nick, sport: "Futebol", url, foundingDate: String(c.founded),
@@ -304,6 +308,40 @@ export function geraPaginas({ raiz, saida, site, html }) {
     entrada(`${c.id}/proximo-jogo`, `Próximo jogo ${f ? "da" : "do"} ${c.name}: data, horário e adversário`, `Próximo jogo ${f ? "da" : "do"} ${c.name}`, frase,
       `<p>${escH(frase)}</p>${e.venue ? `<p>Estádio: ${escH(RESUMO.nomeEstadio(e.venue))}.</p>` : ""}${l.length > 1 ? `<h2>Depois</h2><ul>${l.slice(1, 8).map((x) => `<li>${dataBR(x.date)}${x.time ? `, ${escH(x.time)}` : ""}: ${x.home ? "em casa contra" : "fora contra"} ${byId[x.oppId] ? linkC(x.oppId) : escH(x.opp || "a definir")} (${escH(x.comp)})</li>`).join("")}</ul>` : ""}<p>${linkC(c.id, `Página ${f ? "da" : "do"} ${c.name}`)} · <a href="/jogos-de-hoje">Jogos de hoje</a></p>`);
   }
+  /* confronto entre dois clubes: campanhas lado a lado, jogos entre eles, próximos encontros e títulos */
+  const formaDe = (id) => (forma[id]?.all || []), comps = dado("titulos").comps || {}, futuro = dado("temporadas/2027").jogos || [];
+  const ESTADUAL = { RJ: "carioca", SP: "paulistao", MG: "mineiro", RS: "gauchao" };
+  const tit = (c, k) => { const l = comps[k]?.clubes || [], x = l.find((y) => y.nome === c.name || y.nome === c.abbr || (k === "mineiro" && c.id === "atletico-mg" && y.nome === "Atlético")); return x ? x.titulos : 0; };
+  const campanhaDe = (c) => tabela.get(c.id) || tabelaB.get(c.id);
+  const confrontos = {};
+  const porId = [...CLUBS].sort((a, b) => (a.id < b.id ? -1 : 1));
+  for (const [i, A] of porId.entries()) for (const B of porId.slice(i + 1)) {
+    const rel = `comparar/${A.id}-x-${B.id}`, ta = campanhaDe(A), tb = campanhaDe(B), mesma = tabela.has(A.id) === tabela.has(B.id);
+    urls.redireciona.push([`/comparar/${B.id}-x-${A.id}`, `/${rel}`]);
+    const placar = (e) => (e.home ? `${linkC(A.id)} ${e.gf} x ${e.ga} ${linkC(B.id)}` : `${linkC(B.id)} ${e.ga} x ${e.gf} ${linkC(A.id)}`);
+    const entre = formaDe(A.id).filter((e) => e.oppId === B.id), foram = entre.filter((e) => e.state === "post" && e.res), n = (r) => foram.filter((e) => e.res === r).length;
+    const vem = semRepetir([...entre.filter((e) => e.state !== "post" && e.date >= hoje).map((e) => ({ ...e, casa: e.home ? A : B })),
+      ...futuro.filter((j) => j.estado === "pre" && j.data >= hoje && ((j.casa === A.id && j.fora === B.id) || (j.casa === B.id && j.fora === A.id))).map((j) => ({ id: j.id, date: j.data, time: j.hora, comp: `Brasileirão, ${j.rodada}ª rodada`, casa: byId[j.casa] }))]);
+    const cam = [A, B].map((c) => [c, campanhaDe(c)]).filter(([, t]) => t);
+    const titulos = [["copa-do-brasil"], ["libertadores"], ["sul-americana"], ...(A.uf === B.uf && ESTADUAL[A.uf] ? [[ESTADUAL[A.uf]]] : [])].map(([k]) => [comps[k]?.nome, tit(A, k), tit(B, k)]).filter(([nm, x, y]) => nm && x + y > 0);
+    const resumo = [ta && tb && mesma ? `${ta.pos < tb.pos ? A.abbr : B.abbr} terminou na frente: ${Math.min(ta.pos, tb.pos)}º contra ${Math.max(ta.pos, tb.pos)}º.` : "",
+      foram.length ? `${foram.length === 1 ? "Um jogo" : `${foram.length} jogos`} entre os dois na temporada ${TEMPORADA}: ${n("V")} ${n("V") === 1 ? "vitória" : "vitórias"} do ${A.abbr}, ${n("E")} ${n("E") === 1 ? "empate" : "empates"} e ${n("D")} do ${B.abbr}.` : `Os dois não se enfrentaram na temporada ${TEMPORADA}.`,
+      vem.length ? `Próximo encontro: ${dataBR(vem[0].date)}.` : ""].filter(Boolean).join(" ").replace(/do Chapecoense/g, "da Chapecoense");
+    entrada(rel, `${A.abbr} x ${B.abbr}: comparação, jogos e títulos`, `${A.abbr} x ${B.abbr}`, resumo,
+      `<p>${escH(resumo)}</p>${cam.length ? `<h2>Campanha em ${TEMPORADA}</h2>${tab(["Clube", "Campeonato", "Pos.", "P", "J", "V", "E", "D", "GP", "GC", "SG"], cam.map(([c, t]) => [linkC(c.id), tabela.has(c.id) ? "Série A" : "Série B", t.pos, t.p, t.j, t.v, t.e, t.d, t.gp, t.gc, t.gp - t.gc]))}` : ""}${
+        foram.length ? `<h2>Jogos entre os dois em ${TEMPORADA}</h2><ul>${foram.map((e) => { const m = porEspn.get(String(e.id)); return `<li>${dataBR(e.date)}: ${placar(e)} (${escH(e.comp)})${m ? ` · <a href="/jogo/${m.id}">ficha do jogo</a>` : ""}</li>`; }).join("")}</ul>` : ""}${
+        vem.length ? `<h2>Próximos encontros</h2><ul>${vem.slice(0, 6).map((e) => `<li>${dataBR(e.date)}${e.time ? `, ${escH(e.time)}` : ""}: ${linkC(e.casa.id)} x ${linkC(e.casa.id === A.id ? B.id : A.id)} (${escH(e.comp)})</li>`).join("")}</ul>` : ""}${
+        titulos.length ? `<h2>Títulos</h2>${tab(["Competição", A.abbr, B.abbr], titulos.map(([nm, x, y]) => [escH(nm), x, y]))}<p>Fonte dos títulos: Wikipédia e os campeões registrados pelo site.</p>` : ""}`);
+  }
+  /* elenco da Janela: o que aparece quando alguém abre (ou manda no WhatsApp) o link de um elenco montado */
+  for (const c of CLUBS) {
+    const l = (squads[c.id] || []).filter((r) => r[1]), vt = dado(`mercado/${c.id}`).valorTotal, do_ = c.id === "chapecoense" ? "da" : "do";
+    if (!l.length) continue;
+    const porPos = ["G", "D", "M", "F"].map((p) => [p, l.filter((r) => r[2] === p)]).filter(([, x]) => x.length);
+    entrada(`elenco/${c.id}`, `Monte o elenco ${do_} ${c.name} para 2027`, `Monte o elenco ${do_} ${c.name}`, `Contrate, venda e escale ${c.id === "chapecoense" ? "a" : "o"} ${c.name} de 2027 na janela de transferências do Entre Linhas, com o caixa e a folha do clube. Depois mande para os amigos.`,
+      `<p>Na janela de transferências do Entre Linhas você decide quem fica, quem sai e quem chega.${vt ? ` Hoje o elenco vale cerca de € ${num(vt / 1e6, 1)} milhões.` : ""}</p>${porPos.map(([p, x]) => `<h2>${{ G: "Goleiros", D: "Defensores", M: "Meio-campistas", F: "Atacantes" }[p]}</h2><ul>${x.map((r) => `<li>${linkJ(r[4], c.id, r[1])}${r[3] ? `, ${r[3]} anos` : ""}</li>`).join("")}</ul>`).join("")}<p>${linkC(c.id, `Página ${do_} ${c.name}`)}</p>`);
+  }
+  urls.confrontos = confrontos;
   for (const ano of fs.existsSync(path.join(raiz, "dados/temporadas")) ? fs.readdirSync(path.join(raiz, "dados/temporadas")).map((f) => f.replace(/\.json$/, "")).filter((x) => /^20\d\d$/.test(x)) : []) {
     const T = dado(`temporadas/${ano}`), extra = { fortaleza: "Fortaleza", juventude: "Juventude", novorizontino: "Novorizontino", "vila-nova": "Vila Nova" };
     if (!T.jogos?.length) continue;

@@ -4,6 +4,7 @@
      · partida: escudos, placar (ou data e hora) e a chance de vitória antes do jogo
      · jogador: nome, clube e os números da temporada
      · bolão: apelido, pontos e posição no ranking
+     · clubes: os dois lados da comparação; bora: as duas escalações montadas na prancheta
      · artilharia: os 5 primeiros, cada um na faixa do clube (js/arte-artilharia.js)
    Desenhado num <canvas> no próprio aparelho (nada vai para servidor). No celular abre o menu de compartilhar
    (WhatsApp, Instagram...); onde não dá, baixa a imagem. Escudos: o mesmo arquivo da página (Wikimedia, que libera
@@ -134,6 +135,46 @@
     });
     texto(ctx, card.querySelector("[data-cmp-veredito]")?.textContent || "", L / 2, A - 190, { px: 34, max: L - 160 });
     return { canvas: cv, nome: `${pa.nome}-x-${pb.nome}` };
+  }
+  /* comparação entre clubes: as linhas da própria página, com o melhor número em verde */
+  async function cardClubes(par) {
+    const [a, b] = String(par).split("|"), A1 = byId[a], B1 = byId[b], card = document.querySelector(`[data-comparar="${CSS.escape(par)}"]`);
+    if (!A1 || !B1 || !card) throw new Error("abra a comparação para compartilhar");
+    const cv = novoCanvas(), ctx = cv.getContext("2d");
+    fundo(ctx, A1.colors[0], B1.colors[0]);
+    moldura(ctx, "Comparação de clubes");
+    const [ea, eb] = await Promise.all([escudo(A1), escudo(B1)]);
+    ctx.drawImage(ea, 120, 180, 220, 220); ctx.drawImage(eb, L - 340, 180, 220, 220);
+    texto(ctx, "x", L / 2, 320, { px: 80, cor: "rgba(255,255,255,0.6)" });
+    texto(ctx, A1.abbr, 230, 470, { px: 54, tipo: "titulo", max: 420 }); texto(ctx, B1.abbr, L - 230, 470, { px: 54, tipo: "titulo", max: 420 });
+    const quer = ["Posição", "Pontos", "Aproveitamento", "Vitórias", "Gols marcados", "Gols sofridos", "Saldo", "Aproveitamento em casa", "Aproveitamento fora"];
+    const linhas = [...card.querySelectorAll(".jg-cmp-l li")].map((li) => { const n = li.querySelectorAll(":scope > b"); return { nome: li.querySelector(".jg-cl > span")?.textContent.trim(), a: n[0]?.textContent.trim(), b: n[1]?.textContent.trim(), m: li.className }; }).filter((x) => quer.includes(x.nome));
+    linhas.forEach((x, i) => {
+      const y = 570 + i * 68;
+      ctx.fillStyle = "rgba(255,255,255,0.06)"; ctx.fillRect(90, y - 43, L - 180, 56);
+      texto(ctx, x.a, 130, y, { px: 40, alinha: "left", cor: x.m.includes("m-a") ? "#7CFF9B" : "#fff" });
+      texto(ctx, x.nome, L / 2, y, { peso: 600, px: 30, cor: "rgba(255,255,255,0.85)", max: 560 });
+      texto(ctx, x.b, L - 130, y, { px: 40, alinha: "right", cor: x.m.includes("m-b") ? "#7CFF9B" : "#fff" });
+    });
+    return { canvas: cv, nome: `${A1.abbr}-x-${B1.abbr}` };
+  }
+  /* Bora pro jogo: as duas formações e os onze de cada lado, do jeito que a pessoa montou */
+  async function cardBora(par) {
+    const [a, b] = String(par).split("|"), X = window.LINEUP?.escalado?.(a), Y = window.LINEUP?.escalado?.(b);
+    if (!X || !Y) throw new Error("abra o confronto para compartilhar");
+    const cv = novoCanvas(), ctx = cv.getContext("2d"), cor = (c) => c.colors?.[0] || window.GFX.display(c);
+    fundo(ctx, cor(X.clube), cor(Y.clube));
+    moldura(ctx, "Bora pro jogo");
+    const lado = async (T, x, alinha) => {
+      ctx.drawImage(await escudo(T.clube), x - 100, 170, 200, 200);
+      texto(ctx, T.clube.abbr || T.clube.name, x, 435, { px: 50, tipo: "titulo", max: 440 });
+      texto(ctx, T.formacao, x, 492, { peso: 700, px: 34, cor: "rgba(255,255,255,0.75)" });
+      const m = alinha === "left" ? 70 : L - 70;
+      T.onze.forEach((j, i) => texto(ctx, j || "a definir", m, 575 + i * 54, { peso: 700, px: 34, alinha, max: 440 }));
+    };
+    await lado(X, 290, "left"); await lado(Y, L - 290, "right");
+    texto(ctx, "x", L / 2, 300, { px: 80, cor: "rgba(255,255,255,0.6)" });
+    return { canvas: cv, nome: `bora-${X.clube.abbr || X.clube.name}-x-${Y.clube.abbr || Y.clube.name}` };
   }
   async function cardRodada(rd) {
     const PD = window.PD, jogos = (PD?.realMatches?.(Number(rd)) || []).filter((m) => m.status === "ft");
@@ -327,9 +368,24 @@
     if (!blob) throw new Error("não deu para gerar a imagem");
     return new File([blob], arquivo(nome), { type: "image/png" });
   }
-  async function compartilhaArquivo(file) {
+  /* o endereço da página de cada card (o site publicado, com prévia própria onde ela existe) e o convite que vai junto */
+  function convite(tipo, id) {
+    const p = String(id || "").split("|"), base = `https://${SITE}/`, n = (cid) => byId[cid]?.abbr || "", limpo = p.every((x) => /^[\w-]*$/.test(x));
+    const [caminho, frase] = !limpo ? ["", ""] :
+      tipo === "partida" ? [`jogo/${p[0]}`, (() => { const m = origens.partida?.(p[0]); return m ? `${n(m.home)} ${m.hs != null ? `${m.hs} x ${m.as}` : "x"} ${n(m.away)}` : "Veja este jogo"; })()] :
+      tipo === "replay" ? ["", "Olha como foi este gol"] :
+      tipo === "jogador" ? [`jogador/${p[0]}`, `Os números de ${window.JOGADOR?.get(p[0])?.nome || "um jogador"}`] :
+      tipo === "comparacao" ? [`#/jogador/${p[0]}/comparar/${p[1]}`, `${window.JOGADOR?.get(p[0])?.nome} ou ${window.JOGADOR?.get(p[1])?.nome}?`] :
+      tipo === "clubes" ? [`comparar/${[...p].sort().join("-x-")}`, `${n(p[0])} ou ${n(p[1])}: quem está melhor?`] :
+      tipo === "bora" ? [`#/bora-pro-jogo/${p[0]}/${p[1]}`, "Montei este jogo. E você, escalaria quem?"] :
+      tipo === "rodada" ? [`#/rodada/${p[0]}`, `O resumo da ${p[0]}ª rodada`] :
+      tipo === "selecao" ? [`#/rodada/${p[0]}`, `A seleção da ${p[0]}ª rodada`] :
+      tipo === "bolao" ? ["#/bolao", "Dá para me alcançar no bolão?"] : ["artilharia-brasileirao", "A briga pela artilharia"];
+    return { texto: frase || "Entre Linhas", url: base + caminho };
+  }
+  async function compartilhaArquivo(file, c) {
     if (navigator.canShare?.({ files: [file] })) {
-      try { await navigator.share({ files: [file], title: "Entre Linhas" }); return "Imagem enviada."; } catch (e) { if (e?.name === "AbortError") return ""; }
+      try { await navigator.share({ files: [file], title: "Entre Linhas", ...(c ? { text: `${c.texto} ${c.url}` } : {}) }); return "Imagem enviada."; } catch (e) { if (e?.name === "AbortError") return ""; }
     }
     return baixaArquivo(file);
   }
@@ -353,15 +409,21 @@
         <button type="button" class="cp-dlg-x" data-cp-fechar aria-label="Fechar"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="currentColor" d="M18.3 5.7 12 12l6.3 6.3-1.4 1.4L10.6 13.4 4.3 19.7l-1.4-1.4L9.2 12 2.9 5.7l1.4-1.4 6.3 6.3 6.3-6.3z"/></svg></button></header>
       <div class="cp-dlg-img"><img alt="" data-cp-img></div>
       <footer class="cp-dlg-f"><span class="cp-dlg-msg" role="status" aria-live="polite" data-cp-dmsg></span>
-        <button type="button" class="cp-dlg-b sec" data-cp-baixar><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M11 3h2v9.2l3.3-3.3 1.4 1.4L12 16l-5.7-5.7 1.4-1.4L11 12.2zM4 18h16v2H4z"/></svg><span>Baixar imagem</span></button>
+        <button type="button" class="cp-dlg-b sec" data-cp-baixar aria-label="Baixar imagem"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M11 3h2v9.2l3.3-3.3 1.4 1.4L12 16l-5.7-5.7 1.4-1.4L11 12.2zM4 18h16v2H4z"/></svg><span>Baixar</span></button>
+        <a class="cp-dlg-b sec" data-cp-zap target="_blank" rel="noopener noreferrer" aria-label="Mandar o link pelo WhatsApp">WhatsApp</a>
+        <button type="button" class="cp-dlg-b sec" data-cp-link>Copiar link</button>
         <button type="button" class="cp-dlg-b" data-cp-enviar><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M18 16a3 3 0 0 0-2.4 1.2l-6.7-3.4a3 3 0 0 0 0-1.6l6.7-3.4A3 3 0 1 0 15 7l-6.7 3.4a3 3 0 1 0 0 3.2L15 17a3 3 0 1 0 3-1Z"/></svg><span>Compartilhar</span></button></footer></div>`;
     document.body.appendChild(dlg);
     const msg = dlg.querySelector("[data-cp-dmsg]");
     dlg.addEventListener("click", async (e) => {
       if (e.target === dlg || e.target.closest("[data-cp-fechar]")) return dlg.close();
-      const b = e.target.closest("[data-cp-baixar], [data-cp-enviar]");
+      const b = e.target.closest("[data-cp-baixar], [data-cp-enviar], [data-cp-link]");
       if (!b || !atual) return;
-      msg.textContent = b.hasAttribute("data-cp-baixar") ? baixaArquivo(atual.file) : await compartilhaArquivo(atual.file);
+      if (b.hasAttribute("data-cp-link")) {
+        try { await navigator.clipboard.writeText(atual.convite.url); msg.textContent = "Link copiado."; } catch { msg.textContent = atual.convite.url; }
+        return;
+      }
+      msg.textContent = b.hasAttribute("data-cp-baixar") ? baixaArquivo(atual.file) : await compartilhaArquivo(atual.file, atual.convite);
     });
     dlg.addEventListener("close", () => {
       if (atual?.url) URL.revokeObjectURL(atual.url);
@@ -377,7 +439,8 @@
   async function preVisualiza(card, botao) {
     const file = await arquivoDe(card), d = janela(), url = URL.createObjectURL(file);
     if (atual?.url) URL.revokeObjectURL(atual.url);
-    atual = { file, url };
+    atual = { file, url, convite: convite(botao.dataset.cp, botao.dataset.cpId) };
+    d.querySelector("[data-cp-zap]").href = `https://wa.me/?text=${encodeURIComponent(`${atual.convite.texto} ${atual.convite.url}`)}`;
     origem = botao;
     const img = d.querySelector("[data-cp-img]");
     img.src = url;
@@ -418,8 +481,8 @@
   const _monta = async (tipo, id) => {
     pegaFontes(); await document.fonts?.ready;
     if (tipo === "partida") return cardPartida(origens.partida?.(id) || (() => { throw new Error("jogo não encontrado"); })());
-    return tipo === "jogador" ? cardJogador(id) : tipo === "comparacao" ? cardComparacao(id) : tipo === "rodada" ? cardRodada(id) : tipo === "selecao" ? cardSelecao(id)
+    return tipo === "jogador" ? cardJogador(id) : tipo === "comparacao" ? cardComparacao(id) : tipo === "clubes" ? cardClubes(id) : tipo === "bora" ? cardBora(id) : tipo === "rodada" ? cardRodada(id) : tipo === "selecao" ? cardSelecao(id)
       : tipo === "replay" ? cardReplay(id) : tipo === "artilharia" ? window.ARTE_ARTILHARIA.monta(id) : cardBolao();
   };
-  window.COMPARTILHAR = { botao, origem: (tipo, fn) => { origens[tipo] = fn; }, _arquivo: arquivo, _monta, _entrega: entrega };
+  window.COMPARTILHAR = { botao, origem: (tipo, fn) => { origens[tipo] = fn; }, _arquivo: arquivo, _monta, _entrega: entrega, _convite: convite };
 })();

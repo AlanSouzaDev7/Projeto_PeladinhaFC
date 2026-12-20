@@ -126,7 +126,11 @@ fs.writeFileSync(path.join(SAIDA, ".well-known", "security.txt"), securityTxt);
 // o pacote do GitHub Pages (upload-pages-artifact) deixa de fora pastas com ponto: uma cópia na raiz e uma reescrita
 // da Cloudflare (_redirects, status 200) fazem /.well-known/security.txt responder mesmo assim
 fs.writeFileSync(path.join(SAIDA, "security.txt"), securityTxt);
-fs.writeFileSync(path.join(SAIDA, "_redirects"), "/.well-known/security.txt /security.txt 200\n");
+fs.writeFileSync(path.join(SAIDA, "_redirects"), [
+  "/.well-known/security.txt /security.txt 200",
+  ...(PAGINAS.redireciona || []).map(([de, para]) => `${de} ${para} 301`), // confronto na ordem invertida
+  "/elenco/:clube/* /elenco/:clube 200", // elenco montado por um torcedor: a página do clube, e o app lê o código do endereço
+].join("\n") + "\n");
 console.log(`páginas para buscadores: ${PAGINAS.length}`);
 const tam = (dir) => fs.readdirSync(dir, { withFileTypes: true }).reduce((s, e) => s + (e.isDirectory() ? tam(path.join(dir, e.name)) : fs.statSync(path.join(dir, e.name)).size), 0);
 console.log(`site montado em ${path.relative(RAIZ, SAIDA)} (${(tam(SAIDA) / 1e6).toFixed(1)} MB)`);

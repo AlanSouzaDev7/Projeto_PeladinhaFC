@@ -1,7 +1,7 @@
 /* © 2026 Alan Evangelista de Souza Martins (AlanSouzaDev7). Autor: Alan Evangelista de Souza Martins. Todos os direitos reservados. Uso, cópia ou redistribuição só com autorização do autor (veja LICENSE). */
 /* ==========================================================================
    PLACAR — aplicação (SPA com rotas por hash, sem dependências)
-   Páginas para buscadores (/jogo/<id>, /clube/<id>, /jogador/<chave>, /brasileirao-2027... geradas por
+   Páginas para buscadores (/jogo/<id>, /clube/<id>, /jogador/<chave>, /comparar/<a>-x-<b>, /elenco/<clube>/<código>... geradas por
    scripts/paginas-busca.mjs): o endereço fica como está (é o canônico, o que o Google indexa e a pessoa copia) e o
    roteador lê a rota dele. Ao navegar dali, o endereço volta para /#/... sem recarregar a página.
    ========================================================================== */
@@ -12,6 +12,9 @@
   function rotaDoCaminho() {
     const c = location.pathname.replace(/(\.html)?\/?$/, ""), p = /^\/(jogo|clube|jogador)\/([\w-]{1,80})$/.exec(c);
     if (p) return `/${p[1] === "jogo" ? "partida" : p[1]}/${p[2]}`;
+    const cmp = /^\/comparar\/([a-z-]{2,30})-x-([a-z-]{2,30})$/.exec(c), el = /^\/elenco\/([a-z-]{2,30})(?:\/(v[mr][\w.-]{1,390}))?$/.exec(location.pathname.replace(/\/$/, ""));
+    if (cmp) return `/clube/${cmp[1]}/comparar/${cmp[2]}`; // confronto entre dois clubes
+    if (el) return `/clube/${el[1]}/mercado${el[2] ? `/${el[2]}` : ""}`; // elenco montado na Janela e mandado por link
     if (/^\/(jogo\/20\d\d\/[\w-]{1,80}|jogos-de-hoje|[a-z-]{2,30}\/proximo-jogo)$/.test(c)) return "/arquivo"; // a própria página já traz tudo no HTML
     return ENTRADAS[c.slice(1)] || null;
   }
@@ -551,6 +554,7 @@
     return esc + `<div class="card"><div class="cc-top">${lado(A, ra, ta)}<span class="jg-vs">×</span>${lado(B, rb, tb)}</div>
         <ul class="jg-cmp-l">${L.map(linha).join("")}</ul>
         ${!fa || !fb ? `<p class="source">Carregando a temporada dos dois clubes…</p>` : ""}
+        ${window.COMPARTILHAR && fa && fb ? `<div class="cp-wrap">${COMPARTILHAR.botao("clubes", `${a}|${b}`)}</div>` : ""}
         <div class="source">${naSerieA(a) !== naSerieA(b) ? "Um está na Série A e o outro na Série B: os números são de campeonatos diferentes. " : ""}Brasileirão: tabela ${SEG.esc(REAL.source)} · temporada (todas as competições), casa e fora: ESPN · em verde, o melhor número de cada linha</div></div>
       <div class="grid-2 even">
         <div class="card"><div class="card-h">Confrontos na temporada <small>${A.abbr} x ${B.abbr}</small></div>
@@ -1788,8 +1792,8 @@
   function parse() {
     const daPagina = !location.hash && rotaDoCaminho();
     // só letras, números e hífen: qualquer outra coisa no endereço vira "página não existe"
-    const ok = (x, longo) => (x == null || ((longo ? /^[\w-]{0,400}$/ : /^[\w-]{0,60}$/).test(x) && !(x in Object.prototype)) ? x : "-invalido-");
-    const [, page = "", id, tab, extra] = (daPagina || location.hash.replace(/^#/, "")).split("?")[0].split("/").map((x, i) => ok(x, i === 4)); // o 4º trecho leva o código do elenco compartilhado
+    const ok = (x, longo) => (x == null || ((longo ? /^[\w.-]{0,400}$/ : /^[\w-]{0,60}$/).test(x) && !(x in Object.prototype)) ? x : "-invalido-");
+    const [, page = "", id, tab, extra] = (daPagina || location.hash.replace(/^#/, "")).split("?")[0].split("/").map((x, i) => ok(x, i === 4)); // o 4º trecho leva o código do elenco compartilhado (com ponto quando tem empréstimo)
     return { page, id, tab, extra };
   }
 
