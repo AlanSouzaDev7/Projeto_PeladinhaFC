@@ -1,6 +1,10 @@
 /* © 2026 Alan Evangelista de Souza Martins (AlanSouzaDev7). Todos os direitos reservados. Autor: Alan Evangelista de Souza Martins. Uso, cópia ou redistribuição só com autorização do autor (veja LICENSE). */
 /* ==========================================================================
-   Entre Linhas — Mercado da torcida (#/janela e #/janela/<clube>; servidor: worker/mercado-torcida.mjs)
+   Entre Linhas — Mercado da torcida (servidor: worker/mercado-torcida.mjs)
+     · aba "Mercado da torcida" da página de cada clube: #/clube/<clube>/torcida (endereço próprio: /janela/<clube>)
+     · ranking geral de todos os clubes: #/janela
+   Regra para qualquer liga: clube que tem Janela tem a aba (temAba). Liga nova que entrar em PD.TODOS a recebe sozinha;
+   o servidor precisa conhecer o clube (tests/mercado-torcida.mjs cobra isso).
    Os reforços e as saídas mais escolhidos nos elencos que a torcida monta na Janela e compartilha.
    O servidor só conhece códigos; o nome, o valor e o time de cada jogador saem dos arquivos do site
    (dados/mercado/emprestimos/g-xx.json, um pedaço pequeno por jogador). Código desconhecido não aparece.
@@ -48,16 +52,22 @@
 
   /* ---------- telas ---------- */
   const eur = (v) => (v >= 1e6 ? `€ ${(v / 1e6).toLocaleString("pt-BR", { maximumFractionDigits: 1 })} mi` : `€ ${Math.round(v / 1e3)} mil`);
-  function page(id) {
-    const c = id ? byId[id] : null;
-    if (id && !c) return `<div class="empty" style="padding:120px 0"><h1 class="display">Clube não encontrado</h1><p><a href="#/janela" style="color:var(--ink)">Mercado da torcida</a></p></div>`;
-    const do_ = c?.id === "chapecoense" ? "da" : "do";
-    return `<div class="page-head"><div><div class="eyebrow">Mercado da torcida</div><h1>${c ? `Os reforços que a torcida ${do_} ${esc(c.abbr)} quer` : "Os reforços que a torcida quer"}</h1>
-        <p>O que mais aparece nos elencos que os torcedores montam na Janela e compartilham.</p></div></div>
-      <div class="card"><div class="cc-esc mt-clubes"><a href="#/janela" class="${c ? "" : "on"}">Todos os clubes</a>${TODOS.map((x) => `<a href="#/janela/${x.id}" class="${x.id === id ? "on" : ""}">${crest(x, 24)}${esc(x.abbr)}</a>`).join("")}</div></div>
-      <div data-mercado-torcida="${esc(id || "")}"><div class="card"><div class="empty" style="padding:40px">Carregando os elencos da torcida…</div></div></div>
-      <p class="mt-acoes"><a class="cp-dlg-b" href="#/clube/${c ? c.id : "flamengo"}/mercado">${c ? `Montar o meu ${esc(c.abbr)}` : "Montar o meu elenco"}</a></p>
-      <div class="source">Cada aparelho conta uma vez por clube, e vale o último elenco compartilhado. Não é pesquisa: participa quem quer. <a href="#/privacidade" style="color:var(--ink)">O que fica guardado</a></div>`;
+  const temAba = (id) => TODOS.some((c) => c.id === id); // quem tem página própria tem Janela
+  const CARREGANDO = `<div class="card"><div class="empty" style="padding:40px">Carregando os elencos da torcida…</div></div>`;
+  const REGRA = `<div class="source">Cada aparelho conta uma vez por clube, e vale o último elenco compartilhado. Não é pesquisa: participa quem quer. <a href="#/privacidade" style="color:var(--ink)">O que fica guardado</a></div>`;
+  /* aba do clube */
+  function aba(id) {
+    const c = byId[id], do_ = id === "chapecoense" ? "da" : "do";
+    return `<div class="card mt-topo"><div><h2>Os reforços que a torcida ${do_} ${esc(c.abbr)} quer</h2><p>O que mais aparece nos elencos que os torcedores montam na Janela e compartilham.</p></div>
+        <p class="mt-acoes"><a class="cp-dlg-b" href="#/clube/${id}/mercado">Montar o meu ${esc(c.abbr)}</a><a class="cp-dlg-b sec" href="#/janela">Ranking de todos os clubes</a></p></div>
+      <div data-mercado-torcida="${esc(id)}">${CARREGANDO}</div>${REGRA}`;
+  }
+  /* ranking geral */
+  function page() {
+    return `<div class="page-head"><div><div class="eyebrow">Mercado da torcida</div><h1>Os reforços que a torcida quer</h1>
+        <p>O que mais aparece nos elencos que os torcedores montam na Janela e compartilham. Escolha um clube para ver o dele.</p></div></div>
+      <div class="card"><div class="cc-esc mt-clubes">${TODOS.map((x) => `<a href="#/clube/${x.id}/torcida">${crest(x, 24)}${esc(x.abbr)}</a>`).join("")}</div></div>
+      <div data-mercado-torcida="">${CARREGANDO}</div>${REGRA}`;
   }
   function lista(titulo, l, N, total, geral, chega) {
     const vale = l.filter((x) => N[x.id]), mx = Math.max(1, ...vale.map((x) => x.n));
@@ -81,12 +91,10 @@
     el.innerHTML = `<div class="kpis">${kpi(r.total.toLocaleString("pt-BR"), r.total === 1 ? "Elenco compartilhado" : "Elencos compartilhados")}${f ? kpi(esc(f.f), "Formação mais usada") : ""}${id && r.total >= MINIMO ? kpi(`${Math.round((r.modos.real / r.total) * 100)}%`, "No modo real") : ""}${topo && byId[topo.clube] ? kpi(esc(byId[topo.clube].abbr), "Clube mais montado") : ""}</div>
       ${r.total < MINIMO ? `<p class="source">Ainda são poucos elencos: as porcentagens aparecem a partir de ${MINIMO}.</p>` : ""}
       <div class="grid-2 even">${lista("Quem a torcida contrata", r.chegadas, N, total, !id, true)}${lista("Quem a torcida libera", r.saidas, N, total, !id, false)}</div>
-      ${!id && r.clubes.length ? `<div class="card"><div class="card-h">Elencos por clube</div><div class="cc-esc" style="padding:14px 16px">${r.clubes.filter((x) => byId[x.clube]).map((x) => `<a href="#/janela/${x.clube}">${crest(byId[x.clube], 24)}${esc(byId[x.clube].abbr)} <small>${x.n}</small></a>`).join("")}</div></div>` : ""}`;
+      ${!id && r.clubes.length ? `<div class="card"><div class="card-h">Elencos por clube</div><div class="cc-esc" style="padding:14px 16px">${r.clubes.filter((x) => byId[x.clube]).map((x) => `<a href="#/clube/${x.clube}/torcida">${crest(byId[x.clube], 24)}${esc(byId[x.clube].abbr)} <small>${x.n}</small></a>`).join("")}</div></div>` : ""}`;
   }
   const mount = (root) => {
-    const on = root.querySelector(".mt-clubes .on"), f = on?.parentElement;
-    if (f && f.scrollWidth > f.clientWidth) f.scrollLeft = on.offsetLeft - f.clientWidth / 2 + on.offsetWidth / 2; // na faixa do celular, o clube aberto fica à vista
     root.querySelectorAll("[data-mercado-torcida]").forEach((el) => { if (!el.__mt) { el.__mt = 1; pinta(el); } });
   };
-  window.MERCADO_TORCIDA = { page, mount, envia, _pacote: pacote, _pedaco: pedaco };
+  window.MERCADO_TORCIDA = { page, aba, temAba, mount, envia, _pacote: pacote, _pedaco: pedaco };
 })();

@@ -14,7 +14,7 @@
     if (p) return `/${p[1] === "jogo" ? "partida" : p[1]}/${p[2]}`;
     const cmp = /^\/comparar\/([a-z-]{2,30})-x-([a-z-]{2,30})$/.exec(c), el = /^\/elenco\/([a-z-]{2,30})(?:\/(v[mr][\w.-]{1,390}))?$/.exec(location.pathname.replace(/\/$/, ""));
     const mt = /^\/janela(?:\/([a-z-]{2,30}))?$/.exec(c);
-    if (mt) return `/janela${mt[1] ? `/${mt[1]}` : ""}`; // Mercado da torcida
+    if (mt) return mt[1] ? `/clube/${mt[1]}/torcida` : "/janela"; // Mercado da torcida: a aba do clube ou o ranking geral
     if (cmp) return `/clube/${cmp[1]}/comparar/${cmp[2]}`; // confronto entre dois clubes
     if (el) return `/clube/${el[1]}/mercado${el[2] ? `/${el[2]}` : ""}`; // elenco montado na Janela e mandado por link
     if (/^\/(jogo\/20\d\d\/[\w-]{1,80}|jogos-de-hoje|[a-z-]{2,30}\/proximo-jogo)$/.test(c)) return "/arquivo"; // a própria página já traz tudo no HTML
@@ -1034,6 +1034,7 @@
         <div class="chips">${Object.keys(regions).map((r) => `<button class="chip ${r === cur ? "on" : ""}" data-region="${r}">${r}</button>`).join("")}</div>
       </div>
       ${seriesTabs("")}
+      <a class="card mt-chamada" href="#/janela"><span><b>Mercado da torcida</b><small>Os reforços que os torcedores mais pedem, clube por clube</small></span><i aria-hidden="true">›</i></a>
       <div class="clubs">${list.map(cartaoClube).join("")}</div>${foraDaA.length ? `<h2 class="cl-sobem">${window.PD.ano() < 2027 ? "Na Série A em 2027" : "Também no site"}</h2><div class="clubs">${foraDaA.map(cartaoClube).join("")}</div>` : ""}`;
   }
   const cartaoClube = (c, i) => `
@@ -1081,7 +1082,7 @@
     const words = c.name.split(" ");
     const m = state.matches.find((x) => x.home === id || x.away === id);
     const rival = clubeDe(c.rival);
-    const tabs = [["geral", "Visão geral"], ["partidas", "Partidas"], ["escalacoes", "Escalações"], ["historico", "Histórico"], ["elenco", "Elenco"], ["mercado", "Janela"], ["estatisticas", "Estatísticas"], ["comparar", "Comparar"], ["tabela", "Tabela"]];
+    const tabs = [["geral", "Visão geral"], ["partidas", "Partidas"], ["escalacoes", "Escalações"], ["historico", "Histórico"], ["elenco", "Elenco"], ["mercado", "Janela"], ...(window.MERCADO_TORCIDA?.temAba(id) ? [["torcida", "Mercado da torcida"]] : []), ["estatisticas", "Estatísticas"], ["comparar", "Comparar"], ["tabela", "Tabela"]];
     let body = "";
 
     if (tab === "geral") {
@@ -1151,6 +1152,7 @@
     if (tab === "escalacoes") body = TATICA.abaClube(id);
     if (tab === "historico") body = window.HISTORICO ? HISTORICO.abaClube(id) : "";
     if (tab === "mercado") body = MERCADO_UI.page(id, extra);
+    if (tab === "torcida" && window.MERCADO_TORCIDA) body = MERCADO_TORCIDA.aba(id);
     if (tab === "estatisticas") body = `<div data-raiox="${id}">${raioxHTML(id)}</div><div data-pstats="${id}|1">${playerStatsHTML(id, true)}</div>`;
 
     if (tab === "tabela") {
@@ -1386,7 +1388,7 @@
   const avg = (n, j) => (j ? n / j : 0).toFixed(2).replace(".", ",");
   // título da janela das páginas que não dependem de dados
   const TITULOS = { "brasileirao-2027": "Brasileirão 2027: jogos, datas e clubes", tabela: "Tabela do Brasileirão Série A", clubes: "Clubes do Brasileirão Série A", privacidade: "Privacidade e termos de uso", sobre: "Sobre o projeto", janela: "Mercado da torcida: os reforços que a torcida quer", autor: "Alan Evangelista de Souza Martins, autor do Entre Linhas" };
-  const ABAS_TIT = { partidas: "jogos", escalacoes: "escalações", historico: "histórico", elenco: "elenco", mercado: "janela de transferências", estatisticas: "estatísticas", comparar: "comparação", tabela: "tabela" };
+  const ABAS_TIT = { partidas: "jogos", escalacoes: "escalações", historico: "histórico", elenco: "elenco", mercado: "janela de transferências", torcida: "mercado da torcida", estatisticas: "estatísticas", comparar: "comparação", tabela: "tabela" };
   const RANKINGS = {
     gols: {
       title: "Gols por clube", kpi: "Gols", lead: "Quantos gols cada clube marcou no Brasileirão, do que mais marcou ao que menos marcou.",
@@ -1806,6 +1808,7 @@
     // só letras, números e hífen: qualquer outra coisa no endereço vira "página não existe"
     const ok = (x, longo) => (x == null || ((longo ? /^[\w.-]{0,400}$/ : /^[\w-]{0,60}$/).test(x) && !(x in Object.prototype)) ? x : "-invalido-");
     const [, page = "", id, tab, extra, sub] = (daPagina || location.hash.replace(/^#/, "")).split("?")[0].split("/").map((x, i) => ok(x, i === 4)); // o 4º trecho leva o código do elenco compartilhado (com ponto quando tem empréstimo)
+    if (page === "janela" && byId[id]) return { page: "clube", id, tab: "torcida" }; // link antigo do Mercado da torcida
     return { page, id, tab, extra, sub };
   }
 
@@ -1830,7 +1833,7 @@
       r.page === "widgets" && window.WIDGETS ? WIDGETS.page() :
       r.page === "brasileirao-2027" && window.TEMPORADA ? TEMPORADA.page() :
       r.page === "arquivo" && paginaPronta ? paginaPronta :
-      r.page === "janela" ? window.MERCADO_TORCIDA.page(r.id) :
+      r.page === "janela" ? window.MERCADO_TORCIDA.page() :
       r.page === "sobre" ? pageAbout() :
       r.page === "autor" ? pageAutor() :
       r.page === "privacidade" ? PRIVACIDADE.page() : pageNotFound();

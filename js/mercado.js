@@ -868,7 +868,7 @@
         </div>
         <ul class="jt-resumo"><li><small>Chegadas</small><b>${k.chegadas.length}</b></li><li><small>Saídas</small><b>${k.saidas.length}</b></li><li><small>Caixa</small><b>${eur(k.caixa)}</b></li><li><small>Folha</small><b>${brlFolha(k.folha)}</b></li></ul>
         <p class="jt-share-msg" data-jt-msg role="status"></p>
-        <p class="jt-mini-obs">${ver ? "" : `Ao compartilhar ou baixar, as suas contratações e saídas entram no Mercado da torcida, sem o seu nome. `}<a href="#/janela/${cid}" style="color:var(--ink)">Veja o que a torcida quer</a></p></div></div>`;
+        <p class="jt-mini-obs">${ver ? "" : `Ao compartilhar ou baixar, as suas contratações e saídas entram no Mercado da torcida, sem o seu nome. `}<a href="#/clube/${cid}/torcida" style="color:var(--ink)">Veja o que a torcida quer</a></p></div></div>`;
   }
   const carregaImg = (src) => new Promise((res) => { if (!src) return res(null); const im = new Image(); im.crossOrigin = "anonymous"; im.referrerPolicy = "no-referrer"; im.onload = () => res(im); im.onerror = () => res(null); im.src = src; });
   // a primeira foto que abrir para o canvas: a guardada no site (mesmo endereço), Transfermarkt e ESPN (liberam CORS);

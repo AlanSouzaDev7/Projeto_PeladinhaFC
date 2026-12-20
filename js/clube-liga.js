@@ -137,10 +137,12 @@
     },
   };
 
+  // liga que ganhar a Janela ganha a aba do Mercado da torcida junto (mesma regra da Série A, em js/mercado-torcida.js)
+  const daTorcida = (r) => (r.clube && window.MERCADO_TORCIDA?.temAba(r.clube) ? `<a class="tab" href="#/clube/${esc(r.clube)}/torcida">Mercado da torcida</a>` : "");
   const qual = (sub) => { const k = String(sub || "").split("-")[0]; return T[k] ? k : "geral"; };
   function abas(H, id, r, sub) {
     const on = qual(sub);
-    return `<div class="club-tabs cl-abas"><div class="tabs" role="navigation" aria-label="Seções do clube">${ABAS.map(([k, l]) => `<a class="tab ${k === on ? "on" : ""}" href="${H.linkT(id, r)}${k === "geral" ? "" : `/${k}`}" data-cl-aba="${k}"${k === on ? ' aria-current="page"' : ""}>${l}</a>`).join("")}</div></div>`;
+    return `<div class="club-tabs cl-abas"><div class="tabs" role="navigation" aria-label="Seções do clube">${ABAS.map(([k, l]) => `<a class="tab ${k === on ? "on" : ""}" href="${H.linkT(id, r)}${k === "geral" ? "" : `/${k}`}" data-cl-aba="${k}"${k === on ? ' aria-current="page"' : ""}>${l}</a>`).join("")}${daTorcida(r)}</div></div>`;
   }
   const corpo = (H, id, D, r, sub, est = {}) => T[qual(sub)](H, id, D, r, String(sub || "").replace(/^comparar-?/, ""), est);
   const precisa = (sub) => (qual(sub) === "escalacao" ? "campo" : qual(sub) === "elenco" ? "elenco" : "");

@@ -731,4 +731,6 @@
 [data-mercado-torcida] { display: grid; gap: 16px; margin-top: 16px; } [data-mercado-torcida] > *, [data-mercado-torcida] .card { margin: 0; } [data-mercado-torcida] .grid-2 { align-items: start; }
 @media (max-width: 700px) { .cc-esc.mt-clubes { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; } .mt-clubes a { flex: none; } }
 .mt-n { display: grid; justify-items: end; } .mt-n b { font-size: 18px; } .mt-n small { color: var(--text-3); font-size: 11px; white-space: nowrap; }
-.mt-acoes { margin: 16px 0; } .mt-acoes .cp-dlg-b { text-decoration: none; }
+.mt-topo { padding: 20px; display: flex; flex-wrap: wrap; gap: 14px 28px; align-items: center; justify-content: space-between; } .mt-topo h2 { margin: 0 0 4px; font: 900 clamp(20px, 2.6vw, 28px) / 1.1 var(--font-display); } .mt-topo p { margin: 0; color: var(--text-2); }
+.mt-chamada { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 16px 20px; margin-bottom: 18px; color: var(--text); text-decoration: none; } .mt-chamada span { display: grid; gap: 2px; } .mt-chamada small { color: var(--text-3); font-size: 13px; } .mt-chamada i { font-style: normal; font-size: 26px; color: var(--ink); }
+.mt-acoes { display: flex; flex-wrap: wrap; gap: 10px; } .mt-acoes .cp-dlg-b { text-decoration: none; }

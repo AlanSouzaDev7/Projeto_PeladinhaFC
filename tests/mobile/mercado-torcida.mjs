@@ -13,18 +13,27 @@ for (const [tela, vp] of [["PC", { viewport: { width: 1366, height: 900 } }], ["
   p.on("pageerror", (e) => erros.push(e.message));
   await p.route(/\/janela(\/[a-z-]+)?$/, (r) => (/workers\.dev/.test(r.request().url()) ? (resposta ? r.fulfill({ json: /\/janela$/.test(r.request().url()) && resposta === CLUBE ? GERAL : resposta, headers: { "access-control-allow-origin": "*" } }) : r.abort()) : r.continue()));
   const abre = async (rota, r) => { resposta = r; await p.goto(`${BASE}/?x=${Math.random()}#/${rota}`, { waitUntil: "load" }); await p.waitForFunction(() => { const e = document.querySelector("[data-mercado-torcida]"); return e && !/Carregando/.test(e.innerText); }, null, { timeout: 20000 }); return p.innerText("#view"); };
-  const t = await abre("janela/flamengo", CLUBE);
+  const t = await abre("clube/flamengo/torcida", CLUBE);
   ok(/Agustín Rossi/.test(t) && /60%/.test(t) && /4-3-3/.test(t) && /75%/.test(t), `${tela} · ranking do clube com nomes e porcentagens`);
   ok(!/999999999|undefined|NaN/.test(t), `${tela} · código desconhecido não aparece`);
   if (process.env.FOTOS) await p.screenshot({ path: `${process.env.FOTOS}/mt-${tela}-clube.png` });
   ok(await p.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1), `${tela} · cabe na tela`);
+  ok(await p.evaluate(() => document.querySelector(".club-tabs .tab.on")?.textContent === "Mercado da torcida" && !!document.querySelector(".hero")), `${tela} · é uma aba da página do clube`);
+  ok(/Agustín Rossi/.test(await abre("janela/flamengo", CLUBE)) && await p.evaluate(() => !!document.querySelector(".hero")), `${tela} · link antigo cai na aba`);
+  if (tela === "PC") {
+    const semAba = [];
+    for (const id of await p.evaluate(() => PD.TODOS.map((c) => c.id))) { await p.evaluate((x) => { location.hash = `#/clube/${x}/mercado`; }, id); const foi = await p.waitForFunction((x) => document.querySelector(`.club-tabs a[href="#/clube/${x}/torcida"]`), id, { timeout: 15000 }).then(() => true, () => false); if (!foi) semAba.push(id); }
+    ok(!semAba.length, "todos os clubes com Janela têm a aba", semAba.join(", "));
+    await p.goto(`${BASE}/?c=1#/clubes`, { waitUntil: "load" }); ok(await p.waitForSelector('.mt-chamada[href="#/janela"]', { timeout: 15000 }).then(() => true, () => false), "chamada na página Clubes");
+    if (process.env.FOTOS) await p.screenshot({ path: `${process.env.FOTOS}/mt-PC-clubes.png` });
+  }
   const g = await abre("janela", CLUBE);
   ok(/para o Palmeiras · hoje: Flamengo/.test(g) && /67%/.test(g) && /Elencos por clube/i.test(g), `${tela} · ranking geral: porcentagem do clube de cada jogador`);
   if (process.env.FOTOS) await p.screenshot({ path: `${process.env.FOTOS}/mt-${tela}-geral.png` });
-  const pou = await abre("janela/flamengo", { ...CLUBE, total: 3, chegadas: [{ id: "215388", n: 2 }], modos: { real: 3, manager: 0 } });
+  const pou = await abre("clube/flamengo/torcida", { ...CLUBE, total: 3, chegadas: [{ id: "215388", n: 2 }], modos: { real: 3, manager: 0 } });
   ok(/poucos elencos/.test(pou) && !/67%/.test(pou), `${tela} · poucos elencos: sem porcentagem`);
-  ok(/comece o ranking/.test(await abre("janela/santos", { ok: true, total: 0, chegadas: [], saidas: [], formacoes: [], modos: {} })), `${tela} · vazio convida a montar`);
-  ok(/Não deu para carregar/.test(await abre("janela/santos", null)), `${tela} · sem rede avisa`);
+  ok(/comece o ranking/.test(await abre("clube/santos/torcida", { ok: true, total: 0, chegadas: [], saidas: [], formacoes: [], modos: {} })), `${tela} · vazio convida a montar`);
+  ok(/Não deu para carregar/.test(await abre("clube/santos/torcida", null)), `${tela} · sem rede avisa`);
   ok(!erros.length, `${tela} · sem erros de JavaScript`, erros[0]);
   await ctx.close();
 }

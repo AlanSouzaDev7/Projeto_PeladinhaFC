@@ -67,6 +67,12 @@ await t("elenco antigo sai do ranking e do banco", async () => {
   await limpaJanela(env);
   assert.equal(linhas().filter((x) => x.clube === "bahia").length, 0);
 });
+await t("todo clube que tem Janela é aceito: liga nova não entra sem o Mercado da torcida", async () => {
+  const pasta = new URL("../dados/mercado/", import.meta.url);
+  const clubes = fs.readdirSync(pasta).filter((f) => /^[a-z-]+\.json$/.test(f)).filter((f) => JSON.parse(fs.readFileSync(new URL(f, pasta), "utf8")).elenco).map((f) => f.replace(".json", ""));
+  assert.ok(clubes.length >= 24);
+  for (const clube of clubes) assert.equal((await rankingJanela(env, clube)).status, 200, `${clube}: falta em CLUBE_POR_ESPN (worker/alertas.mjs)`);
+});
 await t("migração igual ao esquema", () => {
   const sql = (a) => /CREATE TABLE IF NOT EXISTS janela_elencos[^]*?janela_elencos \(quando\);/.exec(fs.readFileSync(new URL(a, import.meta.url), "utf8").replace(/\r/g, ""))[0];
   assert.equal(sql("../worker/migracoes/013-janela-da-torcida.sql"), sql("../worker/schema.sql"));
