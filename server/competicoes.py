@@ -337,12 +337,39 @@ def chave(jogos, fases):
     return out
 
 
+def acerta_lances(j):
+    """Deixa os lances iguais ao placar (vale também para o que já estava no cache):
+    - cobrança da disputa de pênaltis não é gol do jogo: fica na lista, marcada com "disputa", e não conta na artilharia;
+    - a ESPN repete gols e cartões em alguns jogos (Série B, 21/03/2026), com até 2 minutos de diferença: fica um só."""
+    lances, repetiu = [], False
+    if j["estado"] != "post" or not j.get("lances"):
+        return j
+    for l in j["lances"]:
+        l.pop("disputa", None)
+    gols = [l for l in j["lances"] if l["t"] == "gol"]
+    a_mais = len(gols) - (j["casa"]["gols"] or 0) - (j["fora"]["gols"] or 0)
+    if a_mais > 0 and (j["casa"].get("pen") is not None or j["fora"].get("pen") is not None):
+        for l in [g for g in gols if g.get("pen") and _minuto(g["min"]) > 90][-a_mais:]:
+            l["disputa"] = True
+            a_mais -= 1
+    for l in j["lances"]:
+        igual = bool(l["atleta"]) and any(x["t"] == l["t"] and x["atleta"] == l["atleta"] and abs(_minuto(x["min"]) - _minuto(l["min"])) <= 2 for x in lances)
+        if igual and not l.get("disputa") and (l["t"] != "gol" or a_mais > 0):
+            a_mais -= l["t"] == "gol"
+            repetiu = True
+            continue
+        lances.append(l)
+    if repetiu:
+        j["lances"] = lances
+    return j
+
+
 def artilharia(jogos):
     A = {}
     for j in jogos:
         tid = {j["casa"]["id"]: j["casa"], j["fora"]["id"]: j["fora"]}
         for l in j["lances"]:
-            if l["t"] != "gol" or l.get("contra") or not l["nome"]:
+            if l["t"] != "gol" or l.get("contra") or l.get("disputa") or not l["nome"]:
                 continue
             t = tid.get(l["time"]) or {}
             k = l["atleta"] or l["nome"]
@@ -597,6 +624,7 @@ def montar_espn(cid):
     jogos = [j for j in jogos if not any(re.match(r"^TBD( |$)", j[k]["nome"] or "") for k in ("casa", "fora"))]
     for j in jogos:  # o nome da fase é traduzido aqui (o cache guarda o jogo como veio)
         j["faseNome"] = fase_pt(j["fase"])
+        acerta_lances(j)
         if j.get("grupo"):
             j["grupo"] = nome_grupo(j["grupo"])
     if not fases:  # estaduais: fases tiradas dos próprios jogos, na ordem em que aconteceram

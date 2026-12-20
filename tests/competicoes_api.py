@@ -97,5 +97,14 @@ f = Fake()
 P.Handler.do_GET(f)
 ok(f.r[0] == 404, "rota: competição desconhecida = 404")
 
+# lances iguais ao placar: a disputa de pênaltis não é gol, e lance repetido pela fonte conta uma vez
+L = lambda m, at, t="gol", **k: {"min": m, "nome": f"A{at}", "atleta": str(at), "time": k.pop("time", "1"), "t": t, **({"contra": False, "pen": False} if t == "gol" else {}), **k}
+dp = C.acerta_lances(J(900, "2026-02-14", "final", T(1, "Vasco", 1, 2), T(2, "Volta Redonda", 1, 1), lances=[L("28'", 7, time="2"), L("90'+3'", 8, pen=True), L("91'", 9, time="2", pen=True), L("92'", 8, pen=True), L("94'", 10, pen=True)]))
+ok({a["nome"]: a["gols"] for a in C.artilharia([dp])} == {"A7": 1, "A8": 1} and len(dp["lances"]) == 5, "disputa de pênaltis não entra na artilharia e o pênalti do jogo conta")
+rp = C.acerta_lances(J(901, "2026-03-21", "x", T(1, "Vila Nova", 1), T(2, "CRB", 2), lances=[L("17'", 7, time="2"), L("19'", 7, time="2"), L("22'", 5, "amarelo"), L("23'", 5, "amarelo"), L("48'", 8), L("48'", 8), L("64'", 6, "vermelho"), L("64'", 6, "vermelho"), L("80'", 9, time="2")]))
+ok({a["nome"]: a["gols"] for a in C.artilharia([rp])} == {"A7": 1, "A8": 1, "A9": 1} and [x["t"] for x in rp["lances"]].count("amarelo") == 1 and [x["t"] for x in rp["lances"]].count("vermelho") == 1, "gol e cartão repetidos contam uma vez")
+dois = C.acerta_lances(J(902, "2026-03-21", "x", T(1, "A", 2), T(2, "B", 0), lances=[L("17'", 7), L("19'", 7)]))
+ok(C.artilharia([dois])[0]["gols"] == 2, "dois gols de verdade em 2 minutos continuam dois")
+
 print("\nOK" if not falhas else f"\n{len(falhas)} falha(s)")
 sys.exit(1 if falhas else 0)
