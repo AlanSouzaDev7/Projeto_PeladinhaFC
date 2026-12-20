@@ -132,7 +132,7 @@
       if (reais) v /= ctx.cambio || 6;
       f.vMax = Math.round(v);
       entendi.push(`até € ${f.vMax >= 1e6 ? (f.vMax / 1e6).toLocaleString("pt-BR", { maximumFractionDigits: 1 }) + " mi" : Math.round(f.vMax / 1e3) + " mil"}${reais ? " (convertido de reais)" : ""}`);
-    } else if (/ barat(o|os|a|as|inhos?) | em conta | de baixo custo | pechinchas? /.test(t)) { f.vMax = 3e6; f.ord = f.ord || "barato"; entendi.push("baratos (até € 3 mi)"); }
+    } else if (/ barat(o|os|a|as|inhos?) | em conta | de baixo custo | pechinchas? /.test(t)) { f.vMax = 3e6; f.ord = f.ord || (/ mais barat(o|os|a|as) /.test(t) ? "barato" : "adequado"); entendi.push("baratos (até € 3 mi)"); }
     // fim de contrato (chega de graça ou barato)
     if (/ fim de contrato | contrato (acabando|terminando|no fim|vencendo) | sem contrato | livres? | de graca /.test(t)) { f.contrato = "2027-06"; entendi.push("com contrato até junho de 2027"); }
     // etiquetas táticas
@@ -152,8 +152,20 @@
     return { f, entendi, reconheceu: reconheceu || !!f.q };
   }
 
+  /* ---------- adequação: quem indicar primeiro quando o torcedor pede "baratos" ----------
+     Linha do mercado (js/mercado.js): [2] idade, [8] valor, [10] valor do Transfermarkt (1) ou estimado (0), [17] perfil tático.
+     O valor de mercado já embute minutos e desempenho, então valer mais com a mesma idade pesa a favor; a idade de
+     rendimento (22 a 28), o nível da liga e o perfil conferido em jogos (L/F) completam. Minutos e nota média não existem
+     para as 48 ligas: não entram, e a resposta diz o critério usado. */
+  function adequacao(r, pesoLiga = 0.3) {
+    const id = r[2] ?? 30, idade = id > 28 ? Math.max(0.1, 1 - (id - 28) * 0.08) : id < 22 ? Math.max(0.5, 1 - (22 - id) * 0.06) : 1;
+    const valor = Math.min(1, Math.max(0.05, Math.log10(Math.max(r[8] || 0, 5e4) / 5e4) / Math.log10(60)));
+    const jogos = /[LF]$/.test(r[17] || "") ? 1 : 0.85;
+    return idade * valor * (0.6 + 0.4 * pesoLiga) * jogos * (r[10] ? 1 : 0.9);
+  }
+
   const SUGESTOES = ["Promessas da Série B", "Pontas que recompõem até 5 milhões", "2º volantes argentinos sub-23", "Zagueiros europeus experientes", "Laterais-esquerdos baratos que marcam bem", "Atacantes que jogam na Ásia"];
-  const api = { entende, contDoPais, contDaLiga, CONTINENTES, PAIS_CONT, LIGA_CONT, SUGESTOES, _norm: norm };
+  const api = { entende, adequacao, contDoPais, contDaLiga, CONTINENTES, PAIS_CONT, LIGA_CONT, SUGESTOES, _norm: norm };
   if (typeof module === "object" && module.exports) module.exports = api;
   else raiz.ASSISTENTE_REFORCOS = api;
 })(typeof window !== "undefined" ? window : globalThis);

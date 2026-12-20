@@ -97,6 +97,8 @@
   const FAIXAS_SAL = [[50e3, "até R$ 50 mil"], [150e3, "R$ 50 a 150 mil"], [400e3, "R$ 150 a 400 mil"], [1e6, "R$ 400 mil a 1 mi"], [Infinity, "acima de R$ 1 mi"]];
   const salFaixa = (v) => (v > 0 ? `<small class="jt-sal" title="Estimativa do Entre Linhas: a folha do clube dividida pelo elenco. O salário de cada jogador não é público.">${FAIXAS_SAL.find(([lim]) => v <= lim)[1]}/mês · <em>estimativa</em></small>` : "");
   const brl = (v) => (Math.abs(v) >= 1e6 ? `R$ ${(v / 1e6).toFixed(1).replace(".", ",")} mi` : `R$ ${Math.round(v / 1e3)} mil`);
+  // folha com duas casas: um reforço de R$ 15 mil por mês some numa folha de R$ 37,5 mi com uma casa só
+  const brlFolha = (v) => (Math.abs(v) >= 1e6 ? `R$ ${(v / 1e6).toFixed(2).replace(".", ",")} mi` : brl(v));
   const mil = (v) => Number(v || 0).toLocaleString("pt-BR");
   const data = (iso) => (iso ? iso.split("-").reverse().join("/") : "");
   const pesoLiga = (G, lg) => G?.ligas?.[lg]?.[2] ?? 0.3;
@@ -104,6 +106,8 @@
   /* posição detalhada (Transfermarkt, ou a posição mais jogada no Brasileirão) e a zona de atuação */
   const SUB_NOME = { GOL: "Goleiro", ZAG: "Zagueiro", LD: "Lateral-direito", LE: "Lateral-esquerdo", VOL: "Volante", MC: "Meio-campista", MEI: "Meia-atacante",
     MD: "Meia pela direita", ME: "Meia pela esquerda", PD: "Ponta direita", PE: "Ponta esquerda", SA: "Segundo atacante", CA: "Centroavante" };
+  // sigla do selo: a posição real (LE, VOL...); o setor da ESPN só entra quando ela falta (a ESPN põe lateral como "M" = MEI)
+  const siglaDe = (j) => j.sub || POS_CURTO[j.pos] || "";
   const SUB_SETOR = { GOL: "G", ZAG: "D", LD: "D", LE: "D", VOL: "M", MC: "M", MEI: "M", MD: "M", ME: "M", PD: "A", PE: "A", SA: "A", CA: "A" };
   const GRUPOS_POS = { lat: ["LD", "LE"], pon: ["PD", "PE"], mei: ["MC", "MEI", "MD", "ME"], ata: ["SA", "CA"] };
   // onde cada posição costuma agir (terço D/M/A + lado E/C/D): só quando não há lances reais do jogador
@@ -184,6 +188,8 @@
     for (const c of chegadas) gasto += custo(e, c);
     const elencoFinal = [...todos.filter((j) => fica(e, j)), ...chegadas];
     const folha = elencoFinal.reduce((s, j) => s + salarioPago(e, j), 0);
+    const semMudar = todos.filter((j) => ["fica", "manter"].includes(padrao(j))).reduce((s, j) => s + (j.salario || 0), 0);
+    const difFolha = folha - semMudar; // quanto as decisões da janela mexeram na folha
     const cambio = D.financas?.cambio?.valor || D.eurBrl || 6;
     // caixa em euros: arredonda a € 100 mil; abaixo de € 1 mi, a € 10 mil (Chapecoense: R$ 150 mil não vira "€ 0 mil")
     const arred = (v) => (v >= 1e6 ? Math.round(v / 1e5) * 1e5 : Math.round(v / 1e4) * 1e4);
@@ -198,11 +204,11 @@
     const alertas = [];
     if (real) {
       if (caixa < 0) alertas.push(`Caixa estourado em ${eur(-caixa)}: venda alguém ou desista de um reforço.`);
-      if (folha > limiteFolha) alertas.push(`A folha passou do limite de ${brl(limiteFolha)} por mês (10% acima da atual).`);
+      if (folha > limiteFolha) alertas.push(`A folha passou do limite de ${brlFolha(limiteFolha)} por mês (10% acima da atual).`);
       if (elencoFinal.length > teto) alertas.push(`Elenco com ${elencoFinal.length} jogadores: o limite aqui é ${teto}.`);
       if (elencoFinal.length < 22) alertas.push(`Elenco com ${elencoFinal.length} jogadores: são precisos pelo menos 22.`);
     }
-    return { todos, chegadas, receita, gasto, caixa, orcamento, orcReal, folha, limiteFolha, elencoFinal, saidas, estrangeiros, alertas, real, teto, cambio };
+    return { todos, chegadas, receita, gasto, caixa, orcamento, orcReal, folha, difFolha, limiteFolha, elencoFinal, saidas, estrangeiros, alertas, real, teto, cambio };
   }
   // filtros extras do Mercado: abertos no computador; no celular começam recolhidos (a lista de atletas fica logo à vista)
   let filtrosCel = null;
@@ -290,14 +296,14 @@
     const lista = fotosLigadas() ? [...new Set([j.fotoPrivada, ...(j.fotos || [j.tm?.f ? TM_FOTO + j.tm.f : null, /^\d+$/.test(j.id) ? ESPN_FOTO(j.id) : null])].filter(Boolean))] : [];
     if (!j.fotoPrivada && lista.length) {
       const alt = lista.slice(1).map((u) => window.SEG.url(u)).join("|");
-      return `<span class="jt-av foto" style="--t:${tam}px"><img src="${esc(window.SEG.url(lista[0]))}"${alt ? ` data-alt="${esc(alt)}"` : ""} alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer"><b>${esc(j.num || POS_CURTO[j.pos] || "")}</b></span>`;
+      return `<span class="jt-av foto" style="--t:${tam}px"><img src="${esc(window.SEG.url(lista[0]))}"${alt ? ` data-alt="${esc(alt)}"` : ""} alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer"><b>${esc(j.num || siglaDe(j))}</b></span>`;
     }
     const foto = fotosLigadas() && j.fotoPrivada;
     const r = j.fotoInfo?.rosto;
-    if (foto && r) { const [x, y, sx, sy] = r, pc = (v) => `${(v * 100).toFixed(2)}%`; return `<span class="jt-av foto rosto" style="--t:${tam}px"><img src="${esc(window.SEG.url(foto))}" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" style="width:${pc(1 / sx)};height:${pc(1 / sy)};left:${pc(-x / sx)};top:${pc(-y / sy)}"><b>${esc(j.num || POS_CURTO[j.pos] || "")}</b></span>`; }
+    if (foto && r) { const [x, y, sx, sy] = r, pc = (v) => `${(v * 100).toFixed(2)}%`; return `<span class="jt-av foto rosto" style="--t:${tam}px"><img src="${esc(window.SEG.url(foto))}" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" style="width:${pc(1 / sx)};height:${pc(1 / sy)};left:${pc(-x / sx)};top:${pc(-y / sy)}"><b>${esc(j.num || siglaDe(j))}</b></span>`; }
     const altP = lista.slice(1).map((u) => window.SEG.url(u)).join("|");
-    if (foto) return `<span class="jt-av foto" style="--t:${tam}px"><img src="${esc(window.SEG.url(foto))}"${altP ? ` data-alt="${esc(altP)}"` : ""} alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer"><b>${esc(j.num || POS_CURTO[j.pos] || "")}</b></span>`;
-    return `<span class="jt-av" style="--t:${tam}px"><b>${esc(j.num || POS_CURTO[j.pos] || "")}</b></span>`;
+    if (foto) return `<span class="jt-av foto" style="--t:${tam}px"><img src="${esc(window.SEG.url(foto))}"${altP ? ` data-alt="${esc(altP)}"` : ""} alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer"><b>${esc(j.num || siglaDe(j))}</b></span>`;
+    return `<span class="jt-av" style="--t:${tam}px"><b>${esc(j.num || siglaDe(j))}</b></span>`;
   }
 
   /* ---------- painel: os números da janela ---------- */
@@ -307,7 +313,7 @@
     anteriores[chaveN] = valor;
     return `<b class="jt-num" data-de="${de ?? valor}" data-para="${valor}" data-fmt="${fmt}">${fmtNum(fmt, valor)}</b>`;
   }
-  const fmtNum = (fmt, v) => (fmt === "eur" ? eur(v) : fmt === "brl" ? brl(v) : String(Math.round(v)).padStart(2, "0"));
+  const fmtNum = (fmt, v) => (fmt === "eur" ? eur(v) : fmt === "folha" ? brlFolha(v) : fmt === "brl" ? brl(v) : String(Math.round(v)).padStart(2, "0"));
   function animaNumeros(el) {
     if (reduz()) return;
     $$(".jt-num", el).forEach((b) => {
@@ -350,8 +356,8 @@
           <span class="jt-faixa-el" title="Mínimo 22, máximo ${k.teto}">${barra(k.elencoFinal.length / 44, k.real && (k.elencoFinal.length < 22 || k.elencoFinal.length > k.teto) ? "neg" : "")}<i class="m" style="--x:${(22 / 44).toFixed(3)}"></i><i class="m" style="--x:${(k.teto / 44).toFixed(3)}"></i></span></div>
         <div class="jt-stat larga ${k.real && k.caixa < 0 ? "neg" : ""}"><span class="jt-stat-l">Caixa disponível ${!k.real && !editandoCaixa ? `<button type="button" class="jt-edita" data-jt-caixa aria-label="Editar o caixa">Editar</button>` : ""}</span>${!k.real && editandoCaixa ? `<form class="jt-caixa-f" data-jt-caixa-f><label><span class="sr-only">Caixa para reforços em milhões de euros</span>€ <input type="number" inputmode="decimal" min="0" max="5000" step="0.5" value="${(k.orcamento / 1e6).toFixed(1)}" data-jt-caixa-v autofocus> mi</label><button type="submit" class="jt-edita">Salvar</button></form>` : contador(cid + "x", k.caixa, "eur")}
           ${barra(disp > 0 ? k.gasto / disp : 0, k.caixa < 0 ? "neg" : "")}<small class="jt-origem">${k.gasto ? `${eur(k.gasto)} gastos de ${eur(disp)}` : `${eur(disp)} para reforços`} · ${origemCaixa}</small></div>
-        <div class="jt-stat larga ${k.real && k.folha > k.limiteFolha ? "neg" : ""}"><span class="jt-stat-l">Folha mensal</span>${contador(cid + "f", k.folha, "brl")}
-          ${barra(k.folha / (k.limiteFolha || 1), k.folha > k.limiteFolha ? "neg" : "")}<small class="jt-origem">${k.real ? `limite ${brl(k.limiteFolha)}` : "sem limite"} · base: ${origemFolha}</small></div>
+        <div class="jt-stat larga ${k.real && k.folha > k.limiteFolha ? "neg" : ""}"><span class="jt-stat-l">Folha mensal</span>${contador(cid + "f", k.folha, "folha")}
+          ${barra(k.folha / (k.limiteFolha || 1), k.folha > k.limiteFolha ? "neg" : "")}<small class="jt-origem">${k.real ? `limite ${brlFolha(k.limiteFolha)}` : "sem limite"}${k.difFolha ? ` · ${k.difFolha > 0 ? "+" : "−"}${brl(Math.abs(k.difFolha))} com as mudanças` : ""} · base: ${origemFolha}</small></div>
       </div>
       ${k.alertas.length ? `<ul class="jt-alertas" role="status">${k.alertas.map((a) => `<li>${esc(a)}</li>`).join("")}</ul>` : ""}
     </section>`;
@@ -543,7 +549,8 @@
       && (!af.nac || (af.nac === "bra" ? r[4] === "bra" : af.nac === "est" ? r[4] !== "bra" : r[4] === af.nac))
       && (af.idMin == null || (r[2] != null && r[2] >= af.idMin)) && (af.idMax == null || (r[2] != null && r[2] <= af.idMax))
       && (!af.vMax || r[8] <= af.vMax) && (!af.contrato || (r[13] && r[13] <= af.contrato)) && tagOk(r) && !r[9]);
-    const ord = { promessa: (a, b) => notaPromessa(b) - notaPromessa(a), barato: (a, b) => a[8] - b[8], idade: (a, b) => (a[2] ?? 99) - (b[2] ?? 99) }[af.ord] || ((a, b) => b[8] - a[8]);
+    const nota = af.ord === "adequado" ? new Map(L.map((r) => [r, AS().adequacao(r, pesoLiga(G, G.times[r[6]]?.[2]))])) : null;
+    const ord = { adequado: (a, b) => nota.get(b) - nota.get(a), promessa: (a, b) => notaPromessa(b) - notaPromessa(a), barato: (a, b) => a[8] - b[8], idade: (a, b) => (a[2] ?? 99) - (b[2] ?? 99) }[af.ord] || ((a, b) => b[8] - a[8]);
     return L.sort(ord);
   }
   const conversas = {}; // conversa do assistente por clube (só nesta visita)
@@ -587,7 +594,7 @@
     c.push({ eu: true, texto: pergunta });
     if (!reconheceu) { c.push({ texto: "Não entendi. Tente com posição, liga, idade, valor ou estilo, como nos exemplos abaixo." }); return; }
     const L = buscaAssistente(cid, D, G, af), mostra = L.slice(0, af.n || 8);
-    const crit = { promessa: "pelo valor de mercado, com peso para os mais novos", barato: "dos mais baratos para os mais caros", idade: "dos mais novos para os mais velhos" }[af.ord] || "pelo valor de mercado";
+    const crit = { adequado: "os mais indicados primeiro (idade, valor de mercado, nível da liga e jogos conferidos)", promessa: "pelo valor de mercado, com peso para os mais novos", barato: "dos mais baratos para os mais caros", idade: "dos mais novos para os mais velhos" }[af.ord] || "pelo valor de mercado";
     const texto = L.length
       ? `Busquei ${af.pos ? "" : "jogadores "}${esc(entendi.join(", "))}. Achei <b>${L.length.toLocaleString("pt-BR")}</b> ${L.length === 1 ? "jogador" : "jogadores"}; ${mostra.length < L.length ? `os ${mostra.length} primeiros, ` : ""}${crit}:`
       : `Busquei ${af.pos ? "" : "jogadores "}${esc(entendi.join(", "))}, mas não achei ninguém. Tente afrouxar um critério (idade, valor ou liga).`;
@@ -632,7 +639,7 @@
       const perfil = etiquetas(j.tat)
         + (z ? `<em class="jt-zona" title="${z.real ? "Onde mais age, pelos lances reais no Brasileirão" : "Estimado pela posição"}">${TERCO[z.t]} ${LADO[z.l]}${z.real ? "" : "*"}</em>` : "");
       return `<tr class="${ja ? "jt-ja" : ""}${aberta ? " jt-aberta" : ""}"><td class="jt-quem">${avatar(j, c, 34)}<div><b>${esc(j.nome)}</b><small>${j.livre ? `${byId[j.livre.exClube] ? crest(byId[j.livre.exClube], 14) : ""} Ex-${esc(byId[j.livre.exClube]?.name || "")}, desde ${data(j.livre.desde)}` : `${j.timeLogo ? crestOutro(j.timeNome, j.timeLogo, 14) : ""} ${esc(j.timeNome)} · ${esc(G.ligas[j.lg]?.[0] || "")}`}</small><span class="jt-sits">${tarjaLivre(j)}${tarjaOrigem(origemGlobal(G, j))}</span>${perfil ? `<span class="jt-perfil">${perfil}</span>` : ""}</div></td>
-        <td class="jt-pos"><span class="jt-pos-t p-${setor}" title="${esc(SUB_NOME[j.sub] || "")}">${j.sub || POS_CURTO[j.pos]}</span></td><td class="hide-sm">${j.idade ?? "—"}</td><td class="hide-sm">${BANDEIRA(j.pais)}</td>
+        <td class="jt-pos"><span class="jt-pos-t p-${setor}" title="${esc(SUB_NOME[j.sub] || "")}">${siglaDe(j)}</span></td><td class="hide-sm">${j.idade ?? "—"}</td><td class="hide-sm">${BANDEIRA(j.pais)}</td>
         <td class="jt-v">${j.livre ? `Sem custo<small class="jt-est" title="Livre no mercado: não há clube a quem pagar">valor de mercado ${eur(j.valor)}</small>` : eur(j.valor)}${j.livre ? "" : j.real ? `<small class="jt-real" title="Valor de mercado do Transfermarkt">Transfermarkt</small>` : `<small class="jt-est" title="Sem o jogador no Transfermarkt: estimativa do Entre Linhas, calibrada pelos valores reais da mesma liga">estimativa</small>`}${salFaixa(j.salario)}</td>
         <td class="jt-acao"><button type="button" class="jt-contratar ${ja ? "ja" : ""}" data-jt-add="${esc(j.id)}" ${semDinheiro ? `disabled title="Sem caixa no modo real"` : ""}>${ja ? (e.emp?.[j.id] ? "Emprestado" : "Contratado") : semDinheiro ? "Sem caixa" : "Contratar"}</button>
           ${ja || j.livre || !window.EMPRESTIMO?.disponivel() ? "" : `<button type="button" class="jt-emprestar" data-jt-emp="${esc(j.id)}" title="Negociar um empréstimo com o ${esc(j.timeNome)}: taxa a partir de 25% do valor">Pedir emprestado</button>`}
@@ -672,7 +679,7 @@
   function negocio(cid, j, G, e) {
     const c = byId[cid], a = e?.emp?.[j.id];
     return `<li class="jt-negocio">${avatar(j, c, 48)}
-      <div class="jt-neg-txt"><b>${esc(j.nome)}</b><small>${POS_CURTO[j.pos]} · ${j.idade ?? "—"} anos ${BANDEIRA(j.pais)}</small></div>
+      <div class="jt-neg-txt"><b>${esc(j.nome)}</b><small>${siglaDe(j)} · ${j.idade ?? "—"} anos ${BANDEIRA(j.pais)}</small></div>
       <div class="jt-neg-rota" aria-label="De ${esc(j.timeNome)} para ${esc(c.name)}">${j.timeLogo ? crestOutro(j.timeNome, j.timeLogo, 26) : ""}<svg viewBox="0 0 24 12" width="26" height="13" aria-hidden="true"><path d="M1 6h19m-5-5 6 5-6 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>${crest(c, 26)}</div>
       <b class="jt-neg-v">${a ? `${eur(a.taxa)}<small class="jt-neg-emp">empréstimo · ${a.meses} meses · ${a.salarioPct}% do salário</small>` : j.livre ? `sem custo<small class="jt-neg-emp">estava livre no mercado</small>` : eur(j.valor)}</b>
       <button type="button" class="jt-tirar" data-jt-del="${esc(j.id)}" aria-label="Desfazer a contratação de ${esc(j.nome)}">×</button></li>`;
@@ -857,7 +864,7 @@
           <button type="button" class="jt-btn sec" data-jt-link>${navigator.share ? "Compartilhar" : "Copiar link"}</button>
           ${ver ? `<button type="button" class="jt-btn sec" data-jt-usar>Usar como ponto de partida</button><a class="jt-btn sec" href="#/clube/${cid}/mercado/elenco">Montar o meu do zero</a>` : `<a class="jt-btn sec" href="#/clube/${cid}/mercado/elenco">Revisar decisões</a>`}
         </div>
-        <ul class="jt-resumo"><li><small>Chegadas</small><b>${k.chegadas.length}</b></li><li><small>Saídas</small><b>${k.saidas.length}</b></li><li><small>Caixa</small><b>${eur(k.caixa)}</b></li><li><small>Folha</small><b>${brl(k.folha)}</b></li></ul>
+        <ul class="jt-resumo"><li><small>Chegadas</small><b>${k.chegadas.length}</b></li><li><small>Saídas</small><b>${k.saidas.length}</b></li><li><small>Caixa</small><b>${eur(k.caixa)}</b></li><li><small>Folha</small><b>${brlFolha(k.folha)}</b></li></ul>
         <p class="jt-share-msg" data-jt-msg role="status"></p></div></div>`;
   }
   const carregaImg = (src) => new Promise((res) => { if (!src) return res(null); const im = new Image(); im.crossOrigin = "anonymous"; im.referrerPolicy = "no-referrer"; im.onload = () => res(im); im.onerror = () => res(null); im.src = src; });
@@ -953,7 +960,7 @@
       x.save(); x.shadowColor = "rgba(0,0,0,.45)"; x.shadowBlur = 18; x.shadowOffsetY = 8; x.fillStyle = novo ? "#ffd200" : destaque; rr(x, fx - 4, fy - 4, L + 8, L + 8, RAIO + 4); x.fill(); x.restore();
       x.save(); rr(x, fx, fy, L, L, RAIO); x.clip(); x.fillStyle = "#eef0f3"; x.fillRect(fx, fy, L, L);
       if (foto) { const iw = foto.naturalWidth, ih = foto.naturalHeight, lado = Math.min(iw, ih); x.drawImage(foto, (iw - lado) / 2, 0, lado, lado, fx, fy, L, L); }
-      else { x.fillStyle = c1; x.fillRect(fx, fy, L, L); x.fillStyle = onColor(c1) === "#111111" ? "#111" : "#fff"; x.font = DISP(900, 48); x.textAlign = "center"; x.fillText(String(j.num || POS_CURTO[j.pos]).slice(0, 3), p.x, p.y + 17); }
+      else { x.fillStyle = c1; x.fillRect(fx, fy, L, L); x.fillStyle = onColor(c1) === "#111111" ? "#111" : "#fff"; x.font = DISP(900, 48); x.textAlign = "center"; x.fillText(String(j.num || siglaDe(j)).slice(0, 3), p.x, p.y + 17); }
       x.restore();
       // reforço: escudo do clube de origem no canto (sem achatar)
       const eo = novo && j.timeLogo ? escudos.get(j.timeLogo) : null;
@@ -995,7 +1002,7 @@
     if (marca) cabe(x, marca, 48, H - 62, 42, 42);
     x.fillStyle = "#fff"; x.font = DISP(900, 38); x.fillText("CAZÉSTATS.TV", 102, H - 28);
     x.textAlign = "right"; x.font = TXT(600, 17); x.fillStyle = "rgba(255,255,255,.75)";
-    x.fillText(`CAIXA ${eur(k.caixa)} · FOLHA ${brl(k.folha)}/MÊS · ${k.elencoFinal.length} NO ELENCO`, W - 48, H - 46);
+    x.fillText(`CAIXA ${eur(k.caixa)} · FOLHA ${brlFolha(k.folha)}/MÊS · ${k.elencoFinal.length} NO ELENCO`, W - 48, H - 46);
     x.fillText("pílula: nota média na temporada (ou valor de mercado)", W - 48, H - 22); x.textAlign = "left";
   }
   function rr(x, a, b, w, h, r) { x.beginPath(); x.moveTo(a + r, b); x.arcTo(a + w, b, a + w, b + h, r); x.arcTo(a + w, b + h, a, b + h, r); x.arcTo(a, b + h, a, b, r); x.arcTo(a, b, a + w, b, r); x.closePath(); }
