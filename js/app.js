@@ -15,6 +15,8 @@
     const cmp = /^\/comparar\/([a-z-]{2,30})-x-([a-z-]{2,30})$/.exec(c), el = /^\/elenco\/([a-z-]{2,30})(?:\/(v[mr][\w.-]{1,390}))?$/.exec(location.pathname.replace(/\/$/, ""));
     const mt = /^\/janela(?:\/([a-z-]{2,30}))?$/.exec(c);
     if (mt) return mt[1] ? `/clube/${mt[1]}/torcida` : "/janela"; // Mercado da torcida: a aba do clube ou o ranking geral
+    const cls = /^\/clubes(?:\/([a-z0-9-]{2,30}))?$/.exec(c);
+    if (cls) return `/clubes${cls[1] ? `/${cls[1]}` : ""}`; // menu por liga, aberto na liga pedida
     if (cmp) return `/clube/${cmp[1]}/comparar/${cmp[2]}`; // confronto entre dois clubes
     if (el) return `/clube/${el[1]}/mercado${el[2] ? `/${el[2]}` : ""}`; // elenco montado na Janela e mandado por link
     if (/^\/(jogo\/20\d\d\/[\w-]{1,80}|jogos-de-hoje|[a-z-]{2,30}\/proximo-jogo)$/.test(c)) return "/arquivo"; // a própria página já traz tudo no HTML
@@ -1016,26 +1018,22 @@
     </div>`;
   }
 
-  // abas das séries na página de clubes (a Série A tem os cartões temáticos; B, C e D, a grade de escudos)
-  const SERIES_CL = [["", "Série A", 20], ["serie-b", "Série B", 20], ["serie-c", "Série C", 20], ["serie-d", "Série D", 96]];
-  const seriesTabs = (cur) => `<nav class="cl-series" aria-label="Séries do Brasileirão">${SERIES_CL.map(([id, nome, n]) => `<a href="#/clubes${id ? `/${id}` : ""}" class="${id === cur ? "on" : ""}"${id === cur ? ' aria-current="page"' : ""}>${COPA.emblema(id || "brasileirao", 26)}<span>${nome}</span><small>${n}</small></a>`).join("")}</nav>`;
+  /* Clubes: menu por liga que abre e fecha (js/ligas.js). A Série A tem os cartões temáticos; as outras, a grade de escudos,
+     baixada quando a divisão é aberta. /clubes/<liga> abre a página naquela liga */
   function pageClubs() {
-    const sid = state.route?.id;
-    if (COPA.SERIES.includes(sid)) {
-      const c = COPA.C[sid];
-      return `<div class="page-head"><div><div class="eyebrow">Brasileirão · ${c.nome}</div><h1>Clubes da<br/>${c.nome}</h1><p>${c.lema}. Toque num clube para ver a campanha dele na competição.</p></div></div>
-        ${seriesTabs(sid)}<div class="card" data-clubes-serie="${sid}"><div class="empty" style="padding:40px">Carregando os clubes da ${c.nome}…</div></div>`;
-    }
     const regions = { Todos: null, Sudeste: ["SP", "RJ", "MG"], Sul: ["PR", "RS", "SC"], "Norte/Nordeste": ["BA", "PA", "CE"], "Centro-Oeste": ["GO"] };
-    const cur = state.region || "Todos";
+    const cur = state.region || "Todos", foco = LIGAS.ativas().some((l) => l.id === state.route?.id) ? state.route.id : "";
     const daqui = (c) => !regions[cur] || regions[cur].includes(c.uf), list = CLUBS.filter(daqui), foraDaA = window.PD.TODOS.filter((c) => !naSerieA(c.id) && daqui(c));
-    return `<div class="page-head">
-        <div><div class="eyebrow">Brasileirão · ${CLUBS.length} clubes</div><h1>Escolha seu<br/>clube</h1><p>Cada clube ganha uma página própria com as cores da camisa e uma aparição animada do escudo, inspirada no que ele significa.</p></div>
-        <div class="chips">${Object.keys(regions).map((r) => `<button class="chip ${r === cur ? "on" : ""}" data-region="${r}">${r}</button>`).join("")}</div>
-      </div>
-      ${seriesTabs("")}
+    const cartoes = (l) => `<div class="clubs">${l.map((c, i) => cartaoClube(c, i).replace('class="club-card"', `class="club-card" data-ac-item="${SEG.esc(LIGAS.norm(`${c.name} ${c.abbr} ${c.city} ${c.nick}`))}"`)).join("")}</div>`;
+    const serieA = `<div class="chips ac-regioes">${Object.keys(regions).map((r) => `<button class="chip ${r === cur ? "on" : ""}" data-region="${r}">${r}</button>`).join("")}</div>
+      ${cartoes(list)}${foraDaA.length ? `<h3 class="cl-sobem">${window.PD.ano() < 2027 ? "Na Série A em 2027" : "Também no site"}</h3>${cartoes(foraDaA)}` : ""}`;
+    const grupo = (l) => ({ id: l.id, nome: l.nome, n: l.clubes, icone: COPA.emblema(l.id === "serie-a" ? "brasileirao" : l.id, 28), ...(l.id === "serie-a" ? { pronto: serieA } : { itens: () => COPA.clubesDe(l.id), rodape: () => COPA.fonteClubes(l.id) }) });
+    const paises = LIGAS.PAISES.map((p) => ({ id: p.id, nome: p.nome, filhos: p.ligas.map((l) => ({ ...l, pais: p.id })).filter(LIGAS.ligada).map(grupo) })).filter((p) => p.filhos.length);
+    const meus = localStorage.getItem("placar:favs") ? window.PD.TODOS.filter((c) => state.favs.has(c.id)) : []; // só quem já escolheu os seus
+    const gMeus = meus.length ? [{ id: "meus", nome: "Meus clubes", n: meus.length, icone: `<span class="ac-estrela" aria-hidden="true">★</span>`, pronto: `<ul class="cl-serie">${meus.map((c, i) => `<li data-ac-item="${SEG.esc(LIGAS.norm(`${c.name} ${c.abbr} ${c.city}`))}" style="--i:${i}"><a href="#/clube/${c.id}">${crest(c, 56)}<b data-ac-nome>${c.abbr}</b><small>${naSerieA(c.id) ? `${rowOf(c.id).pos}º na Série A` : "Série B"}</small></a></li>`).join("")}</ul>` }] : [];
+    return `<div class="page-head"><div><div class="eyebrow">Todas as divisões do Brasileirão</div><h1>Escolha seu<br/>clube</h1><p>Toque numa liga para abrir ou fechar. Cada clube ganha uma página própria com as cores da camisa e uma aparição animada do escudo.</p></div></div>
       <a class="card mt-chamada" href="#/janela"><span><b>Mercado da torcida</b><small>Os reforços que os torcedores mais pedem, clube por clube</small></span><i aria-hidden="true">›</i></a>
-      <div class="clubs">${list.map(cartaoClube).join("")}</div>${foraDaA.length ? `<h2 class="cl-sobem">${window.PD.ano() < 2027 ? "Na Série A em 2027" : "Também no site"}</h2><div class="clubs">${foraDaA.map(cartaoClube).join("")}</div>` : ""}`;
+      ${LIGAS.menu({ grupos: [...gMeus, ...paises], padrao: ["meus", "brasil", "serie-a"], foco })}`;
   }
   const cartaoClube = (c, i) => `
         <a class="club-card" href="#/clube/${c.id}" style="${clubVars(c)};--i:${i}" data-tilt>
@@ -1043,7 +1041,7 @@
           <div class="card-scene">${SCENES.scene(c, "card")}</div>
           <div class="crest-wrap">${crest(c, 80, true)}</div>
           ${naSerieA(c.id) ? `<span class="rank">${rowOf(c.id).pos}º</span>` : ""}
-          <div class="info"><h3>${c.abbr}</h3><p><span>${SCENES.caption(c.id) || c.nick}</span><span>${c.city} · ${c.uf}</span></p></div>
+          <div class="info"><h3 data-ac-nome>${c.abbr}</h3><p><span>${SCENES.caption(c.id) || c.nick}</span><span>${c.city} · ${c.uf}</span></p></div>
           <span class="go">${ICON.arrow}</span>
         </a>`;
 
@@ -2156,6 +2154,7 @@
     escudosEntram(view);
     if (state.route.page === "simulador") simBind(view);
     if (state.route.page === "jogador") JOGADOR.mount(view);
+    window.LIGAS?.monta(view); // menu por liga da página Clubes
     COPA.mount(view); // página de competição; nas outras, só centraliza a barra de competições
     // o resto monta em etapas, devolvendo a CPU ao navegador entre um e outro: a entrada da página (cortina, escudos,
     // troca de série, abertura) continua fluida mesmo em celular fraco. Se a pessoa trocar de página no meio, para.

@@ -16,7 +16,7 @@
   const DRONE = ["estadios", "drone"], CARTAO = ["chance", "compartilhar", "arte-artilharia"];
   const ROTAS = {
     "": ["pergunte", ...CARTAO],
-    clubes: CENAS,
+    clubes: [...CENAS, "ligas"],
     clube: [...CENAS, ...ELENCO, "mercado-torcida", "taticas", "historico", "alertas", "agenda", "previsao", ...CARTAO],
     partida: [...ELENCO, "taticas", "confronto", ...CARTAO, "previsao", "bolao", "torcida", "pressao", "pressao-card", "chutes", "chutes-card", "replay", ...DRONE],
     jogador: [...ELENCO, ...CARTAO],

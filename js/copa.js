@@ -713,14 +713,15 @@
   const centraliza = (barra, item) => { if (barra && item) barra.scrollLeft = Math.max(0, item.offsetLeft - barra.clientWidth / 2 + item.clientWidth / 2); };
   // no quadro seguinte: ler offsetLeft logo depois de montar a página obrigava o navegador a fazer o layout inteiro na hora
   function ajustaBarras(root) { requestAnimationFrame(() => root.querySelectorAll(".cp-bar, .cl-series").forEach((b) => centraliza(b, b.querySelector(".cp-bar-i.on, a.on")))); }
-  async function clubesSerie(el) {
-    const id = el.dataset.clubesSerie, D = await carrega(id);
-    if (!el.isConnected) return;
-    if (!D) { el.innerHTML = `<div class="empty" style="padding:40px">Lista da ${esc(C[id].longo)} indisponível agora.</div>`; return; }
-    const L = (D.participantes?.length ? D.participantes : D.grupos[0]?.linhas || D.geral).slice().sort((a, b) => nomeT(a).localeCompare(nomeT(b), "pt-BR"));
-    el.innerHTML = `<ul class="cl-serie">${L.map((t, i) => `<li style="--i:${Math.min(i, 30)}"><a href="${linkT(id, t)}">${escudo(t, 56)}<b>${nomeT(t)}</b><small>${esc(t.uf || "")}${t.cidade ? ` · ${esc(t.cidade)}` : ""}</small></a></li>`).join("")}</ul>
-      <p class="source">${L.length} clubes · ${fonteDe(D)}. Escudos: ESPN e Wikimedia Commons (só imagens livres); sem imagem livre, o escudo é desenhado pelo site com as iniciais.</p>`;
+  /* clubes de uma divisão para o menu por liga (js/ligas.js): [{ busca, html }], em ordem alfabética */
+  async function clubesDe(id) {
+    const D = await carrega(id);
+    if (!D) throw new Error("lista indisponível");
+    const pos = new Map((D.grupos[0]?.linhas?.length && C[id].tipo === "liga" && D.grupos.length === 1 ? D.grupos[0].linhas : []).map((r) => [r.id, r.pos]));
+    return (D.participantes?.length ? D.participantes : D.grupos[0]?.linhas || D.geral).slice().sort((a, b) => nomeT(a).localeCompare(nomeT(b), "pt-BR"))
+      .map((t) => ({ busca: `${t.nome} ${t.abrev || ""} ${t.cidade || ""} ${t.uf || ""}`, html: `<a href="${linkT(id, t)}">${escudo(t, 56)}<b data-ac-nome>${nomeT(t)}</b><small>${pos.get(t.id) ? `${pos.get(t.id)}º` : ""}${esc([t.uf, t.cidade].filter(Boolean).join(" · "))}</small></a>` }));
   }
+  const fonteClubes = (id) => `<p class="source">${fonteDe(window.COMPETICOES[id])}. Escudos: ESPN e Wikimedia Commons (só imagens livres); sem imagem livre, o escudo é desenhado pelo site com as iniciais.</p>`;
   // a abertura em tela cheia cobre a página: o conteúdo pesado (tabelas, chave, jogos) espera ela sair, para a
   // animação não disputar a CPU com a montagem (no máximo 1,8 s; sem abertura, segue na hora)
   const introLivre = () => new Promise((ok) => {
@@ -733,7 +734,6 @@
   });
   async function mount(root) {
     ajustaBarras(root);
-    root.querySelectorAll("[data-clubes-serie]").forEach(clubesSerie);
     const el = root.querySelector("[data-copa]");
     if (!el) return;
     const id = el.dataset.copa;
@@ -860,5 +860,5 @@
     if (economia()) return;
     for (const id of SERIES) { await new Promise((r) => (window.requestIdleCallback ? requestIdleCallback(r, { timeout: 4000 }) : setTimeout(r, 400))); await carrega(id).catch(() => {}); }
   }, 1500), { once: true });
-  window.COPA = { C, ESTADUAIS, SERIES, page, mount, barra, faixa, tema, intro, familia, titulo, carrega, emblema };
+  window.COPA = { C, ESTADUAIS, SERIES, page, mount, barra, faixa, tema, intro, familia, titulo, carrega, emblema, clubesDe, fonteClubes };
 })();

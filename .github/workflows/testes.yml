@@ -75,7 +75,7 @@ jobs:
         run: python -X utf8 tests/elenco_vazio_casos.py
       - name: Imagens de compartilhamento (dados, escape e troca na página)
         timeout-minutes: 3
-        run: node tests/imagens-compartilhar.mjs
+        run: node tests/imagens-compartilhar.mjs && node tests/ligas.mjs
       - name: Sugestões de fotos livres (licença e identidade)
         timeout-minutes: 2
         run: python -X utf8 tests/fotos_livres_casos.py
@@ -240,7 +240,7 @@ jobs:
           sleep 2
           BASE=http://127.0.0.1:5174 node tests/seguranca/site.mjs
       - name: Código por página (cada rota abre, falha de rede e peso da primeira carga)
-        timeout-minutes: 14
+        timeout-minutes: 18
         run: |
           node scripts/montar-site.mjs "$RUNNER_TEMP/site-modulos" > /dev/null
           python3 -m http.server 5175 --bind 127.0.0.1 --directory "$RUNNER_TEMP/site-modulos" > /dev/null 2>&1 &
@@ -251,3 +251,4 @@ jobs:
           BASE=http://127.0.0.1:5175 node tests/mobile/clube-liga.mjs
           BASE=http://127.0.0.1:5175 node tests/mobile/mercado-torcida.mjs
           BASE=http://127.0.0.1:5175 node tests/mobile/janela-rapida.mjs
+          BASE=http://127.0.0.1:5175 node tests/mobile/clubes-ligas.mjs
