@@ -1,7 +1,7 @@
 {
- "atualizado": "2026-12-20T12:33:49-0300",
- "total": 943,
- "comFoto": 875,
+ "atualizado": "2026-12-20T12:50:06-0300",
+ "total": 1179,
+ "comFoto": 1087,
  "achadasNestaRodada": 0,
  "faltam": [
   {
@@ -145,6 +145,136 @@
    "resultado": "sem-foto"
   },
   {
+   "clube": "athletico-pr",
+   "id": "5337929",
+   "nome": "Pedro Henrique De Souza Lopes",
+   "nasc": null,
+   "min": 0,
+   "emprestadoA": null,
+   "buscas": 1,
+   "resultado": "sem-ficha"
+  },
+  {
+   "clube": "athletico-pr",
+   "id": "382859",
+   "nome": "Fábio Lucas",
+   "nasc": "2006-10-29",
+   "min": 0,
+   "emprestadoA": null,
+   "buscas": 1,
+   "resultado": "sem-ficha"
+  },
+  {
+   "clube": "athletico-pr",
+   "id": "382865",
+   "nome": "João Vigolo",
+   "nasc": "2006-02-16",
+   "min": 0,
+   "emprestadoA": null,
+   "buscas": 1,
+   "resultado": "sem-ficha"
+  },
+  {
+   "clube": "athletico-pr",
+   "id": "5337924",
+   "nome": "Rair Barbosa Santos",
+   "nasc": null,
+   "min": 0,
+   "emprestadoA": null,
+   "buscas": 1,
+   "resultado": "sem-ficha"
+  },
+  {
+   "clube": "athletico-pr",
+   "id": "5337925",
+   "nome": "Italo Dos Santos Laudelino",
+   "nasc": null,
+   "min": 0,
+   "emprestadoA": null,
+   "buscas": 1,
+   "resultado": "sem-ficha"
+  },
+  {
+   "clube": "athletico-pr",
+   "id": "5337926",
+   "nome": "Kaike Da Silva Pereira",
+   "nasc": null,
+   "min": 0,
+   "emprestadoA": null,
+   "buscas": 1,
+   "resultado": "sem-ficha"
+  },
+  {
+   "clube": "athletico-pr",
+   "id": "5337927",
+   "nome": "Arthur Garcia Braga",
+   "nasc": null,
+   "min": 0,
+   "emprestadoA": null,
+   "buscas": 1,
+   "resultado": "sem-ficha"
+  },
+  {
+   "clube": "athletico-pr",
+   "id": "5337930",
+   "nome": "Gabriel Silva Santos Feitosa",
+   "nasc": null,
+   "min": 0,
+   "emprestadoA": null,
+   "buscas": 1,
+   "resultado": "sem-ficha"
+  },
+  {
+   "clube": "athletico-pr",
+   "id": "382867",
+   "nome": "Kauê Sestrem",
+   "nasc": "2006-08-05",
+   "min": 0,
+   "emprestadoA": null,
+   "buscas": 1,
+   "resultado": "sem-ficha"
+  },
+  {
+   "clube": "athletico-pr",
+   "id": "385232",
+   "nome": "Kayke Santos",
+   "nasc": "2008-04-26",
+   "min": 0,
+   "emprestadoA": null,
+   "buscas": 1,
+   "resultado": "sem-ficha"
+  },
+  {
+   "clube": "athletico-pr",
+   "id": "5337928",
+   "nome": "Davi Alves Costa Oliveira",
+   "nasc": null,
+   "min": 0,
+   "emprestadoA": null,
+   "buscas": 1,
+   "resultado": "sem-ficha"
+  },
+  {
+   "clube": "athletico-pr",
+   "id": "5337931",
+   "nome": "Rhichey Rhustton Da Cruz Santos Filho",
+   "nasc": null,
+   "min": 0,
+   "emprestadoA": null,
+   "buscas": 1,
+   "resultado": "sem-ficha"
+  },
+  {
+   "clube": "atletico-mg",
+   "id": "398929",
+   "nome": "Eric",
+   "nasc": "2006-01-08",
+   "min": 0,
+   "emprestadoA": null,
+   "buscas": 1,
+   "resultado": "sem-ficha"
+  },
+  {
    "clube": "botafogo",
    "id": "419140",
    "nome": "Kauã Serafim",
@@ -159,6 +289,26 @@
    "id": "3102503",
    "nome": "Herick Garcia Da Silva Neves",
    "nasc": null,
+   "min": 0,
+   "emprestadoA": null,
+   "buscas": 1,
+   "resultado": "sem-ficha"
+  },
+  {
+   "clube": "bragantino",
+   "id": "338979",
+   "nome": "Nathan",
+   "nasc": "2005-07-25",
+   "min": 0,
+   "emprestadoA": null,
+   "buscas": 0,
+   "resultado": null
+  },
+  {
+   "clube": "bragantino",
+   "id": "389360",
+   "nome": "Marquinhos",
+   "nasc": "2004-01-15",
    "min": 0,
    "emprestadoA": null,
    "buscas": 1,
@@ -235,12 +385,82 @@
    "resultado": "sem-ficha"
   },
   {
+   "clube": "corinthians",
+   "id": "415446",
+   "nome": "Yago Veloso",
+   "nasc": "2007-02-06",
+   "min": 0,
+   "emprestadoA": null,
+   "buscas": 1,
+   "resultado": "sem-ficha"
+  },
+  {
+   "clube": "coritiba",
+   "id": "417547",
+   "nome": "Lucas Perez",
+   "nasc": "2007-03-02",
+   "min": 0,
+   "emprestadoA": null,
+   "buscas": 0,
+   "resultado": null
+  },
+  {
    "clube": "coritiba",
    "id": "emp-brayan",
    "nome": "Brayan",
    "nasc": null,
    "min": 0,
    "emprestadoA": "Independiente Juniors",
+   "buscas": 1,
+   "resultado": "sem-ficha"
+  },
+  {
+   "clube": "flamengo",
+   "id": "106507",
+   "nome": "Luiz Da Silva",
+   "nasc": "1996-12-28",
+   "min": 0,
+   "emprestadoA": null,
+   "buscas": 1,
+   "resultado": "sem-ficha"
+  },
+  {
+   "clube": "fluminense",
+   "id": "421385",
+   "nome": "Peter",
+   "nasc": "2008-05-16",
+   "min": 0,
+   "emprestadoA": null,
+   "buscas": 1,
+   "resultado": "sem-ficha"
+  },
+  {
+   "clube": "fluminense",
+   "id": "421389",
+   "nome": "Paulo Guilherme",
+   "nasc": "2008-01-31",
+   "min": 0,
+   "emprestadoA": null,
+   "buscas": 1,
+   "resultado": "sem-ficha"
+  },
+  {
+   "clube": "fluminense",
+   "id": "357484",
+   "nome": "João Pedro Silverio Lourenco",
+   "nasc": "2005-07-15",
+   "min": 0,
+   "emprestadoA": null,
+   "buscas": 1,
+   "resultado": "sem-ficha"
+  },
+  {
+   "clube": "fluminense",
+   "id": "421387",
+   "nome": "Enzo",
+   "nasc": "2005-09-12",
+   "min": 0,
+   "emprestadoA": null,
    "buscas": 1,
    "resultado": "sem-ficha"
   },
@@ -253,6 +473,16 @@
    "emprestadoA": "Juazeirense",
    "buscas": 1,
    "resultado": "sem-foto"
+  },
+  {
+   "clube": "gremio",
+   "id": "421523",
+   "nome": "Vagner",
+   "nasc": "2008-07-27",
+   "min": 0,
+   "emprestadoA": null,
+   "buscas": 1,
+   "resultado": "sem-ficha"
   },
   {
    "clube": "remo",
@@ -299,6 +529,16 @@
    "id": "3122297",
    "nome": "Juan Isaza Osorio",
    "nasc": null,
+   "min": 0,
+   "emprestadoA": null,
+   "buscas": 1,
+   "resultado": "sem-ficha"
+  },
+  {
+   "clube": "vitoria",
+   "id": "304844",
+   "nome": "Eduardo",
+   "nasc": "2000-06-15",
    "min": 0,
    "emprestadoA": null,
    "buscas": 1,
