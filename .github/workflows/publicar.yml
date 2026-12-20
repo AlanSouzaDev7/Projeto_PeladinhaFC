@@ -38,6 +38,14 @@ jobs:
           git fetch --depth=1 origin dados && git checkout origin/dados -- dados js/live-data.js js/player-stats.js js/club-form.js js/heatmaps.js js/departamento-medico.js js/raio-x.js js/squads.js js/escalacoes.js js/fotos.js js/jogadores js/competicoes js/mercado img/jogadores || echo "ramo dados ainda vazio: publica os dados do main"
       - name: Montar o site
         run: node scripts/montar-site.mjs _site
+      # imagem de cada jogo, clube e confronto na prévia do WhatsApp (modelo aprovado pelo dono). Se falhar, o site sai do
+      # mesmo jeito, com a imagem geral; sem cache do GitHub, para não disputar espaço com o do robô (leva segundos)
+      - name: Imagens de compartilhamento
+        continue-on-error: true
+        timeout-minutes: 5
+        env:
+          PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD: "1"
+        run: npm ci --no-audit --no-fund --ignore-scripts && node scripts/imagens-compartilhar.mjs _site
       - name: Para onde publicar
         id: alvos
         env:

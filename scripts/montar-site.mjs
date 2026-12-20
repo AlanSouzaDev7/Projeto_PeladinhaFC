@@ -34,6 +34,8 @@ html = html.replace(/(href|src)="((?:css|js)\/[^"?]+\.(?:css|js))"/g, (_, attr, 
 fs.writeFileSync(path.join(SAIDA, "index.html"), html);
 // páginas para buscadores e prévia de link: /jogo/..., /clube/..., /jogador/... (scripts/paginas-busca.mjs)
 const PAGINAS = geraPaginas({ raiz: RAIZ, saida: SAIDA, site: SITE, html });
+// o que a etapa seguinte desenha (scripts/imagens-compartilhar.mjs): fica ao lado da pasta, fora do que é publicado
+fs.writeFileSync(`${SAIDA}.imagens.json`, JSON.stringify({ site: SITE, paginas: PAGINAS.imagens }));
 // widget para outros sites: nome curto, sigla e cores de cada clube (widget/widget.js)
 fs.writeFileSync(path.join(SAIDA, "widget", "clubes.json"), JSON.stringify(Object.fromEntries(clubesDoSite(RAIZ).map((c) => [c.id, { a: c.abbr, s: c.short, c: c.colors }]))));
 
