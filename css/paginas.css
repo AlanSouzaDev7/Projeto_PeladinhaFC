@@ -725,3 +725,10 @@
 
 .sobre-lead { color: var(--text-2); font-size: 17px; line-height: 1.6; max-width: 680px; }
 .sobre-topo .card { margin-top: 22px; }
+
+/* Mercado da torcida (js/mercado-torcida.js) */
+.mt-clubes { padding: 14px 16px; }
+[data-mercado-torcida] { display: grid; gap: 16px; margin-top: 16px; } [data-mercado-torcida] > *, [data-mercado-torcida] .card { margin: 0; } [data-mercado-torcida] .grid-2 { align-items: start; }
+@media (max-width: 700px) { .cc-esc.mt-clubes { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; } .mt-clubes a { flex: none; } }
+.mt-n { display: grid; justify-items: end; } .mt-n b { font-size: 18px; } .mt-n small { color: var(--text-3); font-size: 11px; white-space: nowrap; }
+.mt-acoes { margin: 16px 0; } .mt-acoes .cp-dlg-b { text-decoration: none; }

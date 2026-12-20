@@ -13,6 +13,8 @@
     const c = location.pathname.replace(/(\.html)?\/?$/, ""), p = /^\/(jogo|clube|jogador)\/([\w-]{1,80})$/.exec(c);
     if (p) return `/${p[1] === "jogo" ? "partida" : p[1]}/${p[2]}`;
     const cmp = /^\/comparar\/([a-z-]{2,30})-x-([a-z-]{2,30})$/.exec(c), el = /^\/elenco\/([a-z-]{2,30})(?:\/(v[mr][\w.-]{1,390}))?$/.exec(location.pathname.replace(/\/$/, ""));
+    const mt = /^\/janela(?:\/([a-z-]{2,30}))?$/.exec(c);
+    if (mt) return `/janela${mt[1] ? `/${mt[1]}` : ""}`; // Mercado da torcida
     if (cmp) return `/clube/${cmp[1]}/comparar/${cmp[2]}`; // confronto entre dois clubes
     if (el) return `/clube/${el[1]}/mercado${el[2] ? `/${el[2]}` : ""}`; // elenco montado na Janela e mandado por link
     if (/^\/(jogo\/20\d\d\/[\w-]{1,80}|jogos-de-hoje|[a-z-]{2,30}\/proximo-jogo)$/.test(c)) return "/arquivo"; // a própria página já traz tudo no HTML
@@ -1383,7 +1385,7 @@
      cada ranking: título, ordem, valor principal e colunas extras */
   const avg = (n, j) => (j ? n / j : 0).toFixed(2).replace(".", ",");
   // título da janela das páginas que não dependem de dados
-  const TITULOS = { "brasileirao-2027": "Brasileirão 2027: jogos, datas e clubes", tabela: "Tabela do Brasileirão Série A", clubes: "Clubes do Brasileirão Série A", privacidade: "Privacidade e termos de uso", sobre: "Sobre o projeto", autor: "Alan Evangelista de Souza Martins, autor do Entre Linhas" };
+  const TITULOS = { "brasileirao-2027": "Brasileirão 2027: jogos, datas e clubes", tabela: "Tabela do Brasileirão Série A", clubes: "Clubes do Brasileirão Série A", privacidade: "Privacidade e termos de uso", sobre: "Sobre o projeto", janela: "Mercado da torcida: os reforços que a torcida quer", autor: "Alan Evangelista de Souza Martins, autor do Entre Linhas" };
   const ABAS_TIT = { partidas: "jogos", escalacoes: "escalações", historico: "histórico", elenco: "elenco", mercado: "janela de transferências", estatisticas: "estatísticas", comparar: "comparação", tabela: "tabela" };
   const RANKINGS = {
     gols: {
@@ -1828,6 +1830,7 @@
       r.page === "widgets" && window.WIDGETS ? WIDGETS.page() :
       r.page === "brasileirao-2027" && window.TEMPORADA ? TEMPORADA.page() :
       r.page === "arquivo" && paginaPronta ? paginaPronta :
+      r.page === "janela" ? window.MERCADO_TORCIDA.page(r.id) :
       r.page === "sobre" ? pageAbout() :
       r.page === "autor" ? pageAutor() :
       r.page === "privacidade" ? PRIVACIDADE.page() : pageNotFound();
@@ -1867,7 +1870,7 @@
     // a cor da nova competição varre a faixa uma vez (a classe sai no fim, para a animação não se repetir)
     if (antes !== compAtual && !semIntro) { const fx = view.querySelector(".cpx-faixa"); if (fx) { fx.classList.add("varre"); setTimeout(() => fx.classList.remove("varre"), 700); } }
     stamp(view);
-    const navKey = r.page === "" || r.page === "partida" || r.page === "copa" ? "home" : r.page === "clube" || r.page === "jogador" ? "clubes" : r.page === "autor" ? "sobre" : r.page;
+    const navKey = r.page === "" || r.page === "partida" || r.page === "copa" ? "home" : r.page === "clube" || r.page === "jogador" ? "clubes" : r.page === "autor" ? "sobre" : r.page === "janela" ? "clubes" : r.page;
     $$("[data-nav]").forEach((a) => a.classList.toggle("active", a.dataset.nav === navKey));
     document.title = club ? `${club.name}${ABAS_TIT[r.tab] ? `: ${ABAS_TIT[r.tab]}` : ""} — Entre Linhas` : r.page === "tabela" && RANKINGS[r.id] ? `${RANKINGS[r.id].title} — Entre Linhas` : r.page === "partida" ? (findMatch(r.id) ? `${byId[findMatch(r.id).home].abbr} x ${byId[findMatch(r.id).away].abbr} — Entre Linhas` : "Partida — Entre Linhas") : r.page === "bora-pro-jogo" ? "Bora pro jogo — Entre Linhas" : r.page === "bolao" ? "Bolão — Entre Linhas" : window.PAINEL && r.page === PAINEL.ROTA_ADMIN ? "Administração — Entre Linhas" : r.page === "widgets" ? "Widgets — Entre Linhas" : r.page === "xg" ? "xG no Brasileirão — Entre Linhas" : r.page === "previsao" ? "Previsão da tabela final — Entre Linhas" : r.page === "rodada" ? "Resumo da rodada — Entre Linhas" : r.page === "pergunte" ? "Pergunte ao Entre Linhas — Entre Linhas" : r.page === "status" ? "Status — Entre Linhas" : r.page === "creditos" ? "Fontes e créditos — Entre Linhas" : r.page === "simulador" ? "Simulador da tabela — Entre Linhas" : r.page === "jogador" ? `${JOGADOR.get(r.id)?.nome || "Jogador"} — Entre Linhas` : r.page === "copa" ? COPA.titulo(r.id || "libertadores", r.tab, r.extra) : TITULOS[r.page] ? `${r.page === "clubes" && COPA.SERIES.includes(r.id) ? `Clubes da ${COPA.C[r.id].nome}` : TITULOS[r.page]} — Entre Linhas` : "Entre Linhas — Futebol Brasileiro";
     if (paginaPronta && !location.hash && location.pathname === caminhoPronto) document.title = tituloPronto; // página de busca: o título dela é mais completo
@@ -2160,6 +2163,7 @@
       () => window.TATICA?.mount(view), // campinho tático da partida e aba Escalações do clube
       () => window.CONFRONTO?.mount(view), // confronto direto da partida (histórico do banco)
       () => window.BOLAO?.mount(view), // bolão: palpite na partida e página #/bolao
+      () => window.MERCADO_TORCIDA?.mount(view),
       () => window.TORCIDA?.mount(view), // voz da torcida: quem vence e Craque do jogo
       () => window.PRESSAO?.mount(view), // gráfico de pressão da partida
       () => window.CHUTES?.mount(view), // mapa de chutes da partida

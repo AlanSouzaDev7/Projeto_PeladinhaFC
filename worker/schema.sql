@@ -184,6 +184,19 @@ CREATE TABLE IF NOT EXISTS torcida_votos (
 CREATE INDEX IF NOT EXISTS torcida_conexao ON torcida_votos (jogo, tipo, conexao);
 CREATE INDEX IF NOT EXISTS torcida_quando ON torcida_votos (quando);
 
+-- Mercado da torcida (worker/mercado-torcida.mjs): elencos da Janela compartilhados, sem nome, conta ou IP
+CREATE TABLE IF NOT EXISTS janela_elencos (
+  clube    TEXT    NOT NULL,
+  aparelho TEXT    NOT NULL,      -- resumo do código aleatório do aparelho: um elenco por aparelho em cada clube
+  modo     TEXT    NOT NULL,      -- real ou manager
+  formacao TEXT    NOT NULL,
+  chegadas TEXT    NOT NULL,      -- códigos dos jogadores (JSON)
+  saidas   TEXT    NOT NULL,
+  quando   INTEGER NOT NULL,
+  PRIMARY KEY (clube, aparelho)
+);
+CREATE INDEX IF NOT EXISTS janela_quando ON janela_elencos (quando);
+
 -- saúde do sistema (worker/status.mjs): batimento do agendador
 CREATE TABLE IF NOT EXISTS saude (
   chave  TEXT    PRIMARY KEY,     -- "cron"

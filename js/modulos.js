@@ -24,10 +24,11 @@
     "bora-pro-jogo": [...CENAS, ...ELENCO, ...CARTAO],
     tabela: CARTAO,
     bolao: ["bolao", ...CARTAO],
+    janela: ["mercado-torcida"],
     xg: ["xg"], previsao: ["chance", "previsao"], rodada: ["chutes", "rodada", ...CARTAO], pergunte: ["chance", "previsao", "pergunte"],
     status: ["status"], creditos: ["status"], widgets: ["widgets"], privacidade: ["privacidade"],
   };
-  const JANELA = ["emprestimo", "mercado", "assistente-reforcos"];
+  const JANELA = ["emprestimo", "mercado", "assistente-reforcos", "mercado-torcida"];
   // dados grandes (js/dados.js: do banco, com a cópia do site de reserva) que a página usa já no primeiro desenho
   const DADOS_DE = { tabela: ["player-stats"], clube: ["squads", "player-stats"], partida: ["squads"], jogador: ["squads"], "bora-pro-jogo": ["squads"] };
   const precisa = (r) => [...(ROTAS[r.page] || []), ...(r.page === "clube" && r.tab === "mercado" ? JANELA : [])];

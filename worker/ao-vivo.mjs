@@ -18,6 +18,7 @@
      POST /jogos                                 só o robô: lote de jogos para o histórico
      GET /status                              saúde do sistema (worker/status.mjs)
      POST /visita, GET /painel                métricas anônimas e administração (worker/painel.mjs)
+     POST /janela/elenco, GET /janela[/<clube>]  Mercado da torcida (worker/mercado-torcida.mjs)
      POST /torcida/voto, GET /torcida/<jogo>  voz da torcida: quem vence e Craque do jogo (worker/torcida.mjs)
      /bolao/eu, /bolao/palpite, /bolao/ranking, /bolao/liga   bolão com ranking e ligas entre amigos (worker/bolao.mjs)
      GET /agenda/<clube>.ics                  agenda do favorito: calendário de jogos para assinar (worker/agenda.mjs)
@@ -37,6 +38,7 @@
 import { entrar, entrarApp, trocaCodigo, usuarioDa, lerDados, gravarDados, sair, sairDeTodos, apagarConta, limpaSessoes } from "./conta.mjs";
 import { eu, gravaApelido, gravaPalpite, ranking, criaLiga, entraLiga, saiLiga, atualizaTotais, limpaTotais } from "./bolao.mjs";
 import { avisar, recentes, montaAvisos, enviaAvisos, limpaAvisos } from "./bolao-avisos.mjs";
+import { guardaElenco, rankingJanela, limpaJanela } from "./mercado-torcida.mjs";
 import { vota, resultado as resultadoTorcida, limpaVotos } from "./torcida.mjs";
 import { status, batimento } from "./status.mjs";
 import { protege, desbloqueia, limpaBloqueios } from "./protecao.mjs";
@@ -345,6 +347,21 @@ const app = {
       if (!env.DB) return json({ geral: "fora", itens: [], erro: "banco não configurado" }, 503);
       return new Response(JSON.stringify(await status(env)), { headers: { ...cors, "cache-control": "public, max-age=30" } });
     }
+    // Mercado da torcida: elencos da Janela compartilhados (worker/mercado-torcida.mjs)
+    if (path === "/janela/elenco" && req.method === "POST") {
+      if (!env.DB) return json({ erro: "banco não configurado" }, 503);
+      if (+(req.headers.get("content-length") || 0) > 4096) return json({ erro: "pedido grande demais" }, 413);
+      const c = await cota("janela");
+      if (!c.ok) return json({ erro: c.erro }, c.status);
+      const r = await guardaElenco(env, (await req.text()).slice(0, 4097), req.headers.get("cf-connecting-ip") || "");
+      return r.erro ? json({ erro: r.erro }, r.status) : json({ ok: true });
+    }
+    const jn = /^\/janela(?:\/([a-z-]{2,30}))?$/.exec(path);
+    if (jn && req.method === "GET") {
+      if (!env.DB) return json({ erro: "banco não configurado" }, 503);
+      const r = await rankingJanela(env, jn[1] || "");
+      return r.erro ? json({ erro: r.erro }, r.status) : new Response(JSON.stringify({ ok: true, ...r, status: undefined }), { headers: { ...cors, "cache-control": "public, max-age=300" } });
+    }
     // voz da torcida: "quem vence?" e Craque do jogo (worker/torcida.mjs)
     if (path === "/torcida/voto" && req.method === "POST") {
       if (!env.DB) return json({ erro: "banco não configurado" }, 503);
@@ -469,7 +486,7 @@ const app = {
       return;
     }
     ctx.waitUntil(disparaRobo(env).then((r) => console.log("robô:", r)));
-    if (env.DB) ctx.waitUntil(Promise.all([limpaAntigos(env), limpaGols(env), limpaSessoes(env), limpaAvisos(env), limpaVotos(env), limpaPainel(env), limpaBloqueios(env), limpaTotais(env)]));
+    if (env.DB) ctx.waitUntil(Promise.all([limpaAntigos(env), limpaGols(env), limpaSessoes(env), limpaAvisos(env), limpaVotos(env), limpaJanela(env), limpaPainel(env), limpaBloqueios(env), limpaTotais(env)]));
   },
 };
 

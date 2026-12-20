@@ -865,7 +865,8 @@
           ${ver ? `<button type="button" class="jt-btn sec" data-jt-usar>Usar como ponto de partida</button><a class="jt-btn sec" href="#/clube/${cid}/mercado/elenco">Montar o meu do zero</a>` : `<a class="jt-btn sec" href="#/clube/${cid}/mercado/elenco">Revisar decisões</a>`}
         </div>
         <ul class="jt-resumo"><li><small>Chegadas</small><b>${k.chegadas.length}</b></li><li><small>Saídas</small><b>${k.saidas.length}</b></li><li><small>Caixa</small><b>${eur(k.caixa)}</b></li><li><small>Folha</small><b>${brlFolha(k.folha)}</b></li></ul>
-        <p class="jt-share-msg" data-jt-msg role="status"></p></div></div>`;
+        <p class="jt-share-msg" data-jt-msg role="status"></p>
+        <p class="jt-mini-obs">${ver ? "" : `Ao compartilhar ou baixar, as suas contratações e saídas entram no Mercado da torcida, sem o seu nome. `}<a href="#/janela/${cid}" style="color:var(--ink)">Veja o que a torcida quer</a></p></div></div>`;
   }
   const carregaImg = (src) => new Promise((res) => { if (!src) return res(null); const im = new Image(); im.crossOrigin = "anonymous"; im.referrerPolicy = "no-referrer"; im.onload = () => res(im); im.onerror = () => res(null); im.src = src; });
   // a primeira foto que abrir para o canvas: a guardada no site (mesmo endereço), Transfermarkt e ESPN (liberam CORS);
@@ -1355,9 +1356,11 @@
         return destaca(`[data-jt-slot="${s}"]`);
       }
       const msg = el.querySelector("[data-jt-msg]"), cv = el.querySelector("[data-jt-cartaz]");
-      if ("jtPng" in d && cv) { cv.toBlob((b) => b && baixa(b, `elenco-${cid}-2027.png`), "image/png"); if (msg) msg.textContent = "Cartaz em PNG baixado."; return; }
-      if ("jtPdf" in d && cv) { baixa(pdfDeJpeg(cv.toDataURL("image/jpeg", 0.92), cv.width, cv.height), `elenco-${cid}-2027.pdf`); if (msg) msg.textContent = "Cartaz em PDF baixado."; return; }
+      const conta = () => { if (!ver) window.MERCADO_TORCIDA?.envia(cid, e, contas(cid, D, e, G)); }; // elenco de amigo não conta de novo
+      if ("jtPng" in d && cv) { conta(); cv.toBlob((b) => b && baixa(b, `elenco-${cid}-2027.png`), "image/png"); if (msg) msg.textContent = "Cartaz em PNG baixado."; return; }
+      if ("jtPdf" in d && cv) { conta(); baixa(pdfDeJpeg(cv.toDataURL("image/jpeg", 0.92), cv.width, cv.height), `elenco-${cid}-2027.pdf`); if (msg) msg.textContent = "Cartaz em PDF baixado."; return; }
       if ("jtLink" in d) {
+        conta();
         // no app o endereço da página é https://localhost: o link para os amigos aponta sempre para o site publicado
         // no site publicado, endereço próprio com prévia do clube (/elenco/flamengo/<código>); em outro lugar, o link com #
         const cod = codifica(D, e, contas(cid, D, e, G)), curtoOk = window.APP_NATIVO || /(^|\.)pages\.dev$/.test(location.hostname);

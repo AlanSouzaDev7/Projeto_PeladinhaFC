@@ -230,7 +230,7 @@ export function geraPaginas({ raiz, saida, site, html }) {
     partes.push(`<h2>Comparar com outro clube</h2><ul>${CLUBS.filter((x) => x.id !== c.id).map((x) => `<li><a href="/comparar/${[c.id, x.id].sort().join("-x-")}">${escH(`${c.abbr} x ${x.abbr}`)}</a></li>`).join("")}</ul>`);
     const desenhoClube = (sub) => ({ tipo: "clube", a: naImagem(c), sub, numeros: t ? [[t.p, "pontos"], [t.v, "vitórias"], [`${t.gp - t.gc > 0 ? "+" : ""}${t.gp - t.gc}`, "saldo"]] : [] });
     const colocado = t && t.pos === 1 && t.j === 38 ? (tabela.has(c.id) ? `Campeão brasileiro de ${TEMPORADA}` : `Campeão da Série B de ${sb.temporada}`) : t ? `${t.pos}º ${tabela.has(c.id) ? `no Brasileirão de ${TEMPORADA}` : `na Série B de ${sb.temporada}`}` : c.nick;
-    if (c.logo) urls.imagens.push({ rel: `clube/${c.id}`, d: desenhoClube(colocado) }, { rel: `elenco/${c.id}`, d: desenhoClube("Monte o elenco de 2027") });
+    if (c.logo) urls.imagens.push({ rel: `clube/${c.id}`, d: desenhoClube(colocado) }, { rel: `elenco/${c.id}`, d: desenhoClube("Monte o elenco de 2027") }, { rel: `janela/${c.id}`, d: { ...desenhoClube("Os reforços que a torcida quer"), numeros: [] } });
     grava(`clube/${c.id}`, pagina(htmlClube, {
       titulo: `${c.name}: elenco, jogos e estatísticas no Brasileirão | Entre Linhas`, h1: c.name, descricao: curta(`${campanha} Próximos jogos, últimos resultados, elenco e artilheiros.`), url, imagem,
       dados: [{ "@context": "https://schema.org", "@type": "SportsTeam", name: c.name, alternateName: c.nick, sport: "Futebol", url, foundingDate: String(c.founded),
@@ -303,6 +303,15 @@ export function geraPaginas({ raiz, saida, site, html }) {
     const grupos = (d.grupos || []).filter((g) => g.linhas?.length);
     entrada(`estaduais/${uf}`, `${nomeC}: tabela, jogos e campeão`, nomeC, `${nomeC} ${d.temporada}${camp ? `: ${camp} campeão` : ""}. Tabela, jogos e ${vem.length ? "próximas datas" : "resultados"}.`,
       `${camp ? `<p>${escH(`${camp} é o campeão do ${nomeC} de ${d.temporada}.`)}</p>` : ""}${vem.length ? `<h2>Próximos jogos dos clubes do site</h2><ul>${vem.map((e) => `<li>${dataBR(e.date)}${e.time ? `, ${escH(e.time)}` : ""}: ${ehJogo(e)}</li>`).join("")}</ul>` : ""}${grupos.map((g) => `<h2>${escH(g.nome)} (${escH(d.temporada)})</h2>${tab(CAB, g.linhas.map((r, i) => linhaT({ ...r, pos: r.pos || i + 1 }, r.clube ? linkC(r.clube) : escH(r.nome))))}`).join("")}`);
+  }
+  /* Mercado da torcida: o ranking é ao vivo (js/mercado-torcida.js); as páginas dos clubes existem para a prévia do link e
+     ficam fora do sitemap, porque sem JavaScript todas diriam quase a mesma coisa */
+  const oQueE = "Os reforços e as saídas que mais aparecem nos elencos que os torcedores montam na Janela e compartilham.";
+  entrada("janela", "Mercado da torcida: os reforços que a torcida quer", "Os reforços que a torcida quer", `${oQueE} Veja por clube e monte o seu.`, `<p>${oQueE}</p><ul>${CLUBS.map((c) => `<li><a href="/janela/${c.id}">${escH(c.name)}</a></li>`).join("")}</ul>`);
+  for (const c of CLUBS) {
+    const do_ = c.id === "chapecoense" ? "da" : "do";
+    entrada(`janela/${c.id}`, `Os reforços que a torcida ${do_} ${c.name} quer`, `Os reforços que a torcida ${do_} ${c.name} quer`, `${oQueE} Veja o ranking ${do_} ${c.name}.`, `<p>${oQueE}</p><p><a href="/elenco/${c.id}">Monte o seu ${escH(c.abbr)}</a> · <a href="/janela">Todos os clubes</a></p>`);
+    urls.pop();
   }
   /* o projeto e o autor (os textos são os das páginas do app) */
   entrada("sobre", "Sobre o Entre Linhas", "Sobre o projeto", "Acompanhe o futebol brasileiro de graça e sem cadastro: placar ao vivo, tabela, escalações e a página do seu clube.",

@@ -10,7 +10,7 @@
      2) teto global por hora para cada rota sem login, somando todo mundo (contagem no banco guardada 1 minuto em cada
         instância, para a própria checagem não virar um ataque à cota de leitura);
      3) orçamento diário de linhas gravadas por conta (sincronização, palpites, apelido, ligas).
-   No pior caso, todas as rotas sem login juntas gastam ~30 mil gravações por dia: sobra sempre a maior parte para o robô.
+   No pior caso, todas as rotas sem login juntas gastam ~40 mil gravações por dia: sobra sempre a maior parte para o robô.
    ========================================================================== */
 
 export const ANONIMO_POR_MINUTO = 20;
@@ -19,6 +19,7 @@ export const TETOS = {
   erro: { porHora: 120, sql: "SELECT COUNT(*) AS n FROM erros WHERE quando > ?1", desde: (t) => t - 3600e3 },
   busca: { porHora: 3000, sql: "SELECT COALESCE(SUM(n), 0) AS n FROM buscas WHERE hora = ?1", desde: (t) => new Date(t).toISOString().slice(0, 13).replace(/[-T]/g, "") },
   alerta: { porHora: 300, sql: "SELECT COUNT(*) AS n FROM alertas WHERE criado > ?1", desde: (t) => t - 3600e3 },
+  janela: { porHora: 400, sql: "SELECT COUNT(*) AS n FROM janela_elencos WHERE quando > ?1", desde: (t) => t - 3600e3 },
   voto: { porHora: 800, sql: "SELECT COUNT(*) AS n FROM torcida_votos WHERE quando > ?1", desde: (t) => t - 3600e3 },
 };
 export const CONTA_LINHAS_DIA = 3000; // uma pessoa de verdade grava algumas dezenas por dia

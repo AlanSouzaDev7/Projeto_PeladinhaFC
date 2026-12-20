@@ -174,7 +174,7 @@ jobs:
       - name: Bolão por rodada e conquistas
         run: node tests/bolao-rodada.mjs
       - name: Voz da torcida e status do sistema
-        run: node tests/torcida.mjs
+        run: node tests/torcida.mjs && node tests/mercado-torcida.mjs
       - name: Crescimento (resumo automático e páginas para buscadores)
         run: node tests/crescimento.mjs
       - name: Painel do dono e visitas anônimas
@@ -249,3 +249,4 @@ jobs:
           BASE=http://127.0.0.1:5175 node tests/mobile/video-rede.mjs
           BASE=http://127.0.0.1:5175 node tests/mobile/compartilhar.mjs
           BASE=http://127.0.0.1:5175 node tests/mobile/clube-liga.mjs
+          BASE=http://127.0.0.1:5175 node tests/mobile/mercado-torcida.mjs
