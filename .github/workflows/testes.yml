@@ -73,6 +73,9 @@ jobs:
       - name: Lista de elenco vazia na ESPN não apaga posição nem idade
         timeout-minutes: 2
         run: python -X utf8 tests/elenco_vazio_casos.py
+      - name: Sugestões de fotos livres (licença e identidade)
+        timeout-minutes: 2
+        run: python -X utf8 tests/fotos_livres_casos.py
       - name: API do mercado, das fotos e das escalações
         timeout-minutes: 5
         run: python -X utf8 tests/mercado_api.py

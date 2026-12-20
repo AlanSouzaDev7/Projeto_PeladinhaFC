@@ -102,12 +102,13 @@ def principal():
         try:
             s = [x for x in (avalia(nome, [c.get("busca") or cid, cid.replace("-", " ")], p) for p in busca(nome)) if x]
             erros = 0
-        except Exception as ex:  # fonte fora do ar ou pedindo calma: para na terceira seguida, sem insistir
+        except Exception as ex:  # fonte fora do ar ou pedindo calma: espera cada vez mais e desiste na quinta seguida
             erros += 1
-            print("sem resposta:", nome, ex)
-            if erros >= 3:
-                break
-            time.sleep(10)
+            print("sem resposta:", nome, ex, flush=True)
+            if erros >= 5:
+                print("a fonte não respondeu: a lista anterior fica como está")
+                return
+            time.sleep(30 * erros)
             continue
         if s:
             out.append({"clube": cid, "id": aid, "nome": nome, "hoje": hoje, "sugestoes": sorted(s, key=lambda x: x["confianca"] != "forte")[:4]})
