@@ -722,3 +722,6 @@
 
 /* página do clube montada atrás da cortina: tudo parado até a cortina subir (js/app.js, curtain) */
 .club-page.na-cortina, .club-page.na-cortina * { animation-play-state: paused !important; }
+
+.sobre-lead { color: var(--text-2); font-size: 17px; line-height: 1.6; max-width: 680px; }
+.sobre-topo .card { margin-top: 22px; }

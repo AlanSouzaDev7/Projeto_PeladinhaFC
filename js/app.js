@@ -6,7 +6,7 @@
    roteador lê a rota dele. Ao navegar dali, o endereço volta para /#/... sem recarregar a página.
    ========================================================================== */
 (async () => {
-  const ENTRADAS = { "tabela-brasileirao-serie-a": "/tabela", "tabela-brasileirao-serie-b": "/copa/serie-b/classificacao", "tabela-brasileirao-serie-c": "/copa/serie-c/classificacao", "tabela-brasileirao-serie-d": "/copa/serie-d/classificacao", "artilharia-brasileirao": "/tabela/gols", "brasileirao-2027": "/brasileirao-2027",
+  const ENTRADAS = { "tabela-brasileirao-serie-a": "/tabela", "tabela-brasileirao-serie-b": "/copa/serie-b/classificacao", "tabela-brasileirao-serie-c": "/copa/serie-c/classificacao", "tabela-brasileirao-serie-d": "/copa/serie-d/classificacao", "artilharia-brasileirao": "/tabela/gols", "brasileirao-2027": "/brasileirao-2027", "autor": "/autor", "sobre": "/sobre",
     "estaduais/rio-de-janeiro": "/copa/carioca", "estaduais/sao-paulo": "/copa/paulistao", "estaduais/minas-gerais": "/copa/mineiro", "estaduais/rio-grande-do-sul": "/copa/gauchao" };
   // rota do endereço sem #: /jogo/x -> /partida/x, /clube/x, /jogador/x; null quando é a página inicial
   function rotaDoCaminho() {
@@ -1383,7 +1383,7 @@
      cada ranking: título, ordem, valor principal e colunas extras */
   const avg = (n, j) => (j ? n / j : 0).toFixed(2).replace(".", ",");
   // título da janela das páginas que não dependem de dados
-  const TITULOS = { "brasileirao-2027": "Brasileirão 2027: jogos, datas e clubes", tabela: "Tabela do Brasileirão Série A", clubes: "Clubes do Brasileirão Série A", privacidade: "Privacidade e termos de uso", sobre: "Sobre o projeto" };
+  const TITULOS = { "brasileirao-2027": "Brasileirão 2027: jogos, datas e clubes", tabela: "Tabela do Brasileirão Série A", clubes: "Clubes do Brasileirão Série A", privacidade: "Privacidade e termos de uso", sobre: "Sobre o projeto", autor: "Alan Evangelista de Souza Martins, autor do Entre Linhas" };
   const ABAS_TIT = { partidas: "jogos", escalacoes: "escalações", historico: "histórico", elenco: "elenco", mercado: "janela de transferências", estatisticas: "estatísticas", comparar: "comparação", tabela: "tabela" };
   const RANKINGS = {
     gols: {
@@ -1669,7 +1669,24 @@
     });
   }
 
+  /* Sobre: primeiro o que o torcedor ganha (texto aprovado pelo dono em 20/12/2026); o currículo fica em #/autor */
   function pageAbout() {
+    return `<div class="sobre-topo">
+        <div class="eyebrow">Sobre o projeto</div>
+        <h1 class="display">Placar, tabela e<br/>números do seu clube</h1>
+        <p class="sobre-lead">Acompanhe o futebol brasileiro de graça e sem cadastro: placar ao vivo, tabela, escalações, números de cada jogador e a página do seu clube com as cores dele. Dê seu palpite no Bolão, simule a tabela e monte a janela de transferências do seu time.</p>
+        <p class="source">Feito por <a href="#/autor" style="color:var(--ink)">Alan Evangelista de Souza Martins</a>.</p>
+        <div class="card reveal"><div class="card-h">Decisões técnicas</div><div class="card-b feature-list">
+          <div><b>Tema por clube</b><p>Variáveis CSS trocadas em tempo real; cada página veste as cores e o padrão da camisa titular.</p></div>
+          <div><b>Transições de página</b><p>Cortina com as listras do clube e View Transitions API com elemento compartilhado (escudo).</p></div>
+          <div><b>Gráficos em SVG</b><p>Pontos de todos os clubes, comparação entre adversários e escalação no campo, sem bibliotecas.</p></div>
+          <div><b>Dados reais</b><p>Jogos, resultados, classificação e artilharia da ESPN, atualizados pelo robô; no dia de jogo, o placar ao vivo vem direto da ESPN.</p></div>
+          <div><b>Escudos oficiais com reserva</b><p>Escudos de fontes públicas (ESPN, Wikimedia Commons, ogol e Transfermarkt); se a imagem não carregar, entra um escudo desenhado com as cores do clube.</p></div>
+          <div><b>Acessível e responsivo</b><p>Navegação por teclado (atalho /), tema claro/escuro, respeito a <i>reduced motion</i> e layout mobile.</p></div>
+        </div></div>
+    </div>${docsHTML()}`;
+  }
+  function pageAutor() {
     const skills = [["HTML semântico & acessibilidade", 92], ["CSS moderno (grid, color-mix, view transitions)", 95], ["JavaScript (ES2022, sem framework)", 90], ["Visualização de dados com SVG", 86], ["Design de interface & motion", 88]];
     return `<div class="about">
       <div class="player-card" data-tilt>
@@ -1686,19 +1703,12 @@
         </div>
       </div>
       <div>
-        <div class="eyebrow">Sobre o projeto</div>
-        <h1 class="display">Placar, tabela e<br/>números do seu clube</h1>
+        <div class="eyebrow">O autor</div>
+        <h1 class="display">Alan Evangelista<br/>de Souza Martins</h1>
         <p style="color:var(--text-2);font-size:16px;max-width:640px">O Entre Linhas mostra o futebol brasileiro como a arquibancada acompanha: o placar primeiro, a tabela logo depois e os números de cada jogador e de cada clube da Série A, com a cara de cada time. Feito por Alan Evangelista de Souza Martins.</p>
+        <p class="source"><a href="#/sobre" style="color:var(--ink)">Conheça o projeto</a></p>
         <div class="card reveal" style="margin-top:22px"><div class="card-h">Habilidades em campo</div><div class="card-b">
           ${skills.map(([s, v]) => `<div class="skill"><header><span>${s}</span><span>${v}</span></header><div class="bar"><i data-w="${v}"></i></div></div>`).join("")}
-        </div></div>
-        <div class="card reveal"><div class="card-h">Decisões técnicas</div><div class="card-b feature-list">
-          <div><b>Tema por clube</b><p>Variáveis CSS trocadas em tempo real; cada página veste as cores e o padrão da camisa titular.</p></div>
-          <div><b>Transições de página</b><p>Cortina com as listras do clube e View Transitions API com elemento compartilhado (escudo).</p></div>
-          <div><b>Gráficos em SVG</b><p>Pontos de todos os clubes, comparação entre adversários e escalação no campo, sem bibliotecas.</p></div>
-          <div><b>Dados reais</b><p>Jogos, resultados, classificação e artilharia da ESPN, atualizados pelo robô; no dia de jogo, o placar ao vivo vem direto da ESPN.</p></div>
-          <div><b>Escudos oficiais com reserva</b><p>Escudos da Wikimedia; se a imagem não carregar, entra um escudo desenhado a partir das cores do clube.</p></div>
-          <div><b>Acessível e responsivo</b><p>Navegação por teclado (atalho /), tema claro/escuro, respeito a <i>reduced motion</i> e layout mobile.</p></div>
         </div></div>
         <div class="card reveal"><div class="card-h">Carreira</div><div class="card-b"><ul class="timeline-cv">
           <li><b>Front-end sênior / líder técnico</b><small>Produtos de dados em tempo real</small></li>
@@ -1706,7 +1716,7 @@
           <li><b>Primeiros sites</b><small>HTML em tabelas, GIFs animados e muita vontade</small></li>
         </ul></div></div>
       </div>
-    </div>${docsHTML()}`;
+    </div>`;
   }
 
   /* ---------- "Sobre o projeto": como o PLACAR funciona (painel, fluxo dos dados e gráficos) ---------- */
@@ -1819,6 +1829,7 @@
       r.page === "brasileirao-2027" && window.TEMPORADA ? TEMPORADA.page() :
       r.page === "arquivo" && paginaPronta ? paginaPronta :
       r.page === "sobre" ? pageAbout() :
+      r.page === "autor" ? pageAutor() :
       r.page === "privacidade" ? PRIVACIDADE.page() : pageNotFound();
   /* competição em tela: Brasileirão (o site de sempre) ou Libertadores, Sul-Americana, Copa do Brasil e estaduais
      (js/copa.js). Trocar de competição troca as cores do site e toca a abertura animada da competição; o Bora pro jogo
@@ -1856,7 +1867,7 @@
     // a cor da nova competição varre a faixa uma vez (a classe sai no fim, para a animação não se repetir)
     if (antes !== compAtual && !semIntro) { const fx = view.querySelector(".cpx-faixa"); if (fx) { fx.classList.add("varre"); setTimeout(() => fx.classList.remove("varre"), 700); } }
     stamp(view);
-    const navKey = r.page === "" || r.page === "partida" || r.page === "copa" ? "home" : r.page === "clube" || r.page === "jogador" ? "clubes" : r.page;
+    const navKey = r.page === "" || r.page === "partida" || r.page === "copa" ? "home" : r.page === "clube" || r.page === "jogador" ? "clubes" : r.page === "autor" ? "sobre" : r.page;
     $$("[data-nav]").forEach((a) => a.classList.toggle("active", a.dataset.nav === navKey));
     document.title = club ? `${club.name}${ABAS_TIT[r.tab] ? `: ${ABAS_TIT[r.tab]}` : ""} — Entre Linhas` : r.page === "tabela" && RANKINGS[r.id] ? `${RANKINGS[r.id].title} — Entre Linhas` : r.page === "partida" ? (findMatch(r.id) ? `${byId[findMatch(r.id).home].abbr} x ${byId[findMatch(r.id).away].abbr} — Entre Linhas` : "Partida — Entre Linhas") : r.page === "bora-pro-jogo" ? "Bora pro jogo — Entre Linhas" : r.page === "bolao" ? "Bolão — Entre Linhas" : window.PAINEL && r.page === PAINEL.ROTA_ADMIN ? "Administração — Entre Linhas" : r.page === "widgets" ? "Widgets — Entre Linhas" : r.page === "xg" ? "xG no Brasileirão — Entre Linhas" : r.page === "previsao" ? "Previsão da tabela final — Entre Linhas" : r.page === "rodada" ? "Resumo da rodada — Entre Linhas" : r.page === "pergunte" ? "Pergunte ao Entre Linhas — Entre Linhas" : r.page === "status" ? "Status — Entre Linhas" : r.page === "creditos" ? "Fontes e créditos — Entre Linhas" : r.page === "simulador" ? "Simulador da tabela — Entre Linhas" : r.page === "jogador" ? `${JOGADOR.get(r.id)?.nome || "Jogador"} — Entre Linhas` : r.page === "copa" ? COPA.titulo(r.id || "libertadores", r.tab, r.extra) : TITULOS[r.page] ? `${r.page === "clubes" && COPA.SERIES.includes(r.id) ? `Clubes da ${COPA.C[r.id].nome}` : TITULOS[r.page]} — Entre Linhas` : "Entre Linhas — Futebol Brasileiro";
     if (paginaPronta && !location.hash && location.pathname === caminhoPronto) document.title = tituloPronto; // página de busca: o título dela é mais completo

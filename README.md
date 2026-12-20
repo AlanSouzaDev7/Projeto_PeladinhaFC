@@ -560,7 +560,7 @@ prints/               capturas de tela
 
 - Análises e curiosidades da torcida: as páginas listadas na aba Estatísticas de cada clube (perfis no X), com link para o original.
 - Tabela e artilharia: **CBF**. Jogos, elencos, escalações, lances e estatísticas das partidas (Raio-X): **ESPN**. Resultados: **ge.globo**. Manchetes: **Google Notícias** (só título, fonte e link).
-- Escudos: imagens oficiais via **Wikimedia Commons**, marcas registradas dos respectivos clubes, usadas apenas para identificação em projeto sem fins comerciais.
+- Escudos: imagens oficiais de fontes públicas (**ESPN, Wikimedia Commons, ogol e Transfermarkt**), marcas registradas dos respectivos clubes, usadas apenas para identificação em projeto sem fins comerciais.
 - Fotos dos ídolos: imagens livres do **Wikimedia Commons** (as mesmas usadas na Wikipédia em português), com os créditos e licenças de cada autor na página do arquivo.
 - Ilustrações das aparições e dos símbolos do GOL!, marca PLACAR. e narração do minuto a minuto são próprias. Os símbolos seguem os mascotes e emblemas que os clubes usam (conferidos no LANCE!, ge e nas páginas oficiais), desenhados do zero; não são os personagens oficiais.
 - Fontes: Archivo e Barlow Condensed, do **Google Fonts** (licença SIL Open Font License).

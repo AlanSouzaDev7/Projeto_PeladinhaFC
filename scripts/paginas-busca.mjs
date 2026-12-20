@@ -304,6 +304,11 @@ export function geraPaginas({ raiz, saida, site, html }) {
     entrada(`estaduais/${uf}`, `${nomeC}: tabela, jogos e campeão`, nomeC, `${nomeC} ${d.temporada}${camp ? `: ${camp} campeão` : ""}. Tabela, jogos e ${vem.length ? "próximas datas" : "resultados"}.`,
       `${camp ? `<p>${escH(`${camp} é o campeão do ${nomeC} de ${d.temporada}.`)}</p>` : ""}${vem.length ? `<h2>Próximos jogos dos clubes do site</h2><ul>${vem.map((e) => `<li>${dataBR(e.date)}${e.time ? `, ${escH(e.time)}` : ""}: ${ehJogo(e)}</li>`).join("")}</ul>` : ""}${grupos.map((g) => `<h2>${escH(g.nome)} (${escH(d.temporada)})</h2>${tab(CAB, g.linhas.map((r, i) => linhaT({ ...r, pos: r.pos || i + 1 }, r.clube ? linkC(r.clube) : escH(r.nome))))}`).join("")}`);
   }
+  /* o projeto e o autor (os textos são os das páginas do app) */
+  entrada("sobre", "Sobre o Entre Linhas", "Sobre o projeto", "Acompanhe o futebol brasileiro de graça e sem cadastro: placar ao vivo, tabela, escalações e a página do seu clube.",
+    '<p>Acompanhe o futebol brasileiro de graça e sem cadastro: placar ao vivo, tabela, escalações, números de cada jogador e a página do seu clube com as cores dele. Dê seu palpite no Bolão, simule a tabela e monte a janela de transferências do seu time.</p><p>Feito por <a href="/autor">Alan Evangelista de Souza Martins</a>.</p>');
+  entrada("autor", "Alan Evangelista de Souza Martins, autor do Entre Linhas", "Alan Evangelista de Souza Martins", "Alan Evangelista de Souza Martins é o autor do Entre Linhas: placar, tabela e números do futebol brasileiro.",
+    '<p>O Entre Linhas mostra o futebol brasileiro como a arquibancada acompanha: o placar primeiro, a tabela logo depois e os números de cada jogador e de cada clube da Série A, com a cara de cada time.</p><p><a href="/sobre">Sobre o projeto</a></p>');
   /* jogos de hoje e dos próximos dias (a publicação diária das 5h40 refaz a página) */
   const semana = semRepetir(todosClubes.filter((e) => e.state !== "post" && e.date >= hoje)).slice(0, 60), deHoje = semana.filter((e) => e.date === hoje), depois = semana.filter((e) => e.date > hoje);
   const li = (e) => `<li>${e.time ? `${escH(e.time)} · ` : ""}${ehJogo(e)} (${escH(e.comp)})</li>`;
