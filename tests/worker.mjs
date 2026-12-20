@@ -220,6 +220,15 @@ await t("sem chave: erro claro", async () => {
     assert.deepEqual(h2h.jogos.map((j) => j.id), ["100000001"]);
     assert.deepEqual(h2h.resumo, { jogos: 1, v: 0, e: 0, d: 1, gp: 1, gc: 2 });
   });
+  await t("histórico: jogos antigos guardados com o id da ESPN entram na conta do clube do site, e nos dois sentidos", async () => {
+    await post([jogo("100000011", "espn:6270", "bahia", 2, 0), jogo("100000012", "cruzeiro", "juventude", 1, 1), jogo("100000013", "espn:999", "bahia", 5, 0)]);
+    for (const q of ["clube=juventude", "clube=espn:6270"]) {
+      const [, d] = await get(q);
+      assert.deepEqual(d.jogos.map((j) => j.id).sort(), ["100000011", "100000012"]);
+      assert.deepEqual(d.resumo, { jogos: 2, v: 1, e: 1, d: 0, gp: 3, gc: 1 });
+      assert.ok(d.jogos.every((j) => j.casa_id === "juventude" || j.fora_id === "juventude"));
+    }
+  });
   await t("histórico: filtros validados (nada de SQL vindo do endereço)", async () => {
     assert.equal((await get(""))[0], 400);
     assert.equal((await get("clube=cruzeiro' OR 1=1--"))[0], 400);

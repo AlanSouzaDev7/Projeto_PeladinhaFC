@@ -22,6 +22,7 @@
 /* ---------- 1) cache compartilhado ---------- */
 const memoria = new Map(); // reserva quando a Cache API não existe (testes em Node)
 import { validaArquivo } from "./validacao.mjs";
+import { CLUBES_OFICIAIS } from "./clubes-oficiais.mjs";
 
 export const _cacheCompartilhado = { limpa: () => memoria.clear() }; // testes: simula outro data center
 export async function guardaCompartilhado(chave, segundos, produz) {
@@ -196,6 +197,10 @@ export async function gravaJogos(env, req) {
   }
 }
 const TIME_OK = /^([a-z][a-z-]{1,30}|espn:[0-9]{1,10})$/;
+// um clube do site pode estar no histórico pelo id da ESPN ("espn:6270"): é como entraram os jogos de antes de ele ter página
+// completa. Os dois são o mesmo time, e a resposta sai sempre com o id do site
+const ESPN_DO = Object.fromEntries(Object.entries(CLUBES_OFICIAIS).map(([espn, c]) => [c.clube, `espn:${espn}`]));
+const CLUBE_DO = Object.fromEntries(Object.entries(ESPN_DO).map(([c, e]) => [e, c]));
 export async function consultaJogos(env, url, cors) {
   const q = url.searchParams, clube = q.get("clube") || "", contra = q.get("contra") || "", temporada = q.get("temporada") || "", liga = q.get("liga") || "";
   const limite = Math.min(200, Math.max(1, parseInt(q.get("limite") || "50", 10) || 50));
@@ -207,13 +212,14 @@ export async function consultaJogos(env, url, cors) {
   if (hit) return new Response(hit.body, { headers: { ...cors, "cache-control": "public, max-age=120", "x-cache": "HIT" } });
   const onde = [], args = [];
   const arg = (v) => (args.push(v), `?${args.length}`);
-  if (clube && contra) onde.push(`((casa_id = ${arg(clube)} AND fora_id = ${arg(contra)}) OR (casa_id = ${arg(contra)} AND fora_id = ${arg(clube)}))`);
-  else if (clube) onde.push(`(casa_id = ${arg(clube)} OR fora_id = ${arg(clube)})`);
+  const eh = (coluna, v) => (ESPN_DO[v] || CLUBE_DO[v] ? `${coluna} IN (${arg(v)}, ${arg(ESPN_DO[v] || CLUBE_DO[v])})` : `${coluna} = ${arg(v)}`);
+  if (clube && contra) onde.push(`((${eh("casa_id", clube)} AND ${eh("fora_id", contra)}) OR (${eh("casa_id", contra)} AND ${eh("fora_id", clube)}))`);
+  else if (clube) onde.push(`(${eh("casa_id", clube)} OR ${eh("fora_id", clube)})`);
   if (temporada) onde.push(`temporada = ${arg(temporada)}`);
   if (liga) onde.push(`liga = ${arg(liga)}`);
   const sql = `SELECT id, ${COLUNAS.join(", ")} FROM jogos WHERE ${onde.join(" AND ")} ORDER BY data DESC, hora DESC LIMIT ${limite}`;
   const { results } = await env.DB.prepare(sql).bind(...args).all();
-  const jogos = results || [];
+  const jogos = (results || []).map((j) => ({ ...j, casa_id: CLUBE_DO[j.casa_id] || j.casa_id, fora_id: CLUBE_DO[j.fora_id] || j.fora_id }));
   // resumo do ponto de vista do clube pedido (vitórias, empates, derrotas e gols nos jogos encerrados)
   let resumo = null;
   if (clube) {
@@ -221,7 +227,7 @@ export async function consultaJogos(env, url, cors) {
     const hoje = new Date(Date.now() - 3 * 3600e3).toISOString().slice(0, 10); // jogo futuro (adiado) não é resultado
     for (const j of jogos) {
       if (j.estado !== "post" || j.data > hoje || j.gols_casa == null || j.gols_fora == null) continue;
-      const casa = j.casa_id === clube, gp = casa ? j.gols_casa : j.gols_fora, gc = casa ? j.gols_fora : j.gols_casa;
+      const casa = j.casa_id === (CLUBE_DO[clube] || clube), gp = casa ? j.gols_casa : j.gols_fora, gc = casa ? j.gols_fora : j.gols_casa;
       resumo.jogos++; resumo.gp += gp; resumo.gc += gc;
       resumo[gp > gc ? "v" : gp < gc ? "d" : "e"]++;
     }
