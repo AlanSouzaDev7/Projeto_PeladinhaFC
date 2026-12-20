@@ -62,7 +62,7 @@ function adianta(raiz, html) {
   const ctx = { window: {}, document: { querySelectorAll: () => [] } };
   vm.runInNewContext(fs.readFileSync(path.join(raiz, "js/modulos.js"), "utf8"), ctx);
   const rotas = ctx.window.MODULOS._rotas;
-  return (rota) => html.replace("</head>", `${rotas[rota].filter((n) => fontes.has(n)).map((n) => `  <link rel="preload" as="script" href="${fontes.get(n)}" />\n`).join("")}</head>`);
+  return (rota) => html.replace("</head>", `${rotas[rota].filter((n) => fontes.has(n)).map((n) => `  <link rel="preload" as="script" href="/${fontes.get(n)}" />\n` /* com "/": a leitura antecipada do navegador às vezes ignora o <base> e pediria /clube/js/... */).join("")}</head>`);
 }
 
 export function geraPaginas({ raiz, saida, site, html }) {
