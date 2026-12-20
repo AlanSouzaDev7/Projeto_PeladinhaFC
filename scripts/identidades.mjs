@@ -112,6 +112,9 @@ function confere(x, e) {
   if (!eClube || /feminin|women|femenin|sub-?\d|u-?\d\d|basquete|volei|futsal|torcida/.test(desc + " " + semAc(rotulo(e)).toLowerCase())) return 0;
   // verbete de uma temporada do clube ("2025–26 VfL Osnabrück season") não é o clube
   if (/\b(18|19|20)\d\d\s*[–-]\s*\d{2,4}\b|\bseason\b|\btemporada\b/i.test(rotulo(e)) || tipos.includes("Q27020041")) return 0;
+  // nem o estádio do clube ("Tottenham Hotspur Stadium")
+  if (/\b(stadium|estádio|estadio|stadion|stade|arena|ground|park)\b/i.test(rotulo(e) + " " + desc) && !tipos.some((t) => CLUBE.has(t))) return 0;
+  if (tipos.some((t) => ["Q483110", "Q1076486", "Q2310214"].includes(t))) return 0;
   const pais = vals(e, "P17").map(qid);
   if (x.br && pais.length && !pais.includes("Q155")) return 0;
   if (!x.br && pais.length && !pais.some((p) => PAISES[p])) return 0;

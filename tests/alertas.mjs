@@ -145,4 +145,26 @@ await t("envio: cada aviso só vai para quem escolheu aquele tipo", async () => 
   // 501 (São Paulo: escalação, início, fim) = 3; 502 (São Paulo, só gol) = 1; 504 (Palmeiras: gol, intervalo, fim) = 3
   assert.deepEqual(recebidos, { 501: 3, 502: 1, 504: 3 });
 });
+await t("clube de fora: Real Madrid seguido, a LaLiga entra no cron só no dia do jogo, e o gol vira aviso", async () => {
+  const D = d1Simulado(), e2 = { ...env, DB: D };
+  const hoje = new Date(Date.now() - 3 * 3600e3).toISOString().slice(0, 10);
+  D._db.prepare("INSERT INTO jogos (id, liga, competicao, temporada, data, hora, casa_id, casa, fora_id, fora, estado, atualizado) VALUES ('401882763', 'esp.1', 'LaLiga', '2026', ?, '17:00', 'deportivo-la-coruna', 'Deportivo La Coruña', 'real-madrid', 'Real Madrid', 'in', 0)").run(hoje);
+  const pedidas = [];
+  let gm = 0;
+  const espnRM = async (url) => { pedidas.push(url.split("/soccer/")[1].split("/")[0]); return { ok: true, json: async () => (url.includes("/esp.1/") ? { events: [{ id: "401882763", status: { type: { state: "in" }, displayClock: "20'" }, competitions: [{
+    competitors: [{ homeAway: "home", team: { id: "90", shortDisplayName: "Deportivo" }, score: "0" }, { homeAway: "away", team: { id: "86", shortDisplayName: "Real Madrid" }, score: String(gm) }],
+    details: gm ? [{ scoringPlay: true, team: { id: "86" }, clock: { displayValue: "20'" }, athletesInvolved: [{ shortName: "K. Mbappé" }] }] : [] }] }] } : { events: [] }) }; };
+  const r = await (await worker.fetch(new Request("https://w.test/alerta", { method: "POST", body: JSON.stringify({ sub: sub(900), clubes: ["real-madrid", "flamengo"] }), headers: { "cf-connecting-ip": "203.0.113.90" } }), e2)).json();
+  assert.deepEqual(r.clubes, ["real-madrid", "flamengo"]);
+  await verificaGols(e2, espnRM);
+  assert.ok(pedidas.includes("esp.1") && pedidas.includes("uefa.champions"), pedidas.join());
+  assert.ok(pedidas.length <= 12, "no máximo 12 placares por minuto");
+  gm = 1;
+  assert.equal(await verificaGols(e2, espnRM), 1);
+  assert.equal(D._db.prepare("SELECT titulo FROM gols WHERE clube = 'real-madrid'").get().titulo, "GOL do Real Madrid!");
+  // sem jogo do clube hoje: a LaLiga nem é pedida
+  D._db.prepare("UPDATE jogos SET data = '2026-01-01'").run(); pedidas.length = 0;
+  await verificaGols(e2, espnRM);
+  assert.ok(!pedidas.includes("esp.1"), pedidas.join());
+});
 console.log(`\n${ok} testes do alerta de gol passaram`);

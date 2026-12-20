@@ -8,9 +8,9 @@
    (id do jogo), por isso a mudança atualiza o evento em vez de duplicar. Jogo encerrado mostra o placar no título.
    A hora gravada no banco é a de Brasília (sem horário de verão desde 2019: UTC-3), convertida aqui para UTC.
    ========================================================================== */
-import { CLUBE_POR_ESPN } from "./alertas.mjs";
+import { CLUBES_TODOS } from "./alertas.mjs";
 
-const CLUBES = new Set(Object.values(CLUBE_POR_ESPN));
+const CLUBES = CLUBES_TODOS; // Série A, quem sobe e os clubes das ligas de fora
 const SITE = "https://entrelinhasfc.pages.dev";
 const DURACAO = "PT2H";
 

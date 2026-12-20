@@ -25,11 +25,20 @@
     const h = idDe(D, j.casa), a = idDe(D, j.fora), comecou = j.estado !== "pre";
     const kick = j.hora ? Date.parse(`${j.data}T${j.hora}:00-03:00`) : "";
     const m = { id: j.id, espn: j.id, lg, home: h, away: a, status: j.estado === "post" ? "ft" : j.estado === "in" ? "progress" : "pre", hs: j.casa.gols, as: j.fora.gols };
+    const voto = (() => { try { return JSON.parse(localStorage.getItem("placar:votos-ligas") || "{}")[j.id] || null; } catch { return null; } })();
+    const res = j.estado === "post" ? (j.casa.gols > j.fora.gols ? "1" : j.casa.gols < j.fora.gols ? "2" : "X") : null;
+    const cor = (id) => window.GFX.display(acha(id)), opc = [["1", j.casa.nome, cor(h)], ["X", "Empate", "var(--text-3)"], ["2", j.fora.nome, cor(a)]];
+    const nota = res ? (voto ? (voto === res ? "Você acertou!" : "Não foi dessa vez") : "Jogo encerrado") : comecou ? (voto ? "Palpite feito antes do jogo" : "Palpites encerrados") : voto ? "Palpite salvo" : "Toque para palpitar";
+    // "Quem vai vencer?" igual ao da Série A: o palpite fica no aparelho e conta na voz da torcida (worker/torcida.mjs)
+    const palpite = `<div class="card vote" data-jl-palpite="${esc(j.id)}"><div class="card-h">${res ? "Resultado" : "Quem vai vencer?"} <small>${nota}</small></div>
+      <div class="card-b vote-opts ${voto || comecou ? "done" : ""}">${opc.map(([k, l, c]) => `<button type="button" class="vote-opt ${voto === k ? "mine" : ""}" data-jl-voto="${k}" ${comecou ? "disabled" : ""} style="--vc:${c}">
+        <i class="vote-fill" style="width:${(res ? res === k : voto === k) ? 100 : 0}%"></i><b>${k}</b><span>${esc(l)}</span><em>${voto === k ? "Seu palpite" : res === k ? "Resultado" : ""}</em></button>`).join("")}</div></div>`;
+    const torcida = window.TORCIDA?.card({ ...m, kick, hs: j.casa.gols, as: j.fora.gols, status: j.estado === "post" ? "ft" : j.estado === "in" ? "progress" : "ns" }) || "";
     return {
       lances: `<div class="card mam" data-mam="${esc(j.id)}" data-lg="${esc(lg)}" data-h="${esc(h)}" data-a="${esc(a)}" data-nh="${esc(j.casa.nome)}" data-na="${esc(j.fora.nome)}" data-kick="${kick}"><div class="card-h">Minuto a minuto <small class="mam-src">lances: ESPN · narração: Entre Linhas</small></div>
           <div class="mam-top"></div><ul class="mam-list"><li class="mam-empty">Carregando a narração…</li></ul></div>
         ${comecou ? `${window.PRESSAO?.card(m) || ""}${mapa ? `${window.REPLAY?.card(m) || ""}${window.CHUTES?.card(m) || ""}` : ""}` : ""}`,
-      lado: `${comecou ? `<div class="card" data-jl-stats="${esc(j.id)}" data-lg="${esc(lg)}" data-h="${esc(h)}" data-a="${esc(a)}" data-st="${j.estado}"><div class="card-h">Estatísticas do jogo <small>ESPN</small></div><div class="card-b"><p class="tc-txt">Carregando…</p></div></div>` : ""}
+      lado: `${palpite}${torcida}${comecou ? `<div class="card" data-jl-stats="${esc(j.id)}" data-lg="${esc(lg)}" data-h="${esc(h)}" data-a="${esc(a)}" data-st="${j.estado}"><div class="card-h">Estatísticas do jogo <small>ESPN</small></div><div class="card-b"><p class="tc-txt">Carregando…</p></div></div>` : ""}
         <div class="card" data-jl-times="${esc(j.id)}" data-lg="${esc(lg)}" data-nh="${esc(j.casa.nome)}" data-na="${esc(j.fora.nome)}" data-st="${j.estado}"><div class="card-h">Escalações <small>súmula da ESPN</small></div><div class="card-b"><p class="tc-txt">Carregando…</p></div></div>`,
     };
   }
@@ -66,7 +75,17 @@
     corpo.querySelectorAll("details").forEach((x, i) => { x.open = !!abertos[i]; });
   }
 
+  document.addEventListener("click", (e) => {
+    const b = e.target instanceof Element && e.target.closest("[data-jl-voto]");
+    if (!b || b.disabled) return;
+    const card = b.closest("[data-jl-palpite]"), jogo = card.dataset.jlPalpite, k = b.dataset.jlVoto;
+    try { const v = JSON.parse(localStorage.getItem("placar:votos-ligas") || "{}"); v[jogo] = k; localStorage.setItem("placar:votos-ligas", JSON.stringify(v)); } catch { /* sem armazenamento */ }
+    card.querySelectorAll("[data-jl-voto]").forEach((x) => { const on = x === b; x.classList.toggle("mine", on); x.querySelector(".vote-fill").style.width = on ? "100%" : "0%"; x.querySelector("em").textContent = on ? "Seu palpite" : ""; });
+    card.querySelector(".vote-opts").classList.add("done"); card.querySelector(".card-h small").textContent = "Palpite salvo";
+    window.TORCIDA?.votaVencedor(jogo, k);
+  });
   function monta(corpo) {
+    window.TORCIDA?.mount(corpo);
     window.PRESSAO?.mount(corpo); window.CHUTES?.mount(corpo); window.REPLAY?.mount(corpo);
     for (const [sel, f] of [["[data-jl-stats]", stats], ["[data-jl-times]", times]]) corpo.querySelectorAll(`${sel}:not([data-ok])`).forEach((el) => {
       el.dataset.ok = "1";

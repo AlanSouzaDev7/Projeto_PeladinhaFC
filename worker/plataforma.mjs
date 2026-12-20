@@ -196,7 +196,7 @@ export async function gravaJogos(env, req) {
     return { status: 400, erro: `lote recusado pelo banco: ${String(e && e.message).slice(0, 120)}` };
   }
 }
-const TIME_OK = /^([a-z][a-z-]{1,30}|espn:[0-9]{1,10})$/;
+const TIME_OK = /^([a-z][a-z0-9-]{1,40}|espn:[0-9]{1,10})$/; // "schalke-04", "paris-fc"
 // um clube do site pode estar no histórico pelo id da ESPN ("espn:6270"): é como entraram os jogos de antes de ele ter página
 // completa. Os dois são o mesmo time, e a resposta sai sempre com o id do site
 const ESPN_DO = Object.fromEntries(Object.entries(CLUBES_OFICIAIS).map(([espn, c]) => [c.clube, `espn:${espn}`]));

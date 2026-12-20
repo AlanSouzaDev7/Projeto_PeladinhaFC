@@ -52,7 +52,7 @@
 
   /* ---------- telas ---------- */
   const eur = (v) => (v >= 1e6 ? `€ ${(v / 1e6).toLocaleString("pt-BR", { maximumFractionDigits: 1 })} mi` : `€ ${Math.round(v / 1e3)} mil`);
-  const temAba = (id) => TODOS.some((c) => c.id === id); // quem tem página própria tem Janela
+  const temAba = (id) => TODOS.some((c) => c.id === id) || !!byId[id]?.liga; // quem tem página própria tem Janela (os clubes das ligas de fora também)
   const CARREGANDO = `<div class="card"><div class="empty" style="padding:40px">Carregando os elencos da torcida…</div></div>`;
   const REGRA = `<div class="source">Cada aparelho conta uma vez por clube, e vale o último elenco compartilhado. Não é pesquisa: participa quem quer. <a href="#/privacidade" style="color:var(--ink)">O que fica guardado</a></div>`;
   /* aba do clube */

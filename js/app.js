@@ -1107,7 +1107,7 @@
     const words = c.name.split(" ");
     const m = state.matches.find((x) => x.home === id || x.away === id);
     const rival = clubeDe(c.rival);
-    const tabs = lid ? [["geral", "Visão geral"], ["partidas", "Partidas"], ["escalacoes", "Escalações"], ["elenco", "Elenco"], ["estatisticas", "Estatísticas"], ["comparar", "Comparar"], ["tabela", "Tabela"]] : [["geral", "Visão geral"], ["partidas", "Partidas"], ["escalacoes", "Escalações"], ["historico", "Histórico"], ["elenco", "Elenco"], ["mercado", "Janela"], ...(window.MERCADO_TORCIDA?.temAba(id) ? [["torcida", "Mercado da torcida"]] : []), ["estatisticas", "Estatísticas"], ["comparar", "Comparar"], ["tabela", "Tabela"]];
+    const tabs = lid ? [["geral", "Visão geral"], ["partidas", "Partidas"], ["escalacoes", "Escalações"], ["historico", "Histórico"], ["elenco", "Elenco"], ["mercado", "Janela"], ["torcida", "Mercado da torcida"], ["estatisticas", "Estatísticas"], ["comparar", "Comparar"], ["tabela", "Tabela"]] : [["geral", "Visão geral"], ["partidas", "Partidas"], ["escalacoes", "Escalações"], ["historico", "Histórico"], ["elenco", "Elenco"], ["mercado", "Janela"], ...(window.MERCADO_TORCIDA?.temAba(id) ? [["torcida", "Mercado da torcida"]] : []), ["estatisticas", "Estatísticas"], ["comparar", "Comparar"], ["tabela", "Tabela"]];
     let body = "";
 
     if (tab === "geral") {
@@ -1175,8 +1175,8 @@
 
     if (tab === "elenco") body = LINEUP.builder(id);
     if (tab === "escalacoes") body = TATICA.abaClube(id);
-    if (tab === "historico" && !lid) body = window.HISTORICO ? HISTORICO.abaClube(id) : "";
-    if (tab === "mercado" && !lid) body = MERCADO_UI.page(id, extra);
+    if (tab === "historico") body = window.HISTORICO ? HISTORICO.abaClube(id) : "";
+    if (tab === "mercado") body = MERCADO_UI.page(id, extra);
     if (tab === "torcida" && window.MERCADO_TORCIDA) body = MERCADO_TORCIDA.aba(id);
     if (tab === "estatisticas" && lid) body = estatisticasLiga(id);
     else if (tab === "estatisticas") body = `<div data-raiox="${id}">${raioxHTML(id)}</div><div data-pstats="${id}|1">${playerStatsHTML(id, true)}</div>`;
@@ -1203,7 +1203,7 @@
               <span style="--i:3">${ICON.ball}${r.pos}º lugar · ${r.p} pts${lid ? ` · ${SEG.esc(ligaNome)}` : ""}</span>
             </div>
             <div class="palette">${c.colors.map((col, i) => `<i style="background:${col};--i:${i}" title="${col}"></i>`).join("")}</div>
-            ${window.ALERTAS || window.AGENDA ? `<div class="alerta-wrap">${window.AGENDA ? AGENDA.botao(id) : ""}${window.ALERTAS && !lid ? ALERTAS.botao(id) : ""}</div>` : ""}
+            ${window.ALERTAS || window.AGENDA ? `<div class="alerta-wrap">${window.AGENDA ? AGENDA.botao(id) : ""}${window.ALERTAS ? ALERTAS.botao(id) : ""}</div>` : ""}
           </div>
           <div class="hero-gb">${GOALBUG.html(c, SCENES.motto(id), { atraso: HERO_SCENES.has(id) ? HERO_SCENES.crestTime(id) - 0.75 : 0 })}</div>
         </div>

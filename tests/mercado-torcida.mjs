@@ -35,10 +35,12 @@ await t("ranking do clube e geral", async () => {
   assert.deepEqual(g.clubes.map((x) => [x.clube, x.n]), [["flamengo", 2], ["palmeiras", 1]]);
 });
 await t("recusa o que não é elenco: clube, modo, formação, texto no lugar de código, lista grande ou vazia", async () => {
-  for (const x of [{ clube: "real-madrid" }, { modo: "x" }, { formacao: "<b>" }, { chegadas: ["<script>"] }, { chegadas: [100] }, { chegadas: "100" }, { chegadas: [], saidas: [] }, { dispositivo: "x" },
+  for (const x of [{ clube: "clube-inventado" }, { modo: "x" }, { formacao: "<b>" }, { chegadas: ["<script>"] }, { chegadas: [100] }, { chegadas: "100" }, { chegadas: [], saidas: [] }, { dispositivo: "x" },
     { chegadas: Array.from({ length: 31 }, (_, i) => String(i)) }, { saidas: Array.from({ length: 61 }, (_, i) => String(i)) }]) assert.equal((await manda(x)).status, 400, JSON.stringify(x).slice(0, 60));
   assert.equal((await guardaElenco(env, "{", "1.1.1.1")).status, 400);
   assert.equal(linhas().length, 3);
+  // clube das ligas de fora (worker/clubes-ligas.mjs) é aceito, como os da Série A
+  assert.equal((await manda({ clube: "real-madrid" })).status, 200);
 });
 await t("jogador repetido na mesma lista conta uma vez", async () => {
   await manda({ dispositivo: ap(4), clube: "santos", chegadas: ["9", "9", "9"] });
@@ -49,7 +51,7 @@ await t("rotas: grava, lê, 404 em clube de fora, 413 em pedido enorme", async (
   assert.equal((await chama("/janela/elenco", { method: "POST", body: JSON.stringify({ ...base, dispositivo: ap(5) }) })).status, 200);
   assert.equal((await (await chama("/janela/flamengo")).json()).total, 3);
   assert.equal((await chama("/janela")).status, 200);
-  assert.equal((await chama("/janela/barcelona")).status, 404);
+  assert.equal((await chama("/janela/clube-inventado")).status, 404);
   assert.equal((await chama("/janela/elenco", { method: "POST", headers: { "content-length": "9000" }, body: "x".repeat(9000) })).status, 413);
 });
 await t("no máximo 8 aparelhos por conexão por dia, contados só no cache da borda", async () => {

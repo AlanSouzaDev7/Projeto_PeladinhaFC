@@ -10,7 +10,7 @@
    Um voto por aparelho (código aleatório guardado no navegador; dá para trocar o voto) e no máximo 6 aparelhos por
    conexão em cada jogo (hash do IP com o jogo: o IP em si não é guardado).
    ========================================================================== */
-import { CLUBE_POR_ESPN } from "./alertas.mjs";
+import { clubeDaEspn } from "./alertas.mjs";
 
 const POR_IP = 6, JANELA_CRAQUE = 8 * 3600e3;
 const LIGAS = ["bra.1", "bra.copa_do_brazil", "conmebol.libertadores", "conmebol.sudamericana"];
@@ -28,7 +28,7 @@ export async function elencoDoJogo(jogo, liga, buscar = fetch) {
     const d = await r.json().catch(() => null);
     const out = new Map();
     for (const t of d?.rosters || []) {
-      const clube = CLUBE_POR_ESPN[t.team?.id] || null, time = String(t.team?.shortDisplayName || t.team?.displayName || "").slice(0, 40);
+      const clube = clubeDaEspn(t.team?.id), time = String(t.team?.shortDisplayName || t.team?.displayName || "").slice(0, 40);
       for (const x of t.roster || []) {
         if (!(x.starter || x.subbedIn)) continue;
         const id = String(x.athlete?.id || "");

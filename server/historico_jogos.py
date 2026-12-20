@@ -3,6 +3,7 @@
 
 Fontes (as mesmas que o site já usa, gravadas pelo robô a cada rodada):
   - dados/competicoes/*.json  jogos completos (os dois times) de Série B, C e D, copas e estaduais;
+  - dados/ligas/*.json        jogos das ligas de fora, com o id do clube no site (server/ligas_mundo.py);
   - dados/club-form.json      jogos de cada clube da Série A em todas as competições. A Série A só existe aqui:
                               cada jogo aparece duas vezes (uma na lista de cada clube), o que dá os dois lados.
 Quando um jogo está nas duas fontes, vale o das competições (tem o id da ESPN dos dois times e os pênaltis).
@@ -59,6 +60,25 @@ def das_competicoes(dados=DADOS):
     return jogos
 
 
+def das_ligas(dados=DADOS):
+    """Jogos das ligas de fora (dados/ligas/<liga>.json, server/ligas_mundo.py), com o id do clube no site ("real-madrid")."""
+    ids = (_le(dados / "ligas" / "clubes.json") or {}).get("ids") or {}
+    jogos = {}
+    for p in sorted((dados / "ligas").glob("*.json")):
+        c = _le(p) or {}
+        if not c.get("mundo"):
+            continue
+        for j in c.get("jogos") or []:
+            x = linha(j, c.get("nome") or "", c.get("temporada"), c.get("lg") or "")
+            if x:
+                x["fase"] = (c.get("rotulos") or {}).get(str(j.get("rodada"))) or (f"{j['rodada']}ª rodada" if j.get("rodada") else x["fase"])
+                x["temporada"] = str(j["data"][:4])
+                for lado, t in (("casa_id", j["casa"]), ("fora_id", j["fora"])):
+                    x[lado] = ids.get(str(t.get("id"))) or x[lado]
+                jogos[x["id"]] = x
+    return jogos
+
+
 def do_club_form(dados=DADOS):
     clubes = ((_le(dados / "club-form.json") or {}).get("clubs")) or {}
     # nome de cada clube do site: como os adversários o chamam
@@ -89,6 +109,7 @@ def coleta(dados=DADOS):
     """Lista de jogos (dicts com as colunas da tabela), sem repetição, ordenada por data."""
     jogos = do_club_form(dados)
     jogos.update(das_competicoes(dados))  # as competições têm mais detalhe: sobrescrevem
+    jogos.update(das_ligas(dados))
     return sorted((j for j in jogos.values() if j["liga"] and j["competicao"]), key=lambda j: (j["data"], j["id"]))
 
 

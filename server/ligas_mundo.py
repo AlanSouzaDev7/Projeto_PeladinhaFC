@@ -749,6 +749,84 @@ def escalacoes_jogos(lid, d, ids):
     return len(falta)
 
 
+# ---------------------------------------------------------------------------
+# Janela de transferências de cada clube de fora: dados/mercado/<id do site>.json, no formato de server/mercado.py
+# Elenco: cadastro da ESPN; valor de mercado: Transfermarkt (mercado global do site) ou a estimativa do Entre Linhas;
+# minutos: súmulas da liga. Sem caixa nem folha divulgados: a página usa as estimativas dela (8% do valor do elenco e a
+# soma dos salários estimados), e o dono confere os números antes de publicar (docs/privado/janela-ligas.html).
+# ---------------------------------------------------------------------------
+FUNCAO = {"G": "GOL", "D": "ZAG", "M": "MEI", "A": "ATA"}
+
+
+def _minutos_liga(lid):
+    """{id do atleta: [jogos, minutos, titular]} pelas súmulas da liga guardadas no cache."""
+    out = {}
+    for jogo in COMP._ler(f"comp-liga-sumulas-{lid}.json").values():
+        for e in jogo.values():
+            for x in e.get("xi") or []:
+                o = out.setdefault(x[1], [0, 0, 0])
+                o[0] += 1; o[1] += 90; o[2] += 1
+            for x in e.get("entraram") or []:
+                o = out.setdefault(x[0], [0, 0, 0])
+                o[0] += 1; o[1] += max(1, 90 - (x[2] or 0))
+    return out
+
+
+def janelas(lid, d, ids, forcar=False):
+    """Uma vez por dia por liga (o elenco e os valores mudam devagar; a página relê o resto ao vivo)."""
+    marca = COMP._ler(f"comp-liga-janela-{lid}.json")
+    if not forcar and _agora() - (marca.get("t") or 0) < 24 * 3600:
+        return marca.get("resumo") or {}
+    import mercado as MERC
+    glob = {}
+    try:
+        g = json.load(open(os.path.join(P.ROOT, "dados", "mercado", "global.json"), encoding="utf-8"))
+        k = {c: i for i, c in enumerate(g.get("campos") or [])}
+        glob = {str(r[k["id"]]): r for r in g.get("jogadores") or []} if "id" in k else {}
+    except (OSError, ValueError) as ex:
+        P.log("liga", lid, "mercado global", ex)
+        k = {}
+    peso = MERC.LIGAS.get(d["lg"], (None, None, 0.3))[2]
+    mins = _minutos_liga(lid)
+    el = publicado(f"elencos-{lid}").get("times") or {}
+    pasta = os.path.join(P.ROOT, "dados", "mercado")
+    resumo = {}
+    for r in d["geral"]:
+        sid, tid = ids.get(r["id"]), r["id"]
+        if not sid or not el.get(tid):
+            continue
+        jogos_time = r.get("j") or 1
+        elenco = []
+        for num, nome, pos0, idade, pais, aid in el[tid]:
+            pos = MERC.POS.get(pos0, "M")
+            nj, mi, tit = mins.get(aid, [0, 0, 0])
+            gl = glob.get(aid)
+            real = gl is not None and gl[k["valor"]] and gl[k.get("real", 0)]
+            papel = 0.25 + 1.15 * min(1.0, mi / (jogos_time * 90 * 0.8))
+            valor = int(gl[k["valor"]]) if real else int(MERC.valor_estimado(idade, pos, peso, 1.0, papel))
+            elenco.append({"id": aid, "nome": nome, "nomeCompleto": nome, "idade": idade, "nasc": "", "pos": pos, "num": str(num) if num is not None else None,
+                           "pais": "", "nac": pais or "", "lesao": False, "min": mi, "jogos": nj, "tit": tit, "valor": valor,
+                           "salario": MERC.salario_mensal_brl(valor, peso), "foto": None, "ultima": None, "emprestadoDe": None, "ateQuando": None,
+                           "comps": {d["nome"]: [nj, mi, 0, 0]}, "funcao": FUNCAO[pos], "funcaoFonte": "ESPN (cadastro)", "tambem": [], "hist": {},
+                           "fontes": ["ESPN (cadastro)"] + (["Transfermarkt (valor)"] if real else []) + (["súmulas"] if nj else []),
+                           **({"contrato": gl[k["contrato"]]} if gl is not None and "contrato" in k and gl[k["contrato"]] else {})})
+        elenco.sort(key=lambda j: ("GDMA".index(j["pos"]), -j["valor"]))
+        valor = sum(j["valor"] for j in elenco)
+        folha = sum(j["salario"] for j in elenco)
+        doc = {"v": MERC.VERSAO, "clube": sid, "liga": lid, "updated": time.strftime("%d/%m/%Y às %H:%M", time.gmtime(_agora() - 3 * 3600)), "elenco": elenco, "emprestados": [],
+               "eurBrl": MERC.EUR_BRL, "fonteEmprestimos": None, "jogosTime": jogos_time, "folhaMensal": folha, "valorTotal": valor,
+               "estimativa": {"caixa": "8% do valor do elenco", "folha": "soma dos salários estimados pelo valor de mercado"},
+               "fonte": "ESPN (cadastro e súmulas) · Transfermarkt (valores de mercado, quando há) · valores sem fonte, caixa e folha: estimativa do Entre Linhas"}
+        alvo = os.path.join(pasta, f"{sid}.json")
+        with open(alvo + ".tmp", "w", encoding="utf-8", newline="\n") as f:
+            json.dump(P.clean_deep(doc), f, ensure_ascii=False, separators=(",", ":"))
+        os.replace(alvo + ".tmp", alvo)
+        resumo[sid] = {"nome": r["nome"], "liga": d["nome"], "valor": valor, "folha": folha, "caixa": round(valor * 0.08), "jogadores": len(elenco),
+                       "reais": sum(1 for j in elenco if "Transfermarkt (valor)" in j["fontes"])}
+    COMP._gravar(f"comp-liga-janela-{lid}.json", {"t": _agora(), "resumo": resumo})
+    return resumo
+
+
 def dados_do_site(lid, d, ids):
     """Cadastro, calendário, elenco e último time de cada clube da liga, como a Série A tem (js/data.js, club-form, squads)."""
     el = (publicado(f"elencos-{lid}").get("times") or {})
@@ -837,6 +915,7 @@ def atualizar(so=None):
             try:
                 grava(f"site-{lid}", dados_do_site(lid, d, ids))
                 escalacoes_jogos(lid, d, ids)
+                janelas(lid, d, ids)
             except Exception as ex:
                 P.log("liga", lid, "dados do site", ex)
     P.log(f"ligas do mundo: {n} atualizada(s)")

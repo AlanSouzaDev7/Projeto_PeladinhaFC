@@ -12,9 +12,9 @@
    Fraude: limite por origem e teto por hora (worker/cotas.mjs) e, por conexão, no máximo 8 aparelhos por dia. Essa
    conta fica só no cache da borda da Cloudflare, por 24 h, e nunca no banco.
    ========================================================================== */
-import { CLUBE_POR_ESPN } from "./alertas.mjs";
+import { CLUBES_TODOS } from "./alertas.mjs";
 
-const CLUBES = new Set(Object.values(CLUBE_POR_ESPN));
+const CLUBES = CLUBES_TODOS; // Série A, quem sobe e os clubes das ligas de fora
 const FORMACOES = new Set(["4-3-3", "4-4-2", "4-2-3-1", "3-5-2", "3-4-3", "5-3-2", "4-1-4-1", "3-4-2-1"]); // as da Janela (js/mercado.js)
 const ID = /^(tm-)?\d{1,10}$/;
 export const MAX_CHEGADAS = 30, MAX_SAIDAS = 60, APARELHOS_POR_CONEXAO = 8, VALE = 120 * 864e5; // uma janela dura menos que isso

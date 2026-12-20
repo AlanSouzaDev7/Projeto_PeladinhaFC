@@ -45,11 +45,13 @@
 
   function card(m) {
     if (!API || !m.espn || m.status === "pending") return "";
-    return `<div class="card torcida" data-torcida="${esc(String(m.espn))}" data-h="${esc(m.home)}" data-a="${esc(m.away)}" data-st="${esc(m.status)}" data-kick="${esc(String(m.kick || ""))}" data-hs="${esc(String(m.hs ?? ""))}" data-as="${esc(String(m.as ?? ""))}">
+    return `<div class="card torcida" data-torcida="${esc(String(m.espn))}" data-h="${esc(m.home)}" data-a="${esc(m.away)}" data-st="${esc(m.status)}" data-lg="${esc(m.lg || "bra.1")}" data-kick="${esc(String(m.kick || ""))}" data-hs="${esc(String(m.hs ?? ""))}" data-as="${esc(String(m.as ?? ""))}">
       <div class="card-h">Voz da torcida <small>votos de quem usa o Entre Linhas</small></div><div class="card-b"><p class="tc-txt">Carregando…</p></div></div>`;
   }
-  const sigla = (id) => (typeof byId !== "undefined" && byId[id]?.abbr) || id;
-  const cor = (id) => (typeof byId !== "undefined" && byId[id] ? window.GFX.display(byId[id]) : "var(--accent)");
+  // clube de outra competição (js/jogo-liga.js): nome e cores vêm de lá
+  const acha = (id) => (typeof byId !== "undefined" && byId[id]) || window.JOGO_LIGA?.clubes[id];
+  const sigla = (id) => acha(id)?.abbr || id;
+  const cor = (id) => (acha(id) ? window.GFX.display(acha(id)) : "var(--accent)");
   const pct = (a, t) => (t ? Math.round((a / t) * 100) : 0);
 
   function vencedorHTML(el, r) {
@@ -107,8 +109,8 @@
   }
   // elenco da partida (titulares e quem entrou) direto do resumo da ESPN; o servidor confere de novo
   const elencos = {};
-  function elencoDe(espn) {
-    elencos[espn] = elencos[espn] || fetch(`https://site.api.espn.com/apis/site/v2/sports/soccer/bra.1/summary?event=${encodeURIComponent(espn)}`)
+  function elencoDe(espn, lg = "bra.1") {
+    elencos[espn] = elencos[espn] || fetch(`https://site.web.api.espn.com/apis/site/v2/sports/soccer/${encodeURIComponent(lg)}/summary?event=${encodeURIComponent(espn)}`)
       .then((r) => (r.ok ? r.json() : null))
       .then((d) => (d?.rosters || []).flatMap((t) => (t.roster || []).filter((x) => x.starter || x.subbedIn).map((x) => ({
         id: String(x.athlete?.id || ""), nome: String(x.athlete?.shortName || x.athlete?.displayName || ""), lado: t.homeAway,
@@ -121,7 +123,7 @@
     let elenco = null;
     if (st === "progress" || st === "ft") {
       // clube de cada jogador pelo lado do jogo (mandante ou visitante)
-      elenco = (await elencoDe(el.dataset.torcida)).map((x) => ({ ...x, clube: x.lado === "home" ? el.dataset.h : el.dataset.a }));
+      elenco = (await elencoDe(el.dataset.torcida, el.dataset.lg)).map((x) => ({ ...x, clube: x.lado === "home" ? el.dataset.h : el.dataset.a }));
     }
     // a chance do modelo (torcida x modelo) usa a forma dos clubes; em jogo encerrado ela pode não estar carregada
     if (!window.CLUB_FORM && window.DADOS && n(r.totalVencedor)) await window.DADOS.carrega("club-form").catch(() => null);

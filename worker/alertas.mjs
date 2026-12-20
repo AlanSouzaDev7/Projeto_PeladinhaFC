@@ -20,7 +20,17 @@ export const CLUBE_POR_ESPN = { 3458: "athletico-pr", 7632: "atletico-mg", 9967:
   874: "corinthians", 3456: "coritiba", 2022: "cruzeiro", 819: "flamengo", 3445: "fluminense", 6273: "gremio", 1936: "internacional", 9169: "mirassol",
   2029: "palmeiras", 4936: "remo", 2674: "santos", 2026: "sao-paulo", 3454: "vasco", 3457: "vitoria",
   6272: "fortaleza", 6270: "juventude", 18127: "novorizontino", 9973: "vila-nova" }; // os que sobem para a Série A de 2027
-const CLUBES = new Set(Object.values(CLUBE_POR_ESPN));
+// clubes das ligas de fora (worker/clubes-ligas.mjs): alertas e agenda também para eles
+import { CLUBES_LIGAS } from "./clubes-ligas.mjs";
+export const CLUBE_DE_FORA = Object.fromEntries(Object.entries(CLUBES_LIGAS).map(([e, [s]]) => [e, s]));
+export const LIGA_DO_CLUBE = Object.fromEntries(Object.values(CLUBES_LIGAS).map(([s, l]) => [s, l]));
+export const clubeDaEspn = (id) => CLUBE_POR_ESPN[id] || CLUBE_DE_FORA[id] || null;
+export const CLUBES_TODOS = new Set([...Object.values(CLUBE_POR_ESPN), ...Object.keys(LIGA_DO_CLUBE)]);
+const CLUBES = CLUBES_TODOS;
+// placares que uma passagem do cron pode pedir: cabe nos 50 pedidos externos do plano grátis com os 30 envios
+const PLACARES_MAX = 12;
+// clube europeu seguido: as copas europeias também (onde ele joga no meio da semana)
+const EUROPA = new Set(["eng.1", "esp.1", "ita.1", "ger.1", "fra.1", "por.1"]);
 const LIGAS = ["bra.1", "bra.2", "bra.copa_do_brazil", "conmebol.libertadores", "conmebol.sudamericana"];
 const ESTADUAIS = ["bra.camp.paulista", "bra.camp.carioca", "bra.camp.mineiro", "bra.camp.gaucho"]; // de janeiro a abril
 // destinos aceitos: só os serviços de push dos navegadores (ninguém usa o Worker para chamar outro site)
@@ -67,10 +77,22 @@ function golsDoJogo(ev, liga) {
   return {
     id: String(ev.id), liga, estado: nomeStatus === "STATUS_HALFTIME" ? "ht" : estado, inicio: Date.parse(ev.date || comp.date || "") || null,
     relogio: String(ev.status?.displayClock || comp.status?.displayClock || "").slice(0, 10),
-    casa: { clube: CLUBE_POR_ESPN[casa.team?.id] || null, espn: String(casa.team?.id || ""), nome: nome(casa), gols: placar(casa) },
-    fora: { clube: CLUBE_POR_ESPN[fora.team?.id] || null, espn: String(fora.team?.id || ""), nome: nome(fora), gols: placar(fora) },
+    casa: { clube: clubeDaEspn(casa.team?.id), espn: String(casa.team?.id || ""), nome: nome(casa), gols: placar(casa) },
+    fora: { clube: clubeDaEspn(fora.team?.id), espn: String(fora.team?.id || ""), nome: nome(fora), gols: placar(fora) },
     autores: (comp.details || []).filter((x) => x.scoringPlay).map((x) => ({ time: String(x.team?.id || ""), nome: String(x.athletesInvolved?.[0]?.shortName || x.athletesInvolved?.[0]?.displayName || "").slice(0, 40), min: String(x.clock?.displayValue || "").slice(0, 8) })),
   };
+}
+/* ligas de fora com algum clube seguido que joga hoje (pela tabela jogos, sem gastar pedido à ESPN) */
+export async function ligasDeFora(env, agora = Date.now()) {
+  const { results } = await env.DB.prepare("SELECT DISTINCT clube FROM alertas").all();
+  const seguidos = (results || []).map((r) => r.clube).filter((c) => LIGA_DO_CLUBE[c]);
+  if (!seguidos.length) return [];
+  const hoje = new Date(agora - 3 * 3600e3).toISOString().slice(0, 10), ontem = new Date(agora - 27 * 3600e3).toISOString().slice(0, 10);
+  const marca = seguidos.map((_, i) => `?${i + 3}`).join(",");
+  const { results: js } = await env.DB.prepare(`SELECT DISTINCT liga FROM jogos WHERE data IN (?1, ?2) AND (casa_id IN (${marca}) OR fora_id IN (${marca}))`).bind(hoje, ontem, ...seguidos).all();
+  const ligas = (js || []).map((r) => r.liga).filter(Boolean);
+  if (seguidos.some((c) => EUROPA.has(LIGA_DO_CLUBE[c]))) ligas.push("uefa.champions", "uefa.europa");
+  return [...new Set(ligas)];
 }
 export function ligasDoDia(data = new Date()) {
   const mes = data.getUTCMonth() + 1;
@@ -89,7 +111,7 @@ function resultado(meu, outro, final) {
 export async function verificaGols(env, buscar = fetch, agora = Date.now()) {
   // ninguém inscrito: nem consulta a ESPN (economiza pedidos e CPU do plano grátis a cada minuto)
   if (!(await env.DB.prepare("SELECT 1 AS x FROM alertas LIMIT 1").first())) return 0;
-  const ligas = ligasDoDia(new Date(agora));
+  const ligas = [...ligasDoDia(new Date(agora)), ...(await ligasDeFora(env, agora))].slice(0, PLACARES_MAX);
   const respostas = await Promise.all(ligas.map((lg) =>
     buscar(`https://site.api.espn.com/apis/site/v2/sports/soccer/${lg}/scoreboard`, { headers: { accept: "application/json" }, cf: { cacheTtl: 20 } })
       .then((r) => (r.ok ? r.json() : null)).catch(() => null)));
