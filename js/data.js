@@ -147,12 +147,14 @@ const REAL = {
 };
 
 const ROUND = REAL.round;
+/* aproveitamento: a única conta do site (arredonda; 82 de 114 pontos = 72%) */
+const aprov = (p, j) => (j ? Math.round((p / (j * 3)) * 100) : 0);
 
 /* com jogo rolando, a classificação ao vivo (js/live.js) soma os placares parciais à tabela oficial */
 function buildStandings() {
   const L = window.PD && window.PD.aoVivoTabela ? window.PD.aoVivoTabela() : null;
   return (L ? L.rows : REAL.table).map(([id, p, j, w, d, l, gf, ga, ca, cv, next], i) => ({
-    id, p, j, w, d, l, gf, ga, ca, cv, next, sg: gf - ga, pos: i + 1, pct: Math.floor((p / (j * 3)) * 100),
+    id, p, j, w, d, l, gf, ga, ca, cv, next, sg: gf - ga, pos: i + 1, pct: aprov(p, j),
     vivo: L ? L.vivo[id] || null : null, mov: L ? L.mov[id] || 0 : 0,
   }));
 }
@@ -199,4 +201,6 @@ function realMatches(round = ROUND, now = Date.now()) {
   });
 }
 
-window.PD = { CLUBS, byId, rng, ROUND, ROUNDS, REAL, FIXTURES, buildStandings, realMatches };
+/* campeonato encerrado: todos os clubes jogaram as 38 rodadas (some a previsão, os pendurados e a coluna "Próx.") */
+const encerrado = (linhas = REAL.table) => linhas.length > 0 && linhas.every((r) => (Array.isArray(r) ? r[2] : r.j) >= 38);
+window.PD = { aprov, encerrado, CLUBS, byId, rng, ROUND, ROUNDS, REAL, FIXTURES, buildStandings, realMatches };

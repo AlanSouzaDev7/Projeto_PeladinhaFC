@@ -186,7 +186,7 @@ def jogos_temporada():
 
 def atualizar_partidas(matches):
     """Baixa o que falta: súmulas das outras competições e lances de todos os jogos encerrados (em paralelo)."""
-    outras, lan = _ler("partidas-outras.json"), _ler("lances.json")
+    outras, lan = P.datas_certas(_ler("partidas-outras.json")), _ler("lances.json")
     jogos = jogos_temporada()
     vivos = {e for e, _, _, v in jogos if v}
     # ao vivo: relê a cada rodada; terminou depois de lido ao vivo: relê uma vez, com os números finais

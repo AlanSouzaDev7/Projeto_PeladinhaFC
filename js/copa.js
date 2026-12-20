@@ -220,7 +220,7 @@
       <a class="cp-t casa${ven(j.casa)}" href="${linkT(id, j.casa)}"><b>${nomeT(j.casa)}</b>${escudo(j.casa)}</a>
       <a class="cp-meio" href="#/copa/${id}/jogo/${encodeURIComponent(j.id)}" aria-label="Ver o jogo ${esc(j.casa.nome)} x ${esc(j.fora.nome)}">${meio}</a>
       <a class="cp-t fora${ven(j.fora)}" href="${linkT(id, j.fora)}">${escudo(j.fora)}<b>${nomeT(j.fora)}</b></a>
-      <span class="cp-j-l">${esc(j.local || "")}</span></li>`;
+      <span class="cp-j-l">${esc(RESUMO.nomeEstadio(j.local))}</span></li>`;
   }
   function listaPorData(id, jogos, vazio = "Sem jogos.") {
     if (!jogos.length) return `<div class="empty" style="padding:24px">${vazio}</div>`;
@@ -266,7 +266,7 @@
       ...(perna ? [["Formato", perna]] : []),
       ["Data", dataLonga(j.data)],
       ["Horário", j.hora ? `${esc(j.hora)} (Brasília)` : "A definir"],
-      ["Estádio", esc(j.local || "—")],
+      ["Estádio", esc(RESUMO.nomeEstadio(j.local) || "—")],
       ...(j.cidade ? [["Cidade", esc(j.cidade)]] : []),
       ...(agregado ? [["Placar agregado", agregado]] : []),
       ...(decisao ? [["Classificação", decisao]] : []),
@@ -294,7 +294,7 @@
         ${drone || estadioArte(j)}<h1 class="sr-only">${esc(j.casa.nome)} x ${esc(j.fora.nome)} — ${situacao}</h1>
         <div style="text-align:center;margin-bottom:18px"><span class="${vivo ? "pill" : "pill muted"}">${esc(c.nome)} · ${esc(j.faseNome)}</span></div>
         <div class="scoreline">${lado2(j.casa, "h")}<div><div class="big">${placar}</div><div class="status ${vivo ? "" : "ft"}">${pc ? `pênaltis ${j.casa.pen}–${j.fora.pen}` : situacao}</div></div>${lado2(j.fora, "a")}</div>
-        ${j.local ? `<p class="cpj-local">${esc(j.local)}${j.cidade ? ` · ${esc(j.cidade)}` : ""}</p>` : ""}
+        ${j.local ? `<p class="cpj-local">${esc(RESUMO.nomeEstadio(j.local))}${j.cidade ? ` · ${esc(j.cidade)}` : ""}</p>` : ""}
       </section>
       <div class="grid-2 cp-grid">
         <div>

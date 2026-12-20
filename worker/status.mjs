@@ -2,7 +2,7 @@
 /* ==========================================================================
    Entre Linhas — saúde do sistema (GET /status, página #/status do site)
    Cada parte diz quando trabalhou pela última vez; passou do limite, fica em atenção; muito além, fora do ar.
-     · robô de dados: quando o meta.json chegou ao banco (o robô regrava a cada rodada, ~5 min)
+     · robô de dados: quando o meta.json chegou ao banco (o robô regrava a cada rodada, 15 a 30 min; o GitHub Actions pode atrasar)
      · agendador do Worker: batimento gravado a cada 5 minutos pelo cron de minuto (alertas e bolão)
      · placar ao vivo: quando o live-data mudou pela última vez
      · banco: a própria consulta responder
@@ -10,9 +10,9 @@
    ========================================================================== */
 const MIN = 60e3;
 const PARTES = [
-  { id: "robo", nome: "Robô de dados", arquivo: "meta", atencao: 20 * MIN, fora: 90 * MIN, explica: "atualiza tabela, jogos, elencos e notícias a cada ~5 min" },
+  { id: "robo", nome: "Robô de dados", arquivo: "meta", atencao: 60 * MIN, fora: 4 * 60 * MIN, explica: "atualiza tabela, jogos, elencos e notícias a cada 15 a 30 min (o GitHub às vezes atrasa)" },
   { id: "agendador", nome: "Alertas e bolão", saude: "cron", atencao: 12 * MIN, fora: 60 * MIN, explica: "confere placares e manda os avisos a cada minuto" },
-  { id: "placar", nome: "Placar ao vivo", arquivo: "live-data", atencao: 45 * MIN, fora: 6 * 60 * MIN, explica: "placar, tabela e rodada" },
+  { id: "placar", nome: "Placar ao vivo", arquivo: "live-data", atencao: 60 * MIN, fora: 6 * 60 * MIN, explica: "placar, tabela e rodada" },
 ];
 
 export async function batimento(env, chave = "cron", agora = Date.now()) {

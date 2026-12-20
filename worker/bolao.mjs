@@ -19,7 +19,9 @@ export const PONTOS = { exato: 10, saldo: 7, resultado: 5 };
 // só alfabeto latino (com acentos) e números: letras de outros alfabetos que parecem latinas (С, О cirílicos)
 // permitiriam fingir ser outra pessoa ou o próprio site no ranking
 const APELIDO_OK = /^[\p{Script=Latin}\p{Nd}][\p{Script=Latin}\p{Nd} ._-]{1,18}[\p{Script=Latin}\p{Nd}]$/u;
-const RESERVADOS = /cazestats|caze ?stats|433fut|admin|moderador|oficial|suporte|sistema|staff/;
+// conta de teste ("Teste01") não aparece no ranking geral; nas ligas continua, para dar para testar. Nada é apagado
+const SEM_TESTE = "lower(a.apelido) <> 'teste' AND lower(a.apelido) NOT GLOB 'teste[0-9]*'";
+const RESERVADOS = /^teste\d*$|cazestats|caze ?stats|433fut|admin|moderador|oficial|suporte|sistema|staff/;
 const semAcento = (t) => t.normalize("NFKD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
 const CODIGO_LETRAS = "ABCDEFGHJKMNPQRSTUVWXYZ23456789"; // sem 0/O e 1/I/L, que se confundem ao ditar o código
 const CODIGO_OK = /^[A-HJKMNP-Z2-9]{6}$/;
@@ -171,9 +173,9 @@ const semTabela = (e) => /no such table/i.test(String(e?.message || e));
 // ranking geral pelos totais guardados: os 100 primeiros, o total de torcedores e a posição de quem pediu
 async function geralPorTotais(env, usuario) {
   const [{ results: linhas }, tot, eu] = await Promise.all([
-    env.DB.prepare(`SELECT a.usuario, a.apelido, t.pontos, t.exatos, t.jogos FROM bolao_totais t JOIN apelidos a ON a.usuario = t.usuario
+    env.DB.prepare(`SELECT a.usuario, a.apelido, t.pontos, t.exatos, t.jogos FROM bolao_totais t JOIN apelidos a ON a.usuario = t.usuario WHERE ${SEM_TESTE}
       ORDER BY t.pontos DESC, t.exatos DESC, t.jogos ASC, a.apelido LIMIT 100`).all(),
-    env.DB.prepare("SELECT COUNT(*) AS n FROM bolao_totais t JOIN apelidos a ON a.usuario = t.usuario").first(),
+    env.DB.prepare(`SELECT COUNT(*) AS n FROM bolao_totais t JOIN apelidos a ON a.usuario = t.usuario WHERE ${SEM_TESTE}`).first(),
     usuario ? env.DB.prepare(`SELECT a.apelido, t.pontos, t.exatos, t.jogos,
         (SELECT COUNT(*) FROM bolao_totais o JOIN apelidos b ON b.usuario = o.usuario WHERE o.pontos > t.pontos OR (o.pontos = t.pontos AND o.exatos > t.exatos)) + 1 AS pos
       FROM bolao_totais t JOIN apelidos a ON a.usuario = t.usuario WHERE t.usuario = ?1`).bind(usuario).first() : null,
@@ -213,7 +215,7 @@ export async function ranking(env, usuario, liga, jogosTxt = "") {
         FROM ligas_membros m JOIN apelidos a ON a.usuario = m.usuario LEFT JOIN tot t ON t.usuario = m.usuario WHERE m.codigo = ?1
         ORDER BY pontos DESC, exatos DESC, jogos ASC, a.apelido`).bind(liga, ...jogos).all());
     } else {
-      ({ results: linhas } = await env.DB.prepare(`${totais(jogos, 1)} SELECT a.usuario, a.apelido, t.pontos, t.exatos, t.jogos FROM tot t JOIN apelidos a ON a.usuario = t.usuario
+      ({ results: linhas } = await env.DB.prepare(`${totais(jogos, 1)} SELECT a.usuario, a.apelido, t.pontos, t.exatos, t.jogos FROM tot t JOIN apelidos a ON a.usuario = t.usuario WHERE ${SEM_TESTE}
         ORDER BY t.pontos DESC, t.exatos DESC, t.jogos ASC, a.apelido LIMIT 5000`).bind(...jogos).all());
     }
     linhas = linhas || [];

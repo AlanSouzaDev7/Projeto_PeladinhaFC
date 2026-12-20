@@ -6,17 +6,24 @@
    É o próprio index.html com título, descrição, prévia de link (Open Graph), endereço canônico, dados estruturados
    (schema.org) e um texto inicial dentro do <main>, que o Google lê e o app substitui ao carregar. O torcedor vê
    o site normal: o app converte o endereço na rota com # (js/app.js, primeiras linhas).
+   Conteúdo no HTML, sem JavaScript: jogo (placar, gols, escalações, números), clube (campanha, jogos, elenco, artilheiros,
+   departamento médico, mercado) e jogador (temporada e últimos jogos). A descrição só promete o que está na página.
+   Temporada encerrada: arquivo/<ano>/ guarda todos os jogos; os que saíram da janela de rodadas do robô ficam em
+   /jogo/<ano>/<mandante>-x-<visitante> e não somem quando a temporada seguinte começa.
+   Páginas de entrada: /brasileirao-<ano>, /tabela-brasileirao-serie-a (b, c, d) e /artilharia-brasileirao.
    Escala: são arquivos estáticos na borda da Cloudflare, sem servidor no meio. Atualizam a cada publicação do robô.
    ========================================================================== */
 import fs from "node:fs";
 import path from "node:path";
 import vm from "node:vm";
+import zlib from "node:zlib";
 import { createRequire } from "node:module";
 
 const POS = { G: "Goleiro", D: "Defensor", M: "Meio-campista", F: "Atacante" };
 const escA = (t) => String(t ?? "").replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
 const escH = (t) => String(t ?? "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
 const ld = (o) => `<script type="application/ld+json">${JSON.stringify(o).replace(/</g, "\\u003c")}</script>`;
+const lerGz = (arq, padrao) => { try { return JSON.parse(zlib.gunzipSync(fs.readFileSync(arq))); } catch { return padrao; } };
 const lerJSON = (arq, padrao) => { try { return JSON.parse(fs.readFileSync(arq, "utf8")); } catch { return padrao; } };
 
 export function clubesDoSite(raiz) {
@@ -28,7 +35,7 @@ export function clubesDoSite(raiz) {
 }
 
 /* troca o cabeçalho do index.html e põe o texto inicial no <main> */
-function pagina(base, { titulo, descricao, url, imagem, tipoOg = "website", dados, corpo }) {
+function pagina(base, { titulo, h1, descricao, url, imagem, tipoOg = "website", dados, corpo }) {
   let h = base
     .replace(/<title>[^<]*<\/title>/, `<title>${escH(titulo)}</title>`)
     .replace(/<meta name="description" content="[^"]*"\s*\/?>/, `<meta name="description" content="${escA(descricao)}" />`)
@@ -37,19 +44,28 @@ function pagina(base, { titulo, descricao, url, imagem, tipoOg = "website", dado
     .replace(/<meta property="og:description" content="[^"]*"\s*\/?>/, `<meta property="og:description" content="${escA(descricao)}" />`)
     .replace(/<meta property="og:image" content="[^"]*"\s*\/?>/, `<meta property="og:image" content="${escA(imagem)}" />\n  <meta property="og:url" content="${escA(url)}" />\n  <meta property="og:locale" content="pt_BR" />`)
     .replace(/<meta charset="utf-8"\s*\/?>/, `<meta charset="utf-8" />\n  <base href="/" />`)
-    .replace("</head>", `  <link rel="canonical" href="${escA(url)}" />\n  ${ld(dados)}\n</head>`)
-    .replace(/<main id="view" class="view" tabindex="-1"><\/main>/, `<main id="view" class="view" tabindex="-1"><article class="wrap seo-inicial"><h1>${escH(titulo)}</h1>${corpo}</article></main>`);
+    .replace("</head>", `  <link rel="canonical" href="${escA(url)}" />\n  ${[].concat(dados).map(ld).join("\n  ")}\n</head>`)
+    .replace(/<main id="view" class="view" tabindex="-1"><\/main>/, `<main id="view" class="view" tabindex="-1"><article class="wrap seo-inicial"><h1>${escH(h1 || titulo)}</h1>${corpo}</article></main>`);
   return h;
 }
+
+/* descrição com no máximo 160 letras, cortada em palavra inteira */
+const curta = (t, n = 160) => { t = t.replace(/\s+/g, " ").trim(); if (t.length <= n) return t; const c = t.slice(0, n - 1); return `${c.slice(0, c.lastIndexOf(" "))}…`; };
+const dataBR = (d) => (/^\d{4}-\d{2}-\d{2}$/.test(d || "") ? `${d.slice(8, 10)}/${d.slice(5, 7)}/${d.slice(0, 4)}` : "data a definir");
+const num = (v, casas = 0) => Number(v || 0).toFixed(casas).replace(".", ",");
+const tab = (cab, linhas) => `<table><thead><tr>${cab.map((c) => `<th scope="col">${escH(c)}</th>`).join("")}</tr></thead><tbody>${linhas.map((l) => `<tr>${l.map((c) => `<td>${c}</td>`).join("")}</tr>`).join("")}</tbody></table>`;
+const trilha = (site, itens) => ({ "@context": "https://schema.org", "@type": "BreadcrumbList", itemListElement: itens.map(([nome, rel], i) => ({ "@type": "ListItem", position: i + 1, name: nome, item: `${site}${rel}` })) });
 
 export function geraPaginas({ raiz, saida, site, html }) {
   const require = createRequire(import.meta.url);
   const RESUMO = require(path.join(raiz, "js/resumo.js"));
   const CLUBS = clubesDoSite(raiz), byId = Object.fromEntries(CLUBS.map((c) => [c.id, c]));
-  const live = lerJSON(path.join(raiz, "dados/live-data.json"), {});
-  const squads = lerJSON(path.join(raiz, "dados/squads.json"), {}).SQUADS || {};
-  const forma = lerJSON(path.join(raiz, "dados/club-form.json"), {}).clubs || {};
-  const tabela = new Map((live.standings || []).map((r, i) => [r[0], { pos: i + 1, p: r[1], j: r[2], v: r[3], e: r[4], d: r[5], gp: r[6], gc: r[7] }]));
+  const dado = (n, padrao = {}) => lerJSON(path.join(raiz, "dados", `${n}.json`), padrao);
+  const live = dado("live-data"), squads = dado("squads").SQUADS || {}, forma = dado("club-form").clubs || {};
+  const linhasTab = (live.standings || []).map((r, i) => ({ id: r[0], pos: i + 1, p: r[1], j: r[2], v: r[3], e: r[4], d: r[5], gp: r[6], gc: r[7] }));
+  const tabela = new Map(linhasTab.map((r) => [r.id, r]));
+  const TEMPORADA = /\/(20\d\d) /.exec(live.updated || "")?.[1] || String(new Date().getFullYear());
+  const jogadores = Object.fromEntries(CLUBS.map((c) => [c.id, dado(`jogadores/${c.id}`)]));
   const ctx = {
     nome: (c) => byId[c]?.abbr || c,
     tabela: (c) => tabela.get(c),
@@ -57,74 +73,205 @@ export function geraPaginas({ raiz, saida, site, html }) {
   };
   const imagem = `${site}assets/marca/icone-1024.png`;
   const urls = [];
-  const grava = (rel, conteudo) => {
+  const grava = (rel, conteudo, quando) => {
     const arq = path.join(saida, `${rel}.html`);
     fs.mkdirSync(path.dirname(arq), { recursive: true });
     fs.writeFileSync(arq, conteudo);
     urls.push(`${site}${rel}`);
+    if (/^\d{4}-\d{2}-\d{2}$/.test(quando || "")) urls.quando[`${site}${rel}`] = quando;
   };
+  urls.quando = {}; // endereço -> dia em que o conteúdo mudou pela última vez (sitemap)
+  const ehJogador = new Set(Object.entries(squads).filter(([cid]) => byId[cid]).flatMap(([cid, l]) => l.filter((r) => r[4] && r[1]).map((r) => `${r[4]}-${cid}`)));
+  const linkJ = (aid, cid, nome) => (ehJogador.has(`${aid}-${cid}`) ? `<a href="/jogador/${aid}-${cid}">${escH(nome)}</a>` : escH(nome));
+  const linkC = (cid, nome) => (byId[cid] ? `<a href="/clube/${cid}">${escH(nome || byId[cid].abbr)}</a>` : escH(nome || cid));
 
-  // jogos (a janela de rodadas que o robô mantém)
-  const jogos = [];
+  /* ---------- jogos ---------- */
+  // a janela de rodadas que o robô mantém: endereço com a rodada (/jogo/vasco-x-vitoria-r38)
+  const jogos = [], porEspn = new Map(), pares = new Set(); // par: cada confronto tem um só jogo por mando na temporada
+  const par = (ano, h, a) => `${ano}|${h}|${a}`;
   for (const [rodada, lista] of Object.entries(live.fixtures || {})) {
     for (const g of lista || []) {
       const [home, away, hs, as, date, time, venue, espn, info] = g;
       if (!byId[home] || !byId[away]) continue;
       const st = info?.state === "post" || (hs != null && !info) ? "ft" : info?.state === "in" ? "progress" : "ns";
-      jogos.push({ id: `${home}-x-${away}-r${rodada}`, round: Number(rodada), home, away, hs, as, date, time, venue, espn, status: st, clock: info?.clock,
-        gols: (info?.gols || []).map((x) => ({ nome: x[1], clube: x[2], pen: !!x[3], contra: !!x[4] })) });
+      const m = { id: `${home}-x-${away}-r${rodada}`, round: Number(rodada), home, away, hs, as, date, time, venue, espn: String(espn || ""), status: st, clock: info?.clock,
+        gols: (info?.gols || []).map((x) => ({ aid: x[0], nome: x[1], clube: x[2], pen: !!x[3], contra: !!x[4] })) };
+      jogos.push(m); porEspn.set(m.espn, m); pares.add(par(String(date || TEMPORADA).slice(0, 4), home, away));
     }
   }
+  // o resto da temporada: do calendário de cada clube; e as temporadas guardadas em arquivo/<ano>/
+  const doCalendario = (clubes, ano, arquivado) => {
+    for (const [cid, d] of Object.entries(clubes || {})) {
+      for (const e of d.all || []) {
+        if (!e.home || e.lg !== "bra.1" || e.state !== "post" || !byId[cid] || !byId[e.oppId] || porEspn.has(String(e.id)) || pares.has(par(ano, cid, e.oppId)) || e.date.slice(0, 4) !== ano) continue;
+        const m = { id: `${ano}/${cid}-x-${e.oppId}`, ano, arquivado, home: cid, away: e.oppId, hs: e.gf, as: e.ga, date: e.date, time: e.time, venue: e.venue, espn: String(e.id), status: "ft", gols: [] };
+        jogos.push(m); porEspn.set(m.espn, m); pares.add(par(ano, cid, e.oppId));
+      }
+    }
+  };
+  doCalendario(forma, TEMPORADA, false);
+  const guardados = {}; // ano -> { jogadores, escalacoes } do arquivo
+  const ARQ = path.join(raiz, "arquivo");
+  for (const ano of fs.existsSync(ARQ) ? fs.readdirSync(ARQ).filter((x) => /^20\d\d$/.test(x) && x !== TEMPORADA) : []) {
+    const gz = (n) => lerGz(path.join(ARQ, ano, `${n}.json.gz`), {});
+    guardados[ano] = { jogadores: (c) => gz(`jogadores/${c}`), escalacoes: (c) => gz(`escalacoes-jogos/${c}`) };
+    for (const [rodada, lista] of Object.entries(gz("live-data").fixtures || {})) for (const g of lista || []) {
+      const [home, away, hs, as, date, time, venue, espn, info] = g;
+      if (!byId[home] || !byId[away] || hs == null || porEspn.has(String(espn)) || pares.has(par(ano, home, away))) continue;
+      const m = { id: `${home}-x-${away}-r${rodada}`, ano, arquivado: true, round: Number(rodada), home, away, hs, as, date, time, venue, espn: String(espn || ""), status: "ft",
+        gols: (info?.gols || []).map((x) => ({ aid: x[0], nome: x[1], clube: x[2], pen: !!x[3], contra: !!x[4] })) };
+      jogos.push(m); porEspn.set(m.espn, m); pares.add(par(ano, home, away));
+    }
+    doCalendario(gz("club-form").clubs, ano, true);
+  }
+  const memoria = new Map();
+  const uma = (k, f) => { if (!memoria.has(k)) memoria.set(k, f()); return memoria.get(k); };
+  const fonteJ = (m, c) => (m.arquivado ? uma(`j|${m.ano}|${c}`, () => guardados[m.ano].jogadores(c)) : jogadores[c]) || {};
+  const fonteE = (m, c) => (m.arquivado ? uma(`e|${m.ano}|${c}`, () => guardados[m.ano].escalacoes(c)) : uma(`e|${c}`, () => dado(`escalacoes-jogos/${c}`))) || {};
+  // números de um time no jogo, somando as linhas dos jogadores na súmula
+  function numeros(m, cid) {
+    const f = fonteJ(m, cid), iC = Object.fromEntries((f.campos || []).map((c, i) => [c, i]));
+    const lista = [];
+    for (const [aid, j] of Object.entries(f.jogadores || {})) {
+      const l = (j.jogos || []).find((x) => String(x[iC.eid]) === m.espn);
+      if (l) lista.push({ aid, nome: j.n, ...Object.fromEntries(["min", "g", "a", "ch", "alvo", "ca", "cv", "nota", "xg", "passes", "desarmes"].map((c) => [c, Number(l[iC[c]]) || 0])) });
+    }
+    if (!lista.length) return null;
+    const soma = (c) => lista.reduce((t, x) => t + x[c], 0);
+    return { lista, ch: soma("ch"), alvo: soma("alvo"), ca: soma("ca"), cv: soma("cv"), xg: soma("xg"), passes: soma("passes"), desarmes: soma("desarmes"), melhor: lista.filter((x) => x.nota).sort((a, b) => b.nota - a.nota)[0] };
+  }
+  function escalacao(m, cid) {
+    const e = fonteE(m, cid)[m.espn];
+    if (!e?.xi?.length) return "";
+    const nomes = e.xi.map((x) => linkJ(x[1], cid, x[2])).join(", ");
+    const entrou = (e.entraram || []).map((x) => linkJ(x[0], cid, x[1])).join(", ");
+    return `<h3>${escH(byId[cid].name)}${e.f ? ` (${escH(e.f)})` : ""}</h3><p>${nomes}.${entrou ? ` Entraram: ${entrou}.` : ""}</p>`;
+  }
+  const ultimos = (cid, antes, n = 5) => jogos.filter((x) => x.status === "ft" && (x.home === cid || x.away === cid) && x.date && x.date < antes).sort((a, b) => b.date.localeCompare(a.date)).slice(0, n);
+  const linhaJogo = (x) => `<li>${dataBR(x.date)}: <a href="/jogo/${x.id}">${escH(`${byId[x.home].abbr} ${x.hs} x ${x.as} ${byId[x.away].abbr}`)}</a></li>`;
   for (const m of jogos) {
-    const H = byId[m.home], A = byId[m.away], r = RESUMO.partida(m, ctx);
+    const H = byId[m.home], A = byId[m.away], nh = numeros(m, m.home), na = numeros(m, m.away);
+    if (m.status === "ft" && !m.gols.length) { // temporada inteira: quem marcou sai da súmula dos jogadores
+      for (const [c, n] of [[m.home, nh], [m.away, na]]) for (const x of n?.lista || []) for (let k = 0; k < x.g; k++) m.gols.push({ aid: x.aid, nome: x.nome, clube: c, pen: false, contra: false });
+    }
+    const passado = m.arquivado || !m.round; // sem rodada conhecida, a posição de hoje não diz nada daquele dia
+    const r = RESUMO.partida(m, passado ? { ...ctx, tabela: () => null, forma: () => "" } : ctx);
+    const rotulo = m.round ? `${m.round}ª rodada do Brasileirão` : `Brasileirão ${m.ano}`;
     const url = `${site}jogo/${m.id}`;
     const placar = m.status === "ft" ? `${H.abbr} ${m.hs} x ${m.as} ${A.abbr}` : `${H.abbr} x ${A.abbr}`;
-    const titulo = `${placar} — ${m.round}ª rodada do Brasileirão | Entre Linhas`;
-    const descricao = `${r.texto} Placar ao vivo, escalações, chance de vitória, onde assistir e voz da torcida.`.slice(0, 300);
+    const estadio = RESUMO.nomeEstadio(m.venue);
     const inicio = /^\d{4}-\d{2}-\d{2}$/.test(m.date || "") ? `${m.date}T${/^\d{2}:\d{2}$/.test(m.time || "") ? m.time : "00:00"}:00-03:00` : undefined;
+    const partes = [`<p>${escH(r.texto)}</p>`, `<ul><li>Data: ${dataBR(m.date)}${m.time ? `, ${escH(m.time)} (Brasília)` : ""}</li>${estadio ? `<li>Estádio: ${escH(estadio)}</li>` : ""}<li>Competição: ${escH(rotulo)}</li></ul>`];
+    if (m.status === "ft" && m.gols.length) partes.push(`<h2>Gols</h2><ul>${m.gols.map((g) => `<li>${linkJ(g.aid, g.clube, g.nome)} (${escH(byId[g.clube]?.abbr || "")})${g.pen ? ", de pênalti" : ""}${g.contra ? ", contra" : ""}</li>`).join("")}</ul>`);
+    const es = [escalacao(m, m.home), escalacao(m, m.away)].filter(Boolean);
+    if (es.length) partes.push(`<h2>Escalações</h2>${es.join("")}`);
+    if (nh && na) partes.push(`<h2>Números do jogo</h2>${tab(["", H.abbr, A.abbr], [["Finalizações", nh.ch, na.ch], ["No alvo", nh.alvo, na.alvo], ["Gols esperados (xG)", num(nh.xg, 2), num(na.xg, 2)], ["Desarmes", nh.desarmes, na.desarmes], ["Cartões amarelos", nh.ca, na.ca], ["Cartões vermelhos", nh.cv, na.cv]])}`
+      + (nh.melhor && na.melhor ? `<p>Melhores notas: ${linkJ(nh.melhor.aid, m.home, nh.melhor.nome)} (${num(nh.melhor.nota, 1)}) e ${linkJ(na.melhor.aid, m.away, na.melhor.nome)} (${num(na.melhor.nota, 1)}).</p>` : ""));
+    const volta = jogos.find((x) => x !== m && x.home === m.away && x.away === m.home && x.date?.slice(0, 4) === m.date?.slice(0, 4) && x.status === "ft");
+    if (volta) partes.push(`<h2>Outro jogo entre os dois na temporada</h2><ul>${linhaJogo(volta)}</ul>`);
+    if (m.status !== "ft" && m.date) for (const c of [m.home, m.away]) { const u = ultimos(c, m.date); if (u.length) partes.push(`<h2>Últimos jogos: ${escH(byId[c].name)}</h2><ul>${u.map(linhaJogo).join("")}</ul>`); }
+    partes.push(`<p>${linkC(m.home, H.name)} · ${linkC(m.away, A.name)} · <a href="/tabela-brasileirao-serie-a">Tabela do Brasileirão</a></p>`);
+    const tem = [es.length ? "escalações" : "", nh && na ? "finalizações, xG e notas" : ""].filter(Boolean).join(", ");
     grava(`jogo/${m.id}`, pagina(html, {
-      titulo, descricao, url, imagem, tipoOg: "article",
-      dados: { "@context": "https://schema.org", "@type": "SportsEvent", name: `${H.name} x ${A.name}`, sport: "Futebol", url, startDate: inicio,
-        eventStatus: "https://schema.org/EventScheduled", location: m.venue ? { "@type": "Place", name: RESUMO.estadio(m.venue).replace(/^n[oa] /, "") } : undefined,
-        homeTeam: { "@type": "SportsTeam", name: H.name }, awayTeam: { "@type": "SportsTeam", name: A.name }, description: r.texto,
-        superEvent: { "@type": "SportsEvent", name: "Campeonato Brasileiro Série A" } },
-      corpo: `<p>${escH(r.texto)}</p><p><a href="/clube/${m.home}">${escH(H.name)}</a> · <a href="/clube/${m.away}">${escH(A.name)}</a></p>`,
-    }));
+      titulo: `${placar} — ${rotulo} | Entre Linhas`, h1: `${placar}: ${rotulo}`, descricao: curta(`${r.texto}${tem ? ` Veja ${tem}.` : ""}`), url, imagem, tipoOg: "article",
+      dados: [{ "@context": "https://schema.org", "@type": "SportsEvent", name: `${H.name} x ${A.name}`, sport: "Futebol", url, startDate: inicio,
+        eventStatus: "https://schema.org/EventScheduled", location: estadio ? { "@type": "Place", name: estadio, address: { "@type": "PostalAddress", addressCountry: "BR" } } : undefined,
+        homeTeam: { "@type": "SportsTeam", name: H.name, url: `${site}clube/${m.home}` }, awayTeam: { "@type": "SportsTeam", name: A.name, url: `${site}clube/${m.away}` }, description: r.texto,
+        superEvent: { "@type": "SportsEvent", name: "Campeonato Brasileiro Série A" } }, trilha(site, [["Início", ""], ["Tabela do Brasileirão", "tabela-brasileirao-serie-a"], [placar, `jogo/${m.id}`]])],
+      corpo: partes.join(""),
+    }), m.status === "ft" ? m.date : undefined);
   }
 
-  // clubes
+  /* ---------- clubes ---------- */
+  const art = dado("player-stats").artilheiros || [], golsClube = dado("player-stats").artilhariaClubes || {}, dm = dado("departamento-medico").clubs || {};
+  const hoje = new Date(Date.now() - 3 * 3600e3).toISOString().slice(0, 10);
   for (const c of CLUBS) {
-    const t = tabela.get(c.id), url = `${site}clube/${c.id}`;
-    const prox = jogos.filter((m) => m.status !== "ft" && (m.home === c.id || m.away === c.id)).sort((a, b) => String(a.date).localeCompare(String(b.date))).slice(0, 3);
-    const campanha = t ? `${c.name} é ${t.pos}${c.id === "chapecoense" ? "ª" : "º"} no Brasileirão, com ${t.p} pontos em ${t.j} jogos (${t.v} vitórias, ${t.e} empates e ${t.d} derrotas; ${t.gp} gols marcados e ${t.gc} sofridos).` : "";
-    const descricao = `${campanha} Elenco, jogos, tabela, estatísticas, histórico desde 2023 e janela de transferências do ${c.name}.`.trim().slice(0, 300);
+    const t = tabela.get(c.id), url = `${site}clube/${c.id}`, f = c.id === "chapecoense";
+    const prox = (forma[c.id]?.all || []).filter((e) => e.state !== "post" && e.date >= hoje).slice(0, 5);
+    const ult = (forma[c.id]?.all || []).filter((e) => e.state === "post" && e.res).slice(-8).reverse();
+    const campanha = t ? `${c.name} é ${t.pos}${f ? "ª" : "º"} no Brasileirão, com ${t.p} pontos em ${t.j} jogos (${t.v} vitórias, ${t.e} empates e ${t.d} derrotas; ${t.gp} gols marcados e ${t.gc} sofridos).` : "";
+    const adv = (e) => (byId[e.oppId] ? linkC(e.oppId) : escH(e.opp || "a definir"));
+    const elenco = (squads[c.id] || []).filter((r) => r[1]);
+    const partes = [`<p>${escH(`${c.nick} · ${c.city} (${c.uf}) · fundado em ${c.founded} · ${c.stadium}`)}</p>`];
+    if (t) partes.push(`<h2>Campanha</h2><p>${escH(campanha)}</p>${tab(["Pos.", "Pontos", "Jogos", "Vitórias", "Empates", "Derrotas", "Gols pró", "Gols contra", "Saldo", "Aproveitamento"], [[`${t.pos}º`, t.p, t.j, t.v, t.e, t.d, t.gp, t.gc, t.gp - t.gc, `${t.j ? Math.round((t.p / (t.j * 3)) * 100) : 0}%`]])}`);
+    if (prox.length) partes.push(`<h2>Próximos jogos</h2><ul>${prox.map((e) => `<li>${dataBR(e.date)}${e.time ? `, ${escH(e.time)}` : ""}: ${e.home ? "em casa contra" : "fora contra"} ${adv(e)} (${escH(e.comp)})</li>`).join("")}</ul>`);
+    if (ult.length) partes.push(`<h2>Últimos resultados</h2><ul>${ult.map((e) => { const m = porEspn.get(String(e.id)), txt = `${e.gf} x ${e.ga}`; return `<li>${dataBR(e.date)}: ${{ V: "vitória", E: "empate", D: "derrota" }[e.res]} por ${m ? `<a href="/jogo/${m.id}">${txt}</a>` : txt} ${e.home ? "em casa contra" : "fora contra"} ${adv(e)} (${escH(e.comp)})</li>`; }).join("")}</ul>`);
+    const goleadores = (Array.isArray(golsClube[c.id]) ? golsClube[c.id] : art.filter((x) => x.club === c.id)).slice(0, 5);
+    if (goleadores.length) partes.push(`<h2>Artilheiros</h2><ul>${goleadores.map((x) => `<li>${linkJ(x.id, c.id, x.name)}: ${x.gols} gols</li>`).join("")}</ul>`);
+    const fora = (dm[c.id]?.ativos || []).filter((x) => x.oficial || (x.fontes || []).length >= 2);
+    partes.push(`<h2>Departamento médico</h2>${fora.length ? `<ul>${fora.map((x) => `<li>${linkJ(x.id, c.id, x.name)}: ${escH(x.status)}${x.parte ? ` (${escH(x.parte)})` : ""}, desde ${dataBR(x.desde)}</li>`).join("")}</ul>` : "<p>Nenhuma lesão confirmada por duas fontes.</p>"}`);
+    if (elenco.length) partes.push(`<h2>Elenco</h2><ul>${elenco.map((r) => `<li>${linkJ(r[4], c.id, r[1])}${POS[r[2]] ? `, ${POS[r[2]].toLowerCase()}` : ""}${r[3] ? `, ${r[3]} anos` : ""}</li>`).join("")}</ul>`);
+    const mc = dado(`mercado/${c.id}`), vt = mc.valorTotal;
+    if (vt) partes.push(`<h2>Mercado</h2><p>Valor estimado do elenco: € ${num(vt / 1e6, 1)} milhões. <a href="/#/clube/${c.id}/mercado">Monte a janela de transferências</a>.</p>`);
     grava(`clube/${c.id}`, pagina(html, {
-      titulo: `${c.name}: elenco, jogos e estatísticas no Brasileirão | Entre Linhas`, descricao, url, imagem,
-      dados: { "@context": "https://schema.org", "@type": "SportsTeam", name: c.name, alternateName: c.nick, sport: "Futebol", url, foundingDate: String(c.founded),
-        location: { "@type": "Place", name: `${c.city}, ${c.uf}` }, memberOf: { "@type": "SportsOrganization", name: "Campeonato Brasileiro Série A" } },
-      corpo: `<p>${escH(campanha)}</p><p>${escH(`${c.nick} · ${c.city} (${c.uf}) · fundado em ${c.founded} · ${c.stadium}`)}</p>${prox.length ? `<h2>Próximos jogos</h2><ul>${prox.map((m) => `<li><a href="/jogo/${m.id}">${escH(`${byId[m.home].abbr} x ${byId[m.away].abbr}`)}</a> ${escH(RESUMO.quando(m.date, m.time))}</li>`).join("")}</ul>` : ""}`,
+      titulo: `${c.name}: elenco, jogos e estatísticas no Brasileirão | Entre Linhas`, h1: c.name, descricao: curta(`${campanha} Próximos jogos, últimos resultados, elenco e artilheiros.`), url, imagem,
+      dados: [{ "@context": "https://schema.org", "@type": "SportsTeam", name: c.name, alternateName: c.nick, sport: "Futebol", url, foundingDate: String(c.founded),
+        location: { "@type": "Place", name: `${c.city}, ${c.uf}` }, memberOf: { "@type": "SportsOrganization", name: "Campeonato Brasileiro Série A" } }, trilha(site, [["Início", ""], [c.name, `clube/${c.id}`]])],
+      corpo: partes.join(""),
     }));
   }
 
-  // jogadores
+  /* ---------- jogadores ---------- */
   for (const [cid, elenco] of Object.entries(squads)) {
     const c = byId[cid];
     if (!c) continue;
     const carreiras = lerJSON(path.join(raiz, `dados/carreiras/${cid}.json`), {});
-    for (const [num, nome, pos, idade, aid] of elenco) {
+    const fj = jogadores[cid] || {}, iC = Object.fromEntries((fj.campos || []).map((k, i) => [k, i]));
+    for (const [nCamisa, nome, pos, idade, aid] of elenco) {
       if (!aid || !nome) continue;
       const chave = `${aid}-${cid}`, url = `${site}jogador/${chave}`;
       const passagens = (carreiras[aid] || []).map((x) => x.c).filter(Boolean);
       const unicos = passagens.filter((x, i) => passagens.indexOf(x) === i);
-      const sobre = `${nome} é ${(POS[pos] || "jogador").toLowerCase()} do ${c.name}${num != null ? `, camisa ${num}` : ""}${idade ? `, ${idade} anos` : ""}.`;
-      const carreira = unicos.length > 1 ? ` Carreira: ${unicos.join(", ")}.` : "";
+      const sobre = `${nome} é ${(POS[pos] || "jogador").toLowerCase()} do ${c.name}${nCamisa != null ? `, camisa ${nCamisa}` : ""}${idade ? `, ${idade} anos` : ""}.`;
+      const lista = (fj.jogadores?.[aid]?.jogos || []).filter((l) => l[iC.min] > 0);
+      const soma = (k) => lista.reduce((s2, l) => s2 + (Number(l[iC[k]]) || 0), 0);
+      const notas = lista.map((l) => Number(l[iC.nota]) || 0).filter(Boolean), media = notas.length ? notas.reduce((a, b2) => a + b2, 0) / notas.length : 0;
+      const partes = [], gols = soma("g"), ass = soma("a");
+      const temporada = lista.length ? `Na temporada ${TEMPORADA}, jogou ${lista.length} ${lista.length === 1 ? "partida" : "partidas"} (${soma("tit")} como titular), com ${gols} ${gols === 1 ? "gol" : "gols"} e ${ass} ${ass === 1 ? "assistência" : "assistências"}.` : `Ainda não entrou em campo pelo clube na temporada ${TEMPORADA}.`;
+      partes.push(`<p>${escH(`${sobre} ${temporada}`)}</p>`);
+      if (lista.length) {
+        const porComp = new Map();
+        for (const l of lista) { const k = l[iC.comp] || "Outras"; if (!porComp.has(k)) porComp.set(k, []); porComp.get(k).push(l); }
+        const linha = (rot, ls) => { const s3 = (k) => ls.reduce((x, l) => x + (Number(l[iC[k]]) || 0), 0); return [escH(rot), ls.length, s3("tit"), s3("min"), s3("g"), s3("a"), s3("ch"), num(s3("xg"), 2), s3("ca"), s3("cv")]; };
+        partes.push(`<h2>Estatísticas em ${TEMPORADA}</h2>${tab(["Competição", "Jogos", "Titular", "Minutos", "Gols", "Assistências", "Finalizações", "xG", "Amarelos", "Vermelhos"], [...[...porComp].map(([k, ls]) => linha(k, ls)), ...(porComp.size > 1 ? [linha("Total", lista)] : [])])}${media ? `<p>Nota média: ${num(media, 2)}.</p>` : ""}`);
+        partes.push(`<h2>Últimos jogos</h2><ul>${lista.slice().sort((a, b2) => String(b2[iC.date]).localeCompare(String(a[iC.date]))).slice(0, 5).map((l) => { const m = porEspn.get(String(l[iC.eid])), op = l[iC.opp], txt = `${l[iC.gf]} x ${l[iC.ga]}`; return `<li>${dataBR(l[iC.date])}: ${m ? `<a href="/jogo/${m.id}">${txt}</a>` : txt} contra ${byId[op] ? linkC(op) : escH(op || "adversário")} (${escH(l[iC.comp] || "")}), ${l[iC.min]} minutos${l[iC.g] ? `, ${l[iC.g]} gol${l[iC.g] > 1 ? "s" : ""}` : ""}${l[iC.nota] ? `, nota ${num(l[iC.nota], 1)}` : ""}</li>`; }).join("")}</ul>`);
+      }
+      if (unicos.length > 1) partes.push(`<h2>Carreira</h2><p>${escH(unicos.join(", "))}.</p>`);
+      partes.push(`<p>${linkC(cid, c.name)}</p>`);
       grava(`jogador/${chave}`, pagina(html, {
-        titulo: `${nome} (${c.abbr}): estatísticas, mapa de calor e carreira | Entre Linhas`,
-        descricao: `${sobre}${carreira} Jogos, gols, assistências, notas e mapa de calor na temporada.`.slice(0, 300), url, imagem, tipoOg: "profile",
-        dados: { "@context": "https://schema.org", "@type": "Person", name: nome, jobTitle: POS[pos] || "Jogador de futebol", url, memberOf: { "@type": "SportsTeam", name: c.name } },
-        corpo: `<p>${escH(sobre + carreira)}</p><p><a href="/clube/${cid}">${escH(c.name)}</a></p>`,
-      }));
+        titulo: `${nome} (${c.abbr}): estatísticas e carreira | Entre Linhas`, h1: nome,
+        descricao: curta(`${sobre} ${temporada}`), url, imagem, tipoOg: "profile",
+        dados: [{ "@context": "https://schema.org", "@type": "Person", name: nome, jobTitle: POS[pos] || "Jogador de futebol", url, memberOf: { "@type": "SportsTeam", name: c.name, url: `${site}clube/${cid}` } }, trilha(site, [["Início", ""], [c.name, `clube/${cid}`], [nome, `jogador/${chave}`]])],
+        corpo: partes.join(""),
+      }), lista.length ? lista.map((l) => String(l[iC.date])).sort().at(-1) : undefined);
     }
+  }
+
+  /* ---------- páginas de entrada: o que as pessoas procuram ---------- */
+  const entrada = (rel, titulo, h1, descricao, corpo, quando) => grava(rel, pagina(html, { titulo: `${titulo} | Entre Linhas`, h1, descricao: curta(descricao), url: `${site}${rel}`, imagem,
+    dados: [{ "@context": "https://schema.org", "@type": "WebPage", name: titulo, url: `${site}${rel}`, inLanguage: "pt-BR" }, trilha(site, [["Início", ""], [h1, rel]])], corpo }), quando);
+  const CAB = ["Pos.", "Clube", "P", "J", "V", "E", "D", "GP", "GC", "SG"];
+  const linhaT = (r, nome) => [r.pos, nome, r.p, r.j, r.v, r.e, r.d, r.gp, r.gc, r.gp - r.gc];
+  if (linhasTab.length) entrada("tabela-brasileirao-serie-a", `Tabela do Brasileirão Série A ${TEMPORADA}`, `Tabela do Brasileirão Série A ${TEMPORADA}`, `Classificação do Brasileirão Série A ${TEMPORADA}: ${linhasTab.slice(0, 3).map((r) => `${r.pos}º ${byId[r.id]?.abbr} (${r.p})`).join(", ")}. Pontos, vitórias e saldo dos 20 clubes.`,
+    `<p>Atualizada em ${escH(live.updated)}.</p>${tab(CAB, linhasTab.map((r) => linhaT(r, linkC(r.id))))}<p><a href="/artilharia-brasileirao">Artilharia</a> · <a href="/brasileirao-2027">Calendário de 2027</a></p>`);
+  for (const l of ["b", "c", "d"]) {
+    const d = dado(`competicoes/serie-${l}`), ls = d.grupos?.length === 1 ? d.grupos[0].linhas : d.geral?.length ? d.geral : null; // "geral" soma os mata-matas
+    if (!ls?.length) continue;
+    const L = l.toUpperCase(), camp = d.encerrado && d.campeao?.nome ? ` Campeão: ${d.campeao.nome}.` : "";
+    entrada(`tabela-brasileirao-serie-${l}`, `Tabela do Brasileirão Série ${L} ${d.temporada}`, `Tabela do Brasileirão Série ${L} ${d.temporada}`, `Classificação do Brasileirão Série ${L} ${d.temporada}.${camp} Pontos, vitórias e saldo de cada clube.`,
+      `<p>Atualizada em ${escH(d.updated)}.${escH(camp)}</p>${tab(CAB, ls.map((r, i) => linhaT({ ...r, pos: r.pos || i + 1 }, escH(r.nome))))}`);
+  }
+  if (art.length) entrada("artilharia-brasileirao", `Artilharia do Brasileirão ${TEMPORADA}`, `Artilharia do Brasileirão ${TEMPORADA}`, `Artilheiros do Brasileirão Série A ${TEMPORADA}: ${art.slice(0, 3).map((x) => `${x.name} (${x.gols})`).join(", ")}.`,
+    tab(["Pos.", "Jogador", "Clube", "Gols", "Jogos", "Assistências"], art.slice(0, 30).map((x) => [x.pos, linkJ(x.id, x.club, x.name), linkC(x.club), x.gols, x.jogos, x.assist])));
+  for (const ano of fs.existsSync(path.join(raiz, "dados/temporadas")) ? fs.readdirSync(path.join(raiz, "dados/temporadas")).map((f) => f.replace(/\.json$/, "")).filter((x) => /^20\d\d$/.test(x)) : []) {
+    const T = dado(`temporadas/${ano}`), extra = { fortaleza: "Fortaleza", juventude: "Juventude", novorizontino: "Novorizontino", "vila-nova": "Vila Nova" };
+    if (!T.jogos?.length) continue;
+    const nome = (c) => byId[c]?.abbr || extra[c] || c, rodadas = [...new Set(T.jogos.map((j) => j.rodada))];
+    const lado = (c) => linkC(c, nome(c));
+    entrada(`brasileirao-${ano}`, `Brasileirão ${ano}: tabela de jogos, datas e clubes`, `Brasileirão ${ano}`, `Brasileirão Série A ${ano}: começa em ${dataBR(T.inicio)} e termina em ${dataBR(T.fim)}. As 38 rodadas, os 20 clubes e quem subiu e caiu.`,
+      `<p>${escH(`O campeonato começa em ${dataBR(T.inicio)} e termina em ${dataBR(T.fim)}, com 38 rodadas e 20 clubes. Pausa de ${dataBR(T.pausa.de)} a ${dataBR(T.pausa.ate)}: ${T.pausa.motivo}. Os estaduais vão de ${dataBR(T.estaduais.de)} a ${dataBR(T.estaduais.ate)}.`)}</p>
+      <p>Subiram: ${T.sobem.map((c) => escH(nome(c))).join(", ")}. Caíram para a Série B: ${T.caem.map(lado).join(", ")}.</p><p>${escH(`Fonte: ${T.fonte.nome}, ${dataBR(T.fonte.data)}. Dias e horários exatos saem em blocos, com a tabela detalhada.`)}</p>
+      ${rodadas.map((r) => { const js = T.jogos.filter((j) => j.rodada === r); return `<h2>${r}ª rodada (${dataBR(js[0].data)})</h2><ul>${js.map((j) => `<li>${lado(j.casa)}${j.gols ? ` ${j.gols[0]} x ${j.gols[1]} ` : " x "}${lado(j.fora)}${j.hora ? `, ${dataBR(j.data)} às ${escH(j.hora)}` : ""}</li>`).join("")}</ul>`; }).join("")}`);
   }
   return urls;
 }

@@ -83,7 +83,7 @@
     return 0;
   }
   function tabelaRanking(r) {
-    if (!r.linhas.length) return `<p class="bl-txt">${r.rodada ? "Ninguém pontuou nos jogos encerrados desta rodada." : r.liga ? "Ninguém da liga pontuou ainda." : "O ranking aparece depois do primeiro jogo encerrado com palpites."}</p>`;
+    if (!r.linhas.length) return `<p class="bl-txt">${r.rodada ? "Ninguém pontuou nos jogos encerrados desta rodada." : r.liga ? "Ninguém da liga pontuou ainda." : `O ranking está aberto: seja o primeiro a pontuar. Dê seu palpite nos próximos jogos, crie uma liga e chame os amigos.`}</p>`;
     // rei da rodada: quem fez mais pontos nos jogos dela (empate divide a coroa)
     const rei = (x) => r.rodada && x.pos === 1 && x.pontos > 0;
     const linha = (x) => `<tr class="${x.voce ? "voce" : ""}${rei(x) ? " bl-rei" : ""}"><td>${n(x.pos)}º</td><th scope="row">${esc(x.apelido)}${x.voce ? " <small>(você)</small>" : ""}${rei(x) ? ' <span class="bl-coroa">Rei da rodada</span>' : ""}</th><td><b>${n(x.pontos)}</b></td><td>${n(x.exatos)}</td><td>${n(x.jogos)}</td></tr>`;

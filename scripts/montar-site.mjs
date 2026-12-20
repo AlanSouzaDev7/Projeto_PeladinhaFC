@@ -95,13 +95,19 @@ fs.appendFileSync(path.join(SAIDA, "_headers"), "/js/jogadores/*\n  Cache-Contro
 
 fs.writeFileSync(path.join(SAIDA, "robots.txt"), `User-agent: *\nAllow: /\nDisallow: /dados/\nSitemap: ${SITE}sitemap.xml\n`);
 const hoje = new Date().toISOString().slice(0, 10);
-fs.writeFileSync(path.join(SAIDA, "sitemap.xml"), `<?xml version="1.0" encoding="UTF-8"?>
-<!-- Entre Linhas · autor: Alan Evangelista de Souza Martins. Página inicial + uma página por jogo, clube e jogador (scripts/paginas-busca.mjs). -->
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>${SITE}</loc><lastmod>${hoje}</lastmod><changefreq>hourly</changefreq></url>
-${PAGINAS.map((u) => `  <url><loc>${u}</loc><lastmod>${hoje}</lastmod><changefreq>${u.includes("/jogo/") ? "hourly" : "daily"}</changefreq></url>`).join("\n")}
-</urlset>
-`);
+// um sitemap por tipo de página e o índice (sitemap.xml continua sendo o endereço do robots.txt e do Search Console);
+// lastmod é o dia em que o conteúdo mudou: a data do jogo encerrado ou do último jogo do jogador
+const CREDITO = "<!-- Entre Linhas · autor: Alan Evangelista de Souza Martins (scripts/paginas-busca.mjs). -->";
+const tipoDe = (u) => (/\/(jogo|clube|jogador)\//.exec(u)?.[1] || "paginas");
+const MAPAS = { paginas: [SITE], clube: [], jogo: [], jogador: [] };
+for (const u of PAGINAS) MAPAS[tipoDe(u)].push(u);
+const NOME_MAPA = { paginas: "sitemap-paginas.xml", clube: "sitemap-clubes.xml", jogo: "sitemap-jogos.xml", jogador: "sitemap-jogadores.xml" };
+const mapas = Object.entries(MAPAS).filter(([, l]) => l.length).map(([t, l]) => {
+  const mod = (u) => PAGINAS.quando?.[u] || hoje;
+  fs.writeFileSync(path.join(SAIDA, NOME_MAPA[t]), `<?xml version="1.0" encoding="UTF-8"?>\n${CREDITO}\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${l.map((u) => `  <url><loc>${u}</loc><lastmod>${mod(u)}</lastmod></url>`).join("\n")}\n</urlset>\n`);
+  return `  <sitemap><loc>${SITE}${NOME_MAPA[t]}</loc><lastmod>${l.map(mod).sort().at(-1)}</lastmod></sitemap>`;
+});
+fs.writeFileSync(path.join(SAIDA, "sitemap.xml"), `<?xml version="1.0" encoding="UTF-8"?>\n${CREDITO}\n<sitemapindex xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${mapas.join("\n")}\n</sitemapindex>\n`);
 // 404 de verdade: o Cloudflare Pages devolvia a página inicial com "200 OK" para qualquer endereço (/.env, /.git/config,
 // /wrangler.toml...), e robôs de varredura insistiam achando que o arquivo existia. Com o 404.html, endereço inexistente
 // responde 404 (as rotas do site são por # e as páginas /jogo/, /clube/ e /jogador/ são arquivos gerados acima)

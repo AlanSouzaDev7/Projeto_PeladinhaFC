@@ -1,14 +1,20 @@
 /* © 2026 Alan Evangelista de Souza Martins (AlanSouzaDev7). Autor: Alan Evangelista de Souza Martins. Todos os direitos reservados. Uso, cópia ou redistribuição só com autorização do autor (veja LICENSE). */
 /* ==========================================================================
    PLACAR — aplicação (SPA com rotas por hash, sem dependências)
-   Páginas para buscadores (/jogo/<id>, /clube/<id>, /jogador/<chave>, geradas por scripts/paginas-busca.mjs): o
-   endereço vira a rota com # logo ao abrir, antes do roteador.
+   Páginas para buscadores (/jogo/<id>, /clube/<id>, /jogador/<chave>, /brasileirao-2027... geradas por
+   scripts/paginas-busca.mjs): o endereço fica como está (é o canônico, o que o Google indexa e a pessoa copia) e o
+   roteador lê a rota dele. Ao navegar dali, o endereço volta para /#/... sem recarregar a página.
    ========================================================================== */
 (async () => {
-  { // /jogo/x, /clube/x, /jogador/x -> #/partida/x, #/clube/x, #/jogador/x (mesma página, sem recarregar)
-    const p = /^\/(jogo|clube|jogador)\/([\w-]{1,80})(?:\.html)?\/?$/.exec(location.pathname);
-    if (p && !location.hash) history.replaceState(null, "", `/#/${p[1] === "jogo" ? "partida" : p[1]}/${p[2]}`);
+  const ENTRADAS = { "tabela-brasileirao-serie-a": "/tabela", "tabela-brasileirao-serie-b": "/copa/serie-b/classificacao", "tabela-brasileirao-serie-c": "/copa/serie-c/classificacao", "tabela-brasileirao-serie-d": "/copa/serie-d/classificacao", "artilharia-brasileirao": "/tabela/gols", "brasileirao-2027": "/brasileirao-2027" };
+  // rota do endereço sem #: /jogo/x -> /partida/x, /clube/x, /jogador/x; null quando é a página inicial
+  function rotaDoCaminho() {
+    const c = location.pathname.replace(/(\.html)?\/?$/, ""), p = /^\/(jogo|clube|jogador)\/([\w-]{1,80})$/.exec(c);
+    if (p) return `/${p[1] === "jogo" ? "partida" : p[1]}/${p[2]}`;
+    if (/^\/jogo\/20\d\d\/[\w-]{1,80}$/.test(c)) return "/arquivo"; // jogo de outra rodada ou temporada: a própria página já traz tudo
+    return ENTRADAS[c.slice(1)] || null;
   }
+  const paginaPronta = document.querySelector("#view .seo-inicial")?.outerHTML || "", tituloPronto = document.title, caminhoPronto = location.pathname; // o conteúdo que veio no HTML
   await window.PD_BOOT; // dados ao vivo da API, quando ela estiver rodando
   const { CLUBS, byId, REAL, buildStandings, realMatches } = window.PD;
   let { ROUND, ROUNDS } = window.PD;
@@ -44,8 +50,24 @@
       const k = g[4] ? Date.parse(`${g[4]}T${g[5] || "23:59"}:00-03:00`) : Infinity;
       if (k < bk) { bk = k; best = g; }
     }
-    return best ? (best[0] === id ? best[1] : best[0]) : rowOf(id).next;
+    return best ? (best[0] === id ? best[1] : best[0]) : window.PD.encerrado() ? null : rowOf(id).next;
   };
+  /* próximo jogo do clube em qualquer competição, só com data de hoje em diante (calendário do clube, js/club-form.js) */
+  const proximoJogo = (id) => {
+    const hoje = dayKey(new Date());
+    return (window.CLUB_FORM?.clubs?.[id]?.all || []).filter((e) => e.state !== "post" && e.date >= hoje)
+      .sort((a, b) => (a.date + (a.time || "99") < b.date + (b.time || "99") ? -1 : 1))[0] || null;
+  };
+  function proximoHTML(id) {
+    const e = proximoJogo(id), c = byId[id];
+    if (e) {
+      const o = calOpp(e), quando = `${e.date.slice(8, 10)}/${e.date.slice(5, 7)}/${e.date.slice(0, 4)}${e.time ? `, ${e.time}` : ""}`;
+      const dentro = `${crest(c, 46)}<span class="vs">VS</span>${calCrest(e, 46)}<div style="margin-left:6px"><b>${SEG.esc(o?.name || e.opp || "A definir")}</b><br/><small style="color:var(--text-3)">${SEG.esc(e.comp)} · ${quando} · ${e.home ? "em casa" : "fora"}</small></div>`;
+      return `<div class="card-h">Próximo jogo</div>${o ? `<a class="derby" href="#/clube/${o.id}">${dentro}</a>` : `<div class="derby">${dentro}</div>`}`;
+    }
+    const n = byId[nextOf(id)];
+    return n ? `<div class="card-h">Próximo jogo</div><a class="derby" href="#/clube/${n.id}">${crest(c, 46)}<span class="vs">VS</span>${crest(n, 46)}<div style="margin-left:6px"><b>${n.name}</b><br/><small style="color:var(--text-3)">${rowOf(n.id).pos}º · ${rowOf(n.id).p} pts</small></div></a>` : "";
+  }
 
   /* ---------- utilidades ---------- */
   const ICON = {
@@ -176,13 +198,16 @@
         : empty("Nenhuma lesão noticiada nos últimos 21 dias.")];
     }
     const cap = (t) => t.charAt(0).toUpperCase() + t.slice(1);
-    const li = (p) => `<li class="dm-li">${num(p.id)}<b>${SEG.esc(p.name)}${p.base ? ` <i class="dm-base" title="Jogador da base, fora do elenco cadastrado na ESPN">base</i>` : ""}</b><span class="ps-v dm-st ${DM_ST[p.status] || ""}">${SEG.esc(p.status)}</span>
+    // um veículo só, sem o site do clube, é rumor: não conta como desfalque nem ganha o selo "lesionado"
+    c.ativos.forEach((p) => { if (p.fontes?.length < 2 && !p.oficial) p.confirmado = false; });
+    const certos = c.ativos.filter((p) => p.confirmado).length, rumores = c.ativos.length - certos;
+    const li = (p) => `<li class="dm-li">${num(p.id)}<b>${SEG.esc(p.name)}${p.base ? ` <i class="dm-base" title="Jogador da base, fora do elenco cadastrado na ESPN">base</i>` : ""}</b><span class="ps-v dm-st ${p.confirmado ? DM_ST[p.status] || "" : "warn"}">${p.confirmado ? SEG.esc(p.status) : "rumor"}</span>
       <span class="ps-sub">${[p.parte ? cap(SEG.esc(p.parte)) : null, `desde ${fmt(p.desde)}`, p.jogosFora ? `fora de ${p.jogosFora} jogo${p.jogosFora > 1 ? "s" : ""}` : null, p.ultimoJogo ? `último jogo em ${fmt(p.ultimoJogo)}` : "sem jogos no Brasileirão"].filter(Boolean).join(" · ")}</span>
-      <span class="ps-tag ${p.confirmado ? "ok" : "warn"}">${p.oficial ? "site oficial · " : ""}${p.confirmado ? `confirmado · ${p.fontes.length} veículo${p.fontes.length > 1 ? "s" : ""}` : "1 fonte · sem confirmação"}</span>
+      <span class="ps-tag ${p.confirmado ? "ok" : "warn"}">${p.oficial ? "site oficial · " : ""}${p.confirmado ? `confirmado · ${p.fontes.length} veículo${p.fontes.length > 1 ? "s" : ""}` : "rumor · 1 fonte"}</span>
       ${(full ? p.noticias.slice(0, 4) : p.noticias.slice(0, 1)).map((x) => dmSrc(x, fmt)).join("")}</li>`;
     const vistos = c.historico.length;
     const reps = (c.setoristas || []).length ? `<li class="ps-note dm-reps"><b>Setoristas monitorados</b><span>${c.setoristas.map((r) => `${SEG.esc(r.nome)}${r.veiculo ? ` (${SEG.esc(r.veiculo)})` : ""}`).join(" · ")}</span></li>` : "";
-    return ["dm", "Departamento médico", `${c.ativos.length ? `${c.ativos.length} fora` : "elenco à disposição"} · ${vistos} saída${vistos === 1 ? "" : "s"} do DM na temporada`, c.ativos.length
+    return ["dm", "Departamento médico", `${certos ? `${certos} fora` : "elenco à disposição"}${rumores ? ` · ${rumores} rumor${rumores > 1 ? "es" : ""}` : ""} · ${vistos} saída${vistos === 1 ? "" : "s"} do DM na temporada`, c.ativos.length
       ? c.ativos.slice(0, full ? 99 : Math.max(n, 5)).map(li).join("") + (full ? reps : "")
       : empty("Ninguém no departamento médico: todos jogaram, foram relacionados ou não há notícia de lesão.") + (full ? reps : "")];
   }
@@ -217,6 +242,7 @@
         ? (() => { const max = d.reservas[0].minutos || 1; return d.reservas.slice(0, full ? 99 : 5).map((p) => `<li>${num(p.id)}<b>${SEG.esc(p.name)}</b><span class="ps-sub">${p.jogos} jogos · ${p.banco ?? p.jogos - p.titular} saindo do banco · ${p.titular} titular</span><span class="ps-v">${p.minutos}'</span><span class="ps-bar"><i data-w="${((p.minutos / max) * 100).toFixed(1)}"></i></span></li>`).join(""); })()
         : empty("Sem reservas com minutos.")],
     ];
+    if (window.PD.encerrado()) blocks.splice(0, 1); // campeonato encerrado: ninguém está pendurado
     if (full && window.DM?.clubs?.[id]) blocks.push(dmHistBlock(window.DM.clubs[id], num, fmt, empty));
     const foot = `<div class="source">Súmulas: ${SEG.esc(d.fontes?.sumulas || "ESPN")} · ${d.jogos} jogos do Brasileirão · ${window.DM ? `departamento médico: imprensa nacional e local, site oficial, setoristas e relacionados da ESPN (atualizado em ${SEG.esc(window.DM.updated)}) · ` : ""}pendurados conferidos em ${(d.fontes?.imprensa || []).length ? SEG.esc(d.fontes.imprensa.join(", ")) : "ge.globo, ESPN, UOL, Lance, Gazeta Esportiva e Terra"} e com os setoristas · atualizado em ${SEG.esc(all.updated)}</div>`;
     const grid = `<div class="pstats ${full ? "full" : ""}">${blocks.map(([k, t, sub, li]) => `<section class="ps-b ps-${k}"><h4>${t}<small>${sub}</small></h4><ul>${li}</ul></section>`).join("")}</div>`;
@@ -417,13 +443,7 @@
   }
 
   /* ---------- nome do estádio: a ESPN escreve os brasileiros sem acento ("Estadio do Maracana") ---------- */
-  const ESTADIO_BR = /\b(do|da|dos|das)\b|Mineir|Beira-Rio|Maracan|Manoel Barradas|Barrad|José Maria de Campos|Evandro Almeida|Baen|Eucaliptos|Magalhães|Lourival|Morumb|Pacaembu|Nilton Santos|São Januário|Couto Pereira|Vila Belmiro|Fonte Nova|Castelão|Mangueir|Cícero|Cicero|Lucarelli|Brinco de Ouro|Moça Bonita|Raulino|Independência|Serra Dourada|Arruda|Ilha do Retiro|Almeidão|Kleber Andrade|Bezerrão|Mané Garrincha|Estadual|Municipal [A-ZÁÉÍÓÚ][a-zà-ÿ]+ (de|do|da) /;
-  const estadio = (v) => {
-    if (!v) return "";
-    let s = String(v).replace(/\bMaracana\b/, "Maracanã").replace(/\bCicero\b/, "Cícero").replace(/\bBaenao\b/, "Baenão");
-    if (/^Estadio /.test(s) && ESTADIO_BR.test(s.slice(8))) s = "Estádio " + s.slice(8);
-    return s;
-  };
+  const estadio = (v) => window.RESUMO.nomeEstadio(v); // tabela de nomes em js/resumo.js
 
   /* ---------- aba Partidas: temporada inteira (resultados e jogos por vir), por mês, com filtro de competição ---------- */
   const MESES = ["janeiro", "fevereiro", "março", "abril", "maio", "junho", "julho", "agosto", "setembro", "outubro", "novembro", "dezembro"];
@@ -935,6 +955,7 @@
       <section>
         <h2 class="sr-only">Placar ao vivo do Brasileirão Série A 2026 — ${round}ª rodada</h2>
         ${window.PERGUNTE ? PERGUNTE.atalho() : ""}
+        ${window.TEMPORADA ? TEMPORADA.cartao() : ""}
         <div class="card">
           <div class="round-nav">
             <button data-round="${ROUNDS[ri - 1] ?? ""}" ${ri > 0 ? "" : "disabled"} aria-label="Rodada anterior">‹</button>
@@ -1008,6 +1029,11 @@
   }
   // cenas de dia (mais claras) pedem uma sombra mais forte atrás do texto do topo
   const SCRIM = { bahia: 0.8, mirassol: 0.84, chapecoense: 0.62, coritiba: 0.6 };
+  // temporada encerrada: no lugar da previsão, como o clube terminou
+  function fimCard(id) {
+    const r = rowOf(id), t = window.VAGAS?.REGRAS?.temporada || "";
+    return `<div class="card reveal" data-fim-temporada><div class="card-h">Brasileirão ${t} encerrado</div><div class="card-b"><b style="font-size:20px">${r.pos === 1 ? `Campeão brasileiro de ${t}` : `${r.pos}º lugar`}</b><p class="tc-txt">${r.p} pontos em ${r.j} jogos: ${r.w} vitórias, ${r.d} empates e ${r.l} derrotas (${r.pct}% de aproveitamento).</p></div></div>`;
+  }
   function pageClub(id, tab = "geral", extra) {
     const c = byId[id];
     if (!c) return pageNotFound();
@@ -1026,7 +1052,7 @@
           <div class="kpi" style="--i:3"><small>Saldo</small><b data-count="${r.sg}" data-sign>0</b><em>${r.gf} marcados · ${r.ga} sofridos</em></div>
         </div>
         ${calendarCard(id)}
-        ${window.PREVISAO ? PREVISAO.cardClube(id) : ""}
+        ${window.PD.encerrado() ? fimCard(id) : window.PREVISAO ? PREVISAO.cardClube(id) : ""}
         <div class="grid-2">
           <div>
             <div class="card reveal">
@@ -1059,8 +1085,7 @@
                 <div><b>${r.cv}</b><small>cartões vermelhos</small></div>
               </div>
             </div>
-            ${byId[nextOf(id)] ? `<div class="card reveal"><div class="card-h">Próximo adversário</div>
-              <a class="derby" href="#/clube/${nextOf(id)}">${crest(c, 46)}<span class="vs">VS</span>${crest(byId[nextOf(id)], 46)}<div style="margin-left:6px"><b>${byId[nextOf(id)].name}</b><br/><small style="color:var(--text-3)">${rowOf(nextOf(id)).pos}º · ${rowOf(nextOf(id)).p} pts</small></div></a></div>` : ""}
+            <div class="card reveal" data-proximo="${id}"${proximoHTML(id) ? "" : " hidden"}>${proximoHTML(id)}</div>
             ${scorersCard(5, id)}
             ${c.idol ? `<div class="card idol reveal${c.idolPhoto ? " has-photo" : ""}">${c.idolPhoto ? `<img class="idol-photo" src="${c.idolPhoto}" alt="" loading="lazy" referrerpolicy="no-referrer" data-sem-foto />` : ""}<div class="eyebrow" style="color:inherit;opacity:.92;text-shadow:0 1px 3px rgb(0 0 0 / .5)">Ídolo eterno</div><h4>${c.idol}</h4>${c.idolPhoto ? `<small class="idol-credit">Foto: Wikimedia Commons</small>` : ""}</div>` : ""}
             ${LIVE.hasNews() ? `<div class="card news" data-news="${id}"><div class="card-h">Últimas notícias <small>Google Notícias</small></div><ul><li class="mam-empty">Buscando notícias…</li></ul></div>` : ""}
@@ -1319,6 +1344,9 @@
   /* ---------- rankings do campeonato (subpáginas de #/tabela) ----------
      cada ranking: título, ordem, valor principal e colunas extras */
   const avg = (n, j) => (j ? n / j : 0).toFixed(2).replace(".", ",");
+  // título da janela das páginas que não dependem de dados
+  const TITULOS = { "brasileirao-2027": "Brasileirão 2027: jogos, datas e clubes", tabela: "Tabela do Brasileirão Série A", clubes: "Clubes do Brasileirão Série A", privacidade: "Privacidade e termos de uso", sobre: "Sobre o projeto" };
+  const ABAS_TIT = { partidas: "jogos", escalacoes: "escalações", historico: "histórico", elenco: "elenco", mercado: "janela de transferências", estatisticas: "estatísticas", comparar: "comparação", tabela: "tabela" };
   const RANKINGS = {
     gols: {
       title: "Gols por clube", kpi: "Gols", lead: "Quantos gols cada clube marcou no Brasileirão, do que mais marcou ao que menos marcou.",
@@ -1464,7 +1492,7 @@
     const ordem = Object.fromEntries(base.map((r, i) => [r.id, i]));
     rows.sort((x, y) => y.p - x.p || y.w - x.w || (y.gf - y.ga) - (x.gf - x.ga) || y.gf - x.gf || ordem[x.id] - ordem[y.id]);
     rows.forEach((r, i) => {
-      r.sg = r.gf - r.ga; r.pct = r.j ? Math.floor((r.p / (r.j * 3)) * 100) : 0;
+      r.sg = r.gf - r.ga; r.pct = window.PD.aprov(r.p, r.j);
       r.mov = ordem[r.id] - i; r.pos = i + 1;
       if (r.n) r.vivo = { sim: true, n: r.n, dp: r.dp, res: r.res };
     });
@@ -1718,9 +1746,10 @@
      Roteador + transições
      ========================================================================== */
   function parse() {
+    const daPagina = !location.hash && rotaDoCaminho();
     // só letras, números e hífen: qualquer outra coisa no endereço vira "página não existe"
     const ok = (x, longo) => (x == null || ((longo ? /^[\w-]{0,400}$/ : /^[\w-]{0,60}$/).test(x) && !(x in Object.prototype)) ? x : "-invalido-");
-    const [, page = "", id, tab, extra] = location.hash.replace(/^#/, "").split("?")[0].split("/").map((x, i) => ok(x, i === 4)); // o 4º trecho leva o código do elenco compartilhado
+    const [, page = "", id, tab, extra] = (daPagina || location.hash.replace(/^#/, "")).split("?")[0].split("/").map((x, i) => ok(x, i === 4)); // o 4º trecho leva o código do elenco compartilhado
     return { page, id, tab, extra };
   }
 
@@ -1728,7 +1757,7 @@
       r.page === "" ? pageHome() :
       r.page === "clubes" ? pageClubs() :
       r.page === "clube" ? pageClub(r.id, r.tab, r.extra) :
-      r.page === "partida" ? pageMatch(r.id) :
+      r.page === "partida" ? (!findMatch(r.id) && paginaPronta && !location.hash ? paginaPronta : pageMatch(r.id)) : // jogo de temporada passada: a página guardada
       r.page === "tabela" ? (r.id ? pageRanking(r.id) : pageTable()) :
       r.page === "bora-pro-jogo" ? LINEUP.pageBora(r.id, r.tab) :
       r.page === "simulador" ? pageSim(r.id) :
@@ -1743,6 +1772,8 @@
       r.page === "pergunte" && window.PERGUNTE ? PERGUNTE.page() :
       window.PAINEL && r.page === PAINEL.ROTA_ADMIN ? PAINEL.page() :
       r.page === "widgets" && window.WIDGETS ? WIDGETS.page() :
+      r.page === "brasileirao-2027" && window.TEMPORADA ? TEMPORADA.page() :
+      r.page === "arquivo" && paginaPronta ? paginaPronta :
       r.page === "sobre" ? pageAbout() :
       r.page === "privacidade" ? PRIVACIDADE.page() : pageNotFound();
   /* competição em tela: Brasileirão (o site de sempre) ou Libertadores, Sul-Americana, Copa do Brasil e estaduais
@@ -1773,7 +1804,9 @@
     stamp(view);
     const navKey = r.page === "" || r.page === "partida" || r.page === "copa" ? "home" : r.page === "clube" || r.page === "jogador" ? "clubes" : r.page;
     $$("[data-nav]").forEach((a) => a.classList.toggle("active", a.dataset.nav === navKey));
-    document.title = club ? `${club.name} — Entre Linhas` : r.page === "tabela" && RANKINGS[r.id] ? `${RANKINGS[r.id].title} — Entre Linhas` : r.page === "partida" ? (findMatch(r.id) ? `${byId[findMatch(r.id).home].abbr} x ${byId[findMatch(r.id).away].abbr} — Entre Linhas` : "Partida — Entre Linhas") : r.page === "bora-pro-jogo" ? "Bora pro jogo — Entre Linhas" : r.page === "bolao" ? "Bolão — Entre Linhas" : window.PAINEL && r.page === PAINEL.ROTA_ADMIN ? "Administração — Entre Linhas" : r.page === "widgets" ? "Widgets — Entre Linhas" : r.page === "xg" ? "xG no Brasileirão — Entre Linhas" : r.page === "previsao" ? "Previsão da tabela final — Entre Linhas" : r.page === "rodada" ? "Resumo da rodada — Entre Linhas" : r.page === "pergunte" ? "Pergunte ao Entre Linhas — Entre Linhas" : r.page === "status" ? "Status — Entre Linhas" : r.page === "creditos" ? "Fontes e créditos — Entre Linhas" : r.page === "simulador" ? "Simulador da tabela — Entre Linhas" : r.page === "jogador" ? `${JOGADOR.get(r.id)?.nome || "Jogador"} — Entre Linhas` : r.page === "copa" ? COPA.titulo(r.id || "libertadores", r.tab, r.extra) : "Entre Linhas — Futebol Brasileiro";
+    document.title = club ? `${club.name}${ABAS_TIT[r.tab] ? `: ${ABAS_TIT[r.tab]}` : ""} — Entre Linhas` : r.page === "tabela" && RANKINGS[r.id] ? `${RANKINGS[r.id].title} — Entre Linhas` : r.page === "partida" ? (findMatch(r.id) ? `${byId[findMatch(r.id).home].abbr} x ${byId[findMatch(r.id).away].abbr} — Entre Linhas` : "Partida — Entre Linhas") : r.page === "bora-pro-jogo" ? "Bora pro jogo — Entre Linhas" : r.page === "bolao" ? "Bolão — Entre Linhas" : window.PAINEL && r.page === PAINEL.ROTA_ADMIN ? "Administração — Entre Linhas" : r.page === "widgets" ? "Widgets — Entre Linhas" : r.page === "xg" ? "xG no Brasileirão — Entre Linhas" : r.page === "previsao" ? "Previsão da tabela final — Entre Linhas" : r.page === "rodada" ? "Resumo da rodada — Entre Linhas" : r.page === "pergunte" ? "Pergunte ao Entre Linhas — Entre Linhas" : r.page === "status" ? "Status — Entre Linhas" : r.page === "creditos" ? "Fontes e créditos — Entre Linhas" : r.page === "simulador" ? "Simulador da tabela — Entre Linhas" : r.page === "jogador" ? `${JOGADOR.get(r.id)?.nome || "Jogador"} — Entre Linhas` : r.page === "copa" ? COPA.titulo(r.id || "libertadores", r.tab, r.extra) : TITULOS[r.page] ? `${r.page === "clubes" && COPA.SERIES.includes(r.id) ? `Clubes da ${COPA.C[r.id].nome}` : TITULOS[r.page]} — Entre Linhas` : "Entre Linhas — Futebol Brasileiro";
+    if (paginaPronta && !location.hash && location.pathname === caminhoPronto) document.title = tituloPronto; // página de busca: o título dela é mais completo
+    window.TEMPORADA?.mount(view);
     enhance();
   }
 
@@ -2140,6 +2173,8 @@
         // o painel aberto continua aberto quando os dados chegam atualizados
         const aberto = $("[data-cal-det]", el)?.dataset.jogo;
         el.innerHTML = el.querySelector(".card-h").outerHTML + `<div class="card-b cal-b">${calInner(el.dataset.cal, d)}</div>`;
+        const px = $(`[data-proximo="${el.dataset.cal}"]`); // o próximo jogo sai do mesmo calendário
+        if (px) { px.innerHTML = proximoHTML(el.dataset.cal); px.hidden = !px.innerHTML; }
         const e = aberto && d?.all?.find((x) => x.id === aberto);
         if (e && mesDe(e.date) === state.cal[el.dataset.cal]) calDetalhe($("[data-cal-det]", el), el.dataset.cal, e);
       }
@@ -2524,6 +2559,19 @@
   }, 60000);
 
   /* ---------- início ---------- */
-  addEventListener("hashchange", onRoute);
+  /* numa página com endereço próprio (/clube/x), "#/tabela" recarregaria o site inteiro (o <base> é /) ou daria
+     /clube/x#/tabela: o clique troca o endereço para /#/tabela e o roteador segue normal */
+  document.addEventListener("click", (e) => {
+    const a = e.target.closest?.('a[href^="#/"]');
+    if (!a || location.pathname === "/" || !rotaDoCaminho() || e.defaultPrevented || e.button || e.metaKey || e.ctrlKey || e.shiftKey || a.target === "_blank") return;
+    e.preventDefault();
+    history.pushState(null, "", `/${a.getAttribute("href")}`);
+    caminhoAtual = location.pathname;
+    dispatchEvent(new Event("hashchange"));
+  });
+  addEventListener("hashchange", () => { if (location.hash && rotaDoCaminho()) history.replaceState(history.state, "", `/${location.hash}`); caminhoAtual = location.pathname; onRoute(); });
+  // voltar e avançar entre uma página com endereço próprio e o resto do site: muda o caminho, e aí o navegador não avisa pelo hashchange
+  let caminhoAtual = location.pathname;
+  addEventListener("popstate", () => { if (location.pathname !== caminhoAtual) { caminhoAtual = location.pathname; onRoute(); } });
   render();
 })();

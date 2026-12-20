@@ -82,6 +82,36 @@ STATUS_PT = {"STATUS_HALFTIME": "Intervalo", "STATUS_END_OF_REGULATION": "Fim do
              "STATUS_DELAYED": "Paralisado", "STATUS_SUSPENDED": "Suspenso", "STATUS_ABANDONED": "Abandonado", "STATUS_POSTPONED": "Adiado"}
 
 
+def estado_jogo(st):
+    """Estado do jogo (pre, in, post). Adiado, cancelado ou interrompido chega da ESPN como "post" sem estar completo e com
+    0 a 0: tratado como encerrado, virava empate no histórico (Flamengo x Madureira de 23/01/2027, visto em 19/12/2026)."""
+    return "pre" if st.get("state") == "post" and st.get("completed") is False else st.get("state")
+
+
+def dia_br(iso):
+    """Dia em Brasília (UTC-3) de um horário da ESPN, que vem em UTC: 2026-12-03T00:30Z é 02/12."""
+    try:
+        return time.strftime("%Y-%m-%d", time.gmtime(calendar.timegm(time.strptime(iso[:16], "%Y-%m-%dT%H:%M")) - 3 * 3600))
+    except ValueError:
+        return iso[:10]
+
+
+def datas_certas(matches, form=None):
+    """Súmulas guardadas antes de 19/12/2026 têm o dia em UTC (jogo das 21h30 no dia seguinte): vale o dia do calendário do
+    clube (dados/club-form.json), já em Brasília. Não baixa nada de novo."""
+    if form is None:
+        try:
+            with open(os.path.join(ROOT, "dados", "club-form.json"), encoding="utf-8") as f:
+                form = json.load(f)
+        except (OSError, ValueError):
+            return matches
+    dias = {str(e["id"]): e["date"] for c in (form.get("clubs") or {}).values() for e in c.get("all") or [] if e.get("id") and e.get("date")}
+    for eid, m in matches.items():
+        if isinstance(m, dict) and m.get("date") and dias.get(eid):
+            m["date"] = dias[eid]
+    return matches
+
+
 def clock_label(status):
     """Texto do relógio para o site: a situação do jogo quando ele está parado, senão o minuto."""
     return STATUS_PT.get(((status or {}).get("type") or {}).get("name")) or (status or {}).get("displayClock")
@@ -513,16 +543,17 @@ def form_event(ev, espn_id, lg):
     me = [c for c in comp["competitors"] if c["team"]["id"] == espn_id][0]
     op = [c for c in comp["competitors"] if c["team"]["id"] != espn_id][0]
     st = comp["status"]["type"]
+    estado = estado_jogo(st)
     t = time.gmtime(calendar.timegm(time.strptime(ev["date"][:16], "%Y-%m-%dT%H:%M")) - 3 * 3600)
     out = {"id": ev["id"], "lg": lg, "date": time.strftime("%Y-%m-%d", t), "time": time.strftime("%H:%M", t), "comp": COMP_NAME[lg],
            "stage": STAGE_PT.get((ev.get("seasonType") or {}).get("name"), "") if lg != "bra.1" else "",
            "home": me.get("homeAway") == "home", "opp": op["team"].get("displayName"), "oppId": BY_ESPN.get(op["team"]["id"]),
-           "oppLogo": ((op["team"].get("logos") or [{}])[0]).get("href"), "state": st.get("state"), "venue": (comp.get("venue") or {}).get("fullName")}
-    if st.get("state") == "pre" and comp.get("timeValid") is False:
-        out["time"] = None  # horário ainda não definido pela CBF/Conmebol: o site mostra "A definir"
-    if st.get("state") == "in":
+           "oppLogo": ((op["team"].get("logos") or [{}])[0]).get("href"), "state": estado, "venue": (comp.get("venue") or {}).get("fullName")}
+    if estado == "pre" and (comp.get("timeValid") is False or st.get("state") == "post"):
+        out["time"] = None  # horário ainda não definido pela CBF/Conmebol (ou jogo adiado): o site mostra "A definir"
+    if estado == "in":
         out.update(gf=score_of(me)[0], ga=score_of(op)[0], clock=clock_label(comp["status"]))
-    if st.get("state") == "post":
+    if estado == "post":
         (gf, pf), (ga, pa) = score_of(me), score_of(op)
         out.update(gf=gf, ga=ga, res="V" if gf > ga else "D" if gf < ga else "E")
         if pf is not None and pa is not None:
@@ -767,7 +798,9 @@ import busca_imagem as BI  # noqa: E402
 import fotos_artilharia as FART  # noqa: E402
 VAL.P = BI.P = sys.modules[__name__]
 import fotos_faltantes as FALTA  # noqa: E402
+import temporada as TEMP  # noqa: E402  (calendário do Brasileirão por ano: dados/temporadas/)
 FALTA.P, FALTA.FOTO = sys.modules[__name__], FOTO
+TEMP.P = sys.modules[__name__]
 FART.P, FART.FOTO, FART.BI = sys.modules[__name__], FOTO, BI
 VER.ligar(sys.modules[__name__], FOTO, CAR_OGOL)
 import origem as ORI  # noqa: E402
@@ -1296,7 +1329,7 @@ def update_squads():
             me = [t for t in comp if t["team"]["id"] == CLUBS[cid]["espn"]][0]
             opp = [t for t in comp if t["team"]["id"] != CLUBS[cid]["espn"]][0]
             st = sorted([x for x in r["roster"] if x.get("starter")], key=lambda x: int(x.get("formationPlace") or 99))
-            last[cid] = {"date": date[:10], "comp": COMP_NAME[lg], "vs": opp["team"]["displayName"], "home": me.get("homeAway") == "home",
+            last[cid] = {"date": dia_br(date), "comp": COMP_NAME[lg], "vs": opp["team"]["displayName"], "home": me.get("homeAway") == "home",
                          "score": f'{me.get("score")}-{opp.get("score")}', "formation": r.get("formation"),
                          "xi": [[int(x.get("formationPlace")), x["athlete"]["id"]] for x in st],
                          "bench": [x["athlete"]["id"] for x in r["roster"] if not x.get("starter")][:12]}
@@ -1359,7 +1392,7 @@ def match_extract(eid, lg="bra.1"):
         # substituição na ESPN: primeiro quem entra, depois quem sai
         if (k.get("type") or {}).get("type") == "substitution" and len(k.get("participants") or []) >= 2:
             subs.append((k["participants"][0]["athlete"].get("id"), k["participants"][1]["athlete"].get("id")))
-    out = {"v": MATCH_VERSION, "date": d["header"]["competitions"][0]["date"][:10], "teams": {}}
+    out = {"v": MATCH_VERSION, "date": dia_br(d["header"]["competitions"][0]["date"]), "teams": {}}
     for r in d.get("rosters", []):
         rows = []
         form = r.get("formation") or ""
@@ -1394,7 +1427,7 @@ def match_extract(eid, lg="bra.1"):
 
 def load_matches():
     try:
-        return json.load(open(MATCHES_FILE, encoding="utf-8"))
+        return datas_certas(json.load(open(MATCHES_FILE, encoding="utf-8")))
     except Exception as ex:
         silencioso("placar_api:1223", ex)
         return {}
@@ -1905,6 +1938,8 @@ DM_VOLTA = re.compile(r"\blibera\b|volta de\b|(?<!n[ãa]o )\bjoga\b(?! mais)|vem
                       r"alta m[ée]dica|relacionad|[àa] disposi|reintegrad|est[áa] pronto|refor[çc]o (para|contra)|ganha refor[çc]o|volta ao time|volta a jogar", re.I)
 DM_GRAVE = re.compile(r"cirurgi|operad|ruptur|ligamento|fratur|meses|longo prazo|grave|fora da temporada|n[ãa]o joga mais|s[óo] volta em 20", re.I)
 DM_FORA_TEMP = re.compile(r"(fora|n[ãa]o (joga|volta|atua)( mais)?|perde|encerra|restante|resto)\b[^.;]*\b(temporada|em 20[2-9]\d)|s[óo] volta em 20[2-9]\d|fora da temporada", re.I)
+# "atitude fora dos gramados", "vida fora de campo": é comportamento, não desfalque (Danilo, do Flamengo, em 19/12/2026)
+DM_FORA_VIDA = re.compile(r"(?<!fica )(?<!ficar )(?<!ficará )(?<!segue )(?<!está )(?<!continua )\bfora d[eo]s? (campos?|gramados?|quatro linhas)\b(?! (por|at[ée]|durante|h[áa]))", re.I)
 DM_HOSPITAL = re.compile(r"alta hospitalar|libera(do|da)? (do )?hospital|deixa o hospital|sai do hospital", re.I)
 DM_DUV = re.compile(r"d[úu]vida|desconforto|preocupa|inc[ôo]modo (na|no|muscular|f[íi]sico)|poupad", re.I)
 DM_PARTES = [(r"joelho", "joelho"), (r"posterior", "posterior da coxa"), (r"coxa", "coxa"), (r"panturrilha", "panturrilha"), (r"tornozelo", "tornozelo"),
@@ -2029,6 +2064,7 @@ def dm_classify(t, span):
     if DM_CLASSES is None:
         DM_CLASSES = [("volta", DM_VOLTA), ("evol", DM_EVOL), ("med", DM_MED), ("out", DM_OUT)]
     t = DM_HOSPITAL.sub(lambda m: " " * len(m.group(0)), t)   # alta do hospital não é alta médica
+    t = DM_FORA_VIDA.sub(lambda m: " " * len(m.group(0)), t)
     med = DM_MED.search(t)
     if DM_NAO.search(t) and not med:
         return None
@@ -2230,7 +2266,7 @@ def club_dm(cid, matches, squad, old, news_extra, extra_base=None):
         noticias = sorted(les, key=lambda x: (x["nomeado"], x["data"]), reverse=True)[:8]
         ativos.append({"id": pid, "name": nm, "base": pid in base_ids, "setoristas": sorted({x["setorista"] for x in les if x.get("setorista")}), "status": status, "parte": parte, "desde": desde, "jogosFora": fora,
                        "ultimoJogo": base or None, "atualizado": max(x["data"] for x in les),
-                       "fontes": sorted({x["fonte"] for x in les}), "confirmado": bool(fortes) and (len({fold(x["fonte"]) for x in les}) >= 2 or any(x["confiavel"] for x in les)),
+                       "fontes": sorted({x["fonte"] for x in les}), "confirmado": bool(fortes) and (len({fold(x["fonte"]) for x in les}) >= 2 or any(x["oficial"] for x in les)),  # um veículo só é rumor
                        "oficial": any(x["oficial"] for x in les), "noticias": noticias})
     # quem estava no DM e não foi pesquisado desta vez continua (a fila de buscas tem limite)
     feitos = set(ordem)
@@ -2631,7 +2667,7 @@ def write_snapshot():
         elenco_novo = update_squads_horario()
     except Exception as ex:
         log("falha em elenco", ex)
-    steps = [("tabela e jogos", update_standings_and_fixtures), ("notícias", update_news), ("manchetes", update_headlines), ("arbitragem", update_referees), ("jogadores", update_players), ("raio-x", update_raiox), ("departamento médico", update_dm), ("histórico", update_form), ("jogadores da temporada", update_jogadores), ("competições", update_competicoes), ("mercado", update_mercado), ("fontes do elenco", update_fontes_elenco), ("valores (Transfermarkt)", update_valores), ("fotos dos jogadores", update_fotos), ("fotos da artilharia", update_fotos_artilharia), ("verificação dos jogadores", update_verificacao), ("fotos que faltam", update_fotos_faltantes), ("escalações anunciadas", update_escalacoes), ("técnicos", update_tecnicos)]
+    steps = [("tabela e jogos", update_standings_and_fixtures), ("notícias", update_news), ("manchetes", update_headlines), ("arbitragem", update_referees), ("jogadores", update_players), ("raio-x", update_raiox), ("departamento médico", update_dm), ("histórico", update_form), ("jogadores da temporada", update_jogadores), ("competições", update_competicoes), ("mercado", update_mercado), ("fontes do elenco", update_fontes_elenco), ("valores (Transfermarkt)", update_valores), ("fotos dos jogadores", update_fotos), ("fotos da artilharia", update_fotos_artilharia), ("verificação dos jogadores", update_verificacao), ("fotos que faltam", update_fotos_faltantes), ("escalações anunciadas", update_escalacoes), ("técnicos", update_tecnicos), ("próxima temporada", lambda: TEMP.atualizar(2027))]
     falhas = []
     for name, fn in steps:  # uma etapa que falhar não impede as outras
         try:

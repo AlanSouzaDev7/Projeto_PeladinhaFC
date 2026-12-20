@@ -11,6 +11,8 @@ name: Publicar
 on:
   push:
     branches: [main]
+  schedule:
+    - cron: "40 8 * * *"   # 5h40 de Brasília: as páginas para buscadores levam os jogos e números de ontem (30 publicações por mês, de 500 grátis)
   workflow_dispatch:
 
 permissions:

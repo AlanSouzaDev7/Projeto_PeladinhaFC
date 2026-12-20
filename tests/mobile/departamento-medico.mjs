@@ -50,14 +50,14 @@ for (const [dev, L, opts] of [["pc", chromium, { viewport: { width: 1440, height
       };
     });
     ok(r.nomes.join(",") === "João Marcelo,Felipe Morais,Jogador Teste", `${dev} ${rota}: lista do DM (${r.nomes.join(", ")})`);
-    ok(r.st[0] === "fora da temporada" && r.st[1] === "lesionado" && r.st[2] === "dúvida", `${dev} ${rota}: situação de cada jogador (${r.st.join(" / ")})`);
+    ok(r.st[0] === "fora da temporada" && r.st[1] === "lesionado" && r.st[2] === "rumor", `${dev} ${rota}: situação de cada jogador (${r.st.join(" / ")})`);
     ok(/Joelho · desde 29\/10/.test(r.sub[0]) && /último jogo em 13\/10/.test(r.sub[1]) && /sem jogos/.test(r.sub[2]), `${dev} ${rota}: parte do corpo, desde quando e último jogo`);
-    ok(/site oficial · confirmado · 3 veículos/.test(r.tag[0]) && /sem confirmação/.test(r.tag[2]), `${dev} ${rota}: confirmação por veículos (${r.tag[0]} | ${r.tag[2]})`);
+    ok(/site oficial · confirmado · 3 veículos/.test(r.tag[0]) && /rumor · 1 fonte/.test(r.tag[2]), `${dev} ${rota}: confirmação por veículos (${r.tag[0]} | ${r.tag[2]})`);
     ok(r.base.join() === "false,false,true", `${dev} ${rota}: selo "base" só no jogador da base`);
     ok(/setorista · Samuel Venâncio/.test(r.setor[1]), `${dev} ${rota}: notícia do setorista identificada (${r.setor[1]})`);
     if (cheio) ok(/Samuel Venâncio \(Samuca TV e Central da Toca\)/.test(r.reps), `${dev}: lista dos setoristas monitorados (${r.reps.slice(0, 80)})`);
     ok(r.links.every((x) => x.length >= 1 && x.every((h) => h.startsWith("https://"))), `${dev} ${rota}: cada jogador tem a manchete com link`);
-    ok(/3 fora · 1 saída do DM na temporada/.test(r.titulo), `${dev} ${rota}: resumo da temporada (${r.titulo})`);
+    ok(/2 fora · 1 rumor · 1 saída do DM na temporada/.test(r.titulo), `${dev} ${rota}: resumo da temporada (${r.titulo})`);
     if (cheio) ok(r.hist.length === 1 && /Gabriel Pec/.test(r.hist[0]) && /10\/08–29\/10/.test(r.hist[0]) && /relacionado/.test(r.hist[0]), `${dev}: "Voltaram ao time" mostra quem saiu do DM (${r.hist[0]})`);
     ok(!r.lado, `${dev} ${rota}: sem rolagem para os lados`);
   }

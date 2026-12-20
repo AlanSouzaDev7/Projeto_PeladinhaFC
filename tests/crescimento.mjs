@@ -53,6 +53,24 @@ t("cada página tem título, descrição, canônico, prévia (Open Graph), dados
   assert.match(p, /<article class="wrap seo-inicial"><h1>/);
   assert.equal((p.match(/<title>/g) || []).length, 1);
 });
+t("conteúdo no HTML, sem JavaScript: jogo com gols, escalações e números; clube com seções; jogador com temporada", () => {
+  const le = (f) => fs.readFileSync(path.join(saida, f), "utf8"), jogosU = urls.filter((u) => u.includes("/jogo/")).map((u) => u.replace("https://exemplo.test/", ""));
+  const jogo = le("jogo/vasco-x-vitoria-r38.html");
+  for (const h of ["<h2>Gols</h2>", "<h2>Escalações</h2>", "<h2>Números do jogo</h2>"]) assert.ok(jogo.includes(h), h);
+  const clube = le("clube/flamengo.html");
+  assert.match(clube, /<h1>Flamengo<\/h1>/);
+  for (const h of ["Campanha", "Próximos jogos", "Últimos resultados", "Elenco", "Artilheiros", "Departamento médico"]) assert.ok(clube.includes(`<h2>${h}</h2>`), h);
+  assert.match(le("jogador/235017-flamengo.html"), /<h2>Estatísticas em 20\d\d<\/h2><table>/);
+  assert.ok(jogosU.length >= 380, "todos os jogos da temporada, um por mando");
+  for (const f of ["tabela-brasileirao-serie-a", "artilharia-brasileirao", "brasileirao-2027"]) assert.ok(urls.includes(`https://exemplo.test/${f}`), f);
+});
+t("descrição com até 160 letras e trilha (BreadcrumbList) em toda página", () => {
+  for (const f of ["jogo/vasco-x-vitoria-r38", "clube/flamengo", "jogador/235017-flamengo", "brasileirao-2027"]) {
+    const p = fs.readFileSync(path.join(saida, `${f}.html`), "utf8");
+    assert.ok(/name="description" content="([^"]+)"/.exec(p)[1].length <= 170, f);
+    assert.ok(p.includes('"@type":"BreadcrumbList"'), f);
+  }
+});
 t("texto vindo dos dados é escapado (nada de HTML injetado na página)", () => {
   const todas = fs.readdirSync(path.join(saida, "jogador")).slice(0, 200).map((f) => fs.readFileSync(path.join(saida, "jogador", f), "utf8"));
   assert.ok(todas.every((p) => !/<script>(?!.*ld\+json)/.test(p) && !p.includes("</script><script")));

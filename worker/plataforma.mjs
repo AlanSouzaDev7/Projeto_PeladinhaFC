@@ -218,8 +218,9 @@ export async function consultaJogos(env, url, cors) {
   let resumo = null;
   if (clube) {
     resumo = { jogos: 0, v: 0, e: 0, d: 0, gp: 0, gc: 0 };
+    const hoje = new Date(Date.now() - 3 * 3600e3).toISOString().slice(0, 10); // jogo futuro (adiado) não é resultado
     for (const j of jogos) {
-      if (j.estado !== "post" || j.gols_casa == null || j.gols_fora == null) continue;
+      if (j.estado !== "post" || j.data > hoje || j.gols_casa == null || j.gols_fora == null) continue;
       const casa = j.casa_id === clube, gp = casa ? j.gols_casa : j.gols_fora, gc = casa ? j.gols_fora : j.gols_casa;
       resumo.jogos++; resumo.gp += gp; resumo.gc += gc;
       resumo[gp > gc ? "v" : gp < gc ? "d" : "e"]++;

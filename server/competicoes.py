@@ -116,6 +116,7 @@ def jogo(ev, lg):
     c = ev["competitions"][0]
     lados = {x.get("homeAway"): x for x in c.get("competitors", [])}
     st = (c.get("status") or {}).get("type") or {}
+    estado = P.estado_jogo(st)  # adiado não é encerrado
 
     def time_(x):
         t = x.get("team") or {}
@@ -125,7 +126,7 @@ def jogo(ev, lg):
         pen = _num(sc.get("shootoutScore")) if isinstance(sc, dict) else _num(x.get("shootoutScore"))
         return {"id": tid, "clube": P.BY_ESPN.get(tid), "nome": P.clean_text(t.get("displayName") or t.get("name") or "", 40),
                 "abrev": P.clean_text(t.get("abbreviation") or "", 6), "logo": ((t.get("logo") or "") if str(t.get("logo") or "").startswith("https://a.espncdn.com/") else None),
-                "gols": gols if st.get("state") in ("in", "post") else None, "pen": pen, "venceu": bool(x.get("winner"))}
+                "gols": gols if estado in ("in", "post") else None, "pen": pen, "venceu": bool(x.get("winner"))}
     data, hora = _brt(ev["date"])
     slug = (ev.get("season") or {}).get("slug") or ""
     grupo = c.get("group")
@@ -150,8 +151,8 @@ def jogo(ev, lg):
     # jogos com adversário "a definir" (TBD) ainda não têm clubes: ficam de fora até a ESPN preencher
     if any(re.match(r"^TBD( |$)", str((lados[k].get("team") or {}).get("displayName") or "")) for k in ("home", "away")):
         return None
-    return {"id": ev["id"], "lg": lg, "data": data, "hora": hora if c.get("timeValid", True) is not False else None, "estado": st.get("state"),
-            "relogio": P.clock_label(c.get("status") or {}) if st.get("state") == "in" else None,
+    return {"id": ev["id"], "lg": lg, "data": data, "hora": hora if c.get("timeValid", True) is not False else None, "estado": estado,
+            "relogio": P.clock_label(c.get("status") or {}) if estado == "in" else None,
             "fase": slug, "faseNome": fase_pt(slug), "mata": eh_mata(slug), "grupo": P.clean_text(grupo or "", 30) or None,
             "local": P.clean_text((c.get("venue") or {}).get("fullName") or "", 60) or None,
             "cidade": P.clean_text(((c.get("venue") or {}).get("address") or {}).get("city") or "", 40) or None,

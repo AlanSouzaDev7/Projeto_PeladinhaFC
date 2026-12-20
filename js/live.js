@@ -54,8 +54,10 @@
     if (d.arbitragem) window.ARBITRAGEM = d.arbitragem;
   }
 
+  // a API em Python só existe no computador de quem desenvolve (server/placar_api.py)
+  const LOCAL = /^(localhost|127\.0\.0\.1|\[::1\]|10\.|192\.168\.|172\.(1[6-9]|2\d|3[01])\.)/.test(location.hostname);
   async function fetchState(timeout = 2500) {
-    if (APP) return null; // o app não tem servidor local: nem espera os 2,5 s
+    if (APP || !LOCAL) return null; // o app e o site publicado não têm servidor local: sem pedido perdido (404)
     const ctl = new AbortController();
     const t = setTimeout(() => ctl.abort(), timeout);
     try {
@@ -748,10 +750,11 @@
       for (const ev of d?.events || []) {
         const comp = ev.competitions[0], me = comp.competitors.find((c) => c.team.id === espn), op = comp.competitors.find((c) => c.team.id !== espn);
         if (!me || !op) continue;
-        const t = brt(ev.date), st = comp.status.type.state;
+        const t = brt(ev.date), adiado = comp.status.type.state === "post" && comp.status.type.completed === false; // adiado não é encerrado
+        const st = adiado ? "pre" : comp.status.type.state;
         const e = { id: ev.id, lg, date: t.slice(0, 10), time: t.slice(11, 16), comp: LEAGUES[lg], stage: lg === "bra.1" ? "" : STAGE_PT[ev.seasonType?.name] || "",
           home: me.homeAway === "home", opp: op.team.displayName, oppId: ESPN_CLUB[op.team.id] || null, oppLogo: op.team.logos?.[0]?.href, state: st, venue: comp.venue?.fullName };
-        if (st === "pre" && comp.timeValid === false) e.time = null; // horário ainda não definido
+        if (adiado || (st === "pre" && comp.timeValid === false)) e.time = null; // horário ainda não definido
         if (st === "in") Object.assign(e, { gf: scoreOf(me)[0], ga: scoreOf(op)[0], clock: clockOf(comp.status) });
         if (st === "post") {
           const [gf, pf] = scoreOf(me), [ga, pa] = scoreOf(op);

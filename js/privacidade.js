@@ -41,8 +41,8 @@
         <p class="priv-aviso" role="note"><b>Rascunho a revisar por advogado.</b> Este texto ainda não foi revisado juridicamente e pode mudar.</p></div></div>
       <div class="priv">
         <section class="card"><div class="card-h">Resumo</div><div class="card-b">
-          <p>Entre Linhas não exige cadastro, não usa cookies e não tem ferramenta de análise de audiência. Suas preferências ficam no seu aparelho.
-          Sem conta, o único dado enviado é a contagem anônima do que foi buscado. A conta (Entrar com Google), os alertas e o bolão são opcionais e estão explicados abaixo.</p></div></section>
+          <p>Entre Linhas não exige cadastro, não usa cookies e não usa ferramenta de análise de terceiros: conta só, de forma anônima, quais páginas e funções são mais usadas. Suas preferências ficam no seu aparelho.
+          Sem conta, o que é enviado são essas contagens anônimas e a do que foi buscado. A conta (Entrar com Google), os alertas e o bolão são opcionais e estão explicados abaixo.</p></div></section>
         <section class="card"><div class="card-h">O que fica no seu aparelho</div><div class="card-b">
           <p>Guardado só no navegador ou no app, no seu aparelho. Não sai dele e você pode apagar limpando os dados do site ou do app.</p>
           <ul class="priv-lista">${li(CHAVES)}</ul></div></section>

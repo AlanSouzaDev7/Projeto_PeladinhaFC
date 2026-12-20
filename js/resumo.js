@@ -21,8 +21,24 @@
   const hora = (h) => h.replace(/^(\d{2}):00$/, "$1h").replace(":", "h");
   const numeral = (n) => ["zero", "um", "dois", "três", "quatro", "cinco", "seis", "sete", "oito", "nove", "dez"][n] ?? String(n);
 
+  /* nome do estádio em português: a ESPN escreve os brasileiros em inglês ou sem acento. Só o que aparece na tela: quem
+     procura o estádio pelo nome da ESPN (maquetes, js/drone.js) continua com o original */
+  const ESTADIOS_BR = {
+    "Joao Havelange Stadium": "Estádio Nilton Santos", "Estadio do Maracana": "Maracanã", "Arena Amazonia": "Arena da Amazônia", "Alfredao": "Alfredão",
+    "Centro de Treinamento Joao Saldanha": "Centro de Treinamento João Saldanha", "Castelão (São Luis)": "Castelão (São Luís)",
+    "Estádio Elcyr Resende de Mendonca": "Estádio Elcyr Resende de Mendonça", "Estádio Municipal Cicero de Souza Marques": "Estádio Municipal Cícero de Souza Marques",
+    "Estadio Evandro Almeida (Baenao)": "Estádio Evandro Almeida (Baenão)", "Estádio Luso Brasileiro": "Estádio Luso-Brasileiro",
+  };
+  const ESTADIO_BR = /\b(do|da|dos|das)\b|Mineir|Beira-Rio|Maracan|Manoel Barradas|Barrad|José Maria de Campos|Evandro Almeida|Baen|Eucaliptos|Magalhães|Lourival|Morumb|Pacaembu|Nilton Santos|São Januário|Couto Pereira|Vila Belmiro|Fonte Nova|Castelão|Mangueir|Cícero|Cicero|Lucarelli|Brinco de Ouro|Moça Bonita|Raulino|Independência|Serra Dourada|Arruda|Ilha do Retiro|Almeidão|Kleber Andrade|Bezerrão|Mané Garrincha|Estadual|Municipal [A-ZÁÉÍÓÚ][a-zà-ÿ]+ (de|do|da) /;
+  function nomeEstadio(v) {
+    if (!v) return "";
+    const bruto = String(v).replace(/\s+/g, " ").trim();
+    if (ESTADIOS_BR[bruto]) return ESTADIOS_BR[bruto];
+    const s = bruto.replace(/\bMaracana\b/, "Maracanã").replace(/\bCicero\b/, "Cícero").replace(/\bBaenao\b/, "Baenão");
+    return /^Estadio /.test(s) && ESTADIO_BR.test(s.slice(8)) ? `Estádio ${s.slice(8)}` : s; // "Estadio Centenario" (Uruguai) é assim mesmo
+  }
   function estadio(v) {
-    const t = String(v || "").replace(/^Estadio\b/, "Estádio").replace(/\s+/g, " ").trim();
+    const t = nomeEstadio(v);
     if (!t) return "";
     return `${/^(Arena|Vila|Neo|Ligga|Casa)\b/i.test(t) || /^[A-Z][\w]* Arena/.test(t) ? "na" : "no"} ${t}`;
   }
@@ -80,7 +96,7 @@
       texto: [abertura, tab.length === 2 ? `Na tabela, ${tab[0]}; ${tab[1]}.` : "", tab.some((x) => x.includes("vem de")) ? "(V vitória, E empate, D derrota.)" : ""].filter(Boolean).join(" "),
     };
   }
-  const api = { partida, estadio, quando, _art: art, _de: de, _para: para };
+  const api = { partida, estadio, nomeEstadio, quando, _art: art, _de: de, _para: para };
   raiz.RESUMO = api;
   if (typeof module === "object" && module.exports) module.exports = api;
 })(typeof window !== "undefined" ? window : globalThis);

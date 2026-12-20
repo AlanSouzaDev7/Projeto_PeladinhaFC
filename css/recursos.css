@@ -927,3 +927,28 @@ html.ec-aberto { overflow: hidden; }
 @keyframes tc-ouve { 0%, 100% { box-shadow: 0 0 0 0 rgb(214 59 59 / .55); } 50% { box-shadow: 0 0 0 8px rgb(214 59 59 / 0); } }
 .tc-som { width: 40px; height: 40px; border-radius: 50%; border: 0; background: var(--surface-2); font-size: 18px; cursor: pointer; flex: none; }
 @media (prefers-reduced-motion: reduce) { .tc-mic.ouvindo { animation: none; } }
+
+/* ---------- próxima temporada (js/temporada.js) e páginas com conteúdo no HTML (scripts/paginas-busca.mjs) ---------- */
+.tp-lista, .tp-clubes, .tp-datas { margin: 0; padding: 0; list-style: none; }
+.tp-jogo { display: grid; grid-template-columns: minmax(0, 1fr) 44px minmax(0, 1fr); align-items: center; gap: 4px 8px; padding: 12px 16px; border-top: 1px solid var(--line); }
+.tp-jogo > b { text-align: center; }
+.tp-jogo > small { grid-column: 1 / -1; text-align: center; color: var(--text-2); font-size: 12px; }
+.tp-l { display: flex; align-items: center; gap: 8px; min-width: 0; font-weight: 700; }
+.tp-l:first-child { flex-direction: row-reverse; text-align: right; }
+.tp-l span:last-child { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.tp-nota { margin: 0; padding: 12px 16px; color: var(--text-2); border-top: 1px solid var(--line); }
+.tp-clubes { display: grid; grid-template-columns: repeat(auto-fill, minmax(136px, 1fr)); gap: 4px; }
+.tp-clubes a { display: flex; align-items: center; gap: 8px; min-height: 44px; padding: 4px 8px; border-radius: 8px; font-weight: 600; }
+.tp-clubes a:hover { background: var(--surface-2); }
+.tp-clubes em { margin-left: auto; font-style: normal; font-size: 12px; color: var(--text-2); }
+.tp-datas { display: grid; gap: 12px; }
+.tp-datas li { display: grid; grid-template-columns: 120px minmax(0, 1fr); gap: 12px; }
+.tp-datas span { color: var(--text-2); }
+.seo-inicial { padding: 24px 16px; }
+.seo-inicial h1 { margin: 0 0 16px; font-size: clamp(26px, 5vw, 40px); line-height: 1.15; }
+.seo-inicial h2 { margin: 32px 0 12px; font-size: 20px; }
+.seo-inicial h3 { margin: 16px 0 4px; font-size: 16px; }
+.seo-inicial p, .seo-inicial li { max-width: 72ch; line-height: 1.6; }
+.seo-inicial a { text-decoration: underline; text-underline-offset: 2px; }
+.seo-inicial table { display: block; max-width: 100%; overflow-x: auto; border-collapse: collapse; }
+.seo-inicial :is(th, td) { padding: 8px 12px; text-align: left; border-bottom: 1px solid var(--line); white-space: nowrap; }

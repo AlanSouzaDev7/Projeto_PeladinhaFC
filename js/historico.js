@@ -69,10 +69,12 @@
   };
 
   // o jogo do ponto de vista do clube: adversário, mando, gols e resultado
+  // jogo com data no futuro nunca é resultado (a ESPN marca o adiado como "encerrado 0 a 0")
+  const hojeBR = () => new Date(Date.now() - 3 * 3600e3).toISOString().slice(0, 10);
   function visto(x, cid) {
     const casa = x.casa_id === cid;
     const gp = casa ? x.gols_casa : x.gols_fora, gc = casa ? x.gols_fora : x.gols_casa;
-    const encerrado = x.estado === "post" && gp != null && gc != null;
+    const encerrado = x.estado === "post" && x.data <= hojeBR() && gp != null && gc != null;
     return { casa, adv_id: casa ? x.fora_id : x.casa_id, adv: casa ? x.fora : x.casa, gp, gc, encerrado, res: encerrado ? (gp > gc ? "V" : gp < gc ? "D" : "E") : "" };
   }
   function escudoAdv(id, nome, n) {
@@ -117,7 +119,8 @@
     const lista = daT.filter((x) => f.c === "todas" || x.competicao === f.c);
     const r = resumo(lista, cid), ret = retrospecto(lista, cid);
     const anos = [...new Set(dados.jogos.map((x) => x.temporada))].sort().reverse();
-    const visiveis = todos ? lista : lista.slice(0, MOSTRA);
+    const jogados = lista.filter((x) => x.estado === "in" || visto(x, cid).encerrado); // histórico é passado: os jogos por vir ficam na aba Partidas
+    const visiveis = todos ? jogados : jogados.slice(0, MOSTRA);
     const linha = (x, i) => {
       const v = visto(x, cid);
       const placar = v.encerrado ? `${x.gols_casa}–${x.gols_fora}${x.pen_casa != null && x.pen_fora != null ? ` <small>(${x.pen_casa}–${x.pen_fora} pên.)</small>` : ""}` : esc(x.estado === "in" ? "ao vivo" : "a jogar");
@@ -140,9 +143,9 @@
         </div>
       </div>
       <div class="grid-2 hs-grid">
-        <div class="card"><div class="card-h">Jogos <small>${lista.length} no período</small></div>
+        <div class="card"><div class="card-h">Jogos <small>${jogados.length} no período</small></div>
           <ul class="hs-lista">${visiveis.map(linha).join("") || `<li class="empty" style="padding:18px">Nenhum jogo neste filtro.</li>`}</ul>
-          ${!todos && lista.length > MOSTRA ? `<button type="button" class="hs-mais" data-hs-mais>Ver os ${lista.length - MOSTRA} jogos restantes</button>` : ""}
+          ${!todos && jogados.length > MOSTRA ? `<button type="button" class="hs-mais" data-hs-mais>Ver os ${jogados.length - MOSTRA} jogos restantes</button>` : ""}
           <div class="source">${esc(nota)}</div></div>
         <div class="card"><div class="card-h">Retrospecto por adversário <small>${ret.length} adversários</small></div>
           <div class="hs-ret-wrap"><table class="hs-ret"><thead><tr><th>Adversário</th><th title="jogos">J</th><th title="vitórias">V</th><th title="empates">E</th><th title="derrotas">D</th><th title="gols pró e contra">Gols</th></tr></thead>

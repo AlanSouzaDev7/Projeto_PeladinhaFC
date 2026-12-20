@@ -35,6 +35,7 @@
     "mercado/*": "MERCADO",
     "escalacoes-jogos/*": "ESCALACOES_JOGOS",
     "carreiras/*": "CARREIRAS",
+    "temporadas/*": "TEMPORADAS",
     xg: "XG_TEMPORADA",
     "notas-jogos": "NOTAS_JOGOS",
   };

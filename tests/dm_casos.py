@@ -35,6 +35,8 @@ TIPO = [  # (manchete, jogador, tipo esperado)
     ("Kaio Jorge é convocado para a Seleção", "Kaio Jorge", None),
     ("Arrascaeta treina com o grupo e está liberado para o clássico", "Arrascaeta", "volta"),
     ("Weverton é questionado sobre Palmeiras e admite incômodo com decisão de Renato no Grêmio", "Weverton", None),
+    ("Danilo é elogiado no Flamengo por atitude fora dos gramados", "Danilo", None),
+    ("Pedro fica fora dos gramados por três meses", "Pedro", "ausencia"),
     ("Kaio Jorge sente incômodo na coxa e deixa o treino", "Kaio Jorge", "duvida"),
 ]
 erros = 0

@@ -67,6 +67,9 @@ jobs:
       - name: Regras do departamento médico
         timeout-minutes: 3
         run: python -X utf8 tests/dm_casos.py
+      - name: Jogo adiado não é empate e dia no fuso de Brasília
+        timeout-minutes: 2
+        run: python -X utf8 tests/jogo_estado_casos.py
       - name: API do mercado, das fotos e das escalações
         timeout-minutes: 5
         run: python -X utf8 tests/mercado_api.py
@@ -200,6 +203,8 @@ jobs:
         run: node tests/replay.mjs
       - name: Pergunte ao Entre Linhas (perguntas e respostas com dados reais)
         run: node tests/pergunte.mjs
+      - name: Temporada seguinte (38 rodadas, divisões e mudança de data)
+        run: python -X utf8 tests/temporada_casos.py
       - name: Assistente de reforços (a pergunta vira filtros; continentes)
         run: node tests/assistente-reforcos.mjs
       - name: Conta com Google e sincronização (comprovantes e banco simulados)
