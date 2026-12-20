@@ -1,9 +1,169 @@
 {
- "atualizado": "2026-12-19T23:47:51-0300",
- "total": 778,
- "comFoto": 762,
- "achadasNestaRodada": 0,
+ "atualizado": "2026-12-20T00:15:47-0300",
+ "total": 950,
+ "comFoto": 878,
+ "achadasNestaRodada": 4,
  "faltam": [
+  {
+   "clube": "vila-nova",
+   "id": "396038",
+   "nome": "Higor Luiz De Souza",
+   "nasc": "2004-12-27",
+   "min": 2676,
+   "emprestadoA": null,
+   "buscas": 1,
+   "resultado": "sem-ficha"
+  },
+  {
+   "clube": "fortaleza",
+   "id": "314640",
+   "nome": "Maurício Júnior",
+   "nasc": "2001-05-11",
+   "min": 2045,
+   "emprestadoA": null,
+   "buscas": 1,
+   "resultado": "sem-ficha"
+  },
+  {
+   "clube": "novorizontino",
+   "id": "3093312",
+   "nome": "Francisco Reidiney Duarte Gomes",
+   "nasc": null,
+   "min": 1692,
+   "emprestadoA": null,
+   "buscas": 1,
+   "resultado": "sem-ficha"
+  },
+  {
+   "clube": "juventude",
+   "id": "403002",
+   "nome": "Luan Martins Gonçalves",
+   "nasc": null,
+   "min": 1540,
+   "emprestadoA": null,
+   "buscas": 1,
+   "resultado": "sem-ficha"
+  },
+  {
+   "clube": "vila-nova",
+   "id": "236225",
+   "nome": "Willian Prado Camargo",
+   "nasc": "1995-01-22",
+   "min": 1124,
+   "emprestadoA": null,
+   "buscas": 1,
+   "resultado": "sem-ficha"
+  },
+  {
+   "clube": "fortaleza",
+   "id": "3116601",
+   "nome": "Kaio Henrique Diogo Domingos",
+   "nasc": null,
+   "min": 861,
+   "emprestadoA": null,
+   "buscas": 1,
+   "resultado": "sem-ficha"
+  },
+  {
+   "clube": "vila-nova",
+   "id": "3102189",
+   "nome": "Breno Augusto De Azevedo Bora",
+   "nasc": null,
+   "min": 675,
+   "emprestadoA": null,
+   "buscas": 1,
+   "resultado": "sem-ficha"
+  },
+  {
+   "clube": "fortaleza",
+   "id": "402546",
+   "nome": "Lucas Emanoel",
+   "nasc": "2006-07-14",
+   "min": 342,
+   "emprestadoA": null,
+   "buscas": 1,
+   "resultado": "sem-foto"
+  },
+  {
+   "clube": "vila-nova",
+   "id": "315282",
+   "nome": "Emerson Lima",
+   "nasc": "2001-05-13",
+   "min": 264,
+   "emprestadoA": null,
+   "buscas": 0,
+   "resultado": null
+  },
+  {
+   "clube": "vila-nova",
+   "id": "399021",
+   "nome": "Gustavo Puskas Pinheiro Lemos",
+   "nasc": "2008-02-26",
+   "min": 175,
+   "emprestadoA": null,
+   "buscas": 0,
+   "resultado": null
+  },
+  {
+   "clube": "juventude",
+   "id": "218273",
+   "nome": "Lucas Alves",
+   "nasc": "2002-04-21",
+   "min": 131,
+   "emprestadoA": null,
+   "buscas": 0,
+   "resultado": null
+  },
+  {
+   "clube": "novorizontino",
+   "id": "298858",
+   "nome": "Carlos Lora",
+   "nasc": "2000-10-24",
+   "min": 98,
+   "emprestadoA": null,
+   "buscas": 0,
+   "resultado": null
+  },
+  {
+   "clube": "fortaleza",
+   "id": "357227",
+   "nome": "Paulo Ricardo",
+   "nasc": "2005-05-23",
+   "min": 77,
+   "emprestadoA": null,
+   "buscas": 0,
+   "resultado": null
+  },
+  {
+   "clube": "juventude",
+   "id": "421242",
+   "nome": "Carlinhos",
+   "nasc": "2007-09-10",
+   "min": 29,
+   "emprestadoA": null,
+   "buscas": 0,
+   "resultado": null
+  },
+  {
+   "clube": "vila-nova",
+   "id": "401067",
+   "nome": "Rodrigo",
+   "nasc": "2008-04-17",
+   "min": 15,
+   "emprestadoA": null,
+   "buscas": 0,
+   "resultado": null
+  },
+  {
+   "clube": "vila-nova",
+   "id": "422048",
+   "nome": "Samuel Lucas De Oliveira Souza",
+   "nasc": "2007-08-13",
+   "min": 6,
+   "emprestadoA": null,
+   "buscas": 0,
+   "resultado": null
+  },
   {
    "clube": "botafogo",
    "id": "419140",
@@ -163,6 +323,406 @@
    "emprestadoA": null,
    "buscas": 1,
    "resultado": "sem-ficha"
+  },
+  {
+   "clube": "fortaleza",
+   "id": "409378",
+   "nome": "Cristovam",
+   "nasc": "2006-02-08",
+   "min": 0,
+   "emprestadoA": null,
+   "buscas": 0,
+   "resultado": null
+  },
+  {
+   "clube": "fortaleza",
+   "id": "402545",
+   "nome": "Bruninho",
+   "nasc": "2005-06-11",
+   "min": 0,
+   "emprestadoA": null,
+   "buscas": 0,
+   "resultado": null
+  },
+  {
+   "clube": "fortaleza",
+   "id": "402421",
+   "nome": "Caio Wesley",
+   "nasc": "2007-05-12",
+   "min": 0,
+   "emprestadoA": null,
+   "buscas": 0,
+   "resultado": null
+  },
+  {
+   "clube": "juventude",
+   "id": "421914",
+   "nome": "Léo Agliardi",
+   "nasc": "2006-06-07",
+   "min": 0,
+   "emprestadoA": null,
+   "buscas": 0,
+   "resultado": null
+  },
+  {
+   "clube": "juventude",
+   "id": "421911",
+   "nome": "Joaquim",
+   "nasc": "2007-03-27",
+   "min": 0,
+   "emprestadoA": null,
+   "buscas": 0,
+   "resultado": null
+  },
+  {
+   "clube": "juventude",
+   "id": "420753",
+   "nome": "Luiz Eduardo",
+   "nasc": "2005-09-03",
+   "min": 0,
+   "emprestadoA": null,
+   "buscas": 0,
+   "resultado": null
+  },
+  {
+   "clube": "juventude",
+   "id": "420752",
+   "nome": "Gabriel Borges",
+   "nasc": "2006-02-21",
+   "min": 0,
+   "emprestadoA": null,
+   "buscas": 0,
+   "resultado": null
+  },
+  {
+   "clube": "juventude",
+   "id": "421912",
+   "nome": "Kaua",
+   "nasc": "2006-02-26",
+   "min": 0,
+   "emprestadoA": null,
+   "buscas": 0,
+   "resultado": null
+  },
+  {
+   "clube": "juventude",
+   "id": "384175",
+   "nome": "Mateus Gabriel Schaffer",
+   "nasc": "2007-04-14",
+   "min": 0,
+   "emprestadoA": null,
+   "buscas": 0,
+   "resultado": null
+  },
+  {
+   "clube": "juventude",
+   "id": "3096779",
+   "nome": "Henzo Felipe Albuquerque Dantas",
+   "nasc": null,
+   "min": 0,
+   "emprestadoA": null,
+   "buscas": 0,
+   "resultado": null
+  },
+  {
+   "clube": "juventude",
+   "id": "398788",
+   "nome": "Pedro",
+   "nasc": "2006-02-13",
+   "min": 0,
+   "emprestadoA": null,
+   "buscas": 0,
+   "resultado": null
+  },
+  {
+   "clube": "juventude",
+   "id": "418455",
+   "nome": "Kaynan Fragoso Azevedo",
+   "nasc": "2006-06-16",
+   "min": 0,
+   "emprestadoA": null,
+   "buscas": 0,
+   "resultado": null
+  },
+  {
+   "clube": "juventude",
+   "id": "421918",
+   "nome": "Sasso",
+   "nasc": "2006-03-24",
+   "min": 0,
+   "emprestadoA": null,
+   "buscas": 0,
+   "resultado": null
+  },
+  {
+   "clube": "juventude",
+   "id": "421920",
+   "nome": "Yarlei",
+   "nasc": "2006-05-22",
+   "min": 0,
+   "emprestadoA": null,
+   "buscas": 0,
+   "resultado": null
+  },
+  {
+   "clube": "juventude",
+   "id": "421919",
+   "nome": "Schroeder",
+   "nasc": "2007-04-14",
+   "min": 0,
+   "emprestadoA": null,
+   "buscas": 0,
+   "resultado": null
+  },
+  {
+   "clube": "juventude",
+   "id": "421917",
+   "nome": "Nicolas Begliardi",
+   "nasc": "2008-01-27",
+   "min": 0,
+   "emprestadoA": null,
+   "buscas": 0,
+   "resultado": null
+  },
+  {
+   "clube": "juventude",
+   "id": "421915",
+   "nome": "Lucca Amaro",
+   "nasc": "2007-02-05",
+   "min": 0,
+   "emprestadoA": null,
+   "buscas": 0,
+   "resultado": null
+  },
+  {
+   "clube": "juventude",
+   "id": "421916",
+   "nome": "Nathan",
+   "nasc": "2009-07-29",
+   "min": 0,
+   "emprestadoA": null,
+   "buscas": 0,
+   "resultado": null
+  },
+  {
+   "clube": "vila-nova",
+   "id": "3096647",
+   "nome": "Pedro Bispo Santos",
+   "nasc": null,
+   "min": 0,
+   "emprestadoA": null,
+   "buscas": 0,
+   "resultado": null
+  },
+  {
+   "clube": "vila-nova",
+   "id": "398509",
+   "nome": "Alex",
+   "nasc": "2007-11-06",
+   "min": 0,
+   "emprestadoA": null,
+   "buscas": 0,
+   "resultado": null
+  },
+  {
+   "clube": "vila-nova",
+   "id": "419003",
+   "nome": "Carlão",
+   "nasc": "2007-05-20",
+   "min": 0,
+   "emprestadoA": null,
+   "buscas": 0,
+   "resultado": null
+  },
+  {
+   "clube": "vila-nova",
+   "id": "401061",
+   "nome": "Gabriel Delfino",
+   "nasc": "2009-04-02",
+   "min": 0,
+   "emprestadoA": null,
+   "buscas": 0,
+   "resultado": null
+  },
+  {
+   "clube": "vila-nova",
+   "id": "3096736",
+   "nome": "Luiz Eduardo De Souza",
+   "nasc": null,
+   "min": 0,
+   "emprestadoA": null,
+   "buscas": 0,
+   "resultado": null
+  },
+  {
+   "clube": "vila-nova",
+   "id": "3096776",
+   "nome": "Lucas Paulino Souza De Oliveira",
+   "nasc": null,
+   "min": 0,
+   "emprestadoA": null,
+   "buscas": 0,
+   "resultado": null
+  },
+  {
+   "clube": "vila-nova",
+   "id": "3096796",
+   "nome": "João Gabriel Carvalho Leão",
+   "nasc": null,
+   "min": 0,
+   "emprestadoA": null,
+   "buscas": 0,
+   "resultado": null
+  },
+  {
+   "clube": "vila-nova",
+   "id": "384027",
+   "nome": "Breno",
+   "nasc": "2006-02-07",
+   "min": 0,
+   "emprestadoA": null,
+   "buscas": 0,
+   "resultado": null
+  },
+  {
+   "clube": "vila-nova",
+   "id": "401062",
+   "nome": "Guilherme Vieira",
+   "nasc": "2006-05-16",
+   "min": 0,
+   "emprestadoA": null,
+   "buscas": 0,
+   "resultado": null
+  },
+  {
+   "clube": "vila-nova",
+   "id": "422261",
+   "nome": "Kerlon Da Silva Carvalho",
+   "nasc": "2006-04-20",
+   "min": 0,
+   "emprestadoA": null,
+   "buscas": 0,
+   "resultado": null
+  },
+  {
+   "clube": "vila-nova",
+   "id": "404765",
+   "nome": "Marllon Franklin Generoso Da Silva",
+   "nasc": "2007-10-29",
+   "min": 0,
+   "emprestadoA": null,
+   "buscas": 0,
+   "resultado": null
+  },
+  {
+   "clube": "vila-nova",
+   "id": "418436",
+   "nome": "Gabriel Dias",
+   "nasc": "2008-08-19",
+   "min": 0,
+   "emprestadoA": null,
+   "buscas": 0,
+   "resultado": null
+  },
+  {
+   "clube": "vila-nova",
+   "id": "401066",
+   "nome": "Miguel",
+   "nasc": "2009-04-02",
+   "min": 0,
+   "emprestadoA": null,
+   "buscas": 0,
+   "resultado": null
+  },
+  {
+   "clube": "vila-nova",
+   "id": "3096410",
+   "nome": "Wesley Cauã Dos Santos Farias",
+   "nasc": null,
+   "min": 0,
+   "emprestadoA": null,
+   "buscas": 0,
+   "resultado": null
+  },
+  {
+   "clube": "vila-nova",
+   "id": "421251",
+   "nome": "Samuel Frota Nunes",
+   "nasc": "2010-03-08",
+   "min": 0,
+   "emprestadoA": null,
+   "buscas": 0,
+   "resultado": null
+  },
+  {
+   "clube": "vila-nova",
+   "id": "414808",
+   "nome": "Soares",
+   "nasc": "2005-10-30",
+   "min": 0,
+   "emprestadoA": null,
+   "buscas": 0,
+   "resultado": null
+  },
+  {
+   "clube": "vila-nova",
+   "id": "398520",
+   "nome": "Warley",
+   "nasc": "2007-09-02",
+   "min": 0,
+   "emprestadoA": null,
+   "buscas": 0,
+   "resultado": null
+  },
+  {
+   "clube": "vila-nova",
+   "id": "421252",
+   "nome": "Jackson",
+   "nasc": "2007-05-01",
+   "min": 0,
+   "emprestadoA": null,
+   "buscas": 0,
+   "resultado": null
+  },
+  {
+   "clube": "vila-nova",
+   "id": "418275",
+   "nome": "João Pedro",
+   "nasc": "2008-01-18",
+   "min": 0,
+   "emprestadoA": null,
+   "buscas": 0,
+   "resultado": null
+  },
+  {
+   "clube": "vila-nova",
+   "id": "3096593",
+   "nome": "Davi Frota Nunes",
+   "nasc": null,
+   "min": 0,
+   "emprestadoA": null,
+   "buscas": 0,
+   "resultado": null
+  },
+  {
+   "clube": "vila-nova",
+   "id": "3096631",
+   "nome": "Matheus João Santos Silva",
+   "nasc": null,
+   "min": 0,
+   "emprestadoA": null,
+   "buscas": 0,
+   "resultado": null
+  },
+  {
+   "clube": "vila-nova",
+   "id": "3096668",
+   "nome": "Leonardo Alves Monteiro",
+   "nasc": null,
+   "min": 0,
+   "emprestadoA": null,
+   "buscas": 0,
+   "resultado": null
   }
  ]
 }
