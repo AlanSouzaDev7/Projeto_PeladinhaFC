@@ -250,3 +250,4 @@ jobs:
           BASE=http://127.0.0.1:5175 node tests/mobile/compartilhar.mjs
           BASE=http://127.0.0.1:5175 node tests/mobile/clube-liga.mjs
           BASE=http://127.0.0.1:5175 node tests/mobile/mercado-torcida.mjs
+          BASE=http://127.0.0.1:5175 node tests/mobile/janela-rapida.mjs

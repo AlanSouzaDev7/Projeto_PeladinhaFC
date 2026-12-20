@@ -31,6 +31,14 @@ for (const item of ENTRA) {
 const hash = (arq) => createHash("sha1").update(fs.readFileSync(path.join(SAIDA, arq))).digest("hex").slice(0, 10);
 let html = fs.readFileSync(path.join(SAIDA, "index.html"), "utf8");
 html = html.replace(/(href|src)="((?:css|js)\/[^"?]+\.(?:css|js))"/g, (_, attr, arq) => `${attr}="${arq}?v=${hash(arq)}"`);
+// núcleo pedido de uma vez: com a política de conteúdo (CSP) numa <meta>, o Chrome desliga a leitura antecipada do HTML e
+// só descobria cada <script> quando o anterior terminava (21 arquivos em fila, com a rede parada entre um e outro).
+// Prioridade baixa: estilos e fontes passam na frente, e o primeiro desenho não atrasa.
+// As <link> ficam depois dos estilos e antes do primeiro <script> que trava a leitura
+const NUCLEO = [...html.slice(html.indexOf("<body")).matchAll(/<script src="(js\/[^"]+)"><\/script>/g)].map((m) => m[1]);
+const ANTES = /( *<!-- segurança e tema antes de desenhar a página)/;
+if (NUCLEO.length < 10 || !ANTES.test(html)) throw new Error("index.html mudou: confira a lista do núcleo adiantado");
+html = html.replace(ANTES, `${NUCLEO.map((f) => `  <link rel="preload" as="script" fetchpriority="low" href="${f}" />\n`).join("")}$1`);
 fs.writeFileSync(path.join(SAIDA, "index.html"), html);
 // páginas para buscadores e prévia de link: /jogo/..., /clube/..., /jogador/... (scripts/paginas-busca.mjs)
 const PAGINAS = geraPaginas({ raiz: RAIZ, saida: SAIDA, site: SITE, html });

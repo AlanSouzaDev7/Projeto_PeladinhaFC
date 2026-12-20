@@ -40,6 +40,7 @@ export function clubesDoSite(raiz) {
 /* troca o cabeçalho do index.html e põe o texto inicial no <main> */
 function pagina(base, { titulo, h1, descricao, url, imagem, tipoOg = "website", dados, corpo }) {
   let h = base
+    .replace(/(<link rel="preload" as="script" fetchpriority="low" href=")js\//g, "$1/js/") // a partir da raiz: não depende do <base>
     .replace(/<title>[^<]*<\/title>/, `<title>${escH(titulo)}</title>`)
     .replace(/<meta name="description" content="[^"]*"\s*\/?>/, `<meta name="description" content="${escA(descricao)}" />`)
     .replace(/<meta property="og:type" content="[^"]*"\s*\/?>/, `<meta property="og:type" content="${tipoOg}" />`)

@@ -88,7 +88,9 @@
   // detalhes do Transfermarkt e perfis da Série A: só quando alguém abre a ficha de um jogador nos reforços
   const carregaDetalhes = () => (prom.det = prom.det || DADOS.carrega("mercado/global-detalhes").catch(() => null));
   const carregaFichas = () => (prom.fichas = prom.fichas || DADOS.carrega("mercado/fichas").catch(() => null));
-  const carregaPosicoes = () => (prom.pos = prom.pos || Promise.all([window.HEATMAPS || DADOS.carrega("heatmaps"), window.ESCALACOES || DADOS.carrega("escalacoes")]));
+  const carregaPosicoes = () => (prom.pos = prom.pos || Promise.all([window.HEATMAPS || DADOS.carrega("heatmaps"), window.ESCALACOES || DADOS.carrega("escalacoes"),
+    // formações do campinho (última escalação do clube): chegam aqui quando a Janela é aberta direto (js/modulos.js)
+    window.LINEUP || window.MODULOS?.carrega(["heatmap", "nota", "jogador", "campo", "escolhe-clube", "lineup"])]).catch(() => null));
 
   /* ---------- números ---------- */
   const eur = (v) => (v == null ? "—" : `${v < 0 ? "−" : ""}€ ${Math.abs(v) >= 1e6 ? `${(Math.abs(v) / 1e6).toFixed(Math.abs(v) >= 1e8 ? 0 : 1).replace(".", ",")} mi` : `${Math.round(Math.abs(v) / 1e3)} mil`}`);
@@ -1197,7 +1199,10 @@
     const cid = el.dataset.jt;
     const etapa = el.dataset.jtEtapa;
     const ver = /^v[mr]/.test(etapa);
-    const [D] = await Promise.all([carrega(cid), carregaPosicoes()]);
+    // a escolha do modo aparece e responde já com os dados do clube; os mapas de posição chegam em seguida e as etapas esperam por eles
+    let temPos = false, querPos = false;
+    const posicoes = carregaPosicoes().then(() => { temPos = true; if (querPos && el.isConnected) pinta(); });
+    const D = await carrega(cid);
     if (!el.isConnected) return;
     if (!D) { el.innerHTML = `<div class="jt-bloco"><div class="empty" style="padding:40px">Os dados de mercado deste clube ainda não foram gerados.</div></div>`; return; }
     let e = ver ? decodifica(D, etapa) || estado(cid) : estado(cid);
@@ -1218,6 +1223,7 @@
       const k = contas(cid, D, e, G);
       if (ver && e._tit) aplicaTitulares(e, k);
       if ((!e.modo || perguntar) && !ver) { el.innerHTML = painel(cid, D, { ...e, modo: e.modo || "real" }, k, G) + escolhaModo(cid, e); animaNumeros(el); return; }
+      if (!temPos) { querPos = true; el.innerHTML = painel(cid, D, e, k, G) + `<div class="jt-bloco"><div class="empty" style="padding:40px">Preparando o elenco…</div></div>`; return; }
       const corpo = ver || etapa === "compartilhar" ? etapaCompartilhar(cid, D, e, k, ver) : etapa === "reforcos" ? etapaReforcos(cid, D, e, k, G) : etapa === "escalacao" ? etapaEscalacao(cid, D, e, k) : etapaElenco(cid, D, e, k);
       const foco = document.activeElement?.dataset?.jtF;
       // âncora da rolagem: o primeiro bloco visível (filtros, chegadas, lista...) volta para a mesma altura depois do redesenho
@@ -1246,7 +1252,10 @@
     carregaGlobal().then((g) => { G = indexa(g); if (el.isConnected && precisaGlobal()) pinta(); }).catch(() => {});
     if (!el.isConnected) return;
     pinta();
-    if (!ver) guardaRolagem(cid, etapa, el, restaura ? sess.rolagem?.[etapa] : null);
+    if (!ver) {
+      const rola = () => { if (el.isConnected) guardaRolagem(cid, etapa, el, restaura ? sess.rolagem?.[etapa] : null); };
+      if (temPos || perguntar) rola(); else posicoes.then(rola); // só com a tela completa dá para voltar à altura de antes
+    }
 
     // depois de uma mudança, só a peça mexida ganha um destaque curto
     const destaca = (sel) => { const n = el.querySelector(sel); if (n && !reduz()) { n.classList.remove("pulsa"); void n.offsetWidth; n.classList.add("pulsa"); } };

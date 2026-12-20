@@ -31,7 +31,9 @@
   const JANELA = ["emprestimo", "mercado", "assistente-reforcos", "mercado-torcida"];
   // dados grandes (js/dados.js: do banco, com a cópia do site de reserva) que a página usa já no primeiro desenho
   const DADOS_DE = { tabela: ["player-stats"], clube: ["squads", "player-stats"], partida: ["squads"], jogador: ["squads"], "bora-pro-jogo": ["squads"] };
-  const precisa = (r) => [...(ROTAS[r.page] || []), ...(r.page === "clube" && r.tab === "mercado" ? JANELA : [])];
+  // Janela aberta direto: só o topo do clube e ela; o código das outras abas vem quando a pessoa troca de aba
+  const SO_JANELA = [...CENAS.filter((n) => n !== "identidades" && n !== "clubes-mundo"), "heatmap", "campo", ...JANELA]; // mercado.js lê o CAMPO ao carregar
+  const precisa = (r) => (r.page === "clube" && r.tab === "mercado" ? SO_JANELA : ROTAS[r.page] || []);
   const dadosDe = (r) => DADOS_DE[r.page] || [];
 
   const fontes = new Map([...document.querySelectorAll("script[data-mod]")].map((s) => [s.dataset.mod, s.getAttribute("src")]));
@@ -79,5 +81,21 @@
   }
   // a busca acha jogadores: o elenco e a ficha chegam quando a pessoa toca no campo
   const busca = () => Promise.all([modulos(ELENCO), dados(["squads", "player-stats"])]);
+  /* a página pedida no endereço já começa a baixar daqui, sem esperar o app.js: só baixa (preload); quem roda os arquivos,
+     na ordem certa, continua sendo para() */
+  function adianta() {
+    const [, page = "", id, tab] = location.hash.replace(/^#/, "").split("?")[0].split("/");
+    if (!location.hash || !Object.hasOwn(ROTAS, page)) return;
+    for (const n of precisa({ page, tab })) {
+      if (!fontes.has(n)) continue;
+      const l = document.createElement("link");
+      l.rel = "preload"; l.as = "script"; l.href = fontes.get(n);
+      document.head.appendChild(l);
+    }
+    const D = window.DADOS;
+    if (!D?.carrega) return;
+    for (const n of [...(DADOS_DE[page] || []), ...(page === "clube" && tab === "mercado" && /^[a-z-]{2,30}$/.test(id) ? [`mercado/${id}`] : [])]) D.carrega(n).catch(() => {});
+  }
+  try { adianta(); } catch { /* o caminho normal carrega do mesmo jeito */ }
   window.MODULOS = { pronto, para, ocioso, busca, carrega: modulos, _rotas: ROTAS, _fontes: fontes };
 })();
