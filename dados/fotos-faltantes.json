@@ -1,8 +1,8 @@
 {
- "atualizado": "2026-12-20T01:04:34-0300",
+ "atualizado": "2026-12-20T01:24:43-0300",
  "total": 943,
  "comFoto": 873,
- "achadasNestaRodada": 2,
+ "achadasNestaRodada": 0,
  "faltam": [
   {
    "clube": "vila-nova",
@@ -351,8 +351,8 @@
    "nasc": "2007-03-27",
    "min": 0,
    "emprestadoA": null,
-   "buscas": 0,
-   "resultado": null
+   "buscas": 1,
+   "resultado": "sem-ficha"
   },
   {
    "clube": "juventude",
@@ -361,8 +361,8 @@
    "nasc": "2005-09-03",
    "min": 0,
    "emprestadoA": null,
-   "buscas": 0,
-   "resultado": null
+   "buscas": 1,
+   "resultado": "sem-ficha"
   },
   {
    "clube": "juventude",
@@ -371,8 +371,8 @@
    "nasc": "2006-02-21",
    "min": 0,
    "emprestadoA": null,
-   "buscas": 0,
-   "resultado": null
+   "buscas": 1,
+   "resultado": "sem-ficha"
   },
   {
    "clube": "juventude",
@@ -381,8 +381,8 @@
    "nasc": "2006-02-26",
    "min": 0,
    "emprestadoA": null,
-   "buscas": 0,
-   "resultado": null
+   "buscas": 1,
+   "resultado": "sem-ficha"
   },
   {
    "clube": "juventude",
@@ -391,8 +391,8 @@
    "nasc": "2007-04-14",
    "min": 0,
    "emprestadoA": null,
-   "buscas": 0,
-   "resultado": null
+   "buscas": 1,
+   "resultado": "sem-ficha"
   },
   {
    "clube": "juventude",
@@ -401,8 +401,8 @@
    "nasc": null,
    "min": 0,
    "emprestadoA": null,
-   "buscas": 0,
-   "resultado": null
+   "buscas": 1,
+   "resultado": "sem-ficha"
   },
   {
    "clube": "juventude",
@@ -411,8 +411,8 @@
    "nasc": "2006-02-13",
    "min": 0,
    "emprestadoA": null,
-   "buscas": 0,
-   "resultado": null
+   "buscas": 1,
+   "resultado": "sem-ficha"
   },
   {
    "clube": "juventude",
@@ -421,8 +421,8 @@
    "nasc": "2006-06-16",
    "min": 0,
    "emprestadoA": null,
-   "buscas": 0,
-   "resultado": null
+   "buscas": 1,
+   "resultado": "sem-ficha"
   },
   {
    "clube": "juventude",
@@ -431,8 +431,8 @@
    "nasc": "2006-03-24",
    "min": 0,
    "emprestadoA": null,
-   "buscas": 0,
-   "resultado": null
+   "buscas": 1,
+   "resultado": "sem-ficha"
   },
   {
    "clube": "juventude",
@@ -441,8 +441,8 @@
    "nasc": "2006-05-22",
    "min": 0,
    "emprestadoA": null,
-   "buscas": 0,
-   "resultado": null
+   "buscas": 1,
+   "resultado": "sem-ficha"
   },
   {
    "clube": "juventude",
@@ -451,8 +451,8 @@
    "nasc": "2007-04-14",
    "min": 0,
    "emprestadoA": null,
-   "buscas": 0,
-   "resultado": null
+   "buscas": 1,
+   "resultado": "sem-ficha"
   },
   {
    "clube": "juventude",
@@ -461,8 +461,8 @@
    "nasc": "2008-01-27",
    "min": 0,
    "emprestadoA": null,
-   "buscas": 0,
-   "resultado": null
+   "buscas": 1,
+   "resultado": "sem-ficha"
   },
   {
    "clube": "juventude",
