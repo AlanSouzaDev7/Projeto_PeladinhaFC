@@ -1,8 +1,8 @@
 {
- "atualizado": "2026-12-20T01:38:58-0300",
+ "atualizado": "2026-12-20T01:57:18-0300",
  "total": 943,
- "comFoto": 873,
- "achadasNestaRodada": 0,
+ "comFoto": 875,
+ "achadasNestaRodada": 2,
  "faltam": [
   {
    "clube": "vila-nova",
@@ -591,18 +591,8 @@
    "nasc": "2007-10-29",
    "min": 0,
    "emprestadoA": null,
-   "buscas": 0,
-   "resultado": null
-  },
-  {
-   "clube": "vila-nova",
-   "id": "418436",
-   "nome": "Gabriel Dias",
-   "nasc": "2008-08-19",
-   "min": 0,
-   "emprestadoA": null,
-   "buscas": 0,
-   "resultado": null
+   "buscas": 1,
+   "resultado": "sem-ficha"
   },
   {
    "clube": "vila-nova",
@@ -611,8 +601,8 @@
    "nasc": "2009-04-02",
    "min": 0,
    "emprestadoA": null,
-   "buscas": 0,
-   "resultado": null
+   "buscas": 1,
+   "resultado": "sem-ficha"
   },
   {
    "clube": "vila-nova",
@@ -621,8 +611,8 @@
    "nasc": null,
    "min": 0,
    "emprestadoA": null,
-   "buscas": 0,
-   "resultado": null
+   "buscas": 1,
+   "resultado": "sem-ficha"
   },
   {
    "clube": "vila-nova",
@@ -631,8 +621,8 @@
    "nasc": "2010-03-08",
    "min": 0,
    "emprestadoA": null,
-   "buscas": 0,
-   "resultado": null
+   "buscas": 1,
+   "resultado": "sem-foto"
   },
   {
    "clube": "vila-nova",
@@ -641,8 +631,8 @@
    "nasc": "2005-10-30",
    "min": 0,
    "emprestadoA": null,
-   "buscas": 0,
-   "resultado": null
+   "buscas": 1,
+   "resultado": "sem-ficha"
   },
   {
    "clube": "vila-nova",
@@ -651,18 +641,8 @@
    "nasc": "2007-09-02",
    "min": 0,
    "emprestadoA": null,
-   "buscas": 0,
-   "resultado": null
-  },
-  {
-   "clube": "vila-nova",
-   "id": "421252",
-   "nome": "Jackson",
-   "nasc": "2007-05-01",
-   "min": 0,
-   "emprestadoA": null,
-   "buscas": 0,
-   "resultado": null
+   "buscas": 1,
+   "resultado": "sem-foto"
   },
   {
    "clube": "vila-nova",
@@ -671,8 +651,8 @@
    "nasc": "2008-01-18",
    "min": 0,
    "emprestadoA": null,
-   "buscas": 0,
-   "resultado": null
+   "buscas": 1,
+   "resultado": "sem-ficha"
   },
   {
    "clube": "vila-nova",
@@ -681,8 +661,8 @@
    "nasc": null,
    "min": 0,
    "emprestadoA": null,
-   "buscas": 0,
-   "resultado": null
+   "buscas": 1,
+   "resultado": "sem-ficha"
   },
   {
    "clube": "vila-nova",
@@ -691,8 +671,8 @@
    "nasc": null,
    "min": 0,
    "emprestadoA": null,
-   "buscas": 0,
-   "resultado": null
+   "buscas": 1,
+   "resultado": "sem-ficha"
   },
   {
    "clube": "vila-nova",
@@ -701,8 +681,8 @@
    "nasc": null,
    "min": 0,
    "emprestadoA": null,
-   "buscas": 0,
-   "resultado": null
+   "buscas": 1,
+   "resultado": "sem-ficha"
   }
  ]
 }
