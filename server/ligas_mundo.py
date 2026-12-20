@@ -61,7 +61,7 @@ NOMES = {
     "C.D. Nacional": "Nacional da Madeira", "Estrela": "Estrela da Amadora", "FC Famalicao": "Famalicão", "FC Porto": "Porto", "Maritimo": "Marítimo", "Sporting CP": "Sporting", "Vitória de Guimaraes": "Vitória de Guimarães",
     "Al Diriyah": "Al-Diriyah", "Al Ahli": "Al-Ahli", "Al Hilal": "Al-Hilal", "Al Ittihad": "Al-Ittihad", "Al Nassr": "Al-Nassr", "Al Ettifaq": "Al-Ettifaq", "Al Faisaly": "Al-Faisaly", "Al Fateh": "Al-Fateh",
     "Al Fayha": "Al-Fayha", "Al Hazem": "Al-Hazem", "Al Khaleej": "Al-Khaleej", "Al Kholood": "Al-Kholood", "Al Qadsiah": "Al-Qadsiah", "Al Riyadh": "Al-Riyadh", "Al Shabab": "Al-Shabab", "Al Taawoun": "Al-Taawoun", "Neom SC": "Neom",
-    "Atletico Rafaela": "Atlético de Rafaela", "Godoy Cruz Antonio Tomba": "Godoy Cruz",
+    "Atletico Rafaela": "Atlético de Rafaela", "Central Córdoba (Santiago del Estero)": "Central Córdoba", "Godoy Cruz Antonio Tomba": "Godoy Cruz",
 }
 PARADA_H = 3          # liga sem jogo hoje: relida de 3 em 3 horas
 FUTURO_H = 12         # meses que ainda não acabaram: de 12 em 12 horas (jogo remarcado)
@@ -610,16 +610,19 @@ SIGLA_PEQ = {"fc", "cf", "sc", "ac", "as", "cd", "sv", "fk", "afc", "club", "de"
 
 def ids_do_site():
     """{id da ESPN: id do site} de todas as ligas, estável entre as rodadas (o primeiro que ganhou um id fica com ele)."""
-    velho = publicado("clubes").get("ids") or {}
+    # id do site: até 30 letras (é parte do nome do arquivo no banco: "mercado/<id>", DADOS_NOME em worker/plataforma.mjs)
+    ok = re.compile(r"^[a-z][a-z0-9-]{1,29}$")
+    velho = {k: v for k, v in (publicado("clubes").get("ids") or {}).items() if ok.match(v)}
     usados, res = set(velho.values()) | _reservados(), dict(velho)
     for lid, c in LIGAS.items():
         for r in publicado(lid).get("geral") or []:
             if r["id"] in res:
                 continue
-            base = _slug(r["nome"]) or f"clube-{r['id']}"
-            novo = base if base not in usados else f"{base}-{_slug(c['lg'].split('.')[0])}"
+            base = (_slug(r["nome"])[:30].rstrip("-") or f"clube-{r['id']}")
+            base = base if base[0].isalpha() else f"c-{base}"[:30]
+            novo = base if base not in usados else f"{base[:26]}-{_slug(c['lg'].split('.')[0])}"
             if novo in usados:
-                novo = f"{base}-{r['id']}"
+                novo = f"{base[:22]}-{r['id']}"
             res[r["id"]] = novo
             usados.add(novo)
     return res
