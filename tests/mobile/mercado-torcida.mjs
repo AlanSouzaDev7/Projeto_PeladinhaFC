@@ -36,7 +36,8 @@ for (const [tela, vp] of [["PC", { viewport: { width: 1366, height: 900 } }], ["
   ok(JSON.stringify(pac) === '{"clube":"flamengo","modo":"real","formacao":"4-3-3","chegadas":["10"],"saidas":["tm-7"]}', "pacote: só códigos, sem nome e sem repetir", JSON.stringify(pac));
   ok(await p.evaluate(() => MERCADO_TORCIDA._pacote("flamengo", { form: "4-3-3" }, { chegadas: [], saidas: [] })) === null, "elenco sem mudança não é enviado");
   await p.evaluate(() => MERCADO_TORCIDA.envia("flamengo", { modo: "real", form: "4-3-3" }, { chegadas: [{ id: "10" }], saidas: [] })); await p.waitForTimeout(400);
-  ok(!posts.length, "teste e prévia não entram na conta");
+  const oficial = new URL(BASE).hostname === "entrelinhasfc.pages.dev"; // lá o envio vale (aqui a resposta é simulada)
+  ok(posts.length === (oficial ? 1 : 0), oficial ? "site oficial: entra na conta" : "teste e prévia não entram na conta");
   await p.evaluate(() => { window.APP_NATIVO = {}; for (let i = 0; i < 3; i++) MERCADO_TORCIDA.envia("flamengo", { modo: "real", form: "4-3-3" }, { chegadas: [{ id: "10" }], saidas: [] }); }); await p.waitForTimeout(400);
   ok(posts.length === 1 && Object.keys(JSON.parse(posts[0])).sort().join() === "chegadas,clube,dispositivo,formacao,modo,saidas", "publicado: um envio por elenco, com os campos combinados", `${posts.length} envio(s)`);
 }
