@@ -1,7 +1,7 @@
 {
- "atualizado": "2026-12-20T17:11:19-0300",
+ "atualizado": "2026-12-20T17:27:07-0300",
  "total": 1179,
- "comFoto": 1087,
+ "comFoto": 1098,
  "achadasNestaRodada": 0,
  "faltam": [
   {
@@ -10,66 +10,6 @@
    "nome": "Higor Luiz De Souza",
    "nasc": "2004-12-27",
    "min": 2676,
-   "emprestadoA": null,
-   "buscas": 1,
-   "resultado": "sem-ficha"
-  },
-  {
-   "clube": "fortaleza",
-   "id": "314640",
-   "nome": "Maurício Júnior",
-   "nasc": "2001-05-11",
-   "min": 2045,
-   "emprestadoA": null,
-   "buscas": 1,
-   "resultado": "sem-ficha"
-  },
-  {
-   "clube": "novorizontino",
-   "id": "3093312",
-   "nome": "Francisco Reidiney Duarte Gomes",
-   "nasc": null,
-   "min": 1692,
-   "emprestadoA": null,
-   "buscas": 1,
-   "resultado": "sem-ficha"
-  },
-  {
-   "clube": "juventude",
-   "id": "403002",
-   "nome": "Luan Martins Gonçalves",
-   "nasc": null,
-   "min": 1540,
-   "emprestadoA": null,
-   "buscas": 1,
-   "resultado": "sem-ficha"
-  },
-  {
-   "clube": "vila-nova",
-   "id": "236225",
-   "nome": "Willian Prado Camargo",
-   "nasc": "1995-01-22",
-   "min": 1124,
-   "emprestadoA": null,
-   "buscas": 1,
-   "resultado": "sem-ficha"
-  },
-  {
-   "clube": "fortaleza",
-   "id": "3116601",
-   "nome": "Kaio Henrique Diogo Domingos",
-   "nasc": null,
-   "min": 861,
-   "emprestadoA": null,
-   "buscas": 1,
-   "resultado": "sem-ficha"
-  },
-  {
-   "clube": "vila-nova",
-   "id": "3102189",
-   "nome": "Breno Augusto De Azevedo Bora",
-   "nasc": null,
-   "min": 675,
    "emprestadoA": null,
    "buscas": 1,
    "resultado": "sem-ficha"
@@ -156,26 +96,6 @@
   },
   {
    "clube": "athletico-pr",
-   "id": "382859",
-   "nome": "Fábio Lucas",
-   "nasc": "2006-10-29",
-   "min": 0,
-   "emprestadoA": null,
-   "buscas": 1,
-   "resultado": "sem-ficha"
-  },
-  {
-   "clube": "athletico-pr",
-   "id": "382865",
-   "nome": "João Vigolo",
-   "nasc": "2006-02-16",
-   "min": 0,
-   "emprestadoA": null,
-   "buscas": 1,
-   "resultado": "sem-ficha"
-  },
-  {
-   "clube": "athletico-pr",
    "id": "5337924",
    "nome": "Rair Barbosa Santos",
    "nasc": null,
@@ -226,26 +146,6 @@
   },
   {
    "clube": "athletico-pr",
-   "id": "382867",
-   "nome": "Kauê Sestrem",
-   "nasc": "2006-08-05",
-   "min": 0,
-   "emprestadoA": null,
-   "buscas": 1,
-   "resultado": "sem-ficha"
-  },
-  {
-   "clube": "athletico-pr",
-   "id": "385232",
-   "nome": "Kayke Santos",
-   "nasc": "2008-04-26",
-   "min": 0,
-   "emprestadoA": null,
-   "buscas": 1,
-   "resultado": "sem-ficha"
-  },
-  {
-   "clube": "athletico-pr",
    "id": "5337928",
    "nome": "Davi Alves Costa Oliveira",
    "nasc": null,
@@ -289,16 +189,6 @@
    "id": "3102503",
    "nome": "Herick Garcia Da Silva Neves",
    "nasc": null,
-   "min": 0,
-   "emprestadoA": null,
-   "buscas": 1,
-   "resultado": "sem-ficha"
-  },
-  {
-   "clube": "bragantino",
-   "id": "338979",
-   "nome": "Nathan",
-   "nasc": "2005-07-25",
    "min": 0,
    "emprestadoA": null,
    "buscas": 1,
