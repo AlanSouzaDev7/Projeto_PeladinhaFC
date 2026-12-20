@@ -109,7 +109,8 @@
     const img = e.target;
     if (img instanceof HTMLImageElement && img.dataset.nome != null && img.classList.contains("crest")) { img.outerHTML = iniCrest(img.dataset.nome, +img.dataset.size || 28); return; }
     if (!(img instanceof HTMLImageElement) || !img.dataset.club) return;
-    const club = window.PD.byId[img.dataset.club];
+    const club = window.PD.byId[img.dataset.club] || window.CLUBES_EXTRA?.[img.dataset.club]; // Série B e quem sobe (js/clubes-acesso.js)
+    if (!club) return;
     img.outerHTML = svgCrest(club, +img.dataset.size, img.hasAttribute("data-vt"));
   }, true);
 

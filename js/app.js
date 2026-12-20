@@ -80,7 +80,8 @@
     ball: `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7l4 3-1.5 4.5h-5L8 10z" fill="currentColor"/></svg>`,
   };
   const clubVars = (c) => `--k1:${c.colors[0]};--k2:${c.colors[1]};--k3:${c.colors[2]};--k-on:${onColor(c.colors[0])}`;
-  const matchVars = (m) => `--h1:${display(byId[m.home])};--a1:${display(byId[m.away])}`;
+  const clubeDe = (id) => byId[id] || window.CLUBES_EXTRA?.[id]; // clube da Série A de hoje ou que sobe (js/clubes-acesso.js)
+  const matchVars = (m) => `--h1:${display(clubeDe(m.home))};--a1:${display(clubeDe(m.away))}`;
   const WD = ["Dom", "Seg", "Ter", "Qua", "Qui", "Sex", "Sáb"];
   const dayKey = (d) => d.toLocaleDateString("sv-SE", { timeZone: "America/Sao_Paulo" });
   function dayName(date) {
@@ -156,15 +157,16 @@
 
   function standingsTable(rows, highlight = null, compact = false) {
     const hs = (t) => `<th class="hide-sm">${t}</th>`;
-    const Z = vagasDe(rows), condAberta = new Map((Z?.cond || []).filter((c) => c.estado === "aberta").map((c) => [c.clube, c]));
+    const Z = rows.some((r) => !byId[r.id]) ? null : vagasDe(rows), // tabela da temporada seguinte: as vagas extras de 2026 não valem
+      condAberta = new Map((Z?.cond || []).filter((c) => c.estado === "aberta").map((c) => [c.clube, c]));
     return `<table class="table">
       <thead><tr><th>#</th><th>Clube</th><th>P</th><th>J</th>${compact ? "" : ["V", "E", "D", "GP", "GC"].map(hs).join("")}<th>SG</th>${compact ? "" : ["%", "CA", "CV", "Próx."].map(hs).join("")}</tr></thead>
       <tbody>${rows.map((r, i) => {
-        const c = byId[r.id], nx = byId[nextOf(r.id)];
+        const c = clubeDe(r.id), nx = byId[nextOf(r.id)];
         const hd = (v) => `<td class="hide-sm">${v}</td>`;
         return `<tr class="${r.id === highlight ? "me" : ""}" style="--i:${i}">
           <td><span class="pos ${Z ? Z.zona(r.pos) : posClass(r.pos)}"${Z && /cond/.test(Z.zona(r.pos)) ? ` title="${SEG.esc(Z.nome(r.pos))}"` : ""}>${r.pos}</span>${r.mov ? `<span class="mov ${r.mov > 0 ? "up" : "down"}" title="${r.mov > 0 ? "Subiu" : "Caiu"} ${Math.abs(r.mov)} ${Math.abs(r.mov) > 1 ? "posições" : "posição"} com os jogos de agora">${r.mov > 0 ? "▲" : "▼"}${Math.abs(r.mov)}</span>` : ""}</td>
-          <td class="club"><a href="#/clube/${c.id}">${crest(c, compact ? 28 : 30)}${compact ? `<span>${c.abbr}</span>` : `<span class="nm-l">${c.name}</span><span class="nm-s">${c.abbr}</span>`}${r.vivo ? vivoChip(r.vivo, compact) : ""}${condAberta.has(r.id) ? `<span class="vaga-chip" title="${SEG.esc(`O ${condAberta.get(r.id).nome} ${condAberta.get(r.id).motivo}.`)}">CdB</span>` : ""}${Z?.campeao === r.id ? `<span class="vaga-chip campeao" title="Campeão brasileiro de ${Z.regras.temporada}: ninguém mais alcança os seus pontos">Campeão</span>` : ""}</a></td>
+          <td class="club"><a href="${byId[c.id] ? `#/clube/${c.id}` : `#/copa/serie-b/clube/${c.espn}`}">${crest(c, compact ? 28 : 30)}${compact ? `<span>${c.abbr}</span>` : `<span class="nm-l">${c.name}</span><span class="nm-s">${c.abbr}</span>`}${r.vivo ? vivoChip(r.vivo, compact) : ""}${condAberta.has(r.id) ? `<span class="vaga-chip" title="${SEG.esc(`O ${condAberta.get(r.id).nome} ${condAberta.get(r.id).motivo}.`)}">CdB</span>` : ""}${Z?.campeao === r.id ? `<span class="vaga-chip campeao" title="Campeão brasileiro de ${Z.regras.temporada}: ninguém mais alcança os seus pontos">Campeão</span>` : ""}</a></td>
           <td class="pts">${r.p}</td><td>${r.j}</td>
           ${compact ? "" : [r.w, r.d, r.l, r.gf, r.ga].map(hd).join("")}
           <td>${r.sg > 0 ? "+" : ""}${r.sg}</td>
@@ -1032,7 +1034,7 @@
   // temporada encerrada: no lugar da previsão, como o clube terminou
   function fimCard(id) {
     const r = rowOf(id), t = window.VAGAS?.REGRAS?.temporada || "";
-    return `<div class="card reveal" data-fim-temporada><div class="card-h">Brasileirão ${t} encerrado</div><div class="card-b"><b style="font-size:20px">${r.pos === 1 ? `Campeão brasileiro de ${t}` : `${r.pos}º lugar`}</b><p class="tc-txt">${r.p} pontos em ${r.j} jogos: ${r.w} vitórias, ${r.d} empates e ${r.l} derrotas (${r.pct}% de aproveitamento).</p></div></div>`;
+    return `<div class="card pv-card" data-fim-temporada><div class="card-h">Brasileirão ${t} encerrado</div><div class="card-b"><b style="font-size:20px">${r.pos === 1 ? `Campeão brasileiro de ${t}` : `${r.pos}º lugar`}</b><p class="tc-txt">${r.p} pontos em ${r.j} jogos: ${r.w} vitórias, ${r.d} empates e ${r.l} derrotas (${r.pct}% de aproveitamento).</p></div></div>`;
   }
   function pageClub(id, tab = "geral", extra) {
     const c = byId[id];
@@ -1459,8 +1461,13 @@
      Os jogos vêm da mesma fonte do placar (ESPN): quando a tabela de 2027 sair e os jogos ganharem data,
      eles aparecem aqui sozinhos. Os palpites ficam guardados no aparelho.
      ========================================================================== */
-  const simPalpites = () => store.get("simulador", {});
+  // campeonato encerrado: o simulador passa para a tabela da temporada seguinte (js/temporada.js), todos com zero ponto
+  const sim27 = () => (window.PD.encerrado() && window.TEMPORADAS?.["2027"]?.jogos?.length ? window.TEMPORADAS["2027"] : null);
+  const simChave = () => (sim27() ? "simulador-2027" : "simulador");
+  const simBase = () => (sim27() ? sim27().a.map((id) => ({ id, p: 0, j: 0, w: 0, d: 0, l: 0, gf: 0, ga: 0, sg: 0, ca: 0, cv: 0, pct: 0 })).sort((a, b) => clubeDe(a.id).abbr.localeCompare(clubeDe(b.id).abbr, "pt-BR")) : state.standings);
+  const simPalpites = () => store.get(simChave(), {});
   function simJogos() {
+    if (sim27()) return sim27().jogos.filter((j) => j.estado === "pre").map((j) => ({ k: `${j.casa}-x-${j.fora}`, rd: j.rodada, home: j.casa, away: j.fora, date: j.hora ? j.data : null, time: j.hora }));
     const out = [];
     for (const [rd, lista] of Object.entries(window.PD.FIXTURES || {})) {
       for (const g of lista) {
@@ -1474,7 +1481,7 @@
   }
   // classificação com os palpites: mesma conta da tabela ao vivo (pontos, vitórias, saldo, gols pró)
   function simTabela(jogos, palp) {
-    const base = state.standings;
+    const base = simBase();
     const rows = base.map((r) => ({ ...r, vivo: null, mov: 0, n: 0, dp: 0, res: [] })), by = Object.fromEntries(rows.map((r) => [r.id, r]));
     let n = 0;
     for (const j of jogos) {
@@ -1486,7 +1493,7 @@
         if (!r) continue;
         const pts = gf > ga ? 3 : gf === ga ? 1 : 0;
         r.p += pts; r.dp += pts; r.j++; r.w += +(gf > ga); r.d += +(gf === ga); r.l += +(gf < ga); r.gf += gf; r.ga += ga; r.n++;
-        r.res.push(`${gf} x ${ga} contra o ${byId[op].name}`);
+        r.res.push(`${gf} x ${ga} contra o ${clubeDe(op).name}`);
       }
     }
     const ordem = Object.fromEntries(base.map((r, i) => [r.id, i]));
@@ -1513,7 +1520,7 @@
   }
   function simRodadas(jogos) { return [...new Set(jogos.map((j) => j.rd))]; }
   function simLinha(j, palp) {
-    const h = byId[j.home], a = byId[j.away], pl = palp[j.k] || [];
+    const h = clubeDe(j.home), a = clubeDe(j.away), pl = palp[j.k] || [];
     const v = (x) => (x == null ? "" : x);
     const res = pl[0] == null || pl[1] == null ? "" : pl[0] > pl[1] ? "h" : pl[0] < pl[1] ? "a" : "e";
     const quando = j.date ? `${dayName(j.date)}${j.time ? ` · ${j.time}` : " · horário a definir"}` : "Data a definir";
@@ -1534,10 +1541,11 @@
     </li>`;
   }
   function pageSim(sel) {
+    if (window.PD.encerrado() && !window.TEMPORADAS?.["2027"]) DADOS.carrega("temporadas/2027").then((d) => { if (d && state.route?.page === "simulador") render(); });
     const jogos = simJogos(), palp = simPalpites();
     if (!jogos.length) {
       return `<div class="page-head"><div><div class="eyebrow">Brasileirão Série A · simulador</div><h1>Simulador da tabela</h1>
-        <p>Não há jogos por disputar agora. Quando a tabela da próxima temporada for divulgada e os jogos ganharem data, eles aparecem aqui para você simular.</p></div></div>`;
+        <p>${window.PD.encerrado() && !window.TEMPORADAS ? "Carregando a tabela de 2027…" : "Não há jogos por disputar agora. Quando a tabela da próxima temporada for divulgada e os jogos ganharem data, eles aparecem aqui para você simular."}</p></div></div>`;
     }
     const rds = simRodadas(jogos), todas = sel === "todas";
     const rd = todas ? null : rds.includes(+sel) ? +sel : rds[0];
@@ -1549,7 +1557,7 @@
       lista += simLinha(j, palp);
     }
     const t = simTabelaHTML(simAte(jogos, todas ? null : rd), palp);
-    return `<div class="page-head"><div><div class="eyebrow">Brasileirão Série A · simulador</div><h1>Simulador da tabela</h1>
+    return `<div class="page-head"><div><div class="eyebrow">Brasileirão Série A · simulador</div><h1>Simulador da tabela${sim27() ? " 2027" : ""}</h1>
         <p>Dê o placar dos jogos que faltam e veja onde cada clube ficaria. Só entram jogos que ainda não começaram${temAoVivo() ? "; os que estão rolando já contam com o placar de agora" : ""}.</p></div></div>
       <div class="chips sim-chips">${chips}</div>
       <div class="sim-grid" data-sim="${todas ? "todas" : rd}">
@@ -1565,7 +1573,7 @@
         </div>
         <div class="card sim-tab-card">
           <div class="card-h">Classificação simulada<small data-sim-n>${simContagem(jogos, palp, todas ? null : rd)}</small></div>
-          <div class="sim-tab" data-sim-tabela>${t.html}</div>${legendaDe(t.rows || state.standings)}
+          <div class="sim-tab" data-sim-tabela>${t.html}</div>${sim27() ? `<p class="sim-nota">1º a 4º, Libertadores; 5º e 6º, Pré-Libertadores; 7º a 12º, Sul-Americana; os 4 últimos caem. As vagas podem mudar com os títulos das copas de 2027.</p>` : legendaDe(t.rows || state.standings)}
         </div>
       </div>`;
   }
@@ -1574,7 +1582,7 @@
     if (!grid) return;
     const sel = grid.dataset.sim, todas = sel === "todas";
     const jogosDaVista = () => simAte(simJogos(), todas ? null : +sel);
-    const salva = (palp) => store.set("simulador", palp);
+    const salva = (palp) => store.set(simChave(), palp);
     function atualiza() {
       const palp = simPalpites(), tab = $("[data-sim-tabela]", grid);
       // FLIP: cada clube desliza da posição antiga para a nova

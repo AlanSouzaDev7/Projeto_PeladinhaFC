@@ -310,7 +310,7 @@ def vigia_jogos(fixtures):
                 comp = ev["competitions"][0]
                 teams = {BY_ESPN.get(c["team"]["id"]): c for c in comp["competitors"]}
                 if g[0] in teams and g[1] in teams:
-                    st = comp["status"]["type"]
+                    st = {**comp["status"]["type"], "state": estado_jogo(comp["status"]["type"])}
                     while len(g) < 9:
                         g.append(None)
                     g[7] = ev["id"]
@@ -362,7 +362,7 @@ def update_standings_and_fixtures():
                 comp = ev["competitions"][0]
                 teams = {BY_ESPN.get(c["team"]["id"]): c for c in comp["competitors"]}
                 if g[0] in teams and g[1] in teams:
-                    st = comp["status"]["type"]
+                    st = {**comp["status"]["type"], "state": estado_jogo(comp["status"]["type"])}
                     while len(g) < 9:
                         g.append(None)
                     g[7] = ev["id"]
@@ -512,7 +512,7 @@ def add_upcoming_rounds(fixtures):
                 continue
             # horário de Brasília (UTC-3)
             t = time.gmtime(calendar.timegm(time.strptime(ev["date"][:16], "%Y-%m-%dT%H:%M")) - 3 * 3600)
-            st = comp["status"]["type"]["state"]
+            st = estado_jogo(comp["status"]["type"])
             new.append({"home": h, "away": a, "date": time.strftime("%Y-%m-%d", t), "time": time.strftime("%H:%M", t) if comp.get("timeValid", True) or st != "pre" else None,
                         "venue": (comp.get("venue") or {}).get("fullName"), "espn": ev["id"],
                         "hs": int(side["home"]["score"]) if st in ("in", "post") else None, "as": int(side["away"]["score"]) if st in ("in", "post") else None,
@@ -1245,7 +1245,7 @@ def live_loop():
                             if g[0] == h and g[1] == a:
                                 while len(g) < 9:
                                     g.append(None)
-                                st = comp["status"]["type"]["state"]
+                                st = estado_jogo(comp["status"]["type"])
                                 was = g[8].get("state") if isinstance(g[8], dict) else None
                                 g[7] = ev["id"]
                                 if st in ("in", "post"):

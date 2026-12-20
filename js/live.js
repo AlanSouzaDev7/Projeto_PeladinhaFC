@@ -72,6 +72,8 @@
   const ESPN_SB = ["https://site.web.api.espn.com", "https://site.api.espn.com"].map((h) => `${h}/apis/site/v2/sports/soccer/bra.1/scoreboard`);
   const ESPN_CLUB = { 3458: "athletico-pr", 7632: "atletico-mg", 9967: "bahia", 6086: "botafogo", 6079: "bragantino", 9318: "chapecoense", 874: "corinthians", 3456: "coritiba", 2022: "cruzeiro", 819: "flamengo", 3445: "fluminense", 6273: "gremio", 1936: "internacional", 9169: "mirassol", 2029: "palmeiras", 4936: "remo", 2674: "santos", 2026: "sao-paulo", 3454: "vasco", 3457: "vitoria" };
   const LAST_ROUND = 38;
+  // jogo adiado chega da ESPN como "post" sem estar completo, com 0 a 0: não é resultado, volta a ser jogo por vir
+  const estadoJogo = (t) => (t?.state === "post" && t.completed === false ? "pre" : t?.state);
   const kickOf = (g) => (g[4] && g[5] ? new Date(`${g[4]}T${g[5]}:00-03:00`).getTime() : null);
   const allGames = () => Object.values(PD.FIXTURES).flat();
 
@@ -216,7 +218,7 @@
       const g = games.find((x) => x[0] === h && x[1] === a);
       if (!g || skip.has(g)) continue;
       while (g.length < 9) g.push(null);
-      const st = comp.status.type.state;
+      const st = estadoJogo(comp.status.type);
       const before = JSON.stringify(g);
       g[7] = ev.id;
       if (st === "in" || st === "post") { g[2] = +side.home.score; g[3] = +side.away.score; }
@@ -750,8 +752,7 @@
       for (const ev of d?.events || []) {
         const comp = ev.competitions[0], me = comp.competitors.find((c) => c.team.id === espn), op = comp.competitors.find((c) => c.team.id !== espn);
         if (!me || !op) continue;
-        const t = brt(ev.date), adiado = comp.status.type.state === "post" && comp.status.type.completed === false; // adiado não é encerrado
-        const st = adiado ? "pre" : comp.status.type.state;
+        const t = brt(ev.date), st = estadoJogo(comp.status.type), adiado = st !== comp.status.type.state;
         const e = { id: ev.id, lg, date: t.slice(0, 10), time: t.slice(11, 16), comp: LEAGUES[lg], stage: lg === "bra.1" ? "" : STAGE_PT[ev.seasonType?.name] || "",
           home: me.homeAway === "home", opp: op.team.displayName, oppId: ESPN_CLUB[op.team.id] || null, oppLogo: op.team.logos?.[0]?.href, state: st, venue: comp.venue?.fullName };
         if (adiado || (st === "pre" && comp.timeValid === false)) e.time = null; // horário ainda não definido

@@ -179,7 +179,7 @@
         for (const ev of sb.events || []) {
           const j = D.jogos.find((x) => x.id === ev.id);
           if (!j) continue;
-          const c = ev.competitions[0], st = c.status?.type?.state;
+          const c = ev.competitions[0], tp = c.status?.type, st = tp?.state === "post" && tp.completed === false ? "pre" : tp?.state; // adiado não é encerrado
           for (const x of c.competitors || []) {
             const lado = x.homeAway === "home" ? j.casa : j.fora, g = x.score === "" || x.score == null ? null : +((x.score && x.score.value) ?? x.score);
             if (st !== "pre" && lado.gols !== g) {

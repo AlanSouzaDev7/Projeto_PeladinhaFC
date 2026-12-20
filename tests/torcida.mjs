@@ -58,13 +58,16 @@ await t("pedido malformado é recusado", async () => {
 /* ---------- saúde do sistema (GET /status) ---------- */
 const { batimento } = await import("../worker/status.mjs");
 const arquivo = (nome, quando) => DB._db.prepare("INSERT OR REPLACE INTO arquivos (nome, hash, quando, tamanho, dados) VALUES (?, 'h', ?, 2, '{}')").run(nome, quando);
-await t("status: tudo em dia fica verde; robô parado há 2 horas fica fora do ar", async () => {
+await t("status: tudo em dia fica verde; robô 2 horas sem gravar fica atrasado (o GitHub atrasa) e 5 horas, fora do ar", async () => {
   arquivo("meta", agora - 3 * 60e3); arquivo("live-data", agora - 10 * 60e3);
   await batimento(env, "cron", agora - 2 * 60e3);
   let s = await (await worker.fetch(new Request("https://w.test/status"), env)).json();
   assert.equal(s.geral, "ok");
   assert.deepEqual(s.itens.map((i) => [i.id, i.estado]), [["robo", "ok"], ["agendador", "ok"], ["placar", "ok"], ["banco", "ok"]]);
   arquivo("meta", agora - 2 * 3600e3);
+  s = await (await worker.fetch(new Request("https://w.test/status"), env)).json();
+  assert.equal(s.itens.find((i) => i.id === "robo").estado, "atencao");
+  arquivo("meta", agora - 5 * 3600e3);
   s = await (await worker.fetch(new Request("https://w.test/status"), env)).json();
   assert.equal(s.geral, "fora");
   assert.equal(s.itens.find((i) => i.id === "robo").estado, "fora");

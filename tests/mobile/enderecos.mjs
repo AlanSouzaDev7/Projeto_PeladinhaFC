@@ -14,7 +14,7 @@ for (const [dev, viewport] of [["PC", { width: 1366, height: 900 }], ["celular",
   const ctx = await b.newContext({ viewport, locale: "pt-BR", timezoneId: "America/Sao_Paulo", reducedMotion: "reduce", serviceWorkers: "block" });
   await ctx.route(/workers\.dev\//, (r) => r.fulfill({ status: 404, body: "" }));
   const p = await ctx.newPage(), erros = [], ruins = [];
-  p.on("pageerror", (e) => erros.push(e.message));
+  p.on("pageerror", (e) => erros.push(`${e.message} ${(e.stack || "").split("\n").slice(1, 4).map((x) => x.trim().replace(/https?:[^ ]*\/js\//, "")).join(" < ")}`));
   p.on("response", (r) => { if (r.status() === 404 && r.url().startsWith(BASE) && !r.url().includes("/api/")) /* a API em Python só é procurada em localhost */ ruins.push(r.url()); });
   const caminho = () => p.evaluate(() => location.pathname + location.hash);
   const largura = () => p.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1);
@@ -52,6 +52,18 @@ for (const [dev, viewport] of [["PC", { width: 1366, height: 900 }], ["celular",
   if (await p.evaluate(() => !!window.TEMPORADA.cartao())) {
     await p.waitForSelector("[data-temporada-inicio]:not([hidden]) .tp-jogo");
     ok(/Brasileirão 2027 começa em 27\/01/.test(await p.innerText("[data-temporada-inicio] .card-h")), `${dev}: página inicial anuncia a 1ª rodada`);
+  }
+  // simulador: com o campeonato encerrado, usa a tabela de 2027 e os 20 clubes dela
+  await p.goto(`${BASE}/#/simulador`, { waitUntil: "domcontentloaded" });
+  if (await p.evaluate(() => window.PD.encerrado())) {
+    await p.waitForSelector(".sim-grid");
+    const linhas = () => p.evaluate(() => [...document.querySelectorAll("[data-sim-tabela] tbody tr")].map((tr) => [tr.querySelector("td.club a").getAttribute("href"), tr.children[2].textContent]));
+    const s0 = await linhas();
+    ok(s0.length === 20 && s0.every((x) => x[1] === "0") && s0.some((x) => x[0].includes("6272")) && !s0.some((x) => x[0].endsWith("/remo")), `${dev}: simulador 2027 com 20 clubes zerados, com quem subiu e sem quem caiu`);
+    await p.click('.sim-j[data-k="vila-nova-x-flamengo"] [data-rap="h"]');
+    const s1 = await linhas();
+    ok(s1[0][0].includes("9973") && s1[0][1] === "3", `${dev}: vitória do Vila Nova leva o clube à liderança`, JSON.stringify(s1[0]));
+    ok(await largura(), `${dev}: simulador cabe na largura da tela`);
   }
   ok(!ruins.length, `${dev}: nenhum 404 no próprio site`, ruins.slice(0, 3).join(" "));
   ok(!erros.length, `${dev}: sem erros na página`, erros.slice(0, 2).join(" | "));

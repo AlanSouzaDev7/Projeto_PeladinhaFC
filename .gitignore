@@ -21,3 +21,6 @@ app/www/
 app/node_modules/
 _site_teste/
 tests/qa/out/
+
+# documentos só do dono (o repositório é público): plano, ambiente e inventário de imagens
+docs/privado/

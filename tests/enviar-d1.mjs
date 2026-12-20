@@ -60,7 +60,7 @@ try {
     const r = await roda();
     assert.match(r.saida, new RegExp(`histórico: ${total} jogos conferidos, 0 novos ou alterados, 0 lotes com falha`));
     assert.ok(total > 1000, `só ${total} jogos`);
-    assert.equal(DB._db.prepare("SELECT COUNT(*) n FROM jogos WHERE liga = 'bra.1'").get().n, 380); // a Série A inteira
+    assert.equal(DB._db.prepare("SELECT COUNT(*) n FROM jogos WHERE liga = 'bra.1' AND temporada = '2026'").get().n, 380); // a Série A inteira (a tabela do ano seguinte chega antes de o ano virar)
   });
   await t("histórico: consulta de um clube da Série A em todas as competições", async () => {
     const d = await (await fetch(`${api}/jogos?clube=cruzeiro&temporada=2026&limite=200`)).json();
