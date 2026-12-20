@@ -38,6 +38,10 @@
     return "cometa";
   }
 
+  /* silhueta da cidade: [x, largura, altura de 0 a 1]. ">>>" e não ">>": com sinal, metade dos clubes sorteava prédio de
+     largura negativa, o desenho nunca chegava ao fim da tela e a página travava (Avaí, Londrina, América-MG...) */
+  const predios = (id, w) => { const r = hash(id), l = []; for (let px = 0; px < w;) { const bw = 18 + ((r >>> (px % 13)) % 40); l.push([px, bw, 0.12 + (((r * (px + 7)) >>> 3) % 100) / 520]); px += bw; } return l; };
+
   const CL = {}, PELA_ESPN = {}, PELO_NOME = {};
   for (const [tid, x] of Object.entries(ID)) {
     let id = "m-" + slug(x.nome);
@@ -64,7 +68,7 @@
   }
   Object.assign(window.CLUBES_EXTRA, CL);
   const deTime = (t) => (t ? CL[PELA_ESPN[String(t.id)] || PELO_NOME[norm(t.nome)]] || null : null);
-  window.CLUBES_MUNDO = Object.freeze({ deTime, todos: () => Object.values(CL), escudo: (nome, espnId) => { const c = CL[PELA_ESPN[String(espnId)] || PELO_NOME[norm(nome)]]; return c?.logo || null; } });
+  window.CLUBES_MUNDO = Object.freeze({ deTime, predios, todos: () => Object.values(CL), escudo: (nome, espnId) => { const c = CL[PELA_ESPN[String(espnId)] || PELO_NOME[norm(nome)]]; return c?.logo || null; } });
 
   /* ---------- bordão, GOL! e relógio da maior goleada ---------- */
   const G = window.GOALBUG, S = window.SCENES;
@@ -107,9 +111,8 @@
           stars(ctx, d.st, t, w, h, 0.6, m.x * -6);
           // silhueta de cidade desenhada (reserva enquanto a foto não chega)
           ctx.fillStyle = "#050505";
-          let px = 0; const r = hash(c.id);
           ctx.beginPath(); ctx.moveTo(0, h);
-          while (px < w) { const bw = 18 + ((r >> (px % 13)) % 40), bh = h * (0.12 + (((r * (px + 7)) >>> 3) % 100) / 520); ctx.lineTo(px, h - bh); ctx.lineTo(px + bw, h - bh); px += bw; }
+          for (const [px, bw, bh] of predios(c.id, w)) { ctx.lineTo(px, h - bh * h); ctx.lineTo(px + bw, h - bh * h); }
           ctx.lineTo(w, h); ctx.fill();
         });
         // a luz do estádio acende sobre a cidade, nas cores do clube
