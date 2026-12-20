@@ -1,5 +1,5 @@
 {
- "atualizado": "2026-12-20T01:24:43-0300",
+ "atualizado": "2026-12-20T01:38:58-0300",
  "total": 943,
  "comFoto": 873,
  "achadasNestaRodada": 0,
@@ -471,8 +471,8 @@
    "nasc": "2007-02-05",
    "min": 0,
    "emprestadoA": null,
-   "buscas": 0,
-   "resultado": null
+   "buscas": 1,
+   "resultado": "sem-ficha"
   },
   {
    "clube": "juventude",
@@ -481,8 +481,8 @@
    "nasc": "2009-07-29",
    "min": 0,
    "emprestadoA": null,
-   "buscas": 0,
-   "resultado": null
+   "buscas": 1,
+   "resultado": "sem-ficha"
   },
   {
    "clube": "vila-nova",
@@ -491,8 +491,8 @@
    "nasc": null,
    "min": 0,
    "emprestadoA": null,
-   "buscas": 0,
-   "resultado": null
+   "buscas": 1,
+   "resultado": "sem-ficha"
   },
   {
    "clube": "vila-nova",
@@ -501,8 +501,8 @@
    "nasc": "2007-11-06",
    "min": 0,
    "emprestadoA": null,
-   "buscas": 0,
-   "resultado": null
+   "buscas": 1,
+   "resultado": "sem-foto"
   },
   {
    "clube": "vila-nova",
@@ -511,8 +511,8 @@
    "nasc": "2007-05-20",
    "min": 0,
    "emprestadoA": null,
-   "buscas": 0,
-   "resultado": null
+   "buscas": 1,
+   "resultado": "sem-ficha"
   },
   {
    "clube": "vila-nova",
@@ -521,8 +521,8 @@
    "nasc": "2009-04-02",
    "min": 0,
    "emprestadoA": null,
-   "buscas": 0,
-   "resultado": null
+   "buscas": 1,
+   "resultado": "sem-ficha"
   },
   {
    "clube": "vila-nova",
@@ -531,8 +531,8 @@
    "nasc": null,
    "min": 0,
    "emprestadoA": null,
-   "buscas": 0,
-   "resultado": null
+   "buscas": 1,
+   "resultado": "sem-ficha"
   },
   {
    "clube": "vila-nova",
@@ -541,8 +541,8 @@
    "nasc": null,
    "min": 0,
    "emprestadoA": null,
-   "buscas": 0,
-   "resultado": null
+   "buscas": 1,
+   "resultado": "sem-ficha"
   },
   {
    "clube": "vila-nova",
@@ -551,8 +551,8 @@
    "nasc": null,
    "min": 0,
    "emprestadoA": null,
-   "buscas": 0,
-   "resultado": null
+   "buscas": 1,
+   "resultado": "sem-ficha"
   },
   {
    "clube": "vila-nova",
@@ -561,8 +561,8 @@
    "nasc": "2006-02-07",
    "min": 0,
    "emprestadoA": null,
-   "buscas": 0,
-   "resultado": null
+   "buscas": 1,
+   "resultado": "sem-ficha"
   },
   {
    "clube": "vila-nova",
@@ -571,8 +571,8 @@
    "nasc": "2006-05-16",
    "min": 0,
    "emprestadoA": null,
-   "buscas": 0,
-   "resultado": null
+   "buscas": 1,
+   "resultado": "sem-ficha"
   },
   {
    "clube": "vila-nova",
@@ -581,8 +581,8 @@
    "nasc": "2006-04-20",
    "min": 0,
    "emprestadoA": null,
-   "buscas": 0,
-   "resultado": null
+   "buscas": 1,
+   "resultado": "sem-ficha"
   },
   {
    "clube": "vila-nova",
