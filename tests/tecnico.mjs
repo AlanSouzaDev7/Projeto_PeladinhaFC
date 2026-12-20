@@ -174,6 +174,16 @@ console.log("\n== competições (Cruzeiro)");
   const [tId, tG] = Object.entries(somaTemp).sort((a, b) => b[1] - a[1])[0];
   const r7 = T.responde("quem é o artilheiro na temporada?", D, { turnos: [] });
   caso("artilheiro da temporada (todas as competições)", r7.texto.includes(jg.jogadores[tId].n) && r7.texto.includes(`${tG} gols`), r7.texto.slice(0, 110));
+  // no navegador as competições só são buscadas quando a pergunta precisa: sem o estadual, o total da temporada saía menor
+  const D2 = { ...D, comps: {} }, antes = globalThis.window;
+  globalThis.window = { DADOS: { carrega: async (n) => json(`dados/${n}.json`) } };
+  for (const q of ["quem é o artilheiro do Cruzeiro?", `quantos gols tem o ${jg.jogadores[tId].n}?`]) {
+    D2.comps = {};
+    await T.prepara(q, D2);
+    const x = T.responde(q, D2, { turnos: [] });
+    caso(`total da temporada completo: "${q}"`, x.texto.includes(`${tG} gols`), x.texto.slice(0, 200));
+  }
+  globalThis.window = antes;
   const r8 = T.responde(`como está o ${jg.jogadores[tId].n}?`, D, { turnos: [] });
   caso("\"como está o <jogador>?\" fala do jogador (não é \"tudo bem?\")", r8.intencao === "jogador", r8.texto.slice(0, 80));
   caso("\"tudo bem?\" continua sendo conversa", T.responde("tudo bem?", D).intencao === "papo");

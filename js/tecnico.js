@@ -237,7 +237,9 @@
     if (typeof window === "undefined" || !window.DADOS) return;
     const comp = compDaPergunta(t) || mem.comp, ids = new Set();
     if (comp && COMP_ARQ[comp]) ids.add(COMP_ARQ[comp]);
-    if (comp === TODAS || /campanha|competicoes|em quais|quais (torneios|competicoes)|resumo da temporada|\bfinal|finais|decis|penalt/.test(t)) Object.values(COMP_ARQ).forEach((x) => ids.add(x));
+    // gols e artilharia sem competição citada: a resposta soma a temporada inteira, e o estadual só está nesses arquivos
+    const somaTemporada = !comp && /artilheir|golead|\bgols?\b|marcou|marcaram/.test(t);
+    if (comp === TODAS || somaTemporada || /campanha|competicoes|em quais|quais (torneios|competicoes)|resumo da temporada|\bfinal|finais|decis|penalt/.test(t)) Object.values(COMP_ARQ).forEach((x) => ids.add(x));
     D.comps = D.comps || {};
     await Promise.all([...ids].filter((x) => !D.comps[x]).map(async (x) => { const d = await window.DADOS.carrega(`competicoes/${x}`).catch(() => null); if (d) D.comps[x] = d; }));
   }
