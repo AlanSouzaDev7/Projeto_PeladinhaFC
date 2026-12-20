@@ -23,8 +23,7 @@ function raw(line, headers = {}, { wait = 8000 } = {}) {
       const h = {}; for (const x of hs) { const i = x.indexOf(":"); if (i > 0) h[x.slice(0, i).toLowerCase()] = x.slice(i + 1).trim(); }
       res({ status: +(st.split(" ")[1] || 0), headers: h, body: rest.join("\r\n\r\n") });
     });
-    // no Windows a conexão pode terminar com ECONNRESET depois da resposta inteira: vale o que chegou ("close" vem em
-    // seguida); sem resposta nenhuma, o status continua 0 e o teste falha
+    // "close" vem logo depois do erro: vale o que chegou; sem resposta nenhuma, o status é 0 e o teste falha
     s.on("error", () => {});
     s.write(`${line}\r\nHost: ${HOST}:${PORT}\r\n${Object.entries(headers).map(([k, v]) => `${k}: ${v}\r\n`).join("")}Connection: close\r\n\r\n`);
   });
