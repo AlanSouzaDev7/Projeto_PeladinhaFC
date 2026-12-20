@@ -1,5 +1,5 @@
 {
- "atualizado": "2026-12-20T12:50:06-0300",
+ "atualizado": "2026-12-20T13:03:16-0300",
  "total": 1179,
  "comFoto": 1087,
  "achadasNestaRodada": 0,
@@ -301,8 +301,8 @@
    "nasc": "2005-07-25",
    "min": 0,
    "emprestadoA": null,
-   "buscas": 0,
-   "resultado": null
+   "buscas": 1,
+   "resultado": "sem-ficha"
   },
   {
    "clube": "bragantino",
@@ -401,8 +401,8 @@
    "nasc": "2007-03-02",
    "min": 0,
    "emprestadoA": null,
-   "buscas": 0,
-   "resultado": null
+   "buscas": 1,
+   "resultado": "sem-ficha"
   },
   {
    "clube": "coritiba",
