@@ -1,19 +1,9 @@
 {
- "atualizado": "2026-12-19T22:27:32-0300",
- "total": 1098,
- "comFoto": 1066,
+ "atualizado": "2026-12-19T22:39:39-0300",
+ "total": 780,
+ "comFoto": 764,
  "achadasNestaRodada": 0,
  "faltam": [
-  {
-   "clube": "atletico-mg",
-   "id": "398929",
-   "nome": "Eric",
-   "nasc": null,
-   "min": 0,
-   "emprestadoA": null,
-   "buscas": 1,
-   "resultado": "sem-ficha"
-  },
   {
    "clube": "botafogo",
    "id": "419140",
@@ -28,26 +18,6 @@
    "clube": "botafogo",
    "id": "3102503",
    "nome": "Herick Garcia Da Silva Neves",
-   "nasc": null,
-   "min": 0,
-   "emprestadoA": null,
-   "buscas": 1,
-   "resultado": "sem-ficha"
-  },
-  {
-   "clube": "bragantino",
-   "id": "3126195",
-   "nome": "João Gabriel Montes Madeira",
-   "nasc": null,
-   "min": 0,
-   "emprestadoA": null,
-   "buscas": 1,
-   "resultado": "sem-ficha"
-  },
-  {
-   "clube": "bragantino",
-   "id": "389360",
-   "nome": "Marquinhos",
    "nasc": null,
    "min": 0,
    "emprestadoA": null,
@@ -125,72 +95,12 @@
    "resultado": "sem-ficha"
   },
   {
-   "clube": "corinthians",
-   "id": "415446",
-   "nome": "Yago Veloso",
-   "nasc": null,
-   "min": 0,
-   "emprestadoA": null,
-   "buscas": 1,
-   "resultado": "sem-ficha"
-  },
-  {
    "clube": "coritiba",
    "id": "emp-brayan",
    "nome": "Brayan",
    "nasc": null,
    "min": 0,
    "emprestadoA": "Independiente Juniors",
-   "buscas": 1,
-   "resultado": "sem-ficha"
-  },
-  {
-   "clube": "flamengo",
-   "id": "106507",
-   "nome": "Luiz Da Silva",
-   "nasc": null,
-   "min": 0,
-   "emprestadoA": null,
-   "buscas": 1,
-   "resultado": "sem-ficha"
-  },
-  {
-   "clube": "fluminense",
-   "id": "421389",
-   "nome": "Paulo Guilherme",
-   "nasc": null,
-   "min": 0,
-   "emprestadoA": null,
-   "buscas": 1,
-   "resultado": "sem-ficha"
-  },
-  {
-   "clube": "fluminense",
-   "id": "421385",
-   "nome": "Peter",
-   "nasc": null,
-   "min": 0,
-   "emprestadoA": null,
-   "buscas": 1,
-   "resultado": "sem-ficha"
-  },
-  {
-   "clube": "fluminense",
-   "id": "357484",
-   "nome": "João Pedro Silverio Lourenco",
-   "nasc": null,
-   "min": 0,
-   "emprestadoA": null,
-   "buscas": 1,
-   "resultado": "sem-ficha"
-  },
-  {
-   "clube": "fluminense",
-   "id": "421387",
-   "nome": "Enzo",
-   "nasc": null,
-   "min": 0,
-   "emprestadoA": null,
    "buscas": 1,
    "resultado": "sem-ficha"
   },
@@ -203,56 +113,6 @@
    "emprestadoA": "Juazeirense",
    "buscas": 1,
    "resultado": "sem-foto"
-  },
-  {
-   "clube": "gremio",
-   "id": "421523",
-   "nome": "Vagner",
-   "nasc": null,
-   "min": 0,
-   "emprestadoA": null,
-   "buscas": 1,
-   "resultado": "sem-ficha"
-  },
-  {
-   "clube": "mirassol",
-   "id": "418796",
-   "nome": "Marcelo Barbosa De Santos",
-   "nasc": null,
-   "min": 0,
-   "emprestadoA": null,
-   "buscas": 1,
-   "resultado": "sem-ficha"
-  },
-  {
-   "clube": "mirassol",
-   "id": "418797",
-   "nome": "Vinicius Bacchi De Castro",
-   "nasc": null,
-   "min": 0,
-   "emprestadoA": null,
-   "buscas": 1,
-   "resultado": "sem-ficha"
-  },
-  {
-   "clube": "mirassol",
-   "id": "421444",
-   "nome": "Felipe Pereira dos",
-   "nasc": null,
-   "min": 0,
-   "emprestadoA": null,
-   "buscas": 1,
-   "resultado": "sem-ficha"
-  },
-  {
-   "clube": "palmeiras",
-   "id": "408185",
-   "nome": "Guilherme Nogueira",
-   "nasc": null,
-   "min": 0,
-   "emprestadoA": null,
-   "buscas": 1,
-   "resultado": "sem-ficha"
   },
   {
    "clube": "remo",
@@ -298,26 +158,6 @@
    "clube": "remo",
    "id": "3122297",
    "nome": "Juan Isaza Osorio",
-   "nasc": null,
-   "min": 0,
-   "emprestadoA": null,
-   "buscas": 1,
-   "resultado": "sem-ficha"
-  },
-  {
-   "clube": "vitoria",
-   "id": "419116",
-   "nome": "Guilherme Inácio",
-   "nasc": null,
-   "min": 0,
-   "emprestadoA": null,
-   "buscas": 1,
-   "resultado": "sem-ficha"
-  },
-  {
-   "clube": "vitoria",
-   "id": "304844",
-   "nome": "Eduardo",
    "nasc": null,
    "min": 0,
    "emprestadoA": null,
