@@ -31,7 +31,7 @@ for (const [dev, viewport] of [["PC", { width: 1366, height: 900 }], ["celular",
   const g = await p.evaluate(() => {
     const px = document.querySelector("[data-proximo]").innerText, hoje = new Date(Date.now() - 3 * 3600e3).toISOString().slice(0, 10);
     const m = /(\d\d)\/(\d\d)\/(\d{4})/.exec(px);
-    return { px, futuro: !!m && `${m[3]}-${m[2]}-${m[1]}` >= hoje, fim: window.PD.encerrado(), previsao: !!document.querySelector("[data-pv-clube]"), campeao: document.querySelector("[data-fim-temporada]")?.innerText || "", pend: !!document.querySelector(".ps-pend"), kpi: document.querySelector('[data-live="kpis"]').innerText,
+    return { px, futuro: !!m && `${m[3]}-${m[2]}-${m[1]}` >= hoje, fim: window.PD.encerrado(), previsao: !!document.querySelector("[data-pv-clube]"), campeao: document.querySelector("[data-fim-temporada]")?.textContent || "", pend: !!document.querySelector(".ps-pend"), kpi: document.querySelector('[data-live="kpis"]').innerText,
       med: [...document.querySelectorAll(".season-grid b")].map((x) => x.textContent) };
   });
   ok(g.futuro, `${dev}: próximo jogo só com data futura`, g.px.replace(/\s+/g, " "));

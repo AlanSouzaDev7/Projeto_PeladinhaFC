@@ -62,7 +62,7 @@ t("conteúdo no HTML, sem JavaScript: jogo com gols, escalações e números; cl
   for (const h of ["Campanha", "Próximos jogos", "Últimos resultados", "Elenco", "Artilheiros", "Departamento médico"]) assert.ok(clube.includes(`<h2>${h}</h2>`), h);
   assert.match(le("jogador/235017-flamengo.html"), /<h2>Estatísticas em 20\d\d<\/h2><table>/);
   assert.ok(jogosU.length >= 380, "todos os jogos da temporada, um por mando");
-  for (const f of ["tabela-brasileirao-serie-a", "artilharia-brasileirao", "brasileirao-2027"]) assert.ok(urls.includes(`https://exemplo.test/${f}`), f);
+  for (const f of ["tabela-brasileirao-serie-a", "artilharia-brasileirao", "brasileirao-2027", "jogos-de-hoje", "estaduais/rio-de-janeiro", "flamengo/proximo-jogo"]) assert.ok(urls.includes(`https://exemplo.test/${f}`), f);
 });
 t("descrição com até 160 letras e trilha (BreadcrumbList) em toda página", () => {
   for (const f of ["jogo/vasco-x-vitoria-r38", "clube/flamengo", "jogador/235017-flamengo", "brasileirao-2027"]) {

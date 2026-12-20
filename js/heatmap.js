@@ -122,8 +122,8 @@
     // regra do dono: foto de jogador da Wikipédia (ou Flickr antiga) nunca aparece, em nenhum modo; sem foto atual da
     // temporada, fica o número da camisa
     for (const j of Object.values(d.jogadores || {})) if (j.foto && !j.foto.privada) delete j.foto;
-    const M = window.MERCADO_UI;
-    if (!M?.fotosLigadas?.()) { d._fotosPriv = true; return d; }
+    const M = window.MERCADO_UI; // só na Janela (js/modulos.js): sem ela, as fotos estão ligadas, como em todo o site
+    if (M && !M.fotosLigadas?.()) { d._fotosPriv = true; return d; }
     try {
       const F = await carregaFotos(cid);
       for (const [aid, f] of Object.entries(F || {})) {

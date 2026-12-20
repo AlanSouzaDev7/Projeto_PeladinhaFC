@@ -29,6 +29,7 @@
   let items = [], cur = 0, timer = null;
 
   function paint() {
+    el.classList.toggle("vazia", !items.length);
     if (!items.length) { el.hidden = true; return; }
     el.hidden = false;
     const top = items.slice(0, 5);

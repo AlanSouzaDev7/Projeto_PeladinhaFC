@@ -175,7 +175,8 @@
     if (!ABAS.some(([k]) => k === tab)) tab = "geral";
     const c = byId[p.cid];
     return `<div class="jg" data-jogador="${esc(p.key)}" data-aba="${tab}" data-extra="${esc(extra || "")}" style="--k1:${c.colors[0]};--tc:${display(c)}">
-      <section class="jg-topo">
+      <section class="jg-topo com-linha">
+        <div class="jg-linha" aria-hidden="true"></div>
         <div class="jg-topo-av" data-jg-av>${avatar(p, null, c, 132)}</div>
         <div class="jg-topo-txt">
           <div class="eyebrow">${p.num != null ? `Camisa ${p.num} · ` : ""}${POS[p.pos] || "Jogador"}${p.idade ? ` · ${p.idade} anos` : ""}</div>

@@ -308,7 +308,7 @@ window.DRONE = (() => {
     const [fx, fy] = e.foco;
     return `<div class="mh-drone" data-drone="${esc(k)}" data-ar="${e.ar}" aria-hidden="true" style="--fx:${fx}%;--fy:${fy}%;--ar:${e.ar}">
         <img class="dr-bg" alt="" decoding="async" src="${esc(e.w960.replace("/960px-", "/330px-"))}">
-        <div class="dr-cam"><img class="dr-img" alt="" decoding="async" fetchpriority="high" src="${esc(e.w960)}" srcset="${esc(e.w960)} 960w, ${esc(e.w1920)} 1920w" sizes="100vw"></div>
+        <div class="dr-cam"><img class="dr-img" fetchpriority="high" alt="" decoding="async" fetchpriority="high" src="${esc(e.w960)}" srcset="${esc(e.w960)} 960w, ${esc(e.w1920)} 1920w" sizes="100vw"></div>
         <div class="dr-sky"></div><i class="dr-cloud c1"></i><i class="dr-cloud c2"></i><i class="dr-cloud c3"></i>
         <div class="dr-shade"></div>
       </div>

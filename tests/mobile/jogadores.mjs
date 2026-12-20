@@ -90,6 +90,8 @@ console.log("busca de jogadores, histórico e em destaque (PC)");
 {
   const { ctx, page, erros } = await abrir({ viewport: { width: 1366, height: 860 } }, "#/");
   await page.waitForSelector(".match");
+  await page.locator("#search").focus(); // a lista de jogadores vem no primeiro toque na busca (js/modulos.js)
+  await page.waitForFunction(() => window.JOGADOR && window.SQUADS);
   const nomes = async (q) => { await page.locator("#search").fill(""); await page.locator("#search").fill(q); return page.evaluate(() => [...document.querySelectorAll("#search-results a")].map((a) => `${a.querySelector("b").textContent}|${a.getAttribute("href")}`)); };
   let r = await nomes("matheus pe");
   const cru = r.find((x) => x.endsWith("#/jogador/216098-cruzeiro")), cor = r.find((x) => x.endsWith("#/jogador/216098-corinthians"));

@@ -230,3 +230,10 @@ jobs:
           python3 -m http.server 5174 --bind 127.0.0.1 > /dev/null 2>&1 &
           sleep 2
           BASE=http://127.0.0.1:5174 node tests/seguranca/site.mjs
+      - name: Código por página (cada rota abre, falha de rede e peso da primeira carga)
+        timeout-minutes: 8
+        run: |
+          node scripts/montar-site.mjs "$RUNNER_TEMP/site-modulos" > /dev/null
+          python3 -m http.server 5175 --bind 127.0.0.1 --directory "$RUNNER_TEMP/site-modulos" > /dev/null 2>&1 &
+          sleep 2
+          BASE=http://127.0.0.1:5175 node tests/mobile/modulos.mjs

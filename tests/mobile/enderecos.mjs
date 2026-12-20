@@ -18,13 +18,15 @@ for (const [dev, viewport] of [["PC", { width: 1366, height: 900 }], ["celular",
   p.on("response", (r) => { if (r.status() === 404 && r.url().startsWith(BASE) && !r.url().includes("/api/")) /* a API em Python só é procurada em localhost */ ruins.push(r.url()); });
   const caminho = () => p.evaluate(() => location.pathname + location.hash);
   const largura = () => p.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1);
-  for (const [u, sel] of [["/clube/flamengo", ".club-page"], ["/jogo/vasco-x-vitoria-r38", ".scoreline"], ["/jogador/235017-flamengo", "#view h1"], ["/tabela-brasileirao-serie-a", "#view table.table"], ["/artilharia-brasileirao", "#view h1"], ["/brasileirao-2027", ".tp-jogo"]]) {
+  for (const [u, sel] of [["/clube/flamengo", ".club-page"], ["/jogo/vasco-x-vitoria-r38", ".scoreline"], ["/jogador/235017-flamengo", "#view h1"], ["/tabela-brasileirao-serie-a", "#view table.table"], ["/artilharia-brasileirao", "#view h1"], ["/brasileirao-2027", ".tp-jogo"], ["/jogos-de-hoje", ".seo-inicial h2"], ["/flamengo/proximo-jogo", ".seo-inicial h1"], ["/estaduais/rio-de-janeiro", ".cpx-faixa, .cp-topo, #view h1"]]) {
     await p.goto(BASE + u, { waitUntil: "domcontentloaded" });
     const inicial = await p.title();
     await p.waitForSelector(sel, { timeout: 30000 });
     ok((await caminho()) === u && (await p.title()) === inicial, `${dev}: ${u} mantém o endereço e o título`, await caminho());
     ok(await largura(), `${dev}: ${u} cabe na largura da tela`);
   }
+  await p.goto(`${BASE}/brasileirao-2027`, { waitUntil: "domcontentloaded" });
+  await p.waitForSelector(".tp-jogo");
   await p.evaluate(() => { window.__mesma = 1; });
   await p.evaluate(() => document.querySelector('a[href="#/tabela"]').click());
   await p.waitForFunction(() => location.hash === "#/tabela" && document.querySelector("#view table.table"));
@@ -50,7 +52,7 @@ for (const [dev, viewport] of [["PC", { width: 1366, height: 900 }], ["celular",
   ok(/2ª rodada/.test(await p.innerText("[data-tp-rodada] .round-nav")), `${dev}: troca de rodada`);
   await p.goto(`${BASE}/#/`, { waitUntil: "domcontentloaded" });
   if (await p.evaluate(() => !!window.TEMPORADA.cartao())) {
-    await p.waitForSelector("[data-temporada-inicio]:not([hidden]) .tp-jogo");
+    await p.waitForSelector("[data-temporada-inicio] .tp-jogo:not(.tp-espera)");
     ok(/Brasileirão 2027 começa em 27\/01/.test(await p.innerText("[data-temporada-inicio] .card-h")), `${dev}: página inicial anuncia a 1ª rodada`);
   }
   // simulador: com o campeonato encerrado, usa a tabela de 2027 e os 20 clubes dela

@@ -45,17 +45,17 @@
   }
   const page = () => `<div class="page-head"><div><div class="eyebrow">Próxima temporada</div><h1>Brasileirão ${ANO}</h1><p>As 38 rodadas, as datas e os clubes das Séries A e B.</p></div></div><div data-temporada><div class="card"><div class="empty" style="padding:40px">Carregando a tabela…</div></div></div>`;
   /* página inicial: só entre o fim de um campeonato e a 1ª rodada do seguinte */
-  const cartao = () => (window.PD.encerrado() && hojeBR() < `${ANO}-01-29` ? `<div class="card" data-temporada-inicio hidden></div>` : "");
+  const cartao = () => (window.PD.encerrado() && hojeBR() < `${ANO}-01-29` ? `<div class="card" data-temporada-inicio><div class="card-h">Brasileirão ${ANO}</div><ul class="tp-lista" aria-hidden="true">${'<li class="tp-jogo tp-espera"></li>'.repeat(10)}</ul></div>` : "");
   function mount(view) {
     const el = view.querySelector("[data-temporada]:not([data-ok])"), ini = view.querySelector("[data-temporada-inicio]:not([data-ok])");
     if (el) { el.dataset.ok = "1"; carrega().then((d) => { if (!el.isConnected) return; if (d) pinta(el, d); else el.innerHTML = `<div class="card"><div class="empty" style="padding:40px">A tabela não carregou agora. Tente de novo em instantes.</div></div>`; }); }
     if (ini) {
       ini.dataset.ok = "1";
       carrega().then((d) => {
+        if (!d) ini.hidden = true;
         if (!d || !ini.isConnected) return;
         const comecou = hojeBR() >= d.inicio;
         ini.innerHTML = `<div class="card-h">Brasileirão ${ANO} ${comecou ? "começou" : `começa em ${dm(d.inicio)}`} <small><a href="#/brasileirao-${ANO}">tabela completa ›</a></small></div><ul class="tp-lista">${d.jogos.filter((j) => j.rodada === 1).map(jogo).join("")}</ul>`;
-        ini.hidden = false;
       });
     }
   }
