@@ -157,7 +157,7 @@ def atualizar_global(forcar=False):
     def ler(tf):
         lg, tid, nome, logo, peso, forca = tf
         try:
-            r = P.get_json(f"{SB}/{lg}/teams/{tid}/roster")
+            r = P.roster(lg, tid)
             js = [_jogador(a, lg, tid, peso, forca) for a in r.get("athletes", [])]
             return tid, {"lg": lg, "nome": nome, "logo": logo, "forca": forca, "t": agora, "jogadores": js}
         except Exception as ex:
@@ -535,7 +535,7 @@ def corrige_homonimos(cid, atletas, elencos=None):
 def elenco_clube(cid, ultimas=None, emp_cache=None):
     espn = P.CLUBS[cid]["espn"]
     lg = P.TEMP.liga_de(cid)
-    r = P.get_json(f"{SB}/{lg}/teams/{espn}/roster")
+    r = P.roster(lg, espn)
     corrige_homonimos(cid, r.get("athletes", []))
     forca = _forcas(lg).get(espn, 1.0)
     mins, jogos = _minutos(cid)

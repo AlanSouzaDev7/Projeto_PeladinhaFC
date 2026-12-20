@@ -70,6 +70,9 @@ jobs:
       - name: Jogo adiado não é empate e dia no fuso de Brasília
         timeout-minutes: 2
         run: python -X utf8 tests/jogo_estado_casos.py
+      - name: Lista de elenco vazia na ESPN não apaga posição nem idade
+        timeout-minutes: 2
+        run: python -X utf8 tests/elenco_vazio_casos.py
       - name: API do mercado, das fotos e das escalações
         timeout-minutes: 5
         run: python -X utf8 tests/mercado_api.py
@@ -238,3 +241,4 @@ jobs:
           sleep 2
           BASE=http://127.0.0.1:5175 node tests/mobile/modulos.mjs
           BASE=http://127.0.0.1:5175 node tests/mobile/video-rede.mjs
+          BASE=http://127.0.0.1:5175 node tests/mobile/compartilhar.mjs

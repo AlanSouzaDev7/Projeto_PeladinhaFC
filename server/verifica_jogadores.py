@@ -128,7 +128,7 @@ def rosters_espn():
     out = {}
     for cid, c in P.CLUBS.items():
         try:
-            d = P.get_json(f"{P.ESPN}/site/v2/sports/soccer/{P.TEMP.liga_de(cid)}/teams/{c['espn']}/roster")
+            d = P.roster(P.TEMP.liga_de(cid), c["espn"])
             out[cid] = {str(a.get("id")) for a in d.get("athletes", [])} or None
         except Exception as ex:
             P.silencioso("verifica:roster", ex)

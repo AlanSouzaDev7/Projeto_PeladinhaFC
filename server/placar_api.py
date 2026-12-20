@@ -1336,11 +1336,31 @@ def camisas_unicas(squads, matches=None):
     return squads
 
 
+def roster(liga, tid):
+    """Elenco de um time na ESPN. Nas férias a lista sem temporada volta vazia (aconteceu em 19/12/2026, na virada do
+    cadastro): aí vale a da temporada atual e, sem ela, a anterior; primeiro na liga pedida, depois na outra divisão."""
+    d = get_json(f"{ESPN}/site/v2/sports/soccer/{liga}/teams/{tid}/roster")
+    if d.get("athletes"):
+        return d
+    ano = int((d.get("season") or {}).get("year") or time.strftime("%Y"))
+    outra = {"bra.1": "bra.2", "bra.2": "bra.1"}.get(liga)
+    for a, lg in [(a, lg) for a in (ano, ano - 1) for lg in (liga, outra) if lg]:
+        try:
+            r = get_json(f"{ESPN}/site/v2/sports/soccer/{lg}/teams/{tid}/roster?season={a}")
+        except Exception as ex:
+            silencioso("placar_api:roster", ex)
+            continue
+        if r.get("athletes"):
+            return r
+    return d
+
+
 def update_squads():
     squads, last = {}, {}
+    antigo = _ler_squads_js()[0]
     order = {"G": 0, "D": 1, "M": 2, "F": 3}
     for cid, c in CLUBS.items():
-        d = get_json(f"{ESPN}/site/v2/sports/soccer/{TEMP.liga_de(cid)}/teams/{c['espn']}/roster")
+        d = roster(TEMP.liga_de(cid), c["espn"])
         MERC.corrige_homonimos(cid, d.get("athletes", []))
         rows = []
         for a in d.get("athletes", []):
@@ -1349,6 +1369,9 @@ def update_squads():
             n = a.get("jersey")
             rows.append([int(n) if n and n.isdigit() else None, a.get("displayName"), p, a.get("age"), a.get("id")])
         rows.sort(key=lambda r: (order[r[2]], r[0] if r[0] is not None else 999, r[1]))
+        if len(rows) < ELENCO_MINIMO and antigo.get(cid):  # falha da fonte: antes de completar com a súmula, que esconderia o buraco
+            log("elenco:", cid, f"só {len(rows)} jogadores na ESPN; fica a lista anterior")
+            rows = [list(r) for r in antigo[cid]]
         squads[cid] = rows
     # último jogo de cada clube, olhando até 45 dias para trás
     seen = {}
@@ -1383,10 +1406,13 @@ def update_squads():
                          "xi": [[int(x.get("formationPlace")), x["athlete"]["id"]] for x in st],
                          "bench": [x["athlete"]["id"] for x in r["roster"] if not x.get("starter")][:12]}
             known = {row[4] for row in squads[cid]}
+            ficha = {str(row[4]): row for row in antigo.get(cid, [])}  # posição e idade que o site já conhecia
+            sigla = lambda x: (x.get("position") or {}).get("abbreviation") or ""
             for x in r["roster"]:  # quem jogou e não está na lista do elenco entra nela
                 if x["athlete"]["id"] not in known:
                     n = x.get("jersey")
-                    squads[cid].append([int(n) if n and n.isdigit() else None, x["athlete"]["displayName"], "M", None, x["athlete"]["id"]])
+                    squads[cid].append([int(n) if n and n.isdigit() else None, x["athlete"]["displayName"],
+                                        (ficha.get(x["athlete"]["id"]) or [0, 0, "G" if sigla(x) == "G" else "M"])[2], (ficha.get(x["athlete"]["id"]) or [None] * 4)[3], x["athlete"]["id"]])
         except Exception as ex:
             log("última escalação", cid, ex)
     camisas_unicas(squads)
