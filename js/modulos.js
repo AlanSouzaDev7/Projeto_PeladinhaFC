@@ -20,7 +20,7 @@
     clube: [...CENAS, ...ELENCO, "taticas", "historico", "alertas", "agenda", "previsao", ...CARTAO],
     partida: [...ELENCO, "taticas", "confronto", ...CARTAO, "previsao", "bolao", "torcida", "pressao", "pressao-card", "chutes", "chutes-card", "replay", ...DRONE],
     jogador: [...ELENCO, ...CARTAO],
-    copa: [...CENAS, "heatmap", "escolhe-clube", "confronto", ...CARTAO, ...DRONE],
+    copa: [...CENAS, "heatmap", "escolhe-clube", "confronto", "clube-liga", ...CARTAO, ...DRONE],
     "bora-pro-jogo": [...CENAS, ...ELENCO, ...CARTAO],
     tabela: CARTAO,
     bolao: ["bolao", ...CARTAO],

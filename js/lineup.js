@@ -613,5 +613,6 @@
   }
 
   window.LINEUP = { builder, pageBora, mount, load, players, FORMS, F, last: (cid) => LAST[cid], contexto, deJogo, fromLastMatch, clubeDe,
-    escalado: (cid) => (clubeDe(cid) ? { clube: clubeDe(cid), formacao: load(cid).f, onze: shape(cid).map((s) => s.p?.name || "") } : null) };
+    escalado: (cid) => (clubeDe(cid) ? { clube: clubeDe(cid), formacao: load(cid).f, onze: shape(cid).map((s) => s.p?.name || ""),
+      campo: shape(cid).map((s) => ({ nome: s.p?.name || "", n: s.p?.n, role: s.role, x: s.l, y: (s.dd + s.da) / 2 })) } : null) };
 })();

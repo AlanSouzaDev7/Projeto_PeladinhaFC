@@ -1793,8 +1793,8 @@
     const daPagina = !location.hash && rotaDoCaminho();
     // só letras, números e hífen: qualquer outra coisa no endereço vira "página não existe"
     const ok = (x, longo) => (x == null || ((longo ? /^[\w.-]{0,400}$/ : /^[\w-]{0,60}$/).test(x) && !(x in Object.prototype)) ? x : "-invalido-");
-    const [, page = "", id, tab, extra] = (daPagina || location.hash.replace(/^#/, "")).split("?")[0].split("/").map((x, i) => ok(x, i === 4)); // o 4º trecho leva o código do elenco compartilhado (com ponto quando tem empréstimo)
-    return { page, id, tab, extra };
+    const [, page = "", id, tab, extra, sub] = (daPagina || location.hash.replace(/^#/, "")).split("?")[0].split("/").map((x, i) => ok(x, i === 4)); // o 4º trecho leva o código do elenco compartilhado (com ponto quando tem empréstimo)
+    return { page, id, tab, extra, sub };
   }
 
   const pageHTML = (r) =>
@@ -1806,7 +1806,7 @@
       r.page === "bora-pro-jogo" ? LINEUP.pageBora(r.id, r.tab) :
       r.page === "simulador" ? pageSim(r.id) :
       r.page === "jogador" ? JOGADOR.page(r.id, r.tab, r.extra) :
-      r.page === "copa" ? COPA.page(r.id, r.tab, r.extra) :
+      r.page === "copa" ? COPA.page(r.id, r.tab, r.extra, r.sub) :
       r.page === "bolao" && window.BOLAO ? BOLAO.page(r.id, r.tab) :
       r.page === "status" && window.STATUS ? STATUS.pageStatus() :
       r.page === "creditos" && window.STATUS ? STATUS.pageCreditos() :
