@@ -155,7 +155,7 @@
     if (dadosDe(id)) return Promise.resolve(dadosDe(id));
     if (prom[id]) return prom[id];
     return (prom[id] = (async () => {
-      if (mundo(id)) { const d = await DADOS.carrega(`ligas/${id}`); if (!d) delete prom[id]; return d || null; }
+      if (mundo(id)) { const [d] = await Promise.all([DADOS.carrega(`ligas/${id}`), DADOS.carrega("ligas/clubes").catch(() => null)]); if (!d) delete prom[id]; return d || null; }
       if (window.PD?.LIVE) {
         try { const r = await fetch(`/api/competicao/${id}`, { cache: "no-store" }); if (r.ok) { const d = await SEG.json(r); (window.COMPETICOES = window.COMPETICOES || {})[id] = d; return d; } } catch { /* arquivo */ }
       }
@@ -213,7 +213,9 @@
   /* ---------- peças ---------- */
   const escudo = (t, n = 26) => (t.clube && byId[t.clube] ? crest(byId[t.clube], n) : crestOutro(t.nome, t.logo || window.CLUBES_MUNDO?.escudo(t.nome, t.id), n, t.cores));
   const nomeT = (t) => (t.clube && byId[t.clube] ? byId[t.clube].abbr : esc(t.nome));
-  const linkT = (id, t) => `#/copa/${id}/clube/${encodeURIComponent(t.id)}`;
+  // liga de fora: o clube abre na página completa de clube do site (#/clube/<id>, js/clubes-ligas.js)
+  const siteId = (id, t) => (mundo(id) ? window.LIGAS_DADOS?.clubes?.ids?.[t.id] : null);
+  const linkT = (id, t) => (siteId(id, t) ? `#/clube/${siteId(id, t)}` : `#/copa/${id}/clube/${encodeURIComponent(t.id)}`);
   const WD = ["dom", "seg", "ter", "qua", "qui", "sex", "sáb"];
   const MES = ["jan", "fev", "mar", "abr", "mai", "jun", "jul", "ago", "set", "out", "nov", "dez"];
   const dataLonga = (iso) => `${WD[new Date(`${iso}T12:00:00-03:00`).getDay()]}, ${iso.slice(8, 10)} ${MES[+iso.slice(5, 7) - 1]}`;
@@ -645,7 +647,7 @@
   function timeDoRanking(c, D) {
     // o clube do site (escudo, cores e link) pelo id gravado pelo monitor ou pelo nome; senão, o escudo da ESPN da competição
     const n = normT(c.nome);
-    const nosso = (c.clube && byId[c.clube]) || Object.values(byId).find((x) => [x.name, x.abbr, x.id.replace(/-/g, " ")].some((v) => normT(v) === n));
+    const nosso = (c.clube && byId[c.clube]) || Object.values(byId).find((x) => !x.liga && [x.name, x.abbr, x.id.replace(/-/g, " ")].some((v) => normT(v) === n));
     if (nosso) return { id: nosso.id, clube: nosso.id, nome: nosso.name, logo: null };
     const daComp = [...(D.geral || []), ...(D.participantes || [])].find((x) => normT(x.nome) === n);
     return { id: daComp?.id || n, clube: null, nome: c.nome, logo: daComp?.logo || null };
@@ -1007,5 +1009,18 @@
     if (economia()) return;
     for (const id of SERIES) { await new Promise((r) => (window.requestIdleCallback ? requestIdleCallback(r, { timeout: 4000 }) : setTimeout(r, 400))); await carrega(id).catch(() => {}); }
   }, 1500), { once: true });
-  window.COPA = { C, ESTADUAIS, SERIES, page, mount, barra, faixa, tema, intro, familia, titulo, carrega, emblema, clubesDe, fonteClubes };
+  /* tabela e estatísticas do clube de uma liga de fora, para a página completa de clube (js/app.js) */
+  function tabelaClube(lid, tid) {
+    const D = dadosDe(lid);
+    if (!D) return "";
+    const g = D.grupos.find((x) => x.linhas.some((r) => r.id === tid)) || { linhas: D.geral, zonas: D.zonas }, z = g.zonas ? g : D;
+    const sid = window.LIGAS_DADOS?.clubes?.ids?.[tid];
+    const html = tabela(lid, g.linhas, zonaLiga(z)).replace(new RegExp(`<tr (style="[^"]*")>(?=(?:(?!</tr>)[^])*?/clube/${sid || tid}")`), '<tr class="eu" $1>');
+    return `<div class="card-h">${esc(g.nome && g.nome !== "Classificação" ? g.nome : "Classificação")} <small>${esc(C[lid].nome)} ${temporada(D)}</small></div>${html}${legendaLiga(z)}`;
+  }
+  function estatisticasClube(lid, tid) {
+    const D = dadosDe(lid), r = D?.geral.find((x) => x.id === tid);
+    return r && window.CLUBE_LIGA ? CLUBE_LIGA.corpo(H, lid, D, r, "estatisticas") : "";
+  }
+  window.COPA = { C, ESTADUAIS, SERIES, page, mount, tabelaClube, estatisticasClube, barra, faixa, tema, intro, familia, titulo, carrega, emblema, clubesDe, fonteClubes };
 })();

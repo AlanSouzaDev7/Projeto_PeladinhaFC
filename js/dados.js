@@ -104,6 +104,8 @@
         if (valor && g in valor) window[g] = valor[g];
       });
     else window[d.alvo] = valor;
+    // calendário e elencos relidos: os clubes das ligas de fora voltam junto (js/clubes-ligas.js)
+    if (d.alvo === "CLUB_FORM" || (Array.isArray(d.alvo) && d.alvo.includes("SQUADS"))) window.CLUBES_LIGAS?.injeta();
     return valor;
   };
   // arquivo antigo (js/<nome>.js): só do próprio site, nunca de outro endereço

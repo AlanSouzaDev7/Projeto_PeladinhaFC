@@ -36,7 +36,9 @@
   const SO_JANELA = [...CENAS.filter((n) => n !== "identidades" && n !== "clubes-mundo"), "heatmap", "campo", ...JANELA]; // mercado.js lê o CAMPO ao carregar
   // página do jogo das outras competições: as mesmas peças da partida da Série A
   const JOGO = ["pressao", "pressao-card", "chutes", "chutes-card", "replay", "jogo-liga"];
-  const precisa = (r) => (r.page === "clube" && r.tab === "mercado" ? SO_JANELA : r.page === "copa" && r.tab === "jogo" ? [...JOGO, ...ROTAS.copa] : r.page === "copa" && r.id === "mundo" ? [] : ROTAS[r.page] || []);
+  // com as ligas de fora ligadas, a página de clube também atende os clubes delas (js/clubes-ligas.js)
+  const comLigas = (l) => (window.MUNDO?.ids.length ? [...l, "clube-liga", "clubes-ligas"] : l);
+  const precisa = (r) => (r.page === "clube" && r.tab === "mercado" ? comLigas(SO_JANELA) : r.page === "clube" ? comLigas(ROTAS.clube) : r.page === "copa" && r.tab === "jogo" ? [...JOGO, ...ROTAS.copa] : r.page === "copa" && r.id === "mundo" ? [] : ROTAS[r.page] || []);
   const dadosDe = (r) => DADOS_DE[r.page] || [];
 
   const fontes = new Map([...document.querySelectorAll("script[data-mod]")].map((s) => [s.dataset.mod, s.getAttribute("src")]));

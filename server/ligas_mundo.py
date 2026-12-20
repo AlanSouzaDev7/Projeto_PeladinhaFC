@@ -41,7 +41,7 @@ LIGAS = {
     "saudi-pro-league": {"lg": "ksa.1", "nome": "Saudi Pro League", "busca": "Campeonato Saudita", "fixas": [[16, 18, "queda", "Rebaixamento"]]},
     "mls": {"lg": "usa.1", "nome": "MLS", "fases": True, "final": r"mls-cup$"},
     "usl-championship": {"lg": "usa.usl.1", "nome": "USL Championship", "fases": True, "final": r"^(\d{4}-)?finals?$"},
-    "liga-argentina": {"lg": "arg.1", "nome": "Liga Profesional", "busca": "Campeonato Argentino", "fases": True, "final": r"clausura---finals?$"},
+    "liga-argentina": {"lg": "arg.1", "nome": "Liga Profesional", "busca": "Campeonato Argentino", "fases": True, "fixas": [[1, 8, "lib", "Oitavas de final"]], "final": r"clausura---finals?$"},
     "primera-nacional": {"lg": "arg.2", "nome": "Primera Nacional", "busca": "segunda divisão argentina", "fases": True, "final": r"championship-final$"},
 }
 SB, ST = COMP.SB, COMP.ST
@@ -585,6 +585,217 @@ def nomes(o):
             o[k] = NOMES[o[k]]
 
 
+# ---------------------------------------------------------------------------
+# Clubes de fora como clubes do site: o mesmo formato dos dados da Série A (página #/clube/<id>)
+# ---------------------------------------------------------------------------
+def _slug(t):
+    import unicodedata
+    s = unicodedata.normalize("NFD", str(t or "")).encode("ascii", "ignore").decode().lower()
+    return re.sub(r"[^a-z0-9]+", "-", s).strip("-")[:40]
+
+
+def _reservados():
+    """ids que já são de clubes brasileiros do site (um clube de fora nunca pode tomar o endereço de um daqui)."""
+    out = set()
+    for arq in ("data.js", "clubes-acesso.js"):
+        try:
+            out |= set(re.findall(r'\bid: "([a-z0-9-]+)"', open(os.path.join(P.ROOT, "js", arq), encoding="utf-8").read()))
+        except OSError:
+            pass
+    return out
+
+
+SIGLA_PEQ = {"fc", "cf", "sc", "ac", "as", "cd", "sv", "fk", "afc", "club", "de", "la", "real", "al", "1", "rc", "ud", "us", "ss", "ssc"}
+
+
+def ids_do_site():
+    """{id da ESPN: id do site} de todas as ligas, estável entre as rodadas (o primeiro que ganhou um id fica com ele)."""
+    velho = publicado("clubes").get("ids") or {}
+    usados, res = set(velho.values()) | _reservados(), dict(velho)
+    for lid, c in LIGAS.items():
+        for r in publicado(lid).get("geral") or []:
+            if r["id"] in res:
+                continue
+            base = _slug(r["nome"]) or f"clube-{r['id']}"
+            novo = base if base not in usados else f"{base}-{_slug(c['lg'].split('.')[0])}"
+            if novo in usados:
+                novo = f"{base}-{r['id']}"
+            res[r["id"]] = novo
+            usados.add(novo)
+    return res
+
+
+def _sigla(nome):
+    w = [x for x in _slug(nome).split("-") if x and x not in SIGLA_PEQ] or [_slug(nome)[:3] or "clu"]
+    return (w[0][:2] + w[1][0] if len(w) > 1 else w[0][:3]).upper()
+
+# calendário do clube em TODAS as competições (liga, copas nacionais, Champions, amistosos), como o da Série A
+COMPS_PT = {"UEFA Champions League": "Champions League", "UEFA Europa League": "Europa League", "UEFA Conference League": "Conference League", "UEFA Europa Conference League": "Conference League",
+            "Copa del Rey": "Copa do Rei", "Spanish Supercopa": "Supercopa da Espanha", "FA Cup": "Copa da Inglaterra", "English Carabao Cup": "Copa da Liga Inglesa", "Carabao Cup": "Copa da Liga Inglesa",
+            "EFL Cup": "Copa da Liga Inglesa", "FA Community Shield": "Supercopa da Inglaterra", "Coppa Italia": "Copa da Itália", "Italian Supercoppa": "Supercopa da Itália", "DFB Pokal": "Copa da Alemanha",
+            "German DFB Pokal": "Copa da Alemanha", "German Super Cup": "Supercopa da Alemanha", "Coupe de France": "Copa da França", "French Trophee des Champions": "Supercopa da França",
+            "Taca de Portugal": "Taça de Portugal", "Portuguese Taca de Portugal": "Taça de Portugal", "Portuguese League Cup": "Taça da Liga", "Club Friendly": "Amistoso", "Club Friendlies": "Amistoso",
+            "FIFA Club World Cup": "Mundial de Clubes", "Leagues Cup": "Leagues Cup", "U.S. Open Cup": "US Open Cup", "CONCACAF Champions Cup": "Champions Cup da Concacaf", "AFC Champions League Elite": "Champions League da Ásia",
+            "King's Cup": "Copa do Rei (Arábia)", "Saudi King's Cup": "Copa do Rei (Arábia)", "Copa Argentina": "Copa Argentina", "CONMEBOL Libertadores": "Libertadores", "CONMEBOL Sudamericana": "Sul-Americana"}
+CAL_H = 24
+
+
+def _evento_cal(ev, tid, ids, comp_liga, lg_liga):
+    c = ev["competitions"][0]
+    lados = {x.get("homeAway"): x for x in c.get("competitors") or []}
+    eu = next((x for x in lados.values() if str((x.get("team") or {}).get("id")) == tid), None)
+    ele = next((x for x in lados.values() if x is not eu), None)
+    if not eu or not ele:
+        return None
+    st = (c.get("status") or {}).get("type") or {}
+    estado = P.estado_jogo(st)
+    data, hora = COMP._brt(ev["date"])
+    L = ev.get("league") or {}
+    lg = L.get("slug") or ""
+    nome = L.get("abbreviation") or L.get("name") or ""
+    comp = comp_liga if lg == lg_liga else COMPS_PT.get(nome, P.clean_text(nome, 40))
+    sc = lambda x: COMP._num((x.get("score") or {}).get("value") if isinstance(x.get("score"), dict) else x.get("score"))
+    t = ele.get("team") or {}
+    e = {"id": str(ev.get("id")), "lg": lg, "date": data, "time": hora if c.get("timeValid", True) is not False else None, "comp": comp, "stage": "",
+         "home": eu.get("homeAway") == "home", "opp": NOMES.get(t.get("displayName"), P.clean_text(t.get("displayName") or "", 40)), "oppId": ids.get(str(t.get("id"))),
+         "oppLogo": ((t.get("logos") or [{}])[0].get("href") or t.get("logo")), "state": estado, "venue": P.clean_text((c.get("venue") or {}).get("fullName") or "", 60) or None}
+    if estado in ("in", "post") and sc(eu) is not None and sc(ele) is not None:
+        e.update({"gf": sc(eu), "ga": sc(ele)})
+        if estado == "post":
+            e["res"] = "V" if e["gf"] > e["ga"] else "D" if e["gf"] < e["ga"] else "E"
+    return e
+
+
+def calendarios(lid, d, ids, anterior):
+    """{id do site: [jogos]} de todas as competições, pela agenda do clube na ESPN. Uma vez por dia; clube que falhar fica com o anterior."""
+    if _agora() - (anterior.get("calLido") or 0) < CAL_H * 3600 and anterior.get("cal"):
+        return anterior["cal"], anterior["calLido"]
+
+    def ler(tid):
+        try:
+            out = {}
+            for q in ("", "?fixture=true"):
+                for ev in P.get_json(f"{SB}/all/teams/{tid}/schedule{q}").get("events") or []:
+                    e = _evento_cal(ev, tid, ids, d["nome"], d["lg"])
+                    if e:
+                        out[e["id"]] = e
+            return tid, sorted(out.values(), key=lambda e: (e["date"], e["time"] or "99:99"))
+        except Exception as ex:
+            P.log("liga", lid, "agenda", tid, ex)
+            return tid, None
+    velho = anterior.get("cal") or {}
+    with ThreadPoolExecutor(max_workers=6) as ex:
+        res = {ids.get(tid): l for tid, l in ex.map(ler, [r["id"] for r in d["geral"]]) if ids.get(tid)}
+    return {sid: l if l else velho.get(sid) or [] for sid, l in res.items()}, int(_agora())
+
+
+# escalação de cada jogo (aba Escalações do clube): dados/escalacoes-jogos/<id do site>.json, no formato de server/escalacoes_jogos.py
+SUMULAS_POR_RODADA = 160  # súmulas novas por liga a cada rodada do robô (as de jogos encerrados ficam guardadas para sempre)
+
+
+def _sumula_jogo(s):
+    """{id do time: {"f", "xi": [[lugar, id, nome, posição]], "entraram": [[id, nome, minuto]]}} de um resumo da ESPN."""
+    minuto = {}
+    for k in s.get("keyEvents") or []:
+        if (k.get("type") or {}).get("type") == "substitution" and k.get("participants"):
+            a = (k["participants"][0].get("athlete") or {})
+            minuto[str(a.get("id"))] = COMP._minuto((k.get("clock") or {}).get("displayValue"))
+    out = {}
+    for r in s.get("rosters") or []:
+        tid = str((r.get("team") or {}).get("id") or "")
+        ros = r.get("roster") or []
+        xi = [[int(x["formationPlace"]), str(x["athlete"]["id"]), P.clean_text(x["athlete"].get("displayName") or "", 40), (x.get("position") or {}).get("abbreviation") or ""]
+              for x in ros if x.get("starter") and x.get("formationPlace") and x.get("athlete")]
+        if tid and len(xi) == 11:
+            entr = [[str(x["athlete"]["id"]), P.clean_text(x["athlete"].get("displayName") or "", 40), max(0, minuto.get(str(x["athlete"]["id"]), 0))]
+                    for x in ros if x.get("subbedIn") and x.get("athlete")]
+            out[tid] = {"f": str(r.get("formation") or "").strip(), "xi": sorted(xi), "entraram": entr}
+    return out
+
+
+def escalacoes_jogos(lid, d, ids):
+    cache = COMP._ler(f"comp-liga-sumulas-{lid}.json")
+    falta = [j["id"] for j in d["jogos"] if j["estado"] == "post" and j["id"] not in cache][:SUMULAS_POR_RODADA]
+
+    def ler(jid):
+        try:
+            return jid, _sumula_jogo(P.get_json(f"{SB}/{d['lg']}/summary?event={jid}"))
+        except Exception as ex:
+            P.log("liga", lid, "súmula", jid, ex)
+            return jid, None
+    with ThreadPoolExecutor(max_workers=6) as ex:
+        for jid, s in ex.map(ler, falta):
+            if s is not None:
+                cache[jid] = s
+    if falta:
+        COMP._gravar(f"comp-liga-sumulas-{lid}.json", cache)
+    por = {}
+    for jid, times in cache.items():
+        for tid, e in times.items():
+            if ids.get(tid):
+                por.setdefault(ids[tid], {})[jid] = e
+    pasta = os.path.join(P.ROOT, "dados", "escalacoes-jogos")
+    os.makedirs(pasta, exist_ok=True)
+    for sid, jogos in por.items():
+        alvo = os.path.join(pasta, f"{sid}.json")
+        try:
+            if json.load(open(alvo, encoding="utf-8")) == jogos:
+                continue
+        except (OSError, ValueError):
+            pass
+        with open(alvo + ".tmp", "w", encoding="utf-8", newline="\n") as f:
+            json.dump(P.clean_deep(jogos), f, ensure_ascii=False, separators=(",", ":"))
+        os.replace(alvo + ".tmp", alvo)
+    return len(falta)
+
+
+def dados_do_site(lid, d, ids):
+    """Cadastro, calendário, elenco e último time de cada clube da liga, como a Série A tem (js/data.js, club-form, squads)."""
+    el = (publicado(f"elencos-{lid}").get("times") or {})
+    es = (publicado(f"escalacoes-{lid}").get("times") or {})
+    nome = {r["id"]: r for r in d["geral"]}
+    cad, form, squads, last = {}, {}, {}, {}
+    cal, cal_lido = calendarios(lid, d, ids, publicado(f"site-{lid}"))
+    for tid, r in nome.items():
+        sid = ids.get(tid)
+        if not sid:
+            continue
+        casa = [j for j in d["jogos"] if j["casa"]["id"] == tid and j.get("local")]
+        estadio = max({j["local"] for j in casa}, key=lambda v: sum(1 for j in casa if j["local"] == v)) if casa else ""
+        cores = d["cores"].get(tid) or ["#4b5563", "#ffffff"]
+        cad[sid] = {"id": sid, "espn": tid, "liga": lid, "name": r["nome"], "abbr": r["nome"], "short": (r.get("abrev") or _sigla(r["nome"]))[:4].upper(),
+                    "colors": [cores[0], cores[1] if len(cores) > 1 else "#ffffff", "#111111"], "stadium": estadio, "logo": r.get("logo")}
+        todos = []
+        for j in d["jogos"]:
+            if tid not in (j["casa"]["id"], j["fora"]["id"]):
+                continue
+            em_casa = j["casa"]["id"] == tid
+            eu, ele = (j["casa"], j["fora"]) if em_casa else (j["fora"], j["casa"])
+            e = {"id": j["id"], "lg": d["lg"], "date": j["data"], "time": j["hora"], "comp": d["nome"], "stage": d["rotulos"].get(str(j.get("rodada"))) or (f"{j['rodada']}ª rodada" if j.get("rodada") else ""),
+                 "home": em_casa, "opp": ele["nome"], "oppId": ids.get(ele["id"]), "oppLogo": ele.get("logo"), "state": j["estado"], "venue": j.get("local")}
+            if j["estado"] in ("in", "post") and eu.get("gols") is not None and ele.get("gols") is not None:
+                e.update({"gf": eu["gols"], "ga": ele["gols"]})
+                if j["estado"] == "post":
+                    e["res"] = "V" if eu["gols"] > ele["gols"] else "D" if eu["gols"] < ele["gols"] else "E"
+            todos.append(e)
+        # a agenda de todas as competições; os jogos da liga ficam com o placar mais novo (o arquivo da liga é relido a cada rodada)
+        daLiga = {e["id"]: e for e in todos}
+        tudo = [daLiga.pop(e["id"], e) for e in cal.get(sid) or []] + list(daLiga.values())
+        todos = sorted(tudo, key=lambda e: (e["date"], e["time"] or "99:99"))
+        feitos = [e for e in todos if e["state"] == "post"]
+        form[sid] = {"last": feitos[-5:][::-1], "next": [e for e in todos if e["state"] != "post"][:5], "all": todos}
+        if el.get(tid):
+            squads[sid] = [[p[0], p[1], p[2], p[3], p[5]] for p in el[tid]]
+        x = es.get(tid)
+        if x and len(x.get("xi") or []) == 11:
+            ult = next((e for e in reversed(feitos) if e["id"] == x.get("jogo")), None)
+            last[sid] = {"date": x.get("data"), "comp": d["nome"], "vs": x.get("vs"), "home": ult["home"] if ult else None,
+                         "score": f"{ult['gf']}-{ult['ga']}" if ult else None, "formation": x.get("formation"), "xi": x["xi"], "bench": x.get("bench") or []}
+            if sid not in squads:  # sem o elenco da ESPN: os relacionados do último jogo
+                squads[sid] = [[p[0], p[1], p[2], p[3], p[4]] for p in x.get("jogadores") or []]
+    return {"liga": lid, "cadastro": cad, "form": form, "squads": squads, "last": last, "cal": cal, "calLido": cal_lido}
+
+
 def atualizar(so=None):
     n = 0
     for lid in so or LIGAS:
@@ -615,8 +826,19 @@ def atualizar(so=None):
     for lid in LIGAS:
         for r in publicado(lid).get("geral") or []:
             todos[r["id"]] = r["nome"]
-    if todos and todos != publicado("clubes").get("nomes"):
-        grava("clubes", {"nomes": todos})
+    ids = ids_do_site()
+    liga = {ids[r["id"]]: lid for lid in LIGAS for r in publicado(lid).get("geral") or [] if r["id"] in ids}
+    novo = {"nomes": todos, "ids": ids, "liga": liga}
+    if todos and novo != {k: publicado("clubes").get(k) for k in novo}:
+        grava("clubes", novo)
+    for lid in (so or LIGAS):
+        d = publicado(lid)
+        if d.get("geral"):
+            try:
+                grava(f"site-{lid}", dados_do_site(lid, d, ids))
+                escalacoes_jogos(lid, d, ids)
+            except Exception as ex:
+                P.log("liga", lid, "dados do site", ex)
     P.log(f"ligas do mundo: {n} atualizada(s)")
     return n
 

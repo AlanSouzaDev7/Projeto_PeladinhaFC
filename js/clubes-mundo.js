@@ -72,7 +72,7 @@
 
   /* ---------- bordão, GOL! e relógio da maior goleada ---------- */
   const G = window.GOALBUG, S = window.SCENES;
-  for (const c of Object.values(CL)) {
+  function marca(c) {
     const [a, b] = c.colors, base = mix(a, 0.55), ink = lum(base) > 0.5 ? "#111111" : "#ffffff";
     const listra = lum(b) > 0.85 && lum(a) > 0.85 ? "#111111" : b;
     G?.registra(c.id, {
@@ -84,18 +84,21 @@
     const lugar = c.city ? (c.uf && c.uf !== c.pais && c.pais === "Brasil" ? `${c.city}` : c.city) : c.pais;
     S?.registraMotto(c.id, c.nick && norm(c.nick) !== norm(c.name) && c.nick !== c.oficial ? `${c.nick}!` : lugar ? `${lugar} em campo` : c.name);
   }
+  Object.values(CL).forEach(marca);
 
   /* ---------- cena de abertura: a cidade, a luz e o mascote ---------- */
   const H = window.HERO_SCENES, K = H?.kit;
+  // clubes de outras ligas (js/clubes-ligas.js) usam a mesma identidade: ficha, GOL!, bordão e cena
+  window.CLUBES_MUNDO_KIT = Object.freeze({ mascote, marca, cena: (c, x) => (K?.pecas && K.cidade ? cena(c, x) : null), lum, mix });
   if (!K?.pecas || !K.cidade) return;
   const { clamp, lerp, span, ease } = K;
   const { sky, glow, starfield, stars, particles, raios, nevoa, toCrest, reg, bird, rooster, lionHead, bull, caravel } = K.pecas;
   const TAU = Math.PI * 2, T = 4.6;
   const fim = (t) => 1 - span(t, T - 0.25, T + 0.15);
   const rgbTxt = (h) => rgb(h).join(",");
-  for (const [tid, x] of Object.entries(ID)) {
-    const c = CL[PELA_ESPN[tid]];
-    if (!c || H.has?.(c.id)) continue;
+  for (const [tid, x] of Object.entries(ID)) cena(CL[PELA_ESPN[tid]], x);
+  function cena(c, x) {
+    if (!c || H.has?.(c.id)) return;
     const [a, b] = c.colors, claro = lum(b) > lum(a) ? b : a;
     if (x.cidadeFoto) {
       K.cidade.FOTOS[c.id] = { nome: x.cidade, w960: x.cidadeFoto.src, w1920: x.cidadeFoto.src, ar: 16 / 9, autor: x.cidadeFoto.autor, licenca: x.cidadeFoto.licenca,

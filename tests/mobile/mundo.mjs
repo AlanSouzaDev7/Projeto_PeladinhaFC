@@ -51,6 +51,14 @@ for (const [tela, vp] of [["PC", { viewport: { width: 1366, height: 900 } }], ["
   await p.click("[data-mu-inicial]"); await p.goto(`${BASE}/`, { waitUntil: "load" }); await p.waitForTimeout(1500);
   ok(/#\/copa\/premier-league$/.test(p.url()), `${tela} · "Abrir o site aqui" abre direto na liga`, p.url());
   await p.click("[data-mu-inicial]");
+  // clube de fora na página completa de clube, como o Flamengo: posição, calendário, elenco, comparar na mesma liga, tabela
+  await p.goto(`${BASE}/#/clube/real-madrid`, { waitUntil: "load" });
+  await p.waitForFunction(() => /Posição/i.test(document.querySelector("[data-tab-body]")?.innerText || ""), null, { timeout: 25000 }).catch(() => {});
+  const geral = await p.innerText("[data-tab-body]").catch(() => "");
+  ok(/LaLiga/.test(geral) && /Calendário/.test(geral) && !/undefined|NaN/.test(geral), `${tela} · Real Madrid com a página de clube completa`);
+  ok(!!(await p.$("canvas[data-hero-scene]")), `${tela} · Real Madrid com cena de abertura`);
+  await p.goto(`${BASE}/#/clube/real-madrid/comparar`, { waitUntil: "load" }); await p.waitForTimeout(2500);
+  ok(/outro clube da LaLiga/.test(await p.innerText("[data-tab-body]").catch(() => "")), `${tela} · comparar com clubes da mesma liga`);
   // jogos de hoje de todas
   await p.goto(`${BASE}/#/copa/mundo`, { waitUntil: "load" }); await p.waitForSelector(".mu-filtros", { timeout: 15000 });
   await p.waitForFunction(() => !/Buscando os jogos/.test(document.querySelector("[data-mu-corpo]").innerText), null, { timeout: 45000 }).catch(() => {});

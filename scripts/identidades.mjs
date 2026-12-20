@@ -22,12 +22,15 @@ import { fileURLToPath } from "node:url";
 const RAIZ = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const args = process.argv.slice(2), arg = (k) => { const i = args.indexOf(k); return i >= 0 ? args[i + 1] : null; };
 const LIMITE = +(arg("--limite") || 1e9), SO = arg("--so"), REFAZ = args.includes("--refaz");
+// --mundo: clubes das ligas de fora (dados/ligas/), em js/identidades-mundo.js, SEM baixar foto de cidade nem escudo do Commons
+// (as fotos só entram depois de o dono escolher na galeria de scripts/cidades-ligas.mjs)
+const MUNDO = args.includes("--mundo");
 const require = createRequire(import.meta.url);
 let sharp;
 try { sharp = require(process.env.SHARP_PATH || "sharp"); } catch { throw new Error("instale o sharp: npm i --no-save sharp (ou SHARP_PATH=<pasta>/node_modules/sharp)"); }
 
 const UA = "EntreLinhasIdentidades/1.0 (identidade visual de clubes de futebol; contato via GitHub do projeto)";
-const SAIDA = path.join(RAIZ, "js", "identidades.js");
+const SAIDA = path.join(RAIZ, "js", process.argv.includes("--mundo") ? "identidades-mundo.js" : "identidades.js");
 const P_ESC = path.join(RAIZ, "img", "escudos"), P_CID = path.join(RAIZ, "img", "livres", "cidades");
 fs.mkdirSync(P_ESC, { recursive: true }); fs.mkdirSync(P_CID, { recursive: true });
 const espera = (ms) => new Promise((r) => setTimeout(r, ms));
@@ -59,8 +62,12 @@ const acesso = fs.readFileSync(path.join(RAIZ, "js", "clubes-acesso.js"), "utf8"
 const ESPN_ACESSO = new Set([...acesso.matchAll(/"(?:solid|vstripes3?|hstripes|hoops|sash|band|tri)", (\d+), "[ABC]"/g)].map((m) => m[1]));
 const antigo = fs.existsSync(SAIDA) ? JSON.parse(/\/\*JSON\*\/([\s\S]*)\/\*FIM\*\//.exec(fs.readFileSync(SAIDA, "utf8"))[1]) : { clubes: {}, sem: {} };
 const times = new Map();
-for (const f of fs.readdirSync(path.join(RAIZ, "dados", "competicoes"))) {
-  const d = JSON.parse(fs.readFileSync(path.join(RAIZ, "dados", "competicoes", f), "utf8"));
+const PASTA_DADOS = path.join(RAIZ, "dados", MUNDO ? "ligas" : "competicoes");
+// ligas de fora: primeiras divisões antes (é o lote que vai primeiro para o dono)
+const PRIMEIRAS = ["premier-league", "laliga", "serie-a-italia", "bundesliga", "ligue-1", "liga-portugal", "saudi-pro-league", "mls", "liga-argentina"];
+const ordem = (f) => (MUNDO ? (PRIMEIRAS.indexOf(f.replace(".json", "")) + 1 || 99) : 0);
+for (const f of fs.readdirSync(PASTA_DADOS).filter((f) => !MUNDO || !/^(clubes|elencos-|escalacoes-|site-)/.test(f)).sort((a, b) => ordem(a) - ordem(b))) {
+  const d = JSON.parse(fs.readFileSync(path.join(PASTA_DADOS, f), "utf8"));
   const add = (t, cidade) => {
     if (!t || !t.id || !t.nome || t.clube || ESPN_A.has(t.id) || ESPN_ACESSO.has(t.id)) return;
     const x = times.get(t.id) || { id: t.id, nome: t.nome, logo: t.logo, comps: new Set(), cidades: {} };
@@ -78,7 +85,7 @@ console.log(`${times.size} clubes fora das Séries A/B feitas à mão; ${fila.le
 
 /* ---------- Wikidata ---------- */
 const CLUBE = new Set(["Q476028", "Q15944511", "Q847017", "Q12973014", "Q1194951", "Q103229495", "Q20639856", "Q28140340"]);
-const PAISES = { Q155: "Brasil", Q414: "Argentina", Q298: "Chile", Q77: "Uruguai", Q733: "Paraguai", Q750: "Bolívia", Q419: "Peru", Q736: "Equador", Q739: "Colômbia", Q717: "Venezuela", Q96: "México" };
+const PAISES = { Q145: "Inglaterra", Q21: "Inglaterra", Q29: "Espanha", Q38: "Itália", Q183: "Alemanha", Q142: "França", Q235: "Mônaco", Q45: "Portugal", Q851: "Arábia Saudita", Q30: "Estados Unidos", Q16: "Canadá", Q155: "Brasil", Q414: "Argentina", Q298: "Chile", Q77: "Uruguai", Q733: "Paraguai", Q750: "Bolívia", Q419: "Peru", Q736: "Equador", Q739: "Colômbia", Q717: "Venezuela", Q96: "México" };
 const LIVRE = /^(CC[- ]BY(-SA)?( \d\.\d)?.*|CC0|Public domain|PD.*|Attribution|GFDL.*)$/i;
 const ents = new Map();
 async function entidades(ids) {
@@ -103,6 +110,8 @@ function confere(x, e) {
   const desc = semAc(e.descriptions?.pt?.value || e.descriptions?.es?.value || e.descriptions?.en?.value || "").toLowerCase();
   const eClube = tipos.some((t) => CLUBE.has(t)) || /futebol|football|futbol|soccer/.test(desc);
   if (!eClube || /feminin|women|femenin|sub-?\d|u-?\d\d|basquete|volei|futsal|torcida/.test(desc + " " + semAc(rotulo(e)).toLowerCase())) return 0;
+  // verbete de uma temporada do clube ("2025–26 VfL Osnabrück season") não é o clube
+  if (/\b(18|19|20)\d\d\s*[–-]\s*\d{2,4}\b|\bseason\b|\btemporada\b/i.test(rotulo(e)) || tipos.includes("Q27020041")) return 0;
   const pais = vals(e, "P17").map(qid);
   if (x.br && pais.length && !pais.includes("Q155")) return 0;
   if (!x.br && pais.length && !pais.some((p) => PAISES[p])) return 0;
@@ -128,15 +137,15 @@ async function achaItem(x) {
   const variantes = [...new Set([base, semUf, x.br ? `${semUf} futebol clube` : `${semUf} club`, x.br ? `${semUf} esporte clube` : null].filter(Boolean))];
   const cand = new Set();
   for (const q of variantes) {
-    for (const lang of x.br ? ["pt"] : ["es", "pt"]) {
+    for (const lang of x.br ? ["pt"] : MUNDO ? ["en", "es", "pt"] : ["es", "pt"]) {
       const s = await pede(`https://www.wikidata.org/w/api.php?action=wbsearchentities&search=${encodeURIComponent(q)}&language=${lang}&uselang=${lang}&type=item&limit=8&format=json`);
       for (const r of s.search || []) cand.add(r.id);
     }
     if (cand.size >= 3) break;
   }
   // pela Wikipédia (pega "SE Gama" -> "Sociedade Esportiva do Gama")
-  const wiki = x.br ? "pt" : "es";
-  const s = await pede(`https://${wiki}.wikipedia.org/w/api.php?action=query&list=search&srsearch=${encodeURIComponent(semUf + (x.br ? " clube de futebol " + (UF_NOME[UFS.exec(base)?.[1]]?.split("|")[0] || "") : " club de fútbol"))}&srlimit=5&format=json`);
+  const wiki = x.br ? "pt" : MUNDO ? "en" : "es";
+  const s = await pede(`https://${wiki}.wikipedia.org/w/api.php?action=query&list=search&srsearch=${encodeURIComponent(semUf + (x.br ? " clube de futebol " + (UF_NOME[UFS.exec(base)?.[1]]?.split("|")[0] || "") : MUNDO ? " football club" : " club de fútbol"))}&srlimit=5&format=json`);
   const titulos = (s.query?.search || []).map((r) => r.title);
   if (titulos.length) {
     const pp = await pede(`https://${wiki}.wikipedia.org/w/api.php?action=query&prop=pageprops&ppprop=wikibase_item&titles=${encodeURIComponent(titulos.join("|"))}&format=json`);
@@ -243,14 +252,14 @@ async function processa(x) {
   const logo = vals(e, "P154")[0];
   let bufEscudo = null;
   if (x.logo && /espncdn/.test(x.logo)) { try { bufEscudo = await pede(x.logo, "bin"); } catch { /* sem escudo da ESPN */ } }
-  if (logo && !(x.logo && /espncdn/.test(x.logo))) {
+  if (logo && !MUNDO && !(x.logo && /espncdn/.test(x.logo))) {
     const a = await arquivo(logo, 250);
     if (a?.livre) { const s = await salvaImg(a.url, P_ESC, slug(x.nome), { escudo: true }); id.escudo = `img/escudos/${s.arq}`; bufEscudo = s.buf; }
   }
   if (id.cores.length < 2 && bufEscudo) { try { const c = await cores(bufEscudo); id.cores = [...new Set([...id.cores, ...c])].slice(0, 2); } catch { /* escudo em formato estranho */ } }
   // foto da cidade
   const fotoCid = cid && vals(cid, "P18")[0];
-  if (fotoCid) {
+  if (fotoCid && !MUNDO) {
     const a = await arquivo(fotoCid, 1280);
     if (a?.livre) { const s = await salvaImg(a.url, P_CID, slug(id.cidade), {}); id.cidadeFoto = { src: `img/livres/cidades/${s.arq}`, autor: a.autor, licenca: a.licenca, pagina: a.pagina }; }
   }
@@ -270,7 +279,7 @@ const grava = () => {
   const txt = `/* Entre Linhas · autor: Alan Evangelista de Souza Martins — identidade visual dos clubes fora das Séries A e B feitas à mão
    (Wikidata, Wikipédia e Wikimedia Commons; fotos das cidades só com licença livre, com autor e licença).
    Gerado por: node scripts/identidades.mjs (não edite à mão: rode de novo). */
-window.IDENTIDADES = /*JSON*/${JSON.stringify(antigo)}/*FIM*/;\n`;
+window.${MUNDO ? "IDENTIDADES_MUNDO" : "IDENTIDADES"} = /*JSON*/${JSON.stringify(antigo)}/*FIM*/;\n`;
   fs.writeFileSync(SAIDA + ".tmp", txt); fs.renameSync(SAIDA + ".tmp", SAIDA);
 };
 let ok = 0, n = 0;

@@ -33,6 +33,7 @@
     if (s.last) window.SQUADS_LAST = s.last;
     if (s.players) window.PLAYER_STATS = s.players;
     if (s.form) window.CLUB_FORM = s.form;
+    window.CLUBES_LIGAS?.injeta(); // clubes das ligas de fora (js/clubes-ligas.js)
     if (s.arbitragem) window.ARBITRAGEM = s.arbitragem;
     if (s.dm) window.DM = s.dm;
     PD.LIVE = true;

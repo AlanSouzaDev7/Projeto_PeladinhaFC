@@ -10,7 +10,7 @@
   const ALTURA = { tabela: 640, clube: 430, jogo: 150 };
 
   function page() {
-    const clubes = typeof byId !== "undefined" ? Object.values(byId).sort((a, b) => a.name.localeCompare(b.name, "pt-BR")) : [];
+    const clubes = typeof byId !== "undefined" ? Object.values(byId).filter((c) => !c.liga).sort((a, b) => a.name.localeCompare(b.name, "pt-BR")) : [];
     return `<div class="page-head"><div><h1>Widgets do Entre Linhas</h1>
       <p>Tabela, jogos do seu clube ou placar de um jogo para colar no seu site, blog ou portal. Grátis, atualiza sozinho a cada minuto e não usa cookies.</p></div></div>
       <div class="wg-grade" data-widgets>

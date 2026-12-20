@@ -19,6 +19,7 @@
   function itensSite({ so } = {}) {
     const { byId } = window.PD, G = window.GFX, out = [], visto = new Set();
     for (const c of Object.values(byId)) {
+      if (c.liga) continue; // clubes das ligas de fora entram pela própria liga
       if (so && !so(c.id, c)) continue;
       out.push({ id: c.id, nome: c.name, sub: `${c.city} · ${c.uf}`, grupo: "Série A", escudo: G.crest(c, 30), busca: [c.name, c.abbr, c.city, c.nick].join(" ") });
       visto.add(c.id);
