@@ -367,13 +367,13 @@
     const c = C[id];
     if (!c) return `<div class="empty" style="padding:120px 0"><h1 class="display">Competição não encontrada</h1><p><a href="#/" style="color:var(--ink)">Voltar ao Brasileirão</a></p></div>`;
     const abas = ABAS[c.tipo];
-    if (aba !== "clube" && aba !== "jogo" && !abas.some(([k]) => k === aba)) aba = "geral";
+    if (aba !== "clube" && aba !== "jogo" && !(aba === "resumo" && c.tipo === "liga") && !abas.some(([k]) => k === aba)) aba = "geral";
     return `<div class="cp cp-${familia(id)}${c.tipo === "estadual" ? ` cp-est uf-${c.uf.toLowerCase()}` : ""}" data-copa="${id}" data-aba="${aba}" data-extra="${esc(extra || "")}" data-sub="${esc(sub || "")}">
       ${barra(id)}
       ${faixa(id)}
       ${c.tipo === "liga" ? "" : `<ol class="cp-linha" data-cp-linha aria-label="Fases da competição"></ol>`}
       <div class="club-tabs"><div class="tabs" data-tabs><span class="tab-ink"></span>
-        ${abas.map(([k, l]) => `<a class="tab ${k === aba || (aba === "clube" && k === "clubes") || (aba === "jogo" && k === "jogos") ? "on" : ""}" href="#/copa/${id}/${k}">${l}</a>`).join("")}
+        ${abas.map(([k, l]) => `<a class="tab ${k === aba || (aba === "clube" && k === "clubes") || (aba === "jogo" && k === "jogos") || (aba === "resumo" && k === "jogos") ? "on" : ""}" href="#/copa/${id}/${k}">${l}</a>`).join("")}
       </div></div>
       <div data-cp-corpo><div class="card"><div class="empty" style="padding:40px">Carregando a competição…</div></div></div>
     </div>`;
@@ -405,17 +405,104 @@
   }
   const selo = (v) => (!v ? "" : v.status === "conferida" ? ` · <span class="cp-selo ok" title="Pontos e jogos de ${v.conferidos} clubes iguais nas duas fontes">conferida com o ge em ${esc(v.quando)}</span>` : v.status === "divergente" ? ` · <span class="cp-selo dif" title="${esc(v.divergencias.join(" · "))}">${v.divergencias.length} diferença(s) com o ge: o robô confere de novo na próxima rodada</span>` : v.status === "so-ge" ? " · tabela do ge" : "");
   const fonteDe = (D) => `${esc(D.fonte || "ESPN")}${selo(D.validacao)}${D.fonteUrl ? ` · <a href="${esc(window.SEG.url(D.fonteUrl))}" target="_blank" rel="noopener noreferrer" style="color:var(--ink)">artigo da temporada</a>` : ""}`;
+  /* ---------- rodada no mesmo desenho do início do Brasileirão: hora, escudos, placar e a estrela ----------
+     Favoritos das ligas ficam só no aparelho (placar:favs-ligas), separados dos clubes do site */
+  const ESTRELA = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m12 3 2.8 5.8 6.2.9-4.5 4.4 1 6.2L12 17.4 6.5 20.3l1-6.2L3 9.7l6.2-.9z"/></svg>';
+  const favLiga = { ler() { try { return new Set(SEG.le(localStorage.getItem("placar:favs-ligas") || "[]")); } catch { return new Set(); } },
+    poe(s) { try { localStorage.setItem("placar:favs-ligas", JSON.stringify([...s].slice(-200))); } catch { /* sem armazenamento */ } } };
+  const DIA = ["Dom", "Seg", "Ter", "Qua", "Qui", "Sex", "Sáb"];
+  function diaNome(iso) {
+    const k = (ms) => new Date(ms - 3 * 3600e3).toISOString().slice(0, 10), agora = Date.now(), d = `${iso.slice(8, 10)}/${iso.slice(5, 7)}`;
+    return iso === k(agora) ? `Hoje · ${d}` : iso === k(agora + 864e5) ? `Amanhã · ${d}` : iso === k(agora - 864e5) ? `Ontem · ${d}` : `${DIA[new Date(`${iso}T12:00:00-03:00`).getUTCDay()]} · ${d}`;
+  }
+  function linhaRodada(id, j, i, favs) {
+    const vivo = j.estado === "in", fim = j.estado === "post", comecou = fim || (vivo && j.casa.gols != null), fav = favs.has(j.casa.id) || favs.has(j.fora.id);
+    const perde = (t, o) => fim && t.gols < o.gols;
+    const hora = fim ? "Fim" : vivo ? `<span>●</span> ${esc(j.relogio || "Agora")}` : esc(j.hora || "A definir");
+    return `<a class="match" href="#/copa/${id}/jogo/${encodeURIComponent(j.id)}" style="--i:${i}">
+      <div class="time ${vivo ? "live" : ""}">${hora}</div>
+      <div class="teams"><div class="team ${perde(j.casa, j.fora) ? "loser" : ""}">${escudo(j.casa, 30)}<span>${nomeT(j.casa)}</span></div><div class="team ${perde(j.fora, j.casa) ? "loser" : ""}">${escudo(j.fora, 30)}<span>${nomeT(j.fora)}</span></div></div>
+      <div class="score ${vivo ? "live" : ""}"><b>${comecou ? j.casa.gols ?? "" : ""}</b><b>${comecou ? j.fora.gols ?? "" : ""}</b></div>
+      <button type="button" class="star ${fav ? "on" : ""}" data-cp-fav="${esc(j.casa.id)}" data-cp-fav2="${esc(j.fora.id)}" aria-pressed="${fav}" aria-label="Favoritar ${esc(j.casa.nome)}">${ESTRELA}</button></a>`;
+  }
+  function rodadaCard(id, D, r) {
+    const rods = [...new Set(D.jogos.map((j) => j.rodada).filter(Boolean))].sort((a, b) => a - b), i = rods.indexOf(r), favs = favLiga.ler();
+    const lista = D.jogos.filter((j) => j.rodada === r).sort((a, b) => (a.data + (a.hora || "99")).localeCompare(b.data + (b.hora || "99")));
+    const f = estado.filtro[id] || "all", n = { ft: lista.filter((j) => j.estado === "post").length };
+    n.ns = lista.length - n.ft;
+    const vis = lista.filter((j) => f === "all" || (f === "ft" ? j.estado === "post" : f === "ns" ? j.estado !== "post" : favs.has(j.casa.id) || favs.has(j.fora.id)));
+    let dia = "", k = 0, h = "";
+    for (const j of vis) { if (j.data !== dia) { dia = j.data; h += `<div class="day-h">${diaNome(dia)}</div>`; } h += linhaRodada(id, j, k++, favs); }
+    const tab = (v, rot, curto, q) => `<button type="button" class="tab ${f === v ? "on" : ""}" data-cp-filtro="${v}">${curto ? `<span class="l-long">${rot}</span><span class="l-short">${curto}</span>` : rot}${q != null ? ` (${q})` : ""}</button>`;
+    const pais = C[id].mundo ? C[id].paisNome.toUpperCase() : "BRASIL";
+    return `<div class="card cp-rodada"><div class="round-nav">
+        <button type="button" data-cp-fase="${rods[i - 1] ?? ""}" ${i > 0 ? "" : "disabled"} aria-label="Rodada anterior">‹</button>
+        <div><b>${esc(rotulo(D, r))}</b><small>${esc(C[id].longo)} ${temporada(D)}${n.ft ? ` · <a href="#/copa/${id}/resumo/${r}">Resumo da rodada</a>` : ""}</small></div>
+        <button type="button" data-cp-fase="${rods[i + 1] ?? ""}" ${i < rods.length - 1 ? "" : "disabled"} aria-label="Próxima rodada">›</button></div>
+      <div class="tabs" data-tabs><span class="tab-ink"></span>${tab("all", "Todos")}${tab("ft", "Encerrados", "Fim", n.ft)}${tab("ns", "A disputar", "A jogar", n.ns)}${tab("fav", "★ Favoritos")}</div>
+      <div class="league-h">${emblema(id, 20)}<span>${esc(pais)}: ${esc(C[id].nome)} <small>· ${esc(rotulo(D, r))}</small></span><a href="#/copa/${id}/classificacao">Tabela ›</a></div>
+      <div class="cp-lista-rodada">${h || `<div class="empty">Nenhuma partida neste filtro.</div>`}</div>
+      <div class="source">Horários de Brasília · jogos, resultados e tabela: ${fonteDe(D)}</div></div>`;
+  }
+  /* ---------- resumo da rodada (#/copa/<liga>/resumo/<n>), como o #/rodada/<n> da Série A ----------
+     resultados, maior goleada, jogo com mais gols, viradas (pela ordem dos gols), artilheiros da rodada e quem subiu e desceu */
+  function tabelaAte(D, r) {
+    const T = {};
+    for (const j of D.jogos) {
+      if (j.mata || !j.rodada || j.rodada > r || j.estado !== "post" || j.casa.gols == null) continue;
+      for (const [a, b] of [[j.casa, j.fora], [j.fora, j.casa]]) {
+        const x = (T[a.id] ||= { id: a.id, nome: a.nome, p: 0, v: 0, sg: 0, gp: 0 });
+        x.gp += a.gols; x.sg += a.gols - b.gols; if (a.gols > b.gols) { x.p += 3; x.v++; } else if (a.gols === b.gols) x.p++;
+      }
+    }
+    return Object.values(T).sort((a, b) => b.p - a.p || b.v - a.v || b.sg - a.sg || b.gp - a.gp || a.nome.localeCompare(b.nome)).map((x, i) => [x.id, i + 1]);
+  }
+  function viradaDe(j) {
+    if (j.casa.gols === j.fora.gols) return null;
+    const venc = j.casa.gols > j.fora.gols ? j.casa : j.fora, gols = (j.lances || []).filter((l) => l.t === "gol" && !l.disputa);
+    if (gols.length !== j.casa.gols + j.fora.gols) return null;
+    let v = 0, o = 0;
+    for (const l of gols) { if (l.time === venc.id) v++; else o++; if (o > v) return venc; }
+    return null;
+  }
+  function resumoLiga(id, D, r0) {
+    const rods = [...new Set(D.jogos.map((j) => j.rodada).filter(Boolean))].sort((a, b) => a - b), r = rods.includes(+r0) ? +r0 : rodadaAtual(D), i = rods.indexOf(r);
+    const js = D.jogos.filter((j) => j.rodada === r), fim = js.filter((j) => j.estado === "post" && j.casa.gols != null);
+    const total = fim.reduce((s, j) => s + j.casa.gols + j.fora.gols, 0), saldo = (j) => Math.abs(j.casa.gols - j.fora.gols);
+    const placar = (j) => `<a href="#/copa/${id}/jogo/${encodeURIComponent(j.id)}">${nomeT(j.casa)} ${j.casa.gols} x ${j.fora.gols} ${nomeT(j.fora)}</a>`;
+    const goleada = [...fim].sort((a, b) => saldo(b) - saldo(a))[0], maisGols = [...fim].sort((a, b) => b.casa.gols + b.fora.gols - (a.casa.gols + a.fora.gols))[0];
+    const viradas = fim.map((j) => [j, viradaDe(j)]).filter(([, v]) => v);
+    const art = {};
+    for (const j of fim) for (const l of j.lances || []) if (l.t === "gol" && !l.contra && !l.disputa && l.nome) { const t = l.time === j.casa.id ? j.casa : j.fora; (art[l.atleta || l.nome] ||= { nome: l.nome, t, n: 0 }).n++; }
+    const top = Object.values(art).sort((a, b) => b.n - a.n || a.nome.localeCompare(b.nome)).slice(0, 8);
+    const antes = new Map(tabelaAte(D, r - 1)), depois = tabelaAte(D, r), nomeDe = Object.fromEntries(D.geral.map((x) => [x.id, x]));
+    const mov = depois.map(([t, p]) => [nomeDe[t], antes.get(t) ? antes.get(t) - p : 0, p]).filter(([x, d]) => x && d);
+    const sobe = mov.filter(([, d]) => d > 0).sort((a, b) => b[1] - a[1]).slice(0, 4), desce = mov.filter(([, d]) => d < 0).sort((a, b) => a[1] - b[1]).slice(0, 4);
+    const item = (rot, v) => `<li><b>${rot}</b> ${v}</li>`;
+    const dest = [goleada && saldo(goleada) >= 2 ? item("Maior goleada:", placar(goleada)) : "", maisGols && maisGols.casa.gols + maisGols.fora.gols >= 4 ? item("Jogo com mais gols:", placar(maisGols)) : "",
+      ...viradas.map(([j, v]) => item(`Virada do ${nomeT(v)}:`, placar(j)))].filter(Boolean);
+    const linhaMov = ([x, d, p]) => `<li>${escudo(x, 22)} <b>${nomeT(x)}</b> <small>${d > 0 ? "▲" : "▼"} ${Math.abs(d)} · agora ${p}º</small></li>`;
+    return `<div class="card"><div class="round-nav">
+        <button type="button" data-cp-resumo="${rods[i - 1] ?? ""}" ${i > 0 ? "" : "disabled"} aria-label="Rodada anterior">‹</button>
+        <div><b>Resumo · ${esc(rotulo(D, r))}</b><small>${esc(C[id].longo)} ${temporada(D)} · <a href="#/copa/${id}/jogos">ver os jogos</a></small></div>
+        <button type="button" data-cp-resumo="${rods[i + 1] ?? ""}" ${i < rods.length - 1 ? "" : "disabled"} aria-label="Próxima rodada">›</button></div></div>
+      <div class="grid-2 cp-grid"><div>
+        <section class="card"><div class="card-h">Resultados <small>${fim.length} de ${js.length} jogos encerrados${fim.length ? ` · ${total} gols` : ""}</small></div>${listaPorData(id, js)}</section>
+      </div><div>
+        <section class="card"><div class="card-h">Destaques</div><div class="card-b">${dest.length ? `<ul class="rd-dest">${dest.join("")}</ul>` : `<p class="st-txt">${fim.length ? "Rodada sem goleada, virada ou jogo de muitos gols." : "Os destaques aparecem com os primeiros jogos encerrados."}</p>`}</div></section>
+        ${top.length ? `<section class="card"><div class="card-h">Artilheiros da rodada</div><ul class="squad-list">${top.map((a) => `<li>${escudo(a.t, 22)}<div style="flex:1"><b>${esc(a.nome)}</b><small class="sl-sub">${nomeT(a.t)}</small></div><b class="goals">${a.n}</b></li>`).join("")}</ul></section>` : ""}
+        ${sobe.length || desce.length ? `<section class="card"><div class="card-h">Sobe e desce na tabela</div><div class="card-b rd-mov"><ul class="cp-mov">${sobe.map(linhaMov).join("")}</ul><ul class="cp-mov">${desce.map(linhaMov).join("")}</ul></div></section>` : ""}
+      </div></div>`;
+  }
   function geralLiga(id, D) {
-    const r = rodadaAtual(D), daRodada = r ? D.jogos.filter((j) => j.rodada === r) : [];
+    const rods = new Set(D.jogos.map((j) => j.rodada).filter(Boolean)), r = rods.has(+estado.fase[id]) ? +estado.fase[id] : rodadaAtual(D);
     const tab = D.grupos[0]?.linhas || D.geral, varias = D.mundo && D.grupos.length > 1;
     // jogos de hoje primeiro (a rodada pode se espalhar por quatro dias)
-    const dia = new Date(Date.now() - 3 * 3600e3).toISOString().slice(0, 10), deHoje = D.mundo ? D.jogos.filter((j) => j.data === dia || j.estado === "in") : [];
     const campeao = D.mundo && D.encerrado && D.campeao ? `<div class="card cp-camp"><div class="cp-camp-in">${escudo(D.campeao, 84)}<div><small>Campeão ${temporada(D)}${id === "liga-argentina" ? " (Clausura)" : ""}</small><b>${nomeT(D.campeao)}</b></div>${emblema(id, 64)}</div></div>` : "";
     const semJogos = !D.jogos.length;
     return `<div class="grid-2 cp-grid">
       <div>
-        ${campeao}${deHoje.length ? `<div class="card"><div class="card-h">Hoje <small>${deHoje.length} jogo${deHoje.length > 1 ? "s" : ""}</small></div>${listaPorData(id, deHoje)}</div>` : ""}
-        ${daRodada.length ? `<div class="card"><div class="card-h">${esc(rotulo(D, r))} <small><a href="#/copa/${id}/jogos" style="color:var(--ink)">todas as rodadas ›</a></small></div>${listaPorData(id, daRodada)}</div>` : ""}
+        ${campeao}${r ? rodadaCard(id, D, r) : ""}
         <div class="card"><div class="card-h">${esc(D.grupos[0]?.nome && D.grupos[0].nome !== "Classificação" ? D.grupos[0].nome : "Classificação")} <small><a href="#/copa/${id}/classificacao" style="color:var(--ink)">completa ›</a></small></div>${tabela(id, tab, zonaLiga(D), true)}${legendaLiga(D)}</div>
         ${varias ? D.grupos.slice(1).map((g) => `<div class="card"><div class="card-h">${esc(g.nome)}</div>${tabela(id, g.linhas, zonaLiga(g), true)}</div>`).join("") : ""}
         ${semJogos ? `<div class="card cp-aviso"><div class="card-h">Sem placar ao vivo nesta série</div><p>A ESPN não cobre a ${esc(C[id].nome)} de 2026. Classificação e artilharia vêm da Wikipédia, que os editores atualizam depois de cada rodada. Com a chave paga da API-Football no robô, os jogos e o placar ao vivo entram aqui.</p></div>` : ""}
@@ -431,11 +518,7 @@
     const rods = [...new Set(D.jogos.map((j) => j.rodada).filter(Boolean))].sort((a, b) => a - b);
     if (!rods.length) return `<div class="card"><div class="empty" style="padding:40px">Sem jogos desta série nas fontes gratuitas. ${esc(C[id].longo)}: classificação e artilharia na visão geral.</div></div>`;
     const r = rods.includes(+filtro) ? +filtro : rodadaAtual(D);
-    const lista = D.jogos.filter((j) => j.rodada === r);
-    return `<div class="card"><div class="round-nav cp-rod"><button type="button" data-cp-fase="${rods[rods.indexOf(r) - 1] ?? ""}" ${rods.indexOf(r) > 0 ? "" : "disabled"} aria-label="Rodada anterior">‹</button>
-        <div><b>${esc(rotulo(D, r))}</b><small>${esc(C[id].longo)} ${temporada(D)}</small></div>
-        <button type="button" data-cp-fase="${rods[rods.indexOf(r) + 1] ?? ""}" ${rods.indexOf(r) < rods.length - 1 ? "" : "disabled"} aria-label="Próxima rodada">›</button></div>
-      ${listaPorData(id, lista)}<div class="source">Horários de Brasília · fonte: ${fonteDe(D)}${D.updated ? ` · atualizado em ${esc(D.updated)}` : ""}</div></div>`;
+    return rodadaCard(id, D, r);
   }
   /* números da competição no mesmo desenho dos cartões da classificação do Brasileirão: gols, melhor ataque,
      melhor defesa, cartões e o artilheiro, calculados dos jogos e da tabela que o robô atualiza (ESPN, conferida com o ge) */
@@ -738,7 +821,7 @@
 
 
   /* ---------- montar ---------- */
-  const estado = { fase: {}, bora: {} };
+  const estado = { fase: {}, bora: {}, filtro: {} };
   // barra rolável: o item ativo (competição, fase atual) aparece no meio, sem mexer na rolagem da página
   const centraliza = (barra, item) => { if (barra && item) barra.scrollLeft = Math.max(0, item.offsetLeft - barra.clientWidth / 2 + item.clientWidth / 2); };
   // no quadro seguinte: ler offsetLeft logo depois de montar a página obrigava o navegador a fazer o layout inteiro na hora
@@ -807,7 +890,7 @@
         window.LIVE?.mount(corpo);
         return;
       }
-      corpo.innerHTML = liga && aba === "geral" ? geralLiga(id, D) : liga && aba === "classificacao" ? classificacaoLiga(id, D) : liga && aba === "jogos" ? jogosLiga(id, D, estado.fase[id])
+      corpo.innerHTML = liga && aba === "resumo" ? resumoLiga(id, D, decodeURIComponent(el.dataset.extra)) : liga && aba === "geral" ? geralLiga(id, D) : liga && aba === "classificacao" ? classificacaoLiga(id, D) : liga && aba === "jogos" ? jogosLiga(id, D, estado.fase[id])
         : aba === "classificacao" ? classificacao(id, D) : aba === "chave" ? chave(id, D) : aba === "jogos" ? jogos(id, D, estado.fase[id]) : aba === "rankings" ? rankings(id, D) : aba === "titulos" ? titulos(id, D)
         : aba === "clubes" ? clubes(id, D) : aba === "clube" ? clube(id, D, decodeURIComponent(el.dataset.extra), el.dataset.sub) : aba === "simulador" ? simulador(id, D) : aba === "bora" ? bora(id, D) : geral(id, D);
       corpo.querySelector(".cp-col.atual")?.scrollIntoView?.({ block: "nearest", inline: "center" });
@@ -863,6 +946,17 @@
         centraliza(corpo.querySelector(".cl-abas .tabs"), on); on?.focus({ preventScroll: true });
         return;
       }
+      const fv = e.target.closest("[data-cp-fav]");
+      if (fv) {
+        e.preventDefault();
+        const s = favLiga.ler(), on = s.has(fv.dataset.cpFav) || s.has(fv.dataset.cpFav2);
+        for (const k of [fv.dataset.cpFav, ...(on ? [fv.dataset.cpFav2] : [])]) on ? s.delete(k) : s.add(k);
+        favLiga.poe(s); pinta(); return;
+      }
+      const rs = e.target.closest("[data-cp-resumo]");
+      if (rs && rs.dataset.cpResumo) { location.hash = `#/copa/${id}/resumo/${rs.dataset.cpResumo}`; return; }
+      const fl = e.target.closest("[data-cp-filtro]");
+      if (fl) { estado.filtro[id] = fl.dataset.cpFiltro; pinta(); return; }
       const f = e.target.closest("[data-cp-fase]");
       if (f) { if (f.dataset.cpFase === "") return; estado.fase[id] = f.dataset.cpFase; pinta(); return; }
       const auto = e.target.closest("[data-cp-sim-auto]");
