@@ -46,9 +46,9 @@ async function principal() {
   for (const p of paginas) { p.arq = nomeDe(p.d, SITE); unicas.set(p.arq, p.d); }
   const falta = [...unicas].filter(([arq]) => !fs.existsSync(path.join(CACHE, arq)));
   let feitas = 0, falhas = 0;
-  if (falta.length) {
-    const { chromium } = await import("playwright");
-    const b = await chromium.launch({ channel: "chrome" }).catch(() => chromium.launch());
+  const b = !falta.length ? null : await import("playwright").then(({ chromium }) => chromium.launch({ channel: "chrome" }).catch(() => chromium.launch()))
+    .catch((ex) => { console.log(`sem navegador para desenhar, fica a imagem geral: ${String(ex.message).split("\n")[0]}`); return null; });
+  if (b) {
     const estilos = ["css/fontes-identidade.css", "css/fontes.css"].map((f) => `<link rel="stylesheet" href="${f}">`).join("");
     const fila = [...falta];
     await Promise.all(Array.from({ length: 4 }, async () => {
