@@ -7,27 +7,27 @@
 (() => {
   "use strict";
   const esc = (t) => SEG.esc(t);
-  const LIGA = "bra.1";
+  const acha = (id) => window.JOGO_LIGA?.acha(id) || byId[id]; // clube de outra competição: js/jogo-liga.js
 
   function card(m) {
     if (!m.espn || !window.PRESSAO_CALC || (m.status !== "progress" && m.status !== "ft")) return "";
-    return `<div class="card pressao" data-pressao="${esc(String(m.espn))}" data-h="${esc(m.home)}" data-a="${esc(m.away)}" data-st="${esc(m.status)}">
+    return `<div class="card pressao" data-pressao="${esc(String(m.espn))}" data-h="${esc(m.home)}" data-a="${esc(m.away)}" data-st="${esc(m.status)}" data-lg="${esc(m.lg || "bra.1")}">
       <div class="card-h">Pressão no jogo <small>quem está melhor, minuto a minuto</small></div><div class="card-b"><p class="tc-txt">Calculando…</p></div></div>`;
   }
-  async function resumo(espn) {
-    const r = await fetch(`https://site.web.api.espn.com/apis/site/v2/sports/soccer/${LIGA}/summary?event=${encodeURIComponent(espn)}`, { cache: "no-store" });
+  async function resumo(espn, lg) {
+    const r = await fetch(`https://site.web.api.espn.com/apis/site/v2/sports/soccer/${encodeURIComponent(lg)}/summary?event=${encodeURIComponent(espn)}`, { cache: "no-store" });
     if (!r.ok) throw new Error(`ESPN respondeu ${r.status}`);
     return r.json();
   }
   async function desenha(el) {
     const corpo = el.querySelector(".card-b");
     let d;
-    try { d = await resumo(el.dataset.pressao); } catch (e) { corpo.innerHTML = `<p class="tc-txt">Lances indisponíveis agora (${esc(e.message)}).</p>`; return; }
+    try { d = await resumo(el.dataset.pressao, el.dataset.lg); } catch (e) { corpo.innerHTML = `<p class="tc-txt">Lances indisponíveis agora (${esc(e.message)}).</p>`; return; }
     const cs = d?.header?.competitions?.[0]?.competitors || [];
     const casa = cs.find((c) => c.homeAway === "home")?.team?.displayName, fora = cs.find((c) => c.homeAway === "away")?.team?.displayName;
     const r = window.PRESSAO_CALC.calcula(d?.commentary || [], casa, fora);
     if (!r.lances) { corpo.innerHTML = `<p class="tc-txt">O gráfico aparece com os primeiros lances do jogo.</p>`; return; }
-    const H = byId[el.dataset.h], A = byId[el.dataset.a];
+    const H = acha(el.dataset.h), A = acha(el.dataset.a);
     const cor = (c) => window.GFX.display(c);
     const lider = r.dominio > 0.08 ? `${H.abbr} pressionou mais` : r.dominio < -0.08 ? `${A.abbr} pressionou mais` : "Jogo equilibrado";
     const agora = r.serie.at(-1)?.v ?? 0;

@@ -977,6 +977,8 @@
             <a href="#/copa/estaduais">${COPA.emblema("estaduais", 22)}Estaduais</a>
           </div>
         </div>
+        ${MUNDO.ids.length ? `<div class="card"><div class="card-h">Pelo mundo <small><a href="#/copa/mundo" style="color:var(--ink)">jogos de hoje ›</a></small></div>
+          <div class="side-list">${MUNDO.ids.map((l) => `<a href="#/copa/${l}">${COPA.emblema(l, 22)}${SEG.esc(COPA.C[l].nome)}</a>`).join("")}</div></div>` : ""}
         <div class="card">
           <div class="card-h">Clubes</div>
           <div class="side-list">${CLUBS.map((c) => `<a href="#/clube/${c.id}" style="--club:${display(c)}">${crest(c, 30)}${c.abbr}</a>`).join("")}</div>
@@ -1031,7 +1033,7 @@
     const paises = LIGAS.PAISES.map((p) => ({ id: p.id, nome: p.nome, filhos: p.ligas.map((l) => ({ ...l, pais: p.id })).filter(LIGAS.ligada).map(grupo) })).filter((p) => p.filhos.length);
     const meus = localStorage.getItem("placar:favs") ? window.PD.TODOS.filter((c) => state.favs.has(c.id)) : []; // só quem já escolheu os seus
     const gMeus = meus.length ? [{ id: "meus", nome: "Meus clubes", n: meus.length, icone: `<span class="ac-estrela" aria-hidden="true">★</span>`, pronto: `<ul class="cl-serie">${meus.map((c, i) => `<li data-ac-item="${SEG.esc(LIGAS.norm(`${c.name} ${c.abbr} ${c.city}`))}" style="--i:${i}"><a href="#/clube/${c.id}">${crest(c, 56)}<b data-ac-nome>${c.abbr}</b><small>${naSerieA(c.id) ? `${rowOf(c.id).pos}º na Série A` : "Série B"}</small></a></li>`).join("")}</ul>` }] : [];
-    return `<div class="page-head"><div><div class="eyebrow">Todas as divisões do Brasileirão</div><h1>Escolha seu<br/>clube</h1><p>Toque numa liga para abrir ou fechar. Cada clube ganha uma página própria com as cores da camisa e uma aparição animada do escudo.</p></div></div>
+    return `<div class="page-head"><div><div class="eyebrow">${MUNDO.ids.length ? "Brasil e os campeonatos do mundo" : "Todas as divisões do Brasileirão"}</div><h1>Escolha seu<br/>clube</h1><p>Toque numa liga para abrir ou fechar. Cada clube ganha uma página própria com as cores da camisa e uma aparição animada do escudo.</p></div></div>
       <a class="card mt-chamada" href="#/janela"><span><b>Mercado da torcida</b><small>Os reforços que os torcedores mais pedem, clube por clube</small></span><i aria-hidden="true">›</i></a>
       ${LIGAS.menu({ grupos: [...gMeus, ...paises], padrao: ["meus", "brasil", "serie-a"], foco })}`;
   }

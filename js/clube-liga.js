@@ -45,6 +45,8 @@
     return P;
   }
   const serieDeDados = (D, tid) => window.ESCALACOES_COMP?.times?.[tid] || null;
+  // ligas de fora: o elenco inteiro (número, nome, posição, idade, país), uma vez por dia da ESPN
+  const elencoMundo = (D, tid) => { const l = D.mundo && window.LIGAS_DADOS?.[`elencos-${D.id}`]?.times?.[tid]; return l ? { jogadores: l.map(([n, nome, pos, idade, pais, aid]) => [n, nome, pos, null, aid, idade, pais]) } : null; };
 
   /* ---------- pedaços de tela ---------- */
   const kpi = (v, l) => `<div class="kpi"><small>${l}</small><b>${v}</b></div>`;
@@ -60,7 +62,7 @@
       return `<div class="kpis">${kpi(`${r.pos ?? "—"}º`, "Posição")}${kpi(t.pts, "Pontos")}${kpi(`${t.ap}%`, "Aproveitamento")}${kpi(`${t.v}-${t.e}-${t.d}`, "V-E-D")}${kpi(`${t.gp}:${t.gc}`, "Gols pró : contra")}${kpi(`${r.ca ?? 0} · ${r.cv ?? 0}`, "Amarelos · vermelhos")}</div>
         <div class="grid-2 cp-grid"><div><div class="card"><div class="card-h">${prox.length ? "Próximos jogos" : "Últimos jogos"} ${ult.length ? `<span class="cc-forma">${ult.map(chipR).join("")}</span>` : ""}</div>${H.listaPorData(id, prox.length ? prox : f.slice(-5).reverse().map((x) => x.j))}</div></div>
           <div><div class="card"><div class="card-h">Artilheiros do clube</div>${listaGols(gols(D, r, 5))}</div></div></div>
-        <div class="source">Números da ${esc(D.nome)} de ${esc(D.temporada)} (${H.fonteDe(D)}). A janela de transferências, os mapas de calor e os números individuais existem só para os clubes com elenco completo no site: na Série B, as fontes gratuitas não trazem caixa, folha nem lances com posição.</div>`;
+        <div class="source">Números da ${esc(D.nome)} de ${esc(D.temporada)} (${H.fonteDe(D)}).${D.mundo ? "" : " A janela de transferências, os mapas de calor e os números individuais existem só para os clubes com elenco completo no site: na Série B, as fontes gratuitas não trazem caixa, folha nem lances com posição."}</div>`;
     },
     partidas(H, id, D, r) {
       const js = meus(D, r.id), f = feitos(D, r.id), c = soma(f.filter((x) => x.casa)), o = soma(f.filter((x) => !x.casa));
@@ -94,17 +96,17 @@
         <div class="source">Só os jogos da ${esc(D.nome)} de ${esc(D.temporada)}.</div>`;
     },
     elenco(H, id, D, r, sub, est) {
-      const t = serieDeDados(D, r.id), P = porJogador(D, r.id);
-      if (!t) return vazio(est.falhou || window.ESCALACOES_COMP ? "A fonte não trouxe o elenco deste clube." : "Carregando o elenco…");
+      const t = D.mundo ? elencoMundo(D, r.id) : serieDeDados(D, r.id), P = porJogador(D, r.id);
+      if (!t) return vazio(est.falhou || (D.mundo ? window.LIGAS_DADOS?.[`elencos-${D.id}`] : window.ESCALACOES_COMP) ? "A fonte não trouxe o elenco deste clube." : "Carregando o elenco…");
       const grupo = { G: "Goleiros", D: "Defensores", M: "Meio-campistas", F: "Atacantes" }, usados = new Set();
       const blocos = Object.entries(grupo).map(([p, nome]) => {
         const l = (t.jogadores || []).filter((j) => (grupo[j[2]] ? j[2] : "M") === p);
         l.forEach((j) => usados.add(String(j[4])));
-        return l.length ? `<div class="card"><div class="card-h">${nome} <small>${l.length}</small></div><ul class="squad-list">${l.map((j) => { const x = P[j[4]] || {}; return `<li><span class="n">${j[0] ?? "–"}</span><div style="flex:1"><b>${esc(j[1])}</b>${x.amarelo || x.vermelho ? `<small class="sl-sub">${[x.amarelo && s(x.amarelo, "amarelo", "amarelos"), x.vermelho && s(x.vermelho, "vermelho", "vermelhos")].filter(Boolean).join(" · ")}</small>` : ""}</div>${x.gol ? `<span class="p">${s(x.gol, "gol", "gols")}</span>` : ""}</li>`; }).join("")}</ul></div>` : "";
+        return l.length ? `<div class="card"><div class="card-h">${nome} <small>${l.length}</small></div><ul class="squad-list">${l.map((j) => { const x = P[j[4]] || {}; return `<li><span class="n">${j[0] ?? "–"}</span><div style="flex:1"><b>${esc(j[1])}</b>${j[5] ? `<small class="sl-sub">${j[5]} anos${j[6] ? ` · ${esc(j[6])}` : ""}</small>` : ""}${x.amarelo || x.vermelho ? `<small class="sl-sub">${[x.amarelo && s(x.amarelo, "amarelo", "amarelos"), x.vermelho && s(x.vermelho, "vermelho", "vermelhos")].filter(Boolean).join(" · ")}</small>` : ""}</div>${x.gol ? `<span class="p">${s(x.gol, "gol", "gols")}</span>` : ""}</li>`; }).join("")}</ul></div>` : "";
       });
       const outros = Object.entries(P).filter(([k, p]) => !usados.has(k) && p.gol).sort((a, b) => b[1].gol - a[1].gol);
       return `<div class="cl-elenco">${blocos.join("")}${outros.length ? `<div class="card"><div class="card-h">Também marcaram na campanha</div><ul class="squad-list">${outros.map(([, p]) => `<li><div style="flex:1"><b>${esc(p.nome)}</b></div><span class="p">${s(p.gol, "gol", "gols")}</span></li>`).join("")}</ul></div>` : ""}</div>
-        <div class="source">Relacionados para o último jogo${t.data ? ` (${H.dm(t.data)}, x ${esc(t.vs || "")})` : ""}, pela súmula da ESPN. Gols e cartões: ${esc(D.nome)} de ${esc(D.temporada)}.</div>`;
+        <div class="source">${D.mundo ? "Elenco da ESPN, atualizado uma vez por dia" : "Relacionados para o último jogo"}${t.data ? ` (${H.dm(t.data)}, x ${esc(t.vs || "")})` : ""}${D.mundo ? "" : ", pela súmula da ESPN"}. Gols e cartões: ${esc(D.nome)} de ${esc(D.temporada)}.</div>`;
     },
     estatisticas(H, id, D, r) {
       const f = feitos(D, r.id);
@@ -116,8 +118,8 @@
       const ambos = f.filter((x) => x.eu.gols && x.adv.gols).length, mais = f.filter((x) => x.eu.gols + x.adv.gols > 2).length, pc = (q) => `${Math.round((q / f.length) * 100)}%`;
       return `<div class="kpis">${kpi(n1(t.gp / t.j), "Gols por jogo")}${kpi(n1(t.gc / t.j), "Sofridos por jogo")}${kpi(pc(f.filter((x) => !x.eu.gols).length), "Jogos sem marcar")}${kpi(pc(ambos), "Os dois marcaram")}${kpi(pc(mais), "Três gols ou mais")}</div>
         ${pos.length > 2 ? `<div class="card"><div class="card-h">Posição a cada rodada <small>melhor ${Math.min(...pos.map((p) => p[1]))}º · pior ${Math.max(...pos.map((p) => p[1]))}º</small></div>
-          <div class="cl-pos"><svg viewBox="0 0 100 60" preserveAspectRatio="none" role="img" aria-label="Posição por rodada: começou em ${pos[0][1]}º e está em ${pos.at(-1)[1]}º">${(D.zonas || []).map(([a, b, tipo]) => `<rect x="4" width="92" y="${Y(a) - 1.2}" height="${Y(b) - Y(a) + 2.4}" class="${tipo === "acesso" ? "z-a" : "z-q"}"/>`).join("")}<polyline points="${pos.map(([, p], i) => `${X(i).toFixed(2)},${Y(p).toFixed(2)}`).join(" ")}"/></svg><span>1ª rodada</span><span>${pos.at(-1)[0]}ª</span></div>
-          <div class="source">Calculada com os jogos de cada rodada; jogo adiado entra na rodada dele. Verde: acesso. Vermelho: rebaixamento.</div></div>` : ""}
+          <div class="cl-pos"><svg viewBox="0 0 100 60" preserveAspectRatio="none" role="img" aria-label="Posição por rodada: começou em ${pos[0][1]}º e está em ${pos.at(-1)[1]}º">${(D.zonas || []).map(([a, b, tipo]) => `<rect x="4" width="92" y="${Y(a) - 1.2}" height="${Y(b) - Y(a) + 2.4}" class="${["queda", "rel", "risco"].includes(tipo) ? "z-q" : "z-a"}"/>`).join("")}<polyline points="${pos.map(([, p], i) => `${X(i).toFixed(2)},${Y(p).toFixed(2)}`).join(" ")}"/></svg><span>1ª rodada</span><span>${pos.at(-1)[0]}ª</span></div>
+          <div class="source">Calculada com os jogos de cada rodada; jogo adiado entra na rodada dele. ${D.mundo ? "Verde: vagas em copas ou acesso." : "Verde: acesso."} Vermelho: rebaixamento.</div></div>` : ""}
         <div class="card"><div class="card-h">Quando marca e sofre <small>gols por faixa de 15 minutos</small></div><ul class="jg-cmp-l cl-faixas">${fx.map(([a, b], i) => `<li><b>${a}</b><span class="jg-cl"><span>${i * 15 + 1}–${i === 5 ? "90+" : (i + 1) * 15}</span><span class="jg-cb"><i style="--p:${(a / mx) * 100}%;--c:var(--win)"></i><i style="--p:${(b / mx) * 100}%;--c:var(--cl-ruim)"></i></span></span><b>${b}</b></li>`).join("")}</ul><div class="source">À esquerda, gols feitos; à direita, sofridos.</div></div>
         <div class="card"><div class="card-h">Artilheiros do clube</div>${listaGols(gols(D, r, 10))}</div>`;
     },

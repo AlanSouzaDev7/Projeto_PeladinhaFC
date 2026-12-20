@@ -1,0 +1,628 @@
+# © 2026 Alan Evangelista de Souza Martins (AlanSouzaDev7). Autor: Alan Evangelista de Souza Martins. Todos os direitos reservados. Uso, cópia ou redistribuição só com autorização do autor (veja LICENSE).
+"""Entre Linhas — as ligas de fora do Brasil, com as mesmas peças do Brasileirão.
+
+Para cada liga de LIGAS grava em dados/ligas/ (o site lê pela API /dados/ligas/<nome>, banco D1):
+  <id>.json             temporada, jogos (placar, gols, cartões), rodadas, classificação com as vagas, artilharia, manchetes
+  escalacoes-<id>.json  o time do último jogo de cada clube (súmula), para a Escalação e o Bora pro jogo
+  elencos-<id>.json     elenco de cada clube (número, posição, idade, país)
+Fica separado de dados/competicoes/ de propósito: histórico de jogos, títulos e conferência com o ge são do futebol brasileiro.
+
+Fonte: ESPN. O calendário vem por MÊS (uma consulta traz o mês inteiro); meses encerrados ficam guardados, os próximos são
+relidos de 12 em 12 h e os dias com jogo a cada rodada. O minuto a minuto não passa por aqui: o navegador lê direto da ESPN.
+A temporada pode atravessar o ano (2026/27): vale a janela que a própria ESPN informa, e não o ano do calendário.
+"""
+import calendar as cal
+import json
+import os
+import re
+import sys
+import time
+from concurrent.futures import ThreadPoolExecutor
+
+import competicoes as COMP
+import escalacoes_comp as EC
+
+P = None  # módulo placar_api, ligado em placar_api.py
+
+# ids iguais aos de js/ligas.js (tests/ligas_mundo_casos.py confere). fases: a liga tem mais de uma fase no ano.
+# fixas: vagas que a tabela da ESPN não marca
+LIGAS = {
+    "premier-league": {"lg": "eng.1", "nome": "Premier League"},
+    "championship": {"lg": "eng.2", "nome": "Championship", "busca": "Championship inglesa"},
+    "laliga": {"lg": "esp.1", "nome": "LaLiga"},
+    "laliga-2": {"lg": "esp.2", "nome": "LaLiga 2", "busca": "segunda divisão espanhola"},
+    "serie-a-italia": {"lg": "ita.1", "nome": "Serie A", "busca": "Campeonato Italiano"},
+    "serie-b-italia": {"lg": "ita.2", "nome": "Serie B", "busca": "Serie B italiana"},
+    "bundesliga": {"lg": "ger.1", "nome": "Bundesliga"},
+    "bundesliga-2": {"lg": "ger.2", "nome": "2. Bundesliga", "busca": "segunda divisão alemã"},
+    "ligue-1": {"lg": "fra.1", "nome": "Ligue 1"},
+    "ligue-2": {"lg": "fra.2", "nome": "Ligue 2"},
+    "liga-portugal": {"lg": "por.1", "nome": "Liga Portugal", "busca": "Campeonato Português"},
+    "saudi-pro-league": {"lg": "ksa.1", "nome": "Saudi Pro League", "busca": "Campeonato Saudita", "fixas": [[16, 18, "queda", "Rebaixamento"]]},
+    "mls": {"lg": "usa.1", "nome": "MLS", "fases": True, "final": r"mls-cup$"},
+    "usl-championship": {"lg": "usa.usl.1", "nome": "USL Championship", "fases": True, "final": r"^(\d{4}-)?finals?$"},
+    "liga-argentina": {"lg": "arg.1", "nome": "Liga Profesional", "busca": "Campeonato Argentino", "fases": True, "final": r"clausura---finals?$"},
+    "primera-nacional": {"lg": "arg.2", "nome": "Primera Nacional", "busca": "segunda divisão argentina", "fases": True, "final": r"championship-final$"},
+}
+SB, ST = COMP.SB, COMP.ST
+# nome usado pela imprensa brasileira; quem não está aqui fica como a ESPN escreve
+NOMES = {
+    "AFC Bournemouth": "Bournemouth", "Brighton & Hove Albion": "Brighton", "Tottenham Hotspur": "Tottenham", "Wolverhampton Wanderers": "Wolverhampton",
+    "West Ham United": "West Ham", "Newcastle United": "Newcastle", "West Bromwich Albion": "West Bromwich", "Leeds United": "Leeds",
+    "Athletic Club": "Athletic Bilbao", "Atlético Madrid": "Atlético de Madrid", "Celta Vigo": "Celta de Vigo", "Deportivo": "Deportivo La Coruña", "Real Betis": "Betis", "Racing Santander": "Racing de Santander",
+    "CD Sabadell": "Sabadell", "RC Celta Fortuna": "Celta Fortuna", "Real Sociedad II": "Real Sociedad B", "Sporting Gijón": "Sporting de Gijón",
+    "AC Milan": "Milan", "AS Roma": "Roma", "Internazionale": "Inter de Milão", "Sudtirol": "Südtirol", "US Avellino": "Avellino",
+    "1. FC Union Berlin": "Union Berlin", "Bayern Munich": "Bayern de Munique", "FC Augsburg": "Augsburg", "FC Cologne": "Colônia", "Hamburg SV": "Hamburgo", "SC Freiburg": "Freiburg",
+    "SC Paderborn 07": "Paderborn", "SV Elversberg": "Elversberg", "TSG Hoffenheim": "Hoffenheim", "VfB Stuttgart": "Stuttgart", "1. FC Heidenheim 1846": "Heidenheim", "1. FC Magdeburg": "Magdeburg",
+    "1. FC Nürnberg": "Nuremberg", "Hertha Berlin": "Hertha Berlim", "SV Darmstadt 98": "Darmstadt", "SpVgg Greuther Fürth": "Greuther Fürth", "TSV Eintracht Braunschweig": "Eintracht Braunschweig",
+    "VfL Bochum": "Bochum", "VfL Osnabruck": "Osnabrück", "VfL Wolfsburg": "Wolfsburg", "Karlsruher SC": "Karlsruher",
+    "AJ Auxerre": "Auxerre", "AS Monaco": "Monaco", "Le Havre AC": "Le Havre", "Marseille": "Olympique de Marselha", "Paris Saint-Germain": "PSG", "Stade Rennais": "Rennes", "Strasbourg": "Estrasburgo",
+    "AS Nancy Lorraine": "Nancy", "Clermont Foot": "Clermont", "Dijon FCO": "Dijon", "Red Star FC 93": "Red Star", "Rodez Aveyron": "Rodez", "Stade Laval": "Laval", "Stade de Reims": "Reims",
+    "C.D. Nacional": "Nacional da Madeira", "Estrela": "Estrela da Amadora", "FC Famalicao": "Famalicão", "FC Porto": "Porto", "Maritimo": "Marítimo", "Sporting CP": "Sporting", "Vitória de Guimaraes": "Vitória de Guimarães",
+    "Al Diriyah": "Al-Diriyah", "Al Ahli": "Al-Ahli", "Al Hilal": "Al-Hilal", "Al Ittihad": "Al-Ittihad", "Al Nassr": "Al-Nassr", "Al Ettifaq": "Al-Ettifaq", "Al Faisaly": "Al-Faisaly", "Al Fateh": "Al-Fateh",
+    "Al Fayha": "Al-Fayha", "Al Hazem": "Al-Hazem", "Al Khaleej": "Al-Khaleej", "Al Kholood": "Al-Kholood", "Al Qadsiah": "Al-Qadsiah", "Al Riyadh": "Al-Riyadh", "Al Shabab": "Al-Shabab", "Al Taawoun": "Al-Taawoun", "Neom SC": "Neom",
+    "Atletico Rafaela": "Atlético de Rafaela", "Godoy Cruz Antonio Tomba": "Godoy Cruz",
+}
+PARADA_H = 3          # liga sem jogo hoje: relida de 3 em 3 horas
+FUTURO_H = 12         # meses que ainda não acabaram: de 12 em 12 horas (jogo remarcado)
+ELENCO_H = 24         # elencos: uma vez por dia
+ANTES_DE_COMECAR = 15  # dias antes do 1º jogo em que a temporada nova toma o lugar da anterior
+
+# vagas da tabela: o que a ESPN escreve -> classe (cor) e texto do site. A ordem importa (o mais específico antes)
+VAGAS = [
+    (r"champions league qual", "pre", "Pré-Champions League"), (r"champions league", "lib", "Champions League"),
+    (r"europa league qual", "sul", "Pré-Europa League"), (r"europa league", "sul", "Europa League"),
+    (r"conference league", "conf", "Conference League"), (r"relegation.*play", "risco", "Repescagem contra a queda"),
+    (r"relegat", "queda", "Rebaixamento"), (r"promotion.*play", "pre", "Playoffs do acesso"), (r"promotion", "acesso", "Acesso direto"),
+    (r"wild card", "pre", "Repescagem para os playoffs"), (r"playoff", "lib", "Playoffs"),
+]
+FASES = {"regular-season": "Temporada regular", "torneo-apertura": "Apertura", "torneo-clausura": "Clausura", "apertura": "Apertura", "clausura": "Clausura",
+         "championship-final": "Final pelo acesso", "torneo-reducido": "Reducido"}
+
+
+def _agora():
+    return time.time()
+
+
+def _hoje(desloca_h=0):
+    return time.strftime("%Y-%m-%d", time.gmtime(_agora() - (3 - desloca_h) * 3600))
+
+
+def vaga(texto):
+    """'Relegation playoff' -> ('risco', 'Repescagem contra a queda'); texto desconhecido -> None (sem cor, sem inventar)."""
+    for rx, cls, pt in VAGAS:
+        if re.search(rx, str(texto or ""), re.I):
+            return cls, pt
+    return None
+
+
+def zonas_da_tabela(entradas):
+    """[(posição, texto da ESPN)] -> [[de, até, classe, nome]], juntando posições seguidas com a mesma vaga."""
+    out = []
+    for pos, txt in sorted(entradas):
+        v = vaga(txt)
+        if not v or not pos:
+            continue
+        if out and out[-1][1] == pos - 1 and out[-1][3] == v[1]:
+            out[-1][1] = pos
+        else:
+            out.append([pos, pos, v[0], v[1]])
+    return out
+
+
+def _dia(j):
+    return cal.timegm(time.strptime(j["data"], "%Y-%m-%d")) // 86400
+
+
+def _meio(l):
+    return sorted(l)[len(l) // 2]
+
+
+def rodadas(jogos):
+    """Número da rodada de cada jogo (a ESPN não informa), por dois caminhos:
+    1) a numeração dos jogos: em boa parte das ligas a ESPN cadastra a temporada rodada por rodada, e cada bloco seguido de
+       jogos tem todos os clubes uma vez. É a rodada oficial, mesmo com jogo adiado;
+    2) sem isso, pela ordem das datas, e acertando depois: trocam-se jogos entre duas rodadas sempre que as datas ficam
+       mais juntas, sem nunca deixar um clube duas vezes na mesma rodada."""
+    clubes = {t for j in jogos for t in (j["casa"]["id"], j["fora"]["id"])}
+    meia = len(clubes) // 2
+    if meia and len(jogos) % meia == 0 and all(str(j["id"]).isdigit() for j in jogos):
+        porid = sorted(jogos, key=lambda j: int(j["id"]))
+        blocos = [porid[i:i + meia] for i in range(0, len(porid), meia)]
+        if all(len({t for j in b for t in (j["casa"]["id"], j["fora"]["id"])}) == 2 * meia for b in blocos):
+            for n, b in enumerate(sorted(blocos, key=lambda b: _meio([_dia(j) for j in b])), 1):
+                for j in b:
+                    j["rodada"] = n
+            return
+    usadas = {}
+    for j in sorted(jogos, key=lambda j: (j["data"], j["hora"] or "99:99", str(j["id"]))):
+        a, b = usadas.setdefault(j["casa"]["id"], set()), usadas.setdefault(j["fora"]["id"], set())
+        r = 1
+        while r in a or r in b:
+            r += 1
+        a.add(r); b.add(r)
+        j["rodada"] = r
+    _junta_datas(jogos, max(sum(1 for j in jogos if t in (j["casa"]["id"], j["fora"]["id"])) for t in clubes))
+
+
+def _junta_datas(jogos, total, voltas=12):
+    """Troca as rodadas r e s num grupo de jogos ligados pelos clubes: todo clube continua com um jogo em cada uma."""
+    dia = {j["id"]: _dia(j) for j in jogos}
+    topo = max(j["rodada"] for j in jogos)
+    ini, fim = min(dia.values()), max(dia.values())
+    for _ in range(voltas):
+        por = {r: [j for j in jogos if j["rodada"] == r] for r in range(1, topo + 1)}
+        meio = {r: _meio([dia[j["id"]] for j in js]) if js else ini + (fim - ini) * r // topo for r, js in por.items()}
+        custo = lambda j, r: abs(dia[j["id"]] - meio[r]) + (10000 if r > total else 0)
+        mudou = False
+        for r in range(1, topo + 1):
+            for s in range(r + 1, topo + 1):
+                lig = {}
+                js = por[r] + por[s]
+                for j in js:
+                    for t in (j["casa"]["id"], j["fora"]["id"]):
+                        lig.setdefault(t, []).append(j)
+                visto = set()
+                for j0 in js:
+                    if j0["id"] in visto:
+                        continue
+                    grupo, pilha = [], [j0]
+                    visto.add(j0["id"])
+                    while pilha:
+                        j = pilha.pop()
+                        grupo.append(j)
+                        for t in (j["casa"]["id"], j["fora"]["id"]):
+                            for k in lig[t]:
+                                if k["id"] not in visto:
+                                    visto.add(k["id"]); pilha.append(k)
+                    troca = {j["id"]: s if j["rodada"] == r else r for j in grupo}
+                    if sum(custo(j, troca[j["id"]]) for j in grupo) < sum(custo(j, j["rodada"]) for j in grupo):
+                        for j in grupo:
+                            j["rodada"] = troca[j["id"]]
+                        mudou = True
+                        por[r], por[s] = [j for j in js if j["rodada"] == r], [j for j in js if j["rodada"] == s]
+                        break  # os grupos deste par mudaram: o resto fica para a próxima volta
+        if not mudou:
+            break
+    for j in [j for j in jogos if j["rodada"] > total]:
+        _encaixa(j, jogos, total)
+    # ordem de data e sem buraco na numeração
+    cheias = [r for r in range(1, topo + 1) if any(j["rodada"] == r for j in jogos)]
+    nova = {r: i for i, r in enumerate(sorted(cheias, key=lambda r: _meio([dia[j["id"]] for j in jogos if j["rodada"] == r])), 1)}
+    for j in jogos:
+        j["rodada"] = nova[j["rodada"]]
+
+
+def _encaixa(jogo, jogos, total):
+    """Jogo que sobrou fora das rodadas: abre vaga invertendo duas rodadas na corrente de jogos de um dos dois clubes."""
+    A, B = jogo["casa"]["id"], jogo["fora"]["id"]
+    tem = {}
+    for j in jogos:
+        if j is not jogo:
+            for t in (j["casa"]["id"], j["fora"]["id"]):
+                tem.setdefault(t, {})[j["rodada"]] = j
+    livres = lambda t: [r for r in range(1, total + 1) if r not in tem.get(t, {})]
+    opcoes = []
+    for x in livres(A):
+        for y in livres(B):
+            if x == y:
+                opcoes.append(([], x, y))
+                continue
+            corrente, t, r, vistos = [], A, y, {A}
+            while r in tem.get(t, {}):
+                j = tem[t][r]
+                corrente.append(j)
+                t = j["fora"]["id"] if j["casa"]["id"] == t else j["casa"]["id"]
+                vistos.add(t)
+                r = x if r == y else y
+            if B not in vistos:
+                opcoes.append((corrente, x, y))
+    if opcoes:
+        corrente, x, y = min(opcoes, key=lambda o: len(o[0]))
+        for j in corrente:
+            j["rodada"] = x if j["rodada"] == y else y
+        jogo["rodada"] = y
+
+
+def nome_fase(slug):
+    s = re.sub(r"^\d{4}(-\d{2,4})?-", "", str(slug or "").lower())
+    conf = re.match(r"^(eastern|western)-conference-playoffs?---?(.+)$", s)
+    if conf:
+        etapa = conf.group(2).strip("-")
+        pt = {"wild-card": "repescagem", "round-one": "1ª fase"}.get(etapa) or COMP.fase_pt(etapa).lower()
+        return f"Playoffs {'Leste' if conf.group(1) == 'eastern' else 'Oeste'} · {pt}"
+    if s in FASES:
+        return FASES[s]
+    if "---" in s:
+        a, b = s.split("---", 1)
+        base = FASES.get(a) or FASES.get(f"torneo-{a}") or a.replace("-", " ").capitalize()
+        return f"{base} · {COMP.fase_pt(b).lower()}"
+    if s == "mls-cup":
+        return "Final (MLS Cup)"
+    return COMP.fase_pt(s)
+
+
+def numera(jogos, tem_fases):
+    """Rodada única e crescente por fase, e o rótulo de cada uma. Liga de uma fase só: '12ª rodada'."""
+    if not tem_fases:
+        rodadas(jogos)
+        return {}
+    por = {}
+    for j in jogos:
+        por.setdefault(j["fase"], []).append(j)
+    rotulos, base = {}, 0
+    for slug, js in sorted(por.items(), key=lambda x: (x[1][0]["data"], x[0])):
+        nome = nome_fase(slug)
+        cont = {}
+        for j in js:
+            for t in (j["casa"]["id"], j["fora"]["id"]):
+                cont[t] = cont.get(t, 0) + 1
+        pontos = max(cont.values()) > 3  # fase de pontos: cada clube joga muitas vezes; mata-mata: até melhor de 3
+        if pontos:
+            rodadas(js)
+        for j in js:
+            j["faseNome"], j["mata"] = nome, not pontos
+            j["rodada"] = base + (j["rodada"] if pontos else 1)
+            rotulos[str(j["rodada"])] = f"{nome} · {j['rodada'] - base}ª rodada" if pontos else nome
+        base = max(j["rodada"] for j in js)
+    return rotulos
+
+
+def _cache(lid):
+    return f"comp-liga-{lid}.json"  # "comp-*.json" já é guardado entre as rodadas do robô (dados.yml)
+
+
+def _meses(ini, fim):
+    a, m = int(ini[:4]), int(ini[5:7])
+    out = []
+    while f"{a:04d}-{m:02d}" <= fim[:7]:
+        out.append(f"{a:04d}{m:02d}")
+        a, m = (a + 1, 1) if m == 12 else (a, m + 1)
+    return out
+
+
+def _cores(t):
+    ok = [f"#{str(t.get(k) or '').lower()}" for k in ("color", "alternateColor") if re.fullmatch(r"[0-9a-fA-F]{6}", str(t.get(k) or ""))]
+    return ok or None
+
+
+def _le_placar(lg, quando, cores):
+    sb = P.get_json(f"{SB}/{lg}/scoreboard?dates={quando}&limit=400")
+    evs = sb.get("events") or []
+    for ev in evs:
+        for x in ev["competitions"][0].get("competitors") or []:
+            c = _cores(x.get("team") or {})
+            if c:
+                cores[str(x["team"].get("id"))] = c
+    return [j for j in (COMP.jogo(e, lg) for e in evs) if j], len(evs)
+
+
+def coleta(lid, lg):
+    """Jogos da temporada que a ESPN considera a atual. Devolve (jogos, cores, janela)."""
+    L = (P.get_json(f"{SB}/{lg}/scoreboard").get("leagues") or [{}])[0]
+    dias = sorted({c[:10] for c in L.get("calendar") or [] if isinstance(c, str)})
+    for f in (L.get("calendar") or []):  # calendário por fases
+        for e in (f.get("entries") or []) if isinstance(f, dict) else []:
+            dias += [e.get("startDate", "")[:10], e.get("endDate", "")[:10]]
+    dias = sorted(d for d in dias if d)
+    if not dias:
+        raise ValueError("a ESPN não devolveu o calendário da liga")
+    chave = f"{(L.get('season') or {}).get('year')}:{dias[0][:7]}"
+    c = COMP._ler(_cache(lid))
+    if c.get("chave") != chave:
+        c = {"chave": chave, "partes": {}, "cores": {}}
+    agora, hoje = _agora(), _hoje()
+    lidos = {}
+
+    def ler(q):
+        try:
+            js, n = _le_placar(lg, q, c["cores"])
+            if n >= 100 and len(q) == 6:  # a ESPN corta em 100: mês cheio é lido dia a dia
+                js = []
+                for d in [x for x in dias if x[:7].replace("-", "") == q]:
+                    js += _le_placar(lg, d.replace("-", ""), c["cores"])[0]
+            return q, js
+        except Exception as ex:
+            P.log("liga", lid, q, ex)
+            return q, None
+    falta = []
+    for m in _meses(dias[0], dias[-1]):
+        t = (c["partes"].get(m) or {}).get("t", 0)
+        fim_mes = cal.timegm((int(m[:4]), int(m[4:]), cal.monthrange(int(m[:4]), int(m[4:]))[1], 0, 0, 0)) + 3 * 86400
+        if t < fim_mes and agora - t > FUTURO_H * 3600:
+            falta.append(m)
+    # hoje e ontem, na data da ESPN (horário de Nova York) e na de Brasília
+    for d in {_hoje(), _hoje(-2), _hoje(-24)}:
+        if d in dias or any(j["data"] == d and j["estado"] != "post" for p in c["partes"].values() for j in p["jogos"]):
+            falta.append(d.replace("-", ""))
+    with ThreadPoolExecutor(max_workers=6) as ex:
+        for q, js in ex.map(ler, falta):
+            if js is not None:
+                lidos[q] = js
+    for q, js in lidos.items():
+        c["partes"][q] = {"t": agora, "jogos": js}
+    vistos = {}
+    for p in sorted(c["partes"].values(), key=lambda p: p["t"]):  # a leitura mais nova de cada jogo é a que vale
+        for j in p["jogos"]:
+            vistos[j["id"]] = j
+    # dias soltos com mais de 3 dias já estão no mês: saem do cache
+    corte = _hoje(-72).replace("-", "")
+    c["partes"] = {q: p for q, p in c["partes"].items() if len(q) == 6 or q >= corte}
+    COMP._gravar(_cache(lid), c)
+    jogos = sorted((j for j in vistos.values() if dias[0] <= j["data"] <= time.strftime("%Y-%m-%d", time.gmtime(cal.timegm(time.strptime(dias[-1], "%Y-%m-%d")) + 2 * 86400))),
+                   key=lambda j: (j["data"], j["hora"] or "99:99", str(j["id"])))
+    P.log(f"liga {lid}: {len(falta)} consultas, {len(jogos)} jogos")
+    return jogos, c["cores"], (dias[0], dias[-1])
+
+
+def tabela(lg, fixas=None):
+    """Classificação da ESPN (um grupo ou mais), com as vagas que ela marca."""
+    d = P.get_json(f"{ST}/{lg}/standings")
+    out = []
+    for g in d.get("children") or []:
+        linhas, marcas = [], []
+        for e in (g.get("standings") or {}).get("entries", []):
+            t, s = e.get("team") or {}, {x.get("name"): x.get("value") for x in e.get("stats", [])}
+            n = COMP._num
+            logo = ((t.get("logos") or [{}])[0]).get("href") or ""
+            linhas.append({"id": str(t.get("id") or ""), "clube": None, "nome": P.clean_text(t.get("displayName") or "", 40), "abrev": P.clean_text(t.get("abbreviation") or "", 6),
+                           "logo": logo if logo.startswith("https://a.espncdn.com/") else None, "pos": n(s.get("rank")), "p": n(s.get("points")) or 0, "j": n(s.get("gamesPlayed")) or 0,
+                           "v": n(s.get("wins")) or 0, "e": n(s.get("ties")) or 0, "d": n(s.get("losses")) or 0, "gp": n(s.get("pointsFor")) or 0, "gc": n(s.get("pointsAgainst")) or 0,
+                           **({"pun": n(s.get("deductions"))} if n(s.get("deductions")) else {})})
+            if e.get("note"):
+                marcas.append((linhas[-1]["pos"], e["note"].get("description")))
+        linhas.sort(key=lambda r: (r["pos"] or 99, r["nome"]))
+        if linhas:
+            nome = {"eastern conference": "Conferência Leste", "western conference": "Conferência Oeste"}.get(str(g.get("name") or "").strip().lower())
+            m = re.match(r"^Group (\w+)$", str(g.get("name") or "").strip())
+            out.append({"nome": nome or (f"Zona {m.group(1)}" if m else "Classificação"), "linhas": linhas, "zonas": zonas_da_tabela(marcas) or fixas or []})
+    return out
+
+
+def montar(lid):
+    c = LIGAS[lid]
+    jogos, cores, (ini, fim) = coleta(lid, c["lg"])
+    for j in jogos:
+        j["faseNome"], j["mata"], j["grupo"] = "Pontos corridos", False, None
+        COMP.acerta_lances(j)
+        j.pop("lg", None)  # a liga é uma só: está no topo do arquivo
+    if not jogos:
+        raise ValueError("liga sem jogos na temporada")
+    grupos = tabela(c["lg"], c.get("fixas"))
+    ids = {r["id"] for g in grupos for r in g["linhas"]}
+    # jogo festivo (All-Star da MLS) entra no calendário da ESPN com times que não são da liga
+    jogos = [j for j in jogos if not ids or (j["casa"]["id"] in ids and j["fora"]["id"] in ids)]
+    # partida abandonada ou nunca remarcada não segura a temporada aberta para sempre
+    velho = _hoje(-24 * 15)
+    if c.get("fases") and jogos[-1]["estado"] == "post" and jogos[-1]["data"] < _hoje():
+        jogos = [j for j in jogos if j["estado"] == "post" or j["data"] > velho]
+    rotulos = numera(jogos, c.get("fases"))
+    geral = COMP.classificar([j for j in jogos if not j["mata"]])
+    cart = {r["id"]: (r["ca"], r["cv"]) for r in geral}
+    for g in grupos:
+        for r in g["linhas"]:
+            r["ca"], r["cv"] = cart.get(r["id"], (0, 0))
+    if len(grupos) == 1:  # um grupo só: a classificação oficial da liga (desempate e punições) é a geral do site
+        geral = [dict(r) for r in grupos[0]["linhas"]]
+    datas = [j["data"] for j in jogos]
+    a, b = datas[0][:4], datas[-1][:4]
+    encerrado = all(j["estado"] == "post" for j in jogos) and datas[-1] < _hoje()
+    campeao = None
+    if encerrado:
+        if not c.get("fases"):
+            campeao = {k: geral[0].get(k) for k in ("id", "clube", "nome", "logo")}
+        elif any(re.search(c["final"], j["fase"] or "") for j in jogos):
+            u = [j for j in jogos if re.search(c["final"], j["fase"] or "")][-1]
+            v = u["casa"] if u["casa"]["venceu"] else u["fora"] if u["fora"]["venceu"] else None
+            campeao = {k: v.get(k) for k in ("id", "clube", "nome", "logo")} if v else None
+    anda = next((j for j in jogos if j["estado"] != "post"), jogos[-1])
+    return {"id": lid, "nome": c["nome"], "tipo": "liga", "mundo": True, "lg": c["lg"], "temporada": a if a == b else f"{a}/{b[2:]}", "inicio": datas[0],
+            "zonas": grupos[0]["zonas"] if grupos else c.get("fixas") or [], "rotulos": rotulos, "cores": {k: v for k, v in cores.items() if k in ids},
+            "updated": time.strftime("%d/%m/%Y às %H:%M", time.gmtime(_agora() - 3 * 3600)), "lido": int(_agora()), "aoVivo": True, "fases": [], "faseAtual": "Encerrado" if encerrado else anda["faseNome"],
+            "encerrado": encerrado, "campeao": campeao, "jogos": jogos, "grupos": grupos, "chave": [], "geral": geral, "artilharia": COMP.artilharia(jogos),
+            "noticias": COMP.noticias(c.get("busca") or c["nome"]), "fonte": "ESPN (jogos, tabela, gols e cartões) · Google Notícias (manchetes)"}
+
+
+# ---------------------------------------------------------------------------
+# Escalações (súmula do último jogo) e elencos
+# ---------------------------------------------------------------------------
+def escalacoes(lid, d, anterior):
+    """O time do último jogo de cada clube. Súmula já lida não é baixada de novo (cada clube guarda o jogo de onde veio)."""
+    ultimo = {}
+    for j in d["jogos"]:
+        if j["estado"] == "post":
+            for lado, outro in (("casa", "fora"), ("fora", "casa")):
+                ultimo[j[lado]["id"]] = (j["id"], j["data"], j[outro]["nome"], j[lado]["nome"])
+    times, pede = {}, set()
+    for tid, (jid, *_r) in ultimo.items():
+        a = (anterior.get("times") or {}).get(tid)
+        if a and a.get("jogo") == jid:
+            times[tid] = a
+        else:
+            pede.add(jid)
+
+    def ler(jid):
+        try:
+            return jid, EC.le_sumula(P.get_json(f"{SB}/{d['lg']}/summary?event={jid}"))
+        except Exception as ex:
+            P.log("liga", lid, "súmula", jid, ex)
+            return jid, {}
+    with ThreadPoolExecutor(max_workers=4) as ex:
+        lidas = dict(ex.map(ler, sorted(pede)))
+    linha = {r["id"]: r for r in d["geral"]}
+    for tid, (jid, data, vs, nome) in ultimo.items():
+        if tid in times:
+            continue
+        e = (lidas.get(jid) or {}).get(tid)
+        if e and len(e["xi"]) == 11:
+            times[tid] = {**e, "nome": nome, "comp": lid, "vs": vs, "data": data, "jogo": jid}
+        elif (anterior.get("times") or {}).get(tid):
+            times[tid] = anterior["times"][tid]
+    for tid, t in times.items():
+        r = linha.get(tid) or {}
+        t.update({k: r.get(k) or 0 for k in ("j", "gp", "gc")})
+        t["pct"] = round(100 * (r.get("p") or 0) / (3 * r["j"])) if r.get("j") else 50
+        t["nome"], t["cores"] = r.get("nome") or t["nome"], d["cores"].get(tid)
+        t["vs"] = NOMES.get(t["vs"], t["vs"])
+    return {"times": times}
+
+
+PAISES = {
+    "Argentina": "Argentina", "Spain": "Espanha", "France": "França", "USA": "Estados Unidos", "Italy": "Itália", "England": "Inglaterra",
+    "Germany": "Alemanha", "Saudi Arabia": "Arábia Saudita", "Brazil": "Brasil", "Portugal": "Portugal", "Netherlands": "Holanda", "Uruguay": "Uruguai",
+    "Senegal": "Senegal", "Denmark": "Dinamarca", "Morocco": "Marrocos", "Canada": "Canadá", "Colombia": "Colômbia", "Belgium": "Bélgica",
+    "Scotland": "Escócia", "Japan": "Japão", "Switzerland": "Suíça", "Ghana": "Gana", "Sweden": "Suécia", "Paraguay": "Paraguai",
+    "Croatia": "Croácia", "Austria": "Áustria", "Nigeria": "Nigéria", "Poland": "Polônia", "Serbia": "Sérvia", "Mali": "Mali",
+    "Algeria": "Argélia", "Wales": "País de Gales", "Cameroon": "Camarões", "Chile": "Chile", "Norway": "Noruega", "Republic of Ireland": "Irlanda",
+    "Ivory Coast": "Costa do Marfim", "Mexico": "México", "Jamaica": "Jamaica", "Türkiye": "Turquia", "Australia": "Austrália", "Ecuador": "Equador",
+    "Greece": "Grécia", "Ukraine": "Ucrânia", "Slovenia": "Eslovênia", "Venezuela": "Venezuela", "Finland": "Finlândia", "Georgia": "Geórgia",
+    "Slovakia": "Eslováquia", "Czechia": "Tchéquia", "Albania": "Albânia", "Romania": "Romênia", "Hungary": "Hungria", "Tunisia": "Tunísia",
+    "Guinea": "Guiné", "Northern Ireland": "Irlanda do Norte", "Kosovo": "Kosovo", "Haiti": "Haiti", "Gambia": "Gâmbia", "Israel": "Israel",
+    "South Korea": "Coreia do Sul", "Congo DR": "RD Congo", "Guinea-Bissau": "Guiné-Bissau", "Angola": "Angola", "Iceland": "Islândia", "Bosnia and Herzegovina": "Bósnia",
+    "New Zealand": "Nova Zelândia", "Bulgaria": "Bulgária", "Burkina Faso": "Burkina Faso", "Costa Rica": "Costa Rica", "Guadeloupe": "Guadalupe", "Montenegro": "Montenegro",
+    "El Salvador": "El Salvador", "Peru": "Peru", "Gabon": "Gabão", "Russia": "Rússia", "Congo": "Congo", "Egypt": "Egito",
+    "Luxembourg": "Luxemburgo", "Togo": "Togo", "Armenia": "Armênia", "South Africa": "África do Sul", "Martinique": "Martinica", "Kenya": "Quênia",
+    "Panama": "Panamá", "Cape Verde Islands": "Cabo Verde", "Puerto Rico": "Porto Rico", "Suriname": "Suriname", "Syria": "Síria", "Sierra Leone": "Serra Leoa",
+    "Trinidad and Tobago": "Trinidad e Tobago", "Bolivia": "Bolívia", "Dominican Republic": "República Dominicana", "Honduras": "Honduras", "Uganda": "Uganda", "Zimbabwe": "Zimbábue",
+    "Central African Republic": "República Centro-Africana", "Guatemala": "Guatemala", "Estonia": "Estônia", "Zambia": "Zâmbia", "Lithuania": "Lituânia", "Madagascar": "Madagascar",
+    "Indonesia": "Indonésia", "Curaçao": "Curaçao", "Cyprus": "Chipre", "Liberia": "Libéria", "Cuba": "Cuba", "Philippines": "Filipinas",
+    "Benin": "Benin", "Comoros Islands": "Comores", "Equatorial Guinea": "Guiné Equatorial", "Mauritania": "Mauritânia", "Grenada": "Granada", "Palestine": "Palestina",
+    "Jordan": "Jordânia", "Latvia": "Letônia", "St Lucia": "Santa Lúcia", "Barbados": "Barbados", "Mozambique": "Moçambique", "French Guiana": "Guiana Francesa",
+    "Moldova": "Moldávia", "Rwanda": "Ruanda", "Malawi": "Malawi", "Lebanon": "Líbano", "St Kitts and Nevis": "São Cristóvão e Névis", "Malaysia": "Malásia",
+    "North Macedonia": "Macedônia do Norte", "Burundi": "Burundi", "Tanzania": "Tanzânia", "Malta": "Malta", "Iraq": "Iraque", "Chad": "Chade",
+    "Guyana": "Guiana", "Thailand": "Tailândia", "Bangladesh": "Bangladesh", "Namibia": "Namíbia", "Kazakhstan": "Cazaquistão", "Andorra": "Andorra",
+    "Qatar": "Catar", "Belarus": "Belarus", "Libya": "Líbia", "Uzbekistan": "Uzbequistão", "New Caledonia": "Nova Caledônia", "Niger": "Níger",
+    "Faroe Islands": "Ilhas Faroé", "Afghanistan": "Afeganistão", "Cayman Islands": "Ilhas Cayman", "St Vincent and Grenadines": "São Vicente e Granadinas", "Yemen": "Iêmen", "Somalia": "Somália",
+    "Montserrat": "Montserrat", "Nicaragua": "Nicarágua",
+}
+
+
+def elencos(d, anterior):
+    """Elenco de cada clube: [número, nome, posição (G/D/M/F), idade, país, id do atleta]. Clube que falhar fica com o anterior."""
+    if _agora() - (anterior.get("lido") or 0) < ELENCO_H * 3600 and anterior.get("times") and anterior.get("pt"):
+        return None
+
+    def ler(tid):
+        try:
+            r = P.get_json(f"{SB}/{d['lg']}/teams/{tid}/roster")
+            l = []
+            for a in r.get("athletes") or []:
+                pos = str((a.get("position") or {}).get("abbreviation") or "M")[:1]
+                l.append([COMP._num(a.get("jersey")) if a.get("jersey") else None, P.clean_text(a.get("displayName") or "", 40), pos if pos in "GDMF" else "M",
+                          a.get("age") if isinstance(a.get("age"), int) else None, PAISES.get(a.get("citizenship"), P.clean_text(a.get("citizenship") or "", 30)) or None, str(a.get("id") or "")])
+            return tid, l if len(l) >= 11 else None
+        except Exception as ex:
+            P.log("liga", d["id"], "elenco", tid, ex)
+            return tid, None
+    velho = anterior.get("times") or {}
+    with ThreadPoolExecutor(max_workers=4) as ex:
+        times = {tid: l or velho.get(tid) for tid, l in ex.map(ler, [r["id"] for r in d["geral"]])}
+    return {"lido": int(_agora()), "pt": 1, "times": {k: v for k, v in times.items() if v}}
+
+
+# ---------------------------------------------------------------------------
+# Rodada do robô
+# ---------------------------------------------------------------------------
+def _pasta():
+    return os.path.join(P.ROOT, "dados", "ligas")
+
+
+def publicado(nome):
+    try:
+        with open(os.path.join(_pasta(), f"{nome}.json"), encoding="utf-8") as f:
+            return json.load(f)
+    except (OSError, ValueError):
+        return {}
+
+
+def grava(nome, v):
+    os.makedirs(_pasta(), exist_ok=True)
+    alvo = os.path.join(_pasta(), f"{nome}.json")
+    with open(alvo + ".tmp", "w", encoding="utf-8", newline="\n") as f:
+        json.dump(P.clean_deep(v), f, ensure_ascii=False, separators=(",", ":"))
+    os.replace(alvo + ".tmp", alvo)
+
+
+def precisa(d):
+    """Liga com jogo por terminar hoje ou ontem: toda rodada. Sem jogo: de 3 em 3 horas."""
+    if not d.get("jogos"):
+        return True
+    dias = {_hoje(), _hoje(-24)}
+    if any(j["data"] in dias and j["estado"] != "post" for j in d["jogos"]):
+        return True
+    return _agora() - (d.get("lido") or 0) > PARADA_H * 3600
+
+
+def fica_a_anterior(nova, pub):
+    """Entre uma temporada e outra vale a que terminou, até 15 dias antes do 1º jogo da nova."""
+    if not pub.get("jogos") or pub.get("inicio") == nova.get("inicio") or (pub.get("inicio") or "") > (nova.get("inicio") or ""):
+        return False
+    if any(j["estado"] in ("in", "post") for j in nova["jogos"]):
+        return False
+    return nova["jogos"][0]["data"] > _hoje(24 * ANTES_DE_COMECAR)
+
+
+def escudos(o):
+    """Escudo externo -> cópia do site, só pelo ENDEREÇO. Pelo nome não: há Everton no Chile, Liverpool no Uruguai, Nacional e
+    Barcelona em vários países, e o cadastro por nome é o das competições sul-americanas."""
+    import escudos_locais as EL
+    urls = EL.cadastro().get("url") or {}
+    for x in o.values() if isinstance(o, dict) else o:
+        if isinstance(x, (dict, list)):
+            escudos(x)
+    if isinstance(o, dict) and urls.get(o.get("logo")):
+        o["logo"] = urls[o["logo"]]
+
+
+def nomes(o):
+    """Troca o nome do clube (campos de clube, nunca de jogador) pelo usado no Brasil, em todo o arquivo."""
+    for x in o.values() if isinstance(o, dict) else o:
+        if isinstance(x, (dict, list)):
+            nomes(x)
+    if isinstance(o, dict):
+        k = "nome" if "logo" in o and "atleta" not in o else "timeNome"
+        if o.get(k) in NOMES:
+            o[k] = NOMES[o[k]]
+
+
+def atualizar(so=None):
+    n = 0
+    for lid in so or LIGAS:
+        pub = publicado(lid)
+        if not so and not precisa(pub):
+            continue
+        try:
+            d = montar(lid)
+            if fica_a_anterior(d, pub):
+                continue
+            # resposta pela metade da fonte nunca apaga o que já está no site
+            if pub.get("inicio") == d["inicio"] and len(d["jogos"]) < 0.9 * len(pub.get("jogos") or []):
+                raise ValueError(f"{len(d['jogos'])} jogos, e o publicado tem {len(pub['jogos'])}: mantido o publicado")
+            if not d["noticias"]:
+                d["noticias"] = pub.get("noticias") or []
+            escudos(d)
+            nomes(d)
+            grava(lid, d)
+            n += 1
+            grava(f"escalacoes-{lid}", escalacoes(lid, d, publicado(f"escalacoes-{lid}")))
+            e = elencos(d, publicado(f"elencos-{lid}"))
+            if e:
+                grava(f"elencos-{lid}", e)
+        except Exception as ex:
+            P.log("liga", lid, ex)
+    # nome de cada clube no site, para a página dos jogos de hoje (que lê o placar direto da ESPN)
+    todos = {}
+    for lid in LIGAS:
+        for r in publicado(lid).get("geral") or []:
+            todos[r["id"]] = r["nome"]
+    if todos and todos != publicado("clubes").get("nomes"):
+        grava("clubes", {"nomes": todos})
+    P.log(f"ligas do mundo: {n} atualizada(s)")
+    return n
+
+
+if __name__ == "__main__":  # python -X utf8 server/ligas_mundo.py premier-league laliga
+    import placar_api
+    P = placar_api
+    COMP.P = EC.P = placar_api
+    atualizar([x for x in sys.argv[1:] if x in LIGAS] or list(LIGAS))

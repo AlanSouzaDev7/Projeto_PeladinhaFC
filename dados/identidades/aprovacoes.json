@@ -1,28 +1,28 @@
 {
  "premier-league": {
   "arsenal": {
-   "situacao": "aguarda",
-   "em": null
+   "situacao": "aprovado",
+   "em": "2026-12-20"
   },
   "liverpool": {
-   "situacao": "aguarda",
-   "em": null
+   "situacao": "aprovado",
+   "em": "2026-12-20"
   },
   "manchester-city": {
-   "situacao": "aguarda",
-   "em": null
+   "situacao": "aprovado",
+   "em": "2026-12-20"
   },
   "manchester-united": {
-   "situacao": "aguarda",
-   "em": null
+   "situacao": "aprovado",
+   "em": "2026-12-20"
   },
   "chelsea": {
-   "situacao": "aguarda",
-   "em": null
+   "situacao": "aprovado",
+   "em": "2026-12-20"
   },
   "tottenham": {
-   "situacao": "aguarda",
-   "em": null
+   "situacao": "aprovado",
+   "em": "2026-12-20"
   }
  }
 }

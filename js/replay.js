@@ -120,19 +120,19 @@
   /* ---------- navegador: cartão "Replay dos gols" na página da partida ---------- */
   if (typeof document === "undefined") { raiz.REPLAY = api; return; }
   const esc = (t) => (window.SEG ? SEG.esc(t) : String(t));
-  const LIGA = "bra.1";
   const NOME_PASSE = { cruzamento: "cruzamento", cabeca: "passe de cabeça", enfiada: "enfiada", escanteio: "escanteio", "bola-parada": "bola parada", passe: "passe", individual: "jogada individual", penalti: "pênalti", falta: "falta direta", contra: "gol contra" };
   const reduzido = () => matchMedia("(prefers-reduced-motion: reduce)").matches;
 
   function card(m) {
     if (!m.espn || (m.status !== "ft" && m.status !== "progress") || !((m.hs || 0) + (m.as || 0))) return "";
-    return `<div class="card replay" data-replay="${esc(String(m.espn))}" data-h="${esc(m.home)}" data-a="${esc(m.away)}">
+    return `<div class="card replay" data-replay="${esc(String(m.espn))}" data-lg="${esc(m.lg || "bra.1")}" data-h="${esc(m.home)}" data-a="${esc(m.away)}">
       <div class="card-h">Replay dos gols <small>desenho do Entre Linhas a partir dos lances</small></div><div class="card-b"><p class="tc-txt">Carregando os gols…</p></div></div>`;
   }
   // campo 105 x 68; o mandante ataca para a direita, o visitante para a esquerda (como no mapa de chutes)
   const X = (x, lado) => (lado === "fora" ? 100 - x : x) * 1.05, Y = (y, lado) => (lado === "fora" ? 100 - y : y) * 0.68;
-  const cor = (id) => (typeof byId !== "undefined" && byId[id] && window.GFX ? GFX.display(byId[id]) : "#3b4eea");
-  const sigla = (id) => (typeof byId !== "undefined" && byId[id]?.abbr) || id;
+  const acha = (id) => (typeof byId !== "undefined" && byId[id]) || window.JOGO_LIGA?.clubes[id]; // clube de outra competição: js/jogo-liga.js
+  const cor = (id) => (acha(id) && window.GFX ? GFX.display(acha(id)) : "#3b4eea");
+  const sigla = (id) => acha(id)?.abbr || id;
   // nome no campinho: inteiro quando cabe ("Kaio César"), senão o último sobrenome ("Depay")
   const curto = (n) => { const s = String(n || "").trim(), p = s.split(" "); return s.length <= 12 || p.length < 2 ? s : p[p.length - 1]; };
 
@@ -188,7 +188,7 @@
   async function preenche(el) {
     const box = el.querySelector(".card-b"), h = el.dataset.h, a = el.dataset.a;
     let d;
-    try { const r = await fetch(`https://site.web.api.espn.com/apis/site/v2/sports/soccer/${LIGA}/summary?event=${encodeURIComponent(el.dataset.replay)}`, { cache: "no-store" }); d = window.SEG ? await SEG.json(r) : await r.json(); } catch { d = null; }
+    try { const r = await fetch(`https://site.web.api.espn.com/apis/site/v2/sports/soccer/${encodeURIComponent(el.dataset.lg)}/summary?event=${encodeURIComponent(el.dataset.replay)}`, { cache: "no-store" }); d = window.SEG ? await SEG.json(r) : await r.json(); } catch { d = null; }
     if (!el.isConnected) return;
     const cs = d?.header?.competitions?.[0]?.competitors || [];
     const casa = cs.find((c) => c.homeAway === "home")?.team?.displayName, fora = cs.find((c) => c.homeAway === "away")?.team?.displayName;
@@ -196,7 +196,7 @@
     if (!gols.length) { box.innerHTML = `<p class="tc-txt">Os lances dos gols ainda não chegaram da fonte.</p>`; return; }
     box.innerHTML = `<div class="rp-tela"></div>
       <ol class="rp-lista">${gols.map((g, i) => `<li><button type="button" data-rp="${i}" aria-pressed="${i === 0}"><span class="rp-play" aria-hidden="true"></span>${legenda(g, h, a)}</button></li>`).join("")}</ol>
-      ${window.COMPARTILHAR ? `<div class="cp-wrap">${COMPARTILHAR.botao("replay", el.dataset.replay)}</div>` : ""}
+      ${window.COMPARTILHAR && byId[h] && byId[a] ? `<div class="cp-wrap">${COMPARTILHAR.botao("replay", el.dataset.replay)}</div>` : ""}
       <p class="rp-nota">Real: o local do chute, o lado do gol, o autor e o tipo de passe. Aproximado: o caminho do passe, que a fonte não informa.</p>`;
     const toca = (i) => { box.querySelectorAll("[data-rp]").forEach((b) => b.setAttribute("aria-pressed", String(Number(b.dataset.rp) === i))); const g = gols[i]; atuais[el.dataset.replay] = { g, h, a }; anima(el, g, g.time, g.time === "casa" ? h : a); };
     box.addEventListener("click", (e) => { const b = e.target.closest("[data-rp]"); if (b) toca(Number(b.dataset.rp)); });

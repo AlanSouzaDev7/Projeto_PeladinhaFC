@@ -559,9 +559,9 @@
   }
 
   /* narração própria a partir dos lances da súmula da ESPN (a mesma regra da API em Python) */
-  async function narrate(eid) {
+  async function narrate(eid, liga, nomes = {}) {
     let d = null;
-    for (const lg of ["bra.1", "bra.copa_do_brazil", "conmebol.libertadores", "conmebol.sudamericana"]) {
+    for (const lg of liga ? [liga] : ["bra.1", "bra.copa_do_brazil", "conmebol.libertadores", "conmebol.sudamericana"]) {
       try {
         const r = await SEG.json(await fetch(`https://site.web.api.espn.com/apis/site/v2/sports/soccer/${lg}/summary?event=${eid}`, { cache: "no-store" }));
         if (r.header) { d = r; break; }
@@ -570,6 +570,8 @@
     if (!d) return null;
     const comp = d.header.competitions[0];
     const home = comp.competitors.find((c) => c.homeAway === "home"), away = comp.competitors.find((c) => c.homeAway === "away");
+    if (nomes.h) home.team.displayName = nomes.h; // o nome usado no site (a ESPN escreve em inglês)
+    if (nomes.a) away.team.displayName = nomes.a;
     const tname = Object.fromEntries(comp.competitors.map((c) => [c.team.id, c.team.displayName]));
     const score = { [home.team.id]: 0, [away.team.id]: 0 };
     const placar = () => `${tname[home.team.id]} ${score[home.team.id]} x ${score[away.team.id]} ${tname[away.team.id]}`;
@@ -643,7 +645,8 @@
   }
 
   /* sem a API local: API-Football (se configurada e se trouxe o jogo) ou ESPN */
-  async function loadMam(id, h, a) {
+  async function loadMam(id, h, a, lg, nomes) {
+    if (lg) { const n = await narrate(id, lg, nomes).catch(() => null); return n && Object.assign(n, { source: "ESPN" }); }
     const px = await proxyGames();
     const p = px?.games.find((g) => g.home === h && g.away === a && g.events);
     if (p) return narrateProxy(p);
@@ -653,13 +656,13 @@
   }
 
   async function mountMam(el) {
-    const id = el.dataset.mam, { h, a } = el.dataset;
+    const id = el.dataset.mam, { h, a, lg } = el.dataset, nomes = { h: el.dataset.nh, a: el.dataset.na }, LOCAL = PD.LIVE && !lg; // a API local só narra a Série A e as copas
     const list = el.querySelector(".mam-list"), top = el.querySelector(".mam-top"), src = el.querySelector(".mam-src");
     let n;
-    if (PD.LIVE) {
+    if (LOCAL) {
       try { n = await SEG.json(await fetch(`${API}/minuto-a-minuto/${id}`, { cache: "no-store" })); } catch { n = null; }
     } else {
-      n = await loadMam(id, h, a);
+      n = await loadMam(id, h, a, lg, nomes);
     }
     if (!n && !id) { list.innerHTML = `<li class="mam-empty">A narração começa com a bola rolando.</li>`; return; }
     if (!n || !n.lines) { list.innerHTML = `<li class="mam-empty">Narração indisponível agora.</li>`; return; }
@@ -678,15 +681,15 @@
     add(n.lines.filter((l) => l.type !== "panorama"), false);
     // página aberta antes do apito: sem a API local, já fica esperando a bola rolar (a partir de 15 min antes)
     const kick = +el.dataset.kick || 0, soon = n.state === "pre" && kick && Date.now() > kick - 15 * 60e3;
-    if (n.state !== "in" && !(soon && !PD.LIVE)) return;
-    if (!PD.LIVE) {
+    if (n.state !== "in" && !(soon && !LOCAL)) return;
+    if (!LOCAL) {
       // sem a API: com o Worker, atualiza junto com cada resposta dele; com a ESPN, a cada 4 s
       let busy = false;
       const tick = async () => {
         if (!el.isConnected) return stop();
         if (busy) return;
         busy = true;
-        const p = await loadMam(id, h, a).finally(() => (busy = false));
+        const p = await loadMam(id, h, a, lg, nomes).finally(() => (busy = false));
         if (!p) return;
         top.innerHTML = head(p);
         paintMarks(p);
@@ -818,11 +821,11 @@
   }
   const jogoCache = new Map();
   function jogo(eid, lg) {
-    if (!/^\d{4,12}$/.test(String(eid)) || !LEAGUES[lg]) return Promise.resolve(null);
+    if (!/^\d{4,12}$/.test(String(eid)) || !(LEAGUES[lg] || window.MUNDO?.porLg[lg])) return Promise.resolve(null);
     const k = `${eid}|${lg}`, hit = jogoCache.get(k);
     if (hit && (hit.fim || Date.now() - hit.t < 60e3)) return hit.p;
     const p = (async () => {
-      if (PD.LIVE) { const r = await fetch(`${API}/jogo?event=${eid}&lg=${encodeURIComponent(lg)}`, { cache: "no-store" }); if (r.ok) return SEG.json(r); }
+      if (PD.LIVE && LEAGUES[lg]) { const r = await fetch(`${API}/jogo?event=${eid}&lg=${encodeURIComponent(lg)}`, { cache: "no-store" }); if (r.ok) return SEG.json(r); }
       const d = await SEG.json(await fetch(`https://site.web.api.espn.com/apis/site/v2/sports/soccer/${lg}/summary?event=${eid}`, { cache: "no-store" }));
       return lerResumo(d, String(eid), lg);
     })().catch(() => null);

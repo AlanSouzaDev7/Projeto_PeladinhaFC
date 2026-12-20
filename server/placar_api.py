@@ -818,6 +818,8 @@ def match_stats(eid, lg):
 # ---------------------------------------------------------------------------
 import jogadores as JOG  # noqa: E402
 import competicoes as COMP  # noqa: E402
+import ligas_mundo as LM  # noqa: E402
+LM.P = sys.modules[__name__]
 JOG.P = sys.modules[__name__]
 COMP.P = sys.modules[__name__]
 import titulos as TIT  # noqa: E402
@@ -867,6 +869,11 @@ def update_tecnicos():
     if d:
         with lock:
             state["tecnicos"] = d
+
+
+def update_ligas_mundo():
+    """Ligas de fora do Brasil (server/ligas_mundo.py): grava dados/ligas/ direto; uma liga que falhar não para as outras."""
+    LM.atualizar()
 
 
 def update_competicoes():
@@ -2793,7 +2800,7 @@ def write_snapshot():
         elenco_novo = update_squads_horario()
     except Exception as ex:
         log("falha em elenco", ex)
-    steps = [("tabela e jogos", update_standings_and_fixtures), ("notícias", update_news), ("manchetes", update_headlines), ("arbitragem", update_referees), ("jogadores", update_players), ("raio-x", update_raiox), ("departamento médico", update_dm), ("histórico", update_form), ("jogadores da temporada", update_jogadores), ("competições", update_competicoes), ("mercado", update_mercado), ("fontes do elenco", update_fontes_elenco), ("valores (Transfermarkt)", update_valores), ("fotos dos jogadores", update_fotos), ("fotos da artilharia", update_fotos_artilharia), ("verificação dos jogadores", update_verificacao), ("fotos que faltam", update_fotos_faltantes), ("escalações anunciadas", update_escalacoes), ("técnicos", update_tecnicos), ("próxima temporada", lambda: TEMP.atualizar(2027))]
+    steps = [("tabela e jogos", update_standings_and_fixtures), ("notícias", update_news), ("manchetes", update_headlines), ("arbitragem", update_referees), ("jogadores", update_players), ("raio-x", update_raiox), ("departamento médico", update_dm), ("histórico", update_form), ("jogadores da temporada", update_jogadores), ("competições", update_competicoes), ("ligas do mundo", update_ligas_mundo), ("mercado", update_mercado), ("fontes do elenco", update_fontes_elenco), ("valores (Transfermarkt)", update_valores), ("fotos dos jogadores", update_fotos), ("fotos da artilharia", update_fotos_artilharia), ("verificação dos jogadores", update_verificacao), ("fotos que faltam", update_fotos_faltantes), ("escalações anunciadas", update_escalacoes), ("técnicos", update_tecnicos), ("próxima temporada", lambda: TEMP.atualizar(2027))]
     falhas = []
     for name, fn in steps:  # uma etapa que falhar não impede as outras
         try:

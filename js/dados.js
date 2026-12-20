@@ -32,6 +32,7 @@
     "mercado/global": "MERCADO_GLOBAL",
     "jogadores/*": "JOGADORES_CLUBE",
     "competicoes/*": "COMPETICOES",
+    "ligas/*": "LIGAS_DADOS", // ligas de fora: <id>, escalacoes-<id> e elencos-<id> (server/ligas_mundo.py)
     "mercado/*": "MERCADO",
     "escalacoes-jogos/*": "ESCALACOES_JOGOS",
     "carreiras/*": "CARREIRAS",

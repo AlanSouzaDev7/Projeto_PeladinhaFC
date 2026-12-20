@@ -17,12 +17,13 @@
     if (extras[cid]) return extras[cid];
     const t = timeExtra(cid);
     if (!t) return null;
-    const k = espnDe(cid), base = window.CLUBES_ACESSO?.deTime({ id: k, nome: t.nome }) || window.CLUBES_MUNDO?.deTime({ id: k, nome: t.nome });
+    const k = espnDe(cid), quem = window.MUNDO?.tem(t.comp) ? { id: k } : { id: k, nome: t.nome }; // liga de fora: só pelo código (há times de mesmo nome em vários países)
+    const base = window.CLUBES_ACESSO?.deTime(quem) || window.CLUBES_MUNDO?.deTime(quem);
     let h = 0; for (const ch of t.nome) h = (h * 31 + ch.charCodeAt(0)) >>> 0;
     const nomes = t.nome.normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[^A-Za-z ]/g, " ").split(/\s+/).filter((w) => w.length > 2);
     const sigla = (nomes.length > 1 ? nomes[0].slice(0, 2) + nomes[1][0] : (nomes[0] || "CLU").slice(0, 3)).toUpperCase();
     const c = { id: cid, name: base?.name || t.nome, abbr: base?.abbr || sigla, short: base?.short || sigla, kit: base?.kit || "solid", city: base?.city || "", uf: base?.uf || "",
-      colors: base?.colors || [`hsl(${h % 360} 55% 38%)`, "#ffffff", "#111111"], comp: t.comp, espn: k, extra: true };
+      colors: base?.colors || (t.cores && [t.cores[0], t.cores[1] || "#ffffff", "#111111"]) || [`hsl(${h % 360} 55% 38%)`, "#ffffff", "#111111"], comp: t.comp, espn: k, extra: true };
     const logo = base?.logo || `https://a.espncdn.com/i/teamlogos/soccer/500/${k}.png`;
     Object.defineProperty(c, "logo", { enumerable: true, get: () => (window.PLACAR_CONFIG?.escudosOficiais === true ? logo : undefined) });
     return (extras[cid] = c);
@@ -397,6 +398,12 @@
       window.DADOS.carrega("escalacoes-comp").then(() => window.dispatchEvent(new Event("hashchange"))).catch(() => {});
       return `<div class="page-head"><div><div class="eyebrow">Prancheta tática</div><h1>Bora pro jogo</h1><p>Carregando as escalações…</p></div></div>`;
     }
+    const falta = window.MUNDO?.ids.length ? [a, b].filter((x) => espnDe(x) && !timeExtra(x)) : [];
+    if (falta.length && bp.procurou !== falta.join()) { // clube de uma liga de fora: a escalação dela vem num arquivo próprio
+      bp.procurou = falta.join();
+      window.MUNDO.acheTimes(falta.map(espnDe)).then(() => window.dispatchEvent(new Event("hashchange")));
+      return `<div class="page-head"><div><div class="eyebrow">Prancheta tática</div><h1>Bora pro jogo</h1><p>Carregando as escalações…</p></div></div>`;
+    }
     if (!clubeDe(a)) a = "flamengo";
     if (!clubeDe(b) || b === a) b = a === "palmeiras" ? "flamengo" : "palmeiras";
     const A = clubeDe(a), B = clubeDe(b), an = analyse(a, b);
@@ -499,7 +506,7 @@
       if (t.clube && byId[t.clube]) continue; // clube da Série A: já entra com o elenco completo
       const c = clubeDe(`e${k}`);
       if (!c) continue;
-      L.push({ id: c.id, nome: c.name, sub: `último jogo: ${t.data.split("-").reverse().slice(0, 2).join("/")} x ${t.vs}`, grupo: COMP_NOME[t.comp] || t.comp, escudo: crest(c, 30), busca: `${c.name} ${c.abbr} ${c.city} ${t.nome}` });
+      L.push({ id: c.id, nome: c.name, sub: `último jogo: ${t.data.split("-").reverse().slice(0, 2).join("/")} x ${t.vs}`, grupo: COMP_NOME[t.comp] || window.MUNDO?.C[t.comp]?.nome || t.comp, escudo: crest(c, 30), busca: `${c.name} ${c.abbr} ${c.city} ${t.nome}` });
     }
     return L;
   }

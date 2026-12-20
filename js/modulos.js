@@ -16,7 +16,7 @@
   const DRONE = ["estadios", "drone"], CARTAO = ["chance", "compartilhar", "arte-artilharia"];
   const ROTAS = {
     "": ["pergunte", ...CARTAO],
-    clubes: [...CENAS, "ligas"],
+    clubes: CENAS,
     clube: [...CENAS, ...ELENCO, "mercado-torcida", "taticas", "historico", "alertas", "agenda", "previsao", ...CARTAO],
     partida: [...ELENCO, "taticas", "confronto", ...CARTAO, "previsao", "bolao", "torcida", "pressao", "pressao-card", "chutes", "chutes-card", "replay", ...DRONE],
     jogador: [...ELENCO, ...CARTAO],
@@ -34,7 +34,9 @@
   const DADOS_DE = { tabela: ["player-stats"], clube: ["squads", "player-stats"], partida: ["squads"], jogador: ["squads"], "bora-pro-jogo": ["squads"] };
   // Janela aberta direto: só o topo do clube e ela; o código das outras abas vem quando a pessoa troca de aba
   const SO_JANELA = [...CENAS.filter((n) => n !== "identidades" && n !== "clubes-mundo"), "heatmap", "campo", ...JANELA]; // mercado.js lê o CAMPO ao carregar
-  const precisa = (r) => (r.page === "clube" && r.tab === "mercado" ? SO_JANELA : ROTAS[r.page] || []);
+  // página do jogo das outras competições: as mesmas peças da partida da Série A
+  const JOGO = ["pressao", "pressao-card", "chutes", "chutes-card", "replay", "jogo-liga"];
+  const precisa = (r) => (r.page === "clube" && r.tab === "mercado" ? SO_JANELA : r.page === "copa" && r.tab === "jogo" ? [...JOGO, ...ROTAS.copa] : r.page === "copa" && r.id === "mundo" ? [] : ROTAS[r.page] || []);
   const dadosDe = (r) => DADOS_DE[r.page] || [];
 
   const fontes = new Map([...document.querySelectorAll("script[data-mod]")].map((s) => [s.dataset.mod, s.getAttribute("src")]));

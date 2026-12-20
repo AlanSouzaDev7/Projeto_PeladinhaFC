@@ -82,6 +82,9 @@ jobs:
       - name: API do mercado, das fotos e das escalações
         timeout-minutes: 5
         run: python -X utf8 tests/mercado_api.py
+      - name: Ligas de fora do Brasil (rodadas, vagas, fases e troca de temporada)
+        timeout-minutes: 2
+        run: python -X utf8 tests/ligas_mundo_casos.py
       - name: API das competições
         timeout-minutes: 3
         run: python -X utf8 tests/competicoes_api.py
@@ -253,3 +256,4 @@ jobs:
           BASE=http://127.0.0.1:5175 node tests/mobile/janela-rapida.mjs
           BASE=http://127.0.0.1:5175 node tests/mobile/clubes-ligas.mjs
           BASE=http://127.0.0.1:5175 node tests/mobile/galeria.mjs
+          BASE=http://127.0.0.1:5175 node tests/mobile/mundo.mjs
