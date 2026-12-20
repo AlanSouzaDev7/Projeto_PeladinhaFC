@@ -1,0 +1,28 @@
+{
+ "premier-league": {
+  "arsenal": {
+   "situacao": "aguarda",
+   "em": null
+  },
+  "liverpool": {
+   "situacao": "aguarda",
+   "em": null
+  },
+  "manchester-city": {
+   "situacao": "aguarda",
+   "em": null
+  },
+  "manchester-united": {
+   "situacao": "aguarda",
+   "em": null
+  },
+  "chelsea": {
+   "situacao": "aguarda",
+   "em": null
+  },
+  "tottenham": {
+   "situacao": "aguarda",
+   "em": null
+  }
+ }
+}

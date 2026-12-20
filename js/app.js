@@ -1831,6 +1831,7 @@
       r.page === "widgets" && window.WIDGETS ? WIDGETS.page() :
       r.page === "brasileirao-2027" && window.TEMPORADA ? TEMPORADA.page() :
       r.page === "arquivo" && paginaPronta ? paginaPronta :
+      r.page === "galeria" ? window.GALERIA.page(r.id) :
       r.page === "janela" ? window.MERCADO_TORCIDA.page() :
       r.page === "sobre" ? pageAbout() :
       r.page === "autor" ? pageAutor() :
@@ -2154,6 +2155,7 @@
     escudosEntram(view);
     if (state.route.page === "simulador") simBind(view);
     if (state.route.page === "jogador") JOGADOR.mount(view);
+    window.GALERIA?.mount(view); // galeria de aprovação (só na prévia)
     window.LIGAS?.monta(view); // menu por liga da página Clubes
     COPA.mount(view); // página de competição; nas outras, só centraliza a barra de competições
     // o resto monta em etapas, devolvendo a CPU ao navegador entre um e outro: a entrada da página (cortina, escudos,

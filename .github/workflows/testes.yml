@@ -75,7 +75,7 @@ jobs:
         run: python -X utf8 tests/elenco_vazio_casos.py
       - name: Imagens de compartilhamento (dados, escape e troca na página)
         timeout-minutes: 3
-        run: node tests/imagens-compartilhar.mjs && node tests/ligas.mjs
+        run: node tests/imagens-compartilhar.mjs && node tests/ligas.mjs && node tests/identidades.mjs
       - name: Sugestões de fotos livres (licença e identidade)
         timeout-minutes: 2
         run: python -X utf8 tests/fotos_livres_casos.py
@@ -252,3 +252,4 @@ jobs:
           BASE=http://127.0.0.1:5175 node tests/mobile/mercado-torcida.mjs
           BASE=http://127.0.0.1:5175 node tests/mobile/janela-rapida.mjs
           BASE=http://127.0.0.1:5175 node tests/mobile/clubes-ligas.mjs
+          BASE=http://127.0.0.1:5175 node tests/mobile/galeria.mjs

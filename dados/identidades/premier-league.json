@@ -1,0 +1,107 @@
+{
+ "liga": "premier-league",
+ "conferido": "2026-12-20",
+ "clubes": {
+  "arsenal": {
+   "fundacao": "1886",
+   "fontes": {
+    "clube": "https://en.wikipedia.org/wiki/Arsenal_F.C.",
+    "recordes": "https://en.wikipedia.org/wiki/List_of_Arsenal_F.C._records_and_statistics"
+   },
+   "cena": {
+    "tipo": "canhão",
+    "elementos": [
+     "oficinas de Woolwich",
+     "pavio",
+     "bala em brasa"
+    ],
+    "historia": "Os fundadores eram operários do arsenal real de Woolwich, em Londres, e o clube ganhou daí o nome e o apelido, Gunners (artilheiros). Na noite à beira do Tâmisa, o pavio queima, o canhão dispara e a bala em brasa voa até virar o escudo."
+   }
+  },
+  "liverpool": {
+   "fundacao": "3 de junho de 1892",
+   "fontes": {
+    "clube": "https://en.wikipedia.org/wiki/Liverpool_F.C.",
+    "recordes": "https://en.wikipedia.org/wiki/List_of_Liverpool_F.C._records_and_statistics"
+   },
+   "cena": {
+    "tipo": "ave e tempestade",
+    "elementos": [
+     "cais do Mersey",
+     "torres do relógio",
+     "faixas da torcida",
+     "biguá"
+    ],
+    "historia": "A cidade cresceu em volta do porto no rio Mersey, e a ave do estuário é o símbolo dela. Chove no cais, a torcida ergue as faixas, o céu fica dourado e o biguá levanta voo da torre até o escudo."
+   }
+  },
+  "manchester-city": {
+   "fundacao": "1894 (com origem em 1880)",
+   "fontes": {
+    "clube": "https://en.wikipedia.org/wiki/Manchester_City_F.C.",
+    "recordes": "https://en.wikipedia.org/wiki/List_of_Manchester_City_F.C._records_and_statistics"
+   },
+   "cena": {
+    "tipo": "lua azul e abelhas",
+    "elementos": [
+     "chuva",
+     "canal",
+     "barcaça",
+     "lua azul",
+     "abelhas operárias"
+    ],
+    "historia": "A torcida canta sobre a lua azul, e a abelha operária é o símbolo de Manchester desde o tempo das fábricas. A chuva para, a lua azul sobe sobre o canal e o enxame voa até ela, que vira o escudo."
+   }
+  },
+  "manchester-united": {
+   "fundacao": "1878",
+   "fontes": {
+    "clube": "https://en.wikipedia.org/wiki/Manchester_United_F.C.",
+    "recordes": "https://en.wikipedia.org/wiki/List_of_Manchester_United_F.C._records_and_statistics"
+   },
+   "cena": {
+    "tipo": "diabo e tridente",
+    "elementos": [
+     "chaminés das fiações",
+     "telhados",
+     "tridente em chamas"
+    ],
+    "historia": "Os Diabos Vermelhos nasceram entre ferroviários da cidade das fiações. No entardecer das chaminés, o diabo corre pelos telhados e arremessa o tridente, que voa em chamas até o escudo."
+   }
+  },
+  "chelsea": {
+   "fundacao": "10 de março de 1905",
+   "fontes": {
+    "clube": "https://en.wikipedia.org/wiki/Chelsea_F.C.",
+    "recordes": "https://en.wikipedia.org/wiki/List_of_Chelsea_F.C._records_and_statistics"
+   },
+   "cena": {
+    "tipo": "constelação do leão",
+    "elementos": [
+     "ponte sobre o Tâmisa",
+     "luzes",
+     "estrelas",
+     "leão"
+    ],
+    "historia": "O leão é o símbolo do clube, do oeste de Londres. As luzes da ponte acendem uma a uma, as estrelas se ligam no desenho de um leão, ele ganha corpo, ruge em dourado e vai até o escudo."
+   }
+  },
+  "tottenham": {
+   "fundacao": "5 de setembro de 1882",
+   "fontes": {
+    "clube": "https://en.wikipedia.org/wiki/Tottenham_Hotspur_F.C.",
+    "recordes": "https://en.wikipedia.org/wiki/List_of_Tottenham_Hotspur_F.C._records_and_statistics"
+   },
+   "cena": {
+    "tipo": "galo e penas",
+    "elementos": [
+     "amanhecer",
+     "casas geminadas",
+     "canto",
+     "penas brancas"
+    ],
+    "historia": "O galo com esporas vem do nome do clube, Hotspur, e Spurs quer dizer esporas. Amanhece no norte de Londres, o galo canta no alto do telhado e as penas brancas giram até formar o escudo."
+   }
+  }
+ }
+}
