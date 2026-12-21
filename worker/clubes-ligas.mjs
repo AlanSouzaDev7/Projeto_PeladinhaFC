@@ -104,7 +104,7 @@ export const CLUBES_LIGAS = {
   "7": ["colon-santa-fe", "arg.2"],
   "122": ["colonia", "ger.1"],
   "184": ["colorado-rapids", "usa.1"],
-  "17830": ["colorado-springs-switchbacks-f", "usa.usl.1"],
+  "17830": ["colorado-springs-switchbacks", "usa.usl.1"],
   "183": ["columbus-crew", "usa.1"],
   "2572": ["como", "ita.1"],
   "8447": ["cordoba", "esp.2"],

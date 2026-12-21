@@ -107,4 +107,11 @@ d = {"geral": [{"nome": "Bayern Munich", "logo": "x"}], "artilharia": [{"nome": 
 L.nomes(d)
 caso("nomes: clube em português, jogador intacto", d["geral"][0]["nome"] == "Bayern de Munique" and d["artilharia"][0] == {"nome": "Harry Kane", "timeNome": "Bayern de Munique", "atleta": "1"})
 caso("nomes: nenhum nome repetido para clubes diferentes", len(set(L.NOMES.values())) == len(L.NOMES))
+# id do site: nome longo corta no fim de uma palavra, com até 30 letras
+_pub, _res = L.publicado, L._reservados
+L.publicado = lambda k: {"ids": {}} if k == "clubes" else ({"geral": [{"id": "17830", "nome": "Colorado Springs Switchbacks FC"}]} if k == "usl-championship" else {"geral": []})
+L._reservados = lambda: set()
+_ids = L.ids_do_site()
+L.publicado, L._reservados = _pub, _res
+caso("ids: nome longo corta no fim de uma palavra", _ids.get("17830") == "colorado-springs-switchbacks")
 print(f"\n{ok} casos das ligas de fora passaram")

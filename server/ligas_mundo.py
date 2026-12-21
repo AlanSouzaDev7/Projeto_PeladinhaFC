@@ -618,7 +618,9 @@ def ids_do_site():
         for r in publicado(lid).get("geral") or []:
             if r["id"] in res:
                 continue
-            base = (_slug(r["nome"])[:30].rstrip("-") or f"clube-{r['id']}")
+            s = _slug(r["nome"])
+            # nome longo: corta no fim de uma palavra ("colorado-springs-switchbacks", não "...-switchbacks-f")
+            base = (s if len(s) <= 30 else s[:31].rsplit("-", 1)[0]).rstrip("-")[:30] or f"clube-{r['id']}"
             base = base if base[0].isalpha() else f"c-{base}"[:30]
             novo = base if base not in usados else f"{base[:26]}-{_slug(c['lg'].split('.')[0])}"
             if novo in usados:
