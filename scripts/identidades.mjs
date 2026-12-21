@@ -244,6 +244,8 @@ async function processa(x) {
   const cid = rel.find((r) => r.id === cidQ), est = rel.find((r) => r.id === estQ);
   if (cid) {
     id.cidade = rotulo(cid);
+    // sede registrada no centro de treinamento ("Centre d'entraînement Henri-Guérin"): vale a cidade onde ele fica
+    if (/centr|training|treinamento|entra[iî]nement|ciudad deportiva|campus/i.test(id.cidade)) { const [acima] = await entidades(vals(cid, "P131").map(qid).filter(Boolean).slice(0, 1)); if (acima) id.cidade = rotulo(acima); }
     const [ufQ] = vals(cid, "P131").map(qid);
     if (ufQ && x.br) { const [uf] = await entidades([ufQ]); const sigla = Object.entries(UF_NOME).find(([, re]) => new RegExp(`^(${re})`, "i").test(semAc(rotulo(uf))))?.[0]; if (sigla) id.uf = sigla; }
   }
@@ -290,6 +292,8 @@ for (const x of fila) {
   n++;
   try {
     const id = await processa(x);
+    // o mesmo verbete do Wikidata não serve a dois clubes (o Al-Diriyah caía no verbete do Al-Hilal)
+    if (id && Object.entries(antigo.clubes).some(([k, v]) => k !== x.id && v.qid === id.qid)) { antigo.sem[x.id] = Date.now(); console.log(`[${n}/${fila.length}] -- ${x.nome}: o verbete ${id.qid} já é de outro clube`); continue; }
     if (id) { antigo.clubes[x.id] = id; delete antigo.sem[x.id]; ok++; console.log(`[${n}/${fila.length}] ok ${x.nome} -> ${id.oficial}${id.cidadeFoto ? " · cidade" : ""}${id.goleada ? ` · goleada ${id.goleada[0]}x${id.goleada[1]}` : ""}`); }
     else { antigo.sem[x.id] = Date.now(); delete antigo.clubes[x.id]; console.log(`[${n}/${fila.length}] -- ${x.nome}: não achei no Wikidata`); }
   } catch (err) { console.log(`[${n}/${fila.length}] !! ${x.nome}: ${err.message}`); }

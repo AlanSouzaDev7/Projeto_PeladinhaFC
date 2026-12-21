@@ -19,7 +19,9 @@ const UA = "EntreLinhasCidades/1.0 (fotos livres de cidades para um site de fute
 const PAIS = { "premier-league": "Q145", laliga: "Q29", "serie-a-italia": "Q38", bundesliga: "Q183", "ligue-1": "Q142", "liga-portugal": "Q45", "saudi-pro-league": "Q851", mls: "Q30", "liga-argentina": "Q414",
   championship: "Q145", "laliga-2": "Q29", "serie-b-italia": "Q38", "bundesliga-2": "Q183", "ligue-2": "Q142", "usl-championship": "Q30", "primera-nacional": "Q414" };
 const OUTRO_PAIS = { "Q142": ["Q235"], "Q30": ["Q16"] }; // Monaco joga a Ligue 1; clubes do Canadá jogam a MLS
-const LIGAS = process.argv.slice(2).length ? process.argv.slice(2) : ["premier-league", "laliga", "serie-a-italia", "bundesliga", "ligue-1", "liga-portugal", "saudi-pro-league", "mls", "liga-argentina"];
+// --galeria: só monta a página com o que já foi achado (não procura nada)
+const SO_GALERIA = process.argv.includes("--galeria");
+const LIGAS = SO_GALERIA ? [] : process.argv.slice(2).length ? process.argv.slice(2) : ["premier-league", "laliga", "serie-a-italia", "bundesliga", "ligue-1", "liga-portugal", "saudi-pro-league", "mls", "liga-argentina"];
 const LIC_OK = /^(cc0|public domain|pd|cc by(-sa)? \d|cc by(-sa)?$|cc-by(-sa)?-\d)/i, LIC_NAO = /nc|nd|fair use|non-free/i;
 const espera = (ms) => new Promise((r) => setTimeout(r, ms));
 async function pede(url) {
