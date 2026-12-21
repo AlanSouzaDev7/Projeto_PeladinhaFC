@@ -1,0 +1,461 @@
+{
+ "liga": "mls",
+ "conferido": "2026-12-21",
+ "clubes": {
+  "nashville-sc": {
+   "fundacao": "2016",
+   "fontes": {
+    "clube": "https://en.wikipedia.org/wiki/Nashville_SC"
+   },
+   "cena": {
+    "tipo": "neon da Broadway",
+    "elementos": [
+     "letreiros de neon",
+     "bares de música",
+     "violão dourado"
+    ],
+    "historia": "Nashville é a Music City, a capital da música country, com a Broadway cheia de bares de música ao vivo. Os letreiros de neon acendem e o violão dourado sobe até o escudo."
+   }
+  },
+  "vancouver-whitecaps": {
+   "fundacao": "2009",
+   "fontes": {
+    "clube": "https://en.wikipedia.org/wiki/Vancouver_Whitecaps_FC",
+    "recordes": "https://en.wikipedia.org/wiki/List_of_Vancouver_Whitecaps_FC_records_and_statistics"
+   },
+   "cena": {
+    "tipo": "cristas brancas",
+    "elementos": [
+     "ondas do Pacífico",
+     "montanhas nevadas",
+     "espuma"
+    ],
+    "historia": "Whitecaps são as cristas brancas das ondas, e também os picos nevados que cercam Vancouver. A onda mais alta do Pacífico cresce, quebra, e a espuma vai até o escudo."
+   }
+  },
+  "inter-miami-cf": {
+   "fundacao": "2018",
+   "fontes": {
+    "clube": "https://en.wikipedia.org/wiki/Inter_Miami_CF",
+    "recordes": "https://en.wikipedia.org/wiki/List_of_Inter_Miami_CF_records_and_statistics"
+   },
+   "cena": {
+    "tipo": "garça em Ocean Drive",
+    "elementos": [
+     "prédios art déco em neon",
+     "palmeiras",
+     "garça"
+    ],
+    "historia": "As garças do escudo do Inter Miami são aves comuns nos mangues da Flórida. À noite, em Ocean Drive, com os prédios art déco em neon rosa, a garça levanta voo da praia até o escudo."
+   }
+  },
+  "new-england-revolution": {
+   "fundacao": "1995",
+   "fontes": {
+    "clube": "https://en.wikipedia.org/wiki/New_England_Revolution"
+   },
+   "cena": {
+    "tipo": "duas lanternas",
+    "elementos": [
+     "Old North Church",
+     "campanário",
+     "lanternas"
+    ],
+    "historia": "Em 1775, duas lanternas acesas na torre da Old North Church, em Boston, avisaram que as tropas inglesas vinham pelo mar, no começo da Revolução. As lanternas acendem e a luz vai até o escudo."
+   }
+  },
+  "fc-dallas": {
+   "fundacao": "1995",
+   "fontes": {
+    "clube": "https://en.wikipedia.org/wiki/FC_Dallas"
+   },
+   "cena": {
+    "tipo": "bola de luz",
+    "elementos": [
+     "Reunion Tower",
+     "arranha-céus",
+     "pôr do sol"
+    ],
+    "historia": "A Reunion Tower, com a bola de luzes no alto, é o cartão-postal de Dallas. Ao entardecer, as luzes da bola acendem e o brilho do alto vai até o escudo."
+   }
+  },
+  "chicago-fire-fc": {
+   "fundacao": "1997",
+   "fontes": {
+    "clube": "https://en.wikipedia.org/wiki/Chicago_Fire_FC"
+   },
+   "cena": {
+    "tipo": "Water Tower",
+    "elementos": [
+     "torre de pedra",
+     "arranha-céus",
+     "chama"
+    ],
+    "historia": "O nome do clube lembra o Grande Incêndio de Chicago, de 1871, e a Water Tower é um dos poucos prédios que sobreviveram ao fogo. A chama acende no alto da torre e vai até o escudo."
+   }
+  },
+  "charlotte-fc": {
+   "fundacao": "2019",
+   "fontes": {
+    "clube": "https://en.wikipedia.org/wiki/Charlotte_FC"
+   },
+   "cena": {
+    "tipo": "ninho de vespas",
+    "elementos": [
+     "ninho",
+     "galho",
+     "vespa"
+    ],
+    "historia": "Na Revolução Americana, um general inglês chamou Charlotte de ninho de vespas pela resistência dos moradores, e o apelido ficou. A vespa sai do ninho e voa até o escudo."
+   }
+  },
+  "st-louis-city-sc": {
+   "fundacao": "2019",
+   "fontes": {
+    "clube": "https://en.wikipedia.org/wiki/St._Louis_City_SC"
+   },
+   "cena": {
+    "tipo": "Arco do Portal",
+    "elementos": [
+     "arco de aço",
+     "rio Mississippi",
+     "pôr do sol"
+    ],
+    "historia": "O Arco do Portal, de 192 metros, marca St. Louis como a porta de entrada para o oeste americano, à beira do Mississippi. Uma luz corre pela curva do arco até o topo e de lá ao escudo."
+   }
+  },
+  "san-jose-earthquakes": {
+   "fundacao": "1994",
+   "fontes": {
+    "clube": "https://en.wikipedia.org/wiki/San_Jose_Earthquakes"
+   },
+   "cena": {
+    "tipo": "sismógrafo",
+    "elementos": [
+     "linha do tremor",
+     "prédios do vale",
+     "colinas"
+    ],
+    "historia": "San José fica sobre falhas geológicas da Califórnia, e o clube se chama Earthquakes, os terremotos. A terra treme, o sismógrafo risca a onda e o pico do tremor vai até o escudo."
+   }
+  },
+  "houston-dynamo-fc": {
+   "fundacao": "2005",
+   "fontes": {
+    "clube": "https://en.wikipedia.org/wiki/Houston_Dynamo_FC"
+   },
+   "cena": {
+    "tipo": "capacete de astronauta",
+    "elementos": [
+     "visor laranja",
+     "céu estrelado",
+     "prédios"
+    ],
+    "historia": "Houston é a cidade do controle das missões espaciais americanas. O capacete do astronauta sobe e reflete o céu laranja, e o brilho do visor vai até o escudo."
+   }
+  },
+  "philadelphia-union": {
+   "fundacao": "2008",
+   "fontes": {
+    "clube": "https://en.wikipedia.org/wiki/Philadelphia_Union",
+    "recordes": "https://en.wikipedia.org/wiki/Philadelphia_Union"
+   },
+   "cena": {
+    "tipo": "cobra em pedaços",
+    "elementos": [
+     "Independence Hall",
+     "cobra dividida",
+     "gramado"
+    ],
+    "historia": "O escudo do Union lembra o cartum Join, or Die, de Benjamin Franklin, uma cobra cortada em pedaços que pedia a união das colônias. Diante do Independence Hall, os pedaços se juntam e vão até o escudo."
+   }
+  },
+  "columbus-crew": {
+   "fundacao": "1994",
+   "fontes": {
+    "clube": "https://en.wikipedia.org/wiki/Columbus_Crew"
+   },
+   "cena": {
+    "tipo": "capacete da equipe",
+    "elementos": [
+     "guindaste",
+     "obra",
+     "capacete amarelo"
+    ],
+    "historia": "O Crew homenageia a equipe de trabalhadores, e por isso o capacete de obra é o seu símbolo. O guindaste levanta o capacete amarelo sobre os prédios de Columbus e ele vai até o escudo."
+   }
+  },
+  "lafc": {
+   "fundacao": "2014",
+   "fontes": {
+    "clube": "https://en.wikipedia.org/wiki/Los_Angeles_FC"
+   },
+   "cena": {
+    "tipo": "pôr do sol entre palmeiras",
+    "elementos": [
+     "palmeiras altas",
+     "sol",
+     "céu rosa"
+    ],
+    "historia": "As palmeiras altas das avenidas de Los Angeles recortadas contra o pôr do sol são a imagem da cidade. O sol desce entre as palmeiras e vira o escudo preto e dourado."
+   }
+  },
+  "portland-timbers": {
+   "fundacao": "2009",
+   "fontes": {
+    "clube": "https://en.wikipedia.org/wiki/Portland_Timbers"
+   },
+   "cena": {
+    "tipo": "fatia do tronco",
+    "elementos": [
+     "tronco",
+     "serra",
+     "pinheiros"
+    ],
+    "historia": "A cada gol dos Timbers, o lenhador do clube serra uma fatia de um tronco e entrega ao autor do gol. A serra corta o tronco e a fatia de madeira voa até o escudo."
+   }
+  },
+  "orlando-city-sc": {
+   "fundacao": "2010",
+   "fontes": {
+    "clube": "https://en.wikipedia.org/wiki/Orlando_City_SC"
+   },
+   "cena": {
+    "tipo": "cisnes do lago Eola",
+    "elementos": [
+     "fonte colorida",
+     "lago",
+     "cisne"
+    ],
+    "historia": "O lago Eola, no centro de Orlando, tem uma fonte iluminada e barcos em forma de cisne. A fonte troca de cor e um cisne bate as asas e voa até o escudo roxo."
+   }
+  },
+  "seattle-sounders-fc": {
+   "fundacao": "2007",
+   "fontes": {
+    "clube": "https://en.wikipedia.org/wiki/Seattle_Sounders_FC",
+    "recordes": "https://en.wikipedia.org/wiki/List_of_Seattle_Sounders_FC_records_and_statistics"
+   },
+   "cena": {
+    "tipo": "Space Needle",
+    "elementos": [
+     "torre com disco",
+     "monte Rainier",
+     "pôr do sol"
+    ],
+    "historia": "A Space Needle é o símbolo de Seattle, com o monte Rainier nevado ao fundo. O disco do alto acende e a luz vai até o escudo."
+   }
+  },
+  "fc-cincinnati": {
+   "fundacao": "2015",
+   "fontes": {
+    "clube": "https://en.wikipedia.org/wiki/FC_Cincinnati"
+   },
+   "cena": {
+    "tipo": "barco a vapor",
+    "elementos": [
+     "roda de pás",
+     "rio Ohio",
+     "chaminés"
+    ],
+    "historia": "Cincinnati cresceu no rio Ohio, por onde passavam os barcos a vapor de roda de pás. O barco sobe o rio, a roda gira e a luz da chaminé vai até o escudo."
+   }
+  },
+  "real-salt-lake": {
+   "fundacao": "2004",
+   "fontes": {
+    "clube": "https://en.wikipedia.org/wiki/Real_Salt_Lake"
+   },
+   "cena": {
+    "tipo": "cristal de sal",
+    "elementos": [
+     "Grande Lago Salgado",
+     "margem branca",
+     "montanhas Wasatch"
+    ],
+    "historia": "Salt Lake City fica junto do Grande Lago Salgado, de margens brancas de sal, com as montanhas Wasatch ao fundo. Um cristal de sal brilha na margem e vai até o escudo."
+   }
+  },
+  "minnesota-united-fc": {
+   "fundacao": "2015",
+   "fontes": {
+    "clube": "https://en.wikipedia.org/wiki/Minnesota_United_FC"
+   },
+   "cena": {
+    "tipo": "mobelha no lago",
+    "elementos": [
+     "ave aquática",
+     "lago ao amanhecer",
+     "pinheiros"
+    ],
+    "historia": "A mobelha, a loon, é a ave símbolo do Minnesota, a terra dos dez mil lagos, e está no escudo do clube. Ela canta no lago ao amanhecer, as ondas se espalham e ela voa até o escudo."
+   }
+  },
+  "la-galaxy": {
+   "fundacao": "1994",
+   "fontes": {
+    "clube": "https://en.wikipedia.org/wiki/LA_Galaxy"
+   },
+   "cena": {
+    "tipo": "galáxia em espiral",
+    "elementos": [
+     "braços da galáxia",
+     "céu escuro",
+     "luzes da cidade"
+    ],
+    "historia": "O Galaxy leva o nome das estrelas, e Los Angeles é a cidade das estrelas do cinema. A galáxia gira no céu sobre as luzes da cidade e o centro dela desce até o escudo."
+   }
+  },
+  "colorado-rapids": {
+   "fundacao": "1995",
+   "fontes": {
+    "clube": "https://en.wikipedia.org/wiki/Colorado_Rapids"
+   },
+   "cena": {
+    "tipo": "corredeiras",
+    "elementos": [
+     "Montanhas Rochosas",
+     "rio",
+     "espuma"
+    ],
+    "historia": "Os rios do Colorado descem das Montanhas Rochosas em corredeiras, as rapids que dão nome ao clube. A água desce entre as pedras e a espuma salta até o escudo."
+   }
+  },
+  "red-bull-new-york": {
+   "fundacao": "1994",
+   "fontes": {
+    "clube": "https://en.wikipedia.org/wiki/New_York_Red_Bulls",
+    "recordes": "https://en.wikipedia.org/wiki/New_York_Red_Bulls"
+   },
+   "cena": {
+    "tipo": "tocha na baía",
+    "elementos": [
+     "Estátua da Liberdade",
+     "Manhattan",
+     "rio"
+    ],
+    "historia": "O clube joga em Harrison, do outro lado do rio, de frente para Manhattan e a baía de Nova York. A tocha da Estátua da Liberdade brilha ao pôr do sol e vai até o escudo."
+   }
+  },
+  "new-york-city-fc": {
+   "fundacao": "2013",
+   "fontes": {
+    "clube": "https://en.wikipedia.org/wiki/New_York_City_FC"
+   },
+   "cena": {
+    "tipo": "táxi amarelo",
+    "elementos": [
+     "avenida",
+     "arranha-céus",
+     "táxi"
+    ],
+    "historia": "O táxi amarelo é um dos símbolos de Nova York. Ele cruza a avenida entre os arranha-céus de Manhattan à noite e a luz do teto vai até o escudo azul-celeste."
+   }
+  },
+  "toronto-fc": {
+   "fundacao": "2005",
+   "fontes": {
+    "clube": "https://en.wikipedia.org/wiki/Toronto_FC"
+   },
+   "cena": {
+    "tipo": "torre CN",
+    "elementos": [
+     "torre CN",
+     "lago Ontário",
+     "noite"
+    ],
+    "historia": "A torre CN, uma das mais altas do mundo, marca o horizonte de Toronto à beira do lago Ontário. O anel do mirante acende em vermelho e a luz da antena vai até o escudo."
+   }
+  },
+  "san-diego-fc": {
+   "fundacao": "2023",
+   "fontes": {
+    "clube": "https://en.wikipedia.org/wiki/San_Diego_FC"
+   },
+   "cena": {
+    "tipo": "onda e prancha",
+    "elementos": [
+     "onda",
+     "prancha de surfe",
+     "pôr do sol"
+    ],
+    "historia": "San Diego é terra de surfe, com o pôr do sol no Pacífico. A onda cresce, a prancha sobe na crista e voa até o escudo."
+   }
+  },
+  "austin-fc": {
+   "fundacao": "2018",
+   "fontes": {
+    "clube": "https://en.wikipedia.org/wiki/Austin_FC"
+   },
+   "cena": {
+    "tipo": "morcegos da ponte",
+    "elementos": [
+     "ponte da Congress Avenue",
+     "nuvem de morcegos",
+     "rio"
+    ],
+    "historia": "Debaixo da ponte da Congress Avenue, em Austin, vive a maior colônia urbana de morcegos da América do Norte, que sai toda noite numa grande nuvem. O primeiro morcego vai até o escudo verde."
+   }
+  },
+  "atlanta-united-fc": {
+   "fundacao": "2014",
+   "fontes": {
+    "clube": "https://en.wikipedia.org/wiki/Atlanta_United_FC"
+   },
+   "cena": {
+    "tipo": "fênix nas brasas",
+    "elementos": [
+     "fênix",
+     "brasas",
+     "prédios"
+    ],
+    "historia": "Atlanta foi incendiada em 1864 e reconstruída, e por isso a fênix, a ave que renasce das cinzas, é o símbolo da cidade. Ela renasce das brasas e voa até o escudo."
+   }
+  },
+  "d-c-united": {
+   "fundacao": "1994",
+   "fontes": {
+    "clube": "https://en.wikipedia.org/wiki/D.C._United"
+   },
+   "cena": {
+    "tipo": "obelisco refletido",
+    "elementos": [
+     "Monumento a Washington",
+     "espelho d'água",
+     "noite"
+    ],
+    "historia": "O Monumento a Washington, o grande obelisco da capital americana, se reflete no espelho d'água do National Mall. A luz vermelha do topo acende e vai até o escudo."
+   }
+  },
+  "sporting-kansas-city": {
+   "fundacao": "1995",
+   "fontes": {
+    "clube": "https://en.wikipedia.org/wiki/Sporting_Kansas_City"
+   },
+   "cena": {
+    "tipo": "saxofone de jazz",
+    "elementos": [
+     "letreiro de neon",
+     "saxofone",
+     "notas musicais"
+    ],
+    "historia": "Kansas City é um dos berços do jazz, no bairro de 18th & Vine. O saxofone toca sob o letreiro, as notas sobem e a última vai até o escudo."
+   }
+  },
+  "cf-montreal": {
+   "fundacao": "2010",
+   "fontes": {
+    "clube": "https://en.wikipedia.org/wiki/CF_Montréal"
+   },
+   "cena": {
+    "tipo": "flor-de-lis na neve",
+    "elementos": [
+     "cruz do Mont Royal",
+     "neve",
+     "flor-de-lis"
+    ],
+    "historia": "A cruz iluminada do Mont Royal vigia Montreal, e a flor-de-lis é o símbolo do Quebec, a província francesa do Canadá. A neve cai, a flor-de-lis brilha e vai até o escudo."
+   }
+  }
+ }
+}

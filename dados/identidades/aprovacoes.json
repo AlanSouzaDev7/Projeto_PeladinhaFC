@@ -448,5 +448,97 @@
   "abha": {
    "situacao": "pendente"
   }
+ },
+ "mls": {
+  "nashville-sc": {
+   "situacao": "pendente"
+  },
+  "vancouver-whitecaps": {
+   "situacao": "pendente"
+  },
+  "inter-miami-cf": {
+   "situacao": "pendente"
+  },
+  "new-england-revolution": {
+   "situacao": "pendente"
+  },
+  "fc-dallas": {
+   "situacao": "pendente"
+  },
+  "chicago-fire-fc": {
+   "situacao": "pendente"
+  },
+  "charlotte-fc": {
+   "situacao": "pendente"
+  },
+  "st-louis-city-sc": {
+   "situacao": "pendente"
+  },
+  "san-jose-earthquakes": {
+   "situacao": "pendente"
+  },
+  "houston-dynamo-fc": {
+   "situacao": "pendente"
+  },
+  "philadelphia-union": {
+   "situacao": "pendente"
+  },
+  "columbus-crew": {
+   "situacao": "pendente"
+  },
+  "lafc": {
+   "situacao": "pendente"
+  },
+  "portland-timbers": {
+   "situacao": "pendente"
+  },
+  "orlando-city-sc": {
+   "situacao": "pendente"
+  },
+  "seattle-sounders-fc": {
+   "situacao": "pendente"
+  },
+  "fc-cincinnati": {
+   "situacao": "pendente"
+  },
+  "real-salt-lake": {
+   "situacao": "pendente"
+  },
+  "minnesota-united-fc": {
+   "situacao": "pendente"
+  },
+  "la-galaxy": {
+   "situacao": "pendente"
+  },
+  "colorado-rapids": {
+   "situacao": "pendente"
+  },
+  "red-bull-new-york": {
+   "situacao": "pendente"
+  },
+  "new-york-city-fc": {
+   "situacao": "pendente"
+  },
+  "toronto-fc": {
+   "situacao": "pendente"
+  },
+  "san-diego-fc": {
+   "situacao": "pendente"
+  },
+  "austin-fc": {
+   "situacao": "pendente"
+  },
+  "atlanta-united-fc": {
+   "situacao": "pendente"
+  },
+  "d-c-united": {
+   "situacao": "pendente"
+  },
+  "sporting-kansas-city": {
+   "situacao": "pendente"
+  },
+  "cf-montreal": {
+   "situacao": "pendente"
+  }
  }
 }
