@@ -24,7 +24,7 @@ for (const [tela, vp, rm] of [["PC", { viewport: { width: 1366, height: 900 } },
   // no GitHub (CI), 3 clubes por país em cada tela, para caber no tempo; GALERIA_TUDO=1 confere os 355 (rodar no computador antes de publicar identidade nova)
   const todos = await p.evaluate((x) => Object.keys(IDENTIDADES_MAO[x].clubes), pais), lista = process.env.CI && !process.env.GALERIA_TUDO ? [todos[0], todos[Math.floor(todos.length / 2)], todos[todos.length - 1]] : todos;
   for (const id of lista) {
-    await p.evaluate((x) => document.querySelector(`[data-gl="${x}"]`).click(), id); await p.waitForTimeout(rm ? 900 : 2600);
+    await p.evaluate((x) => document.querySelector(`[data-gl="${x}"]`).click(), id); await p.waitForTimeout(rm ? 1800 : 2600); // movimento reduzido: tempo para a foto da cidade aparecer (cena noturna sem ela fica com poucas cores)
     const r = await p.evaluate(() => { const c = document.querySelector("canvas[data-hero-scene]"), d = c.getContext("2d").getImageData(0, 0, c.width, c.height).data, cores = new Set(); for (let i = 0; i < d.length; i += 4 * 997) cores.add(`${d[i] >> 4},${d[i + 1] >> 4},${d[i + 2] >> 4}`); return { cores: cores.size, gol: !!document.querySelector(".hero-gb .gb"), texto: document.querySelector("[data-galeria]").innerText, larg: document.documentElement.scrollWidth > innerWidth + 1 }; });
     if (r.cores < 8 || !r.gol || r.larg || /undefined|NaN|null/.test(r.texto)) falhas.push(`${id}: ${r.cores} cores${r.gol ? "" : ", sem GOL!"}${r.larg ? ", vaza" : ""}`);
     if (process.env.FOTOS) await p.screenshot({ path: `${process.env.FOTOS}/gl-${tela}-${id}.png` });
