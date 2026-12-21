@@ -192,7 +192,9 @@
 .match .score.live { color: var(--live); }
 .match .score b { display: block; transition: transform 0.3s; }
 .match .score b.flash { animation: goal 1.2s var(--ease); }
-.star { color: var(--text-3); transition: color 0.2s, transform 0.3s var(--ease-bounce); justify-self: end; }
+.star { color: var(--text-3); transition: color 0.2s, transform 0.3s var(--ease-bounce); justify-self: end;
+  /* área de clique de 24 × 24 px (WCAG 2.5.8) com a estrela do mesmo tamanho de antes: a margem negativa compensa */
+  display: inline-grid; place-items: center; min-width: 24px; min-height: 24px; margin: -4px; }
 .star:hover { transform: scale(1.25); }
 .star.on { color: var(--gold); }
 .star.on svg { fill: currentColor; }

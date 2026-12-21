@@ -266,3 +266,4 @@ jobs:
           BASE=http://127.0.0.1:5175 node tests/mobile/clubes-ligas.mjs
           BASE=http://127.0.0.1:5175 node tests/mobile/galeria.mjs
           BASE=http://127.0.0.1:5175 node tests/mobile/mundo.mjs
+          BASE=http://127.0.0.1:5175 node tests/mobile/interface.mjs
