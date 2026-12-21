@@ -10,7 +10,7 @@ let n = 0;
 const t = (nome, f) => { f(); n++; console.log(`✓ ${nome}`); };
 const le = (f) => fs.readFileSync(new URL(`../${f}`, import.meta.url), "utf8"), json = (f) => JSON.parse(le(f));
 // país -> arquivos (cadastro e GOL!, cena) e a liga
-const PAISES = { inglaterra: ["js/clubes-inglaterra.js", "js/hero-scenes-inglaterra.js"], espanha: ["js/clubes-espanha.js", "js/hero-scenes-espanha.js"], italia: ["js/clubes-italia.js", "js/hero-scenes-italia.js"], alemanha: ["js/clubes-alemanha.js", "js/hero-scenes-alemanha.js"], franca: ["js/clubes-franca.js", "js/hero-scenes-franca.js"], portugal: ["js/clubes-portugal.js", "js/hero-scenes-portugal.js"] };
+const PAISES = { inglaterra: ["js/clubes-inglaterra.js", "js/hero-scenes-inglaterra.js"], espanha: ["js/clubes-espanha.js", "js/hero-scenes-espanha.js"], italia: ["js/clubes-italia.js", "js/hero-scenes-italia.js"], alemanha: ["js/clubes-alemanha.js", "js/hero-scenes-alemanha.js"], franca: ["js/clubes-franca.js", "js/hero-scenes-franca.js"], portugal: ["js/clubes-portugal.js", "js/hero-scenes-portugal.js"], arabia: ["js/clubes-arabia.js", "js/hero-scenes-arabia.js"] };
 const gol = {}, motto = {}, cenas = {}, faz = () => () => "", janela = { PLACAR_CONFIG: { galeria: true }, CLUBES_EXTRA: {}, SCENES: { registraMotto: (id, m) => { motto[id] = m; } }, GOALBUG: { registra: (id, g) => { gol[id] = g; }, pecas: { diag: faz(), vstripes: faz(), hstripes: faz(), waves: faz(), star: faz() } } };
 janela.HERO_SCENES = { kit: { clamp: 0, lerp: 0, span: 0, ease: {}, rand: 0, pecas: new Proxy({}, { get: (_, k) => (k === "reg" ? (id, s) => { assert.ok(!cenas[id], `cena repetida: ${id}`); cenas[id] = s; } : () => {}) }) } };
 const ctx = vm.createContext({ window: janela });

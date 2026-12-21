@@ -392,5 +392,61 @@
   "estoril": {
    "situacao": "pendente"
   }
+ },
+ "saudi-pro-league": {
+  "al-hilal": {
+   "situacao": "pendente"
+  },
+  "al-nassr": {
+   "situacao": "pendente"
+  },
+  "al-qadsiah": {
+   "situacao": "pendente"
+  },
+  "al-ahli": {
+   "situacao": "pendente"
+  },
+  "al-ittihad": {
+   "situacao": "pendente"
+  },
+  "al-shabab": {
+   "situacao": "pendente"
+  },
+  "neom": {
+   "situacao": "pendente"
+  },
+  "al-kholood": {
+   "situacao": "pendente"
+  },
+  "al-ettifaq": {
+   "situacao": "pendente"
+  },
+  "al-diriyah": {
+   "situacao": "pendente"
+  },
+  "al-khaleej": {
+   "situacao": "pendente"
+  },
+  "al-fayha": {
+   "situacao": "pendente"
+  },
+  "al-faisaly": {
+   "situacao": "pendente"
+  },
+  "al-hazem": {
+   "situacao": "pendente"
+  },
+  "al-riyadh": {
+   "situacao": "pendente"
+  },
+  "al-taawoun": {
+   "situacao": "pendente"
+  },
+  "al-fateh": {
+   "situacao": "pendente"
+  },
+  "abha": {
+   "situacao": "pendente"
+  }
  }
 }

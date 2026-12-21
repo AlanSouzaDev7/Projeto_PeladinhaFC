@@ -12,13 +12,13 @@ const novo = async (vp, chave, rm) => {
 };
 {
   const { ctx, p } = await novo({ viewport: { width: 1366, height: 900 } }, false); const pedidos = [];
-  p.on("request", (r) => { if (/inglaterra\.js|espanha\.js|italia\.js|alemanha\.js|franca\.js|portugal\.js|galeria\.js/.test(r.url())) pedidos.push(r.url()); });
+  p.on("request", (r) => { if (/inglaterra\.js|espanha\.js|italia\.js|alemanha\.js|franca\.js|portugal\.js|arabia\.js|galeria\.js/.test(r.url())) pedidos.push(r.url()); });
   await p.goto(`${BASE}/`, { waitUntil: "load" }); await p.waitForTimeout(6000); ok(!pedidos.length, "site oficial: nada da Inglaterra é baixado nas outras páginas", pedidos.join());
   await p.goto(`${BASE}/?g=1#/galeria/inglaterra`, { waitUntil: "load" }); await p.waitForTimeout(2500); ok(/não encontrada/.test(await p.innerText("#view")), "site oficial: a galeria não existe"); await ctx.close();
 }
 for (const [tela, vp, rm] of [["PC", { viewport: { width: 1366, height: 900 } }, false], ["celular", { viewport: { width: 360, height: 780 }, isMobile: true, hasTouch: true }, false], ["movimento reduzido", { viewport: { width: 1366, height: 900 } }, true]]) {
   const { ctx, p, erros } = await novo(vp, true, rm), falhas = [];
-  for (const pais of ["inglaterra", "espanha", "italia", "alemanha", "franca", "portugal"]) {
+  for (const pais of ["inglaterra", "espanha", "italia", "alemanha", "franca", "portugal", "arabia"]) {
   await p.goto(`${BASE}/#/galeria/${pais}`, { waitUntil: "load" });
   await p.waitForFunction((x) => { const ids = Object.keys(window.IDENTIDADES_MAO?.[x]?.clubes || {}); return ids.length && document.querySelector(`[data-gl="${ids[0]}"]`) && document.querySelector(".gl-ficha"); }, pais, { timeout: 25000 });
   for (const id of await p.evaluate((x) => Object.keys(IDENTIDADES_MAO[x].clubes), pais)) {

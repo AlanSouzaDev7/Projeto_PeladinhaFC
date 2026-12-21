@@ -1,0 +1,276 @@
+{
+ "liga": "saudi-pro-league",
+ "conferido": "2026-12-21",
+ "clubes": {
+  "al-hilal": {
+   "fundacao": "1957",
+   "fontes": {
+    "clube": "https://en.wikipedia.org/wiki/Al_Hilal_SFC"
+   },
+   "cena": {
+    "tipo": "crescente sobre Riad",
+    "elementos": [
+     "lua crescente",
+     "torre do Kingdom Centre",
+     "céu estrelado"
+    ],
+    "historia": "Hilal quer dizer lua crescente em árabe, e o clube mais vitorioso da Ásia leva esse nome. A lua crescente nasce sobre a torre do Kingdom Centre, em Riad, e vira o escudo."
+   }
+  },
+  "al-nassr": {
+   "fundacao": "1955",
+   "fontes": {
+    "clube": "https://en.wikipedia.org/wiki/Al_Nassr_FC"
+   },
+   "cena": {
+    "tipo": "globo dourado",
+    "elementos": [
+     "torre Al Faisaliah",
+     "globo de vidro",
+     "pôr do sol amarelo"
+    ],
+    "historia": "A torre Al Faisaliah, com o globo de vidro dourado no alto, é um dos cartões-postais de Riad. Ao pôr do sol nas cores amarela e azul do clube, o globo acende e vai até o escudo."
+   }
+  },
+  "al-qadsiah": {
+   "fundacao": "1967",
+   "fontes": {
+    "clube": "https://en.wikipedia.org/wiki/Al-Qadsiah_FC"
+   },
+   "cena": {
+    "tipo": "torre d'água",
+    "elementos": [
+     "torre d'água de Khobar",
+     "orla",
+     "Golfo"
+    ],
+    "historia": "A torre d'água de Khobar, na orla do Golfo, é o símbolo da cidade do Al-Qadsiah. A luz do alto da torre acende e vai até o escudo."
+   }
+  },
+  "al-ahli": {
+   "fundacao": "1937",
+   "fontes": {
+    "clube": "https://en.wikipedia.org/wiki/Al-Ahli_Saudi_FC"
+   },
+   "cena": {
+    "tipo": "janelas de Al-Balad",
+    "elementos": [
+     "casas de pedra de coral",
+     "janelas de madeira",
+     "noite"
+    ],
+    "historia": "Al-Balad, a velha Jidá, tem casas altas de pedra de coral com janelas de madeira trabalhada, as roshan. À noite, as janelas acendem uma a uma e a luz da última vai até o escudo."
+   }
+  },
+  "al-ittihad": {
+   "fundacao": "1927",
+   "fontes": {
+    "clube": "https://en.wikipedia.org/wiki/Ittihad_Club"
+   },
+   "cena": {
+    "tipo": "fonte de Jidá",
+    "elementos": [
+     "jato d'água",
+     "Mar Vermelho",
+     "orla"
+    ],
+    "historia": "A fonte do Rei Fahd, em Jidá, lança o jato d'água mais alto do mundo sobre o Mar Vermelho. O jato sobe na orla iluminada e a gota do alto vai até o escudo do clube mais antigo do país."
+   }
+  },
+  "al-shabab": {
+   "fundacao": "1947",
+   "fontes": {
+    "clube": "https://en.wikipedia.org/wiki/Al-Shabab_FC_(Riyadh)"
+   },
+   "cena": {
+    "tipo": "leão do penhasco",
+    "elementos": [
+     "Fim do Mundo",
+     "leão",
+     "deserto ao pôr do sol"
+    ],
+    "historia": "O Al-Shabab é Al-Layth, o Leão. Nos penhascos de Tuwaiq, perto de Riad, chamados de Fim do Mundo, o leão ruge ao pôr do sol e salta até o escudo."
+   }
+  },
+  "neom": {
+   "fundacao": "1965",
+   "fontes": {
+    "clube": "https://en.wikipedia.org/wiki/Neom_SC"
+   },
+   "cena": {
+    "tipo": "linha espelhada",
+    "elementos": [
+     "parede de espelho",
+     "deserto",
+     "feixe de luz"
+    ],
+    "historia": "Neom é o projeto de cidade do futuro no noroeste da Arábia, com uma linha de prédios espelhados no deserto. Um feixe de luz corre ao longo da linha espelhada até o escudo."
+   }
+  },
+  "al-kholood": {
+   "fundacao": "1970",
+   "fontes": {
+    "clube": "https://en.wikipedia.org/wiki/Al-Kholood_Club"
+   },
+   "cena": {
+    "tipo": "órix nas dunas",
+    "elementos": [
+     "órix-da-arábia",
+     "dunas",
+     "sol nascendo"
+    ],
+    "historia": "O órix-da-arábia, de chifres longos e retos, é um dos animais símbolo do deserto do país. Ao amanhecer, ele atravessa as dunas de Ar Rass e salta até o escudo."
+   }
+  },
+  "al-ettifaq": {
+   "fundacao": "1945",
+   "fontes": {
+    "clube": "https://en.wikipedia.org/wiki/Ettifaq_FC"
+   },
+   "cena": {
+    "tipo": "dhow no Golfo",
+    "elementos": [
+     "barco de madeira",
+     "vela",
+     "orla de Dammam"
+    ],
+    "historia": "O dhow, barco de madeira de vela triangular, navegou o Golfo por séculos levando pescadores e mercadores. Ele entra na baía de Dammam e navega até o escudo."
+   }
+  },
+  "al-diriyah": {
+   "fundacao": "1976",
+   "fontes": {
+    "clube": "https://en.wikipedia.org/wiki/Diriyah_Club"
+   },
+   "cena": {
+    "tipo": "muralhas de barro",
+    "elementos": [
+     "At-Turaif",
+     "ameias triangulares",
+     "anoitecer"
+    ],
+    "historia": "Diriyah guarda At-Turaif, a cidade de barro onde nasceu o primeiro Estado saudita, hoje Patrimônio da Humanidade. As muralhas acendem ao anoitecer e a luz vai até o escudo."
+   }
+  },
+  "al-khaleej": {
+   "fundacao": "1945",
+   "fontes": {
+    "clube": "https://en.wikipedia.org/wiki/Khaleej_FC"
+   },
+   "cena": {
+    "tipo": "mergulho de pérolas",
+    "elementos": [
+     "ostra",
+     "pérola",
+     "bolhas do Golfo"
+    ],
+    "historia": "Saihat, à beira do Golfo, viveu do mergulho de pérolas. O mergulhador sobe à superfície com a ostra aberta e a pérola vai até o escudo."
+   }
+  },
+  "al-fayha": {
+   "fundacao": "1953",
+   "fontes": {
+    "clube": "https://en.wikipedia.org/wiki/Al-Fayha_FC"
+   },
+   "cena": {
+    "tipo": "torre de vigia",
+    "elementos": [
+     "torre de barro",
+     "planalto de Sudair",
+     "lanterna"
+    ],
+    "historia": "Al Majma'ah, no planalto de Sudair, ainda tem torres de vigia de barro do tempo das caravanas. O vigia acende a lanterna no alto da torre e a luz laranja vai até o escudo."
+   }
+  },
+  "al-faisaly": {
+   "fundacao": "1954",
+   "fontes": {
+    "clube": "https://en.wikipedia.org/wiki/Al-Faisaly_FC_(Harmah)"
+   },
+   "cena": {
+    "tipo": "voo do falcão",
+    "elementos": [
+     "falcoeiro",
+     "falcão",
+     "deserto"
+    ],
+    "historia": "A falcoaria é uma tradição antiga da Arábia. No deserto de Harmah, o falcoeiro solta o falcão, que sobe em espiral e pousa no escudo."
+   }
+  },
+  "al-hazem": {
+   "fundacao": "1957",
+   "fontes": {
+    "clube": "https://en.wikipedia.org/wiki/Al-Hazem_SC"
+   },
+   "cena": {
+    "tipo": "caravana de camelos",
+    "elementos": [
+     "camelos",
+     "dunas",
+     "sol forte"
+    ],
+    "historia": "Ar Rass, na região de Qassim, ficava na rota das caravanas que cruzavam o deserto. A caravana de camelos passa pelas dunas e a luz da sela do último camelo vai até o escudo."
+   }
+  },
+  "al-riyadh": {
+   "fundacao": "1953",
+   "fontes": {
+    "clube": "https://en.wikipedia.org/wiki/Al-Riyadh_SC"
+   },
+   "cena": {
+    "tipo": "forte Masmak",
+    "elementos": [
+     "forte de barro",
+     "porta de madeira",
+     "centro velho de Riad"
+    ],
+    "historia": "O forte Masmak, de barro, fica no centro velho de Riad e é um marco da história da cidade. A grande porta de madeira se abre e a luz de dentro sai até o escudo."
+   }
+  },
+  "al-taawoun": {
+   "fundacao": "1956",
+   "fontes": {
+    "clube": "https://en.wikipedia.org/wiki/Al-Taawoun_FC"
+   },
+   "cena": {
+    "tipo": "tâmaras de Buraidah",
+    "elementos": [
+     "palmeiras",
+     "cachos de tâmara",
+     "dunas"
+    ],
+    "historia": "Buraidah tem o maior mercado de tâmaras do mundo, e a tâmara sukkari dá até apelido ao clube. Os cachos amadurecem nas palmeiras e uma tâmara dourada vai até o escudo."
+   }
+  },
+  "al-fateh": {
+   "fundacao": "1958",
+   "fontes": {
+    "clube": "https://en.wikipedia.org/wiki/Al_Fateh_SC"
+   },
+   "cena": {
+    "tipo": "oásis de Al-Ahsa",
+    "elementos": [
+     "palmeiras",
+     "fonte d'água",
+     "areia"
+    ],
+    "historia": "Al-Ahsa é o maior oásis de palmeiras do mundo, Patrimônio da Humanidade, com fontes que brotam no meio do deserto. A água da fonte brilha entre as palmeiras e vai até o escudo."
+   }
+  },
+  "abha": {
+   "fundacao": "1966",
+   "fontes": {
+    "clube": "https://en.wikipedia.org/wiki/Abha_Club"
+   },
+   "cena": {
+    "tipo": "casas pintadas de Asir",
+    "elementos": [
+     "arte Al-Qatt",
+     "montanhas verdes",
+     "névoa"
+    ],
+    "historia": "Nas montanhas verdes de Asir, as mulheres pintam as paredes das casas com a arte Al-Qatt, de triângulos e faixas coloridas. Um triângulo amarelo sai da parede e voa até o escudo."
+   }
+  }
+ }
+}
