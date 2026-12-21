@@ -45,6 +45,7 @@
   }
   if (window.CLUBES_EXTRA) Object.assign(window.CLUBES_EXTRA, CL);
   window.CLUBES_INGLATERRA = Object.freeze(CL);
+  (window.IDENTIDADES_MAO = window.IDENTIDADES_MAO || {}).inglaterra = { nome: "Inglaterra", liga: "premier-league", clubes: CL, mostra };
 
   /* ---------- bordão ---------- */
   const MOTTO = { arsenal: "Fogo, Gunners!", liverpool: "Os Reds do Mersey", "manchester-city": "Lua azul de Manchester", "manchester-united": "Diabos Vermelhos", chelsea: "O leão azul de Londres", tottenham: "O galo do norte de Londres", bournemouth: "Cerejas da costa sul", "aston-villa": "Up the Villa!", brentford: "Zumbido do Tâmisa", brighton: "Voa, gaivota!", "coventry-city": "Céu azul de Coventry",

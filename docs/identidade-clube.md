@@ -1,6 +1,6 @@
 # Contrato de identidade de um clube
 
-Vale para todo clube de toda liga. Quem confere é `tests/identidades.mjs`; clube que não passa não entra no site.
+Vale para todo clube de toda liga. Quem confere é `tests/identidades.mjs` (todos os países: `js/clubes-<país>.js` e `js/hero-scenes-<país>.js`, registrados em `IDENTIDADES_MAO`); clube que não passa não entra no site.
 
 | Campo | O que é | Exemplo (Arsenal) |
 |---|---|---|
@@ -9,7 +9,7 @@ Vale para todo clube de toda liga. Quem confere é `tests/identidades.mjs`; club
 | `city`, `founded`, `stadium`, `nick`, `rival` | ficha, sempre com fonte | Londres, 1886, Emirates Stadium, Gunners |
 | `colors` | três cores: principal, segunda e detalhe | `#db0007`, `#ffffff`, `#023474` |
 | `kit` | padrão da camisa titular (`js/graphics.js`, `kitBg`) | `solid` |
-| `goleada` | maior vitória: gols, gols sofridos, adversário, ano | 12, 0, Loughborough, 1900 |
+| `goleada` | maior vitória: gols, gols sofridos, adversário, ano, com fonte; `null` quando não há número confiável (o GOL! fica sem o relógio do feito, nunca com número inventado) | 12, 0, Loughborough, 1900 |
 | bordão | frase curta ao lado do GOL! (`SCENES.registraMotto`) | Fogo, Gunners! |
 | GOL! | `pal` (faixa, texto da faixa, base, texto), `sym` (símbolo no lugar do "O") e `deco` (arte da faixa) | canhão |
 | cena | `HERO_SCENES.kit.pecas.reg(id, { T, init, draw })`, de 4 a 5 s, terminando no escudo | o canhão de Woolwich |

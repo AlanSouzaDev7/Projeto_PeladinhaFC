@@ -80,5 +80,87 @@
    "situacao": "aprovado",
    "em": "2026-12-20"
   }
+ },
+ "laliga": {
+  "barcelona": {
+   "situacao": "pendente",
+   "em": "2026-12-20"
+  },
+  "real-madrid": {
+   "situacao": "pendente",
+   "em": "2026-12-20"
+  },
+  "atletico-de-madrid": {
+   "situacao": "pendente",
+   "em": "2026-12-20"
+  },
+  "betis": {
+   "situacao": "pendente",
+   "em": "2026-12-20"
+  },
+  "sevilla": {
+   "situacao": "pendente",
+   "em": "2026-12-20"
+  },
+  "villarreal": {
+   "situacao": "pendente",
+   "em": "2026-12-20"
+  },
+  "real-sociedad": {
+   "situacao": "pendente",
+   "em": "2026-12-20"
+  },
+  "athletic-bilbao": {
+   "situacao": "pendente",
+   "em": "2026-12-20"
+  },
+  "alaves": {
+   "situacao": "pendente",
+   "em": "2026-12-20"
+  },
+  "espanyol": {
+   "situacao": "pendente",
+   "em": "2026-12-20"
+  },
+  "rayo-vallecano": {
+   "situacao": "pendente",
+   "em": "2026-12-20"
+  },
+  "racing-de-santander": {
+   "situacao": "pendente",
+   "em": "2026-12-20"
+  },
+  "deportivo-la-coruna": {
+   "situacao": "pendente",
+   "em": "2026-12-20"
+  },
+  "osasuna": {
+   "situacao": "pendente",
+   "em": "2026-12-20"
+  },
+  "valencia": {
+   "situacao": "pendente",
+   "em": "2026-12-20"
+  },
+  "getafe": {
+   "situacao": "pendente",
+   "em": "2026-12-20"
+  },
+  "celta-de-vigo": {
+   "situacao": "pendente",
+   "em": "2026-12-20"
+  },
+  "levante": {
+   "situacao": "pendente",
+   "em": "2026-12-20"
+  },
+  "elche": {
+   "situacao": "pendente",
+   "em": "2026-12-20"
+  },
+  "malaga": {
+   "situacao": "pendente",
+   "em": "2026-12-20"
+  }
  }
 }

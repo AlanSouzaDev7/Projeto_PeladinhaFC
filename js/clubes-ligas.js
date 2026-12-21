@@ -17,6 +17,8 @@
   const guarda = { form: {}, squads: {}, last: {} };
   let indice = null;
   const ligas = {};
+  // ligas com identidade feita à mão: os arquivos do país vêm junto (só os clubes aprovados aparecem fora da prévia)
+  const MAO = { "premier-league": ["clubes-inglaterra", "hero-scenes-inglaterra"], laliga: ["clubes-espanha", "hero-scenes-espanha"] };
   const pede = (n) => window.DADOS.carrega(n).catch(() => null);
   const carregaIndice = () => (indice ||= pede("ligas/clubes").then((d) => { if (!d?.liga) indice = null; return d; }));
 
@@ -40,7 +42,7 @@
       espn: x.espn, liga: lid, extra: true, mundo: true, idol: null, rival: null, goleada: w.goleada || null, divisao: C.nome, comps: [lid], nomes: [x.name, w.oficial].filter(Boolean),
     };
     // identidade feita à mão e aprovada pelo dono (js/clubes-inglaterra.js): ficha, cores, rival e maior goleada vêm dela
-    const mao = window.CLUBES_INGLATERRA_MOSTRA?.(x.id) ? window.CLUBES_INGLATERRA?.[x.id] : null;
+    const mao = Object.values(window.IDENTIDADES_MAO || {}).filter((p) => p.mostra(x.id)).map((p) => p.clubes[x.id]).find(Boolean) || null;
     if (mao) for (const k of ["city", "founded", "stadium", "nick", "colors", "kit", "rival", "goleada", "short"]) if (mao[k] != null) c[k] = mao[k];
     if (K) c.mascote = K.mascote({ nome: x.name, apelido: w.apelido, oficial: w.oficial });
     Object.defineProperty(c, "logo", { enumerable: true, configurable: true, get: () => (window.PLACAR_CONFIG?.escudosOficiais === true ? x.logo || undefined : undefined) });
@@ -63,7 +65,7 @@
     const ix = await carregaIndice(), lid = ix?.liga?.[id];
     if (!lid || !window.MUNDO?.tem(lid)) return null;
     // os 6 primeiros da Inglaterra têm cena, GOL! e bordão feitos à mão (aprovados em 20/12/2026)
-    const mao = lid === "premier-league" ? ["clubes-inglaterra", "hero-scenes-inglaterra"] : [];
+    const mao = MAO[lid] || [];
     await Promise.all([window.MODULOS?.carrega(["identidades-mundo", ...mao]).catch(() => null), window.DADOS.carrega("club-form").catch(() => null), window.DADOS.carrega("squads").catch(() => null)]);
     await carregaLiga(lid);
     return byId[id] || null;

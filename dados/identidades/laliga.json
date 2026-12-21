@@ -1,0 +1,317 @@
+{
+ "liga": "laliga",
+ "conferido": "2026-12-20",
+ "clubes": {
+  "barcelona": {
+   "fundacao": "1899",
+   "fontes": {
+    "clube": "https://en.wikipedia.org/wiki/FC_Barcelona"
+   },
+   "cena": {
+    "tipo": "mosaico de trencadís",
+    "elementos": [
+     "cacos de cerâmica",
+     "casario da cidade",
+     "noite"
+    ],
+    "historia": "O trencadís, o mosaico de cacos de cerâmica que Gaudí espalhou por Barcelona, é a marca da cidade do clube. Os cacos nas cores do Barça voam de todo lado, montam o mosaico e o último caco dourado voa até o escudo."
+   }
+  },
+  "real-madrid": {
+   "fundacao": "1902",
+   "fontes": {
+    "clube": "https://en.wikipedia.org/wiki/Real_Madrid_CF",
+    "recordes": "https://en.wikipedia.org/wiki/List_of_Real_Madrid_CF_records_and_statistics"
+   },
+   "cena": {
+    "tipo": "fonte de Cibeles",
+    "elementos": [
+     "jato d'água",
+     "lago da fonte",
+     "Palácio de Cibeles"
+    ],
+    "historia": "A fonte de Cibeles é onde a torcida do Real Madrid comemora os títulos. À noite, o jato d'água sobe iluminado diante do palácio, e a gota mais alta vira o escudo."
+   }
+  },
+  "atletico-de-madrid": {
+   "fundacao": "1903",
+   "fontes": {
+    "clube": "https://en.wikipedia.org/wiki/Atl%C3%A9tico_Madrid"
+   },
+   "cena": {
+    "tipo": "tecido dos colchões",
+    "elementos": [
+     "rolo listrado",
+     "telhados de Madri",
+     "estrelas"
+    ],
+    "historia": "O apelido Colchoneros vem do tecido listrado de vermelho e branco dos colchões da época, igual ao da camisa. Sobre os telhados de Madri, o tecido desenrola e o rolo voa até o escudo."
+   }
+  },
+  "betis": {
+   "fundacao": "1907",
+   "fontes": {
+    "clube": "https://en.wikipedia.org/wiki/Real_Betis",
+    "recordes": "https://en.wikipedia.org/wiki/Real_Betis"
+   },
+   "cena": {
+    "tipo": "laranjeiras do Guadalquivir",
+    "elementos": [
+     "laranjeiras",
+     "Torre del Oro",
+     "rio"
+    ],
+    "historia": "Sevilha é a cidade das laranjeiras, e a Torre del Oro guarda a beira do Guadalquivir; o verde e branco é do Betis. Ao entardecer, uma laranja cai do galho e voa até o escudo."
+   }
+  },
+  "sevilla": {
+   "fundacao": "1890",
+   "fontes": {
+    "clube": "https://en.wikipedia.org/wiki/Sevilla_FC"
+   },
+   "cena": {
+    "tipo": "Giralda e Giraldillo",
+    "elementos": [
+     "torre da Giralda",
+     "sino",
+     "cata-vento"
+    ],
+    "historia": "A Giralda, a torre da catedral de Sevilha, termina no Giraldillo, o cata-vento que gira no alto, símbolo da cidade do clube mais antigo da Espanha a disputar a liga. O sino toca, o Giraldillo gira e o seu brilho voa até o escudo."
+   }
+  },
+  "villarreal": {
+   "fundacao": "1923",
+   "fontes": {
+    "clube": "https://en.wikipedia.org/wiki/Villarreal_CF"
+   },
+   "cena": {
+    "tipo": "submarino amarelo",
+    "elementos": [
+     "casco amarelo",
+     "periscópio",
+     "bolhas"
+    ],
+    "historia": "O Villarreal é o Submarino Amarelo, apelido tirado da música dos Beatles por causa da camisa amarela. O submarino emerge no Mediterrâneo e a bolha que sobe do periscópio vira o escudo."
+   }
+  },
+  "real-sociedad": {
+   "fundacao": "1909",
+   "fontes": {
+    "clube": "https://en.wikipedia.org/wiki/Real_Sociedad"
+   },
+   "cena": {
+    "tipo": "baía da Concha",
+    "elementos": [
+     "praia em concha",
+     "montes Urgull e Igueldo",
+     "onda"
+    ],
+    "historia": "San Sebastián se abre na baía da Concha, entre os montes Urgull e Igueldo, e o clube é o Txuri-Urdin, o branco e azul. A onda quebra na praia e a espuma sobe até o escudo."
+   }
+  },
+  "athletic-bilbao": {
+   "fundacao": "1898",
+   "fontes": {
+    "clube": "https://en.wikipedia.org/wiki/Athletic_Bilbao",
+    "recordes": "https://en.wikipedia.org/wiki/Athletic_Bilbao"
+   },
+   "cena": {
+    "tipo": "arco de San Mamés",
+    "elementos": [
+     "arco iluminado",
+     "ria de Bilbau",
+     "montes"
+    ],
+    "historia": "O estádio de San Mamés é chamado de A Catedral, e o arco do antigo estádio virou o símbolo do clube fundado por bascos e operários ingleses dos estaleiros da ria. O arco acende de ponta a ponta e a luz sobe até o escudo."
+   }
+  },
+  "alaves": {
+   "fundacao": "1921",
+   "fontes": {
+    "clube": "https://en.wikipedia.org/wiki/Deportivo_Alav%C3%A9s"
+   },
+   "cena": {
+    "tipo": "vagem de fava",
+    "elementos": [
+     "vagem",
+     "horta verde",
+     "montes de Álava"
+    ],
+    "historia": "Os torcedores do Alavés são os Babazorros, os comedores de fava, apelido dos moradores de Álava. Na horta verde, a vagem se abre e uma fava voa até o escudo."
+   }
+  },
+  "espanyol": {
+   "fundacao": "1900",
+   "fontes": {
+    "clube": "https://en.wikipedia.org/wiki/RCD_Espanyol"
+   },
+   "cena": {
+    "tipo": "periquitos entre palmeiras",
+    "elementos": [
+     "periquitos",
+     "palmeiras",
+     "céu de fim de tarde"
+    ],
+    "historia": "O apelido Periquitos vem dos pássaros das palmeiras perto do antigo estádio de Sarrià, em Barcelona. O bando cruza as palmeiras e um periquito leva o escudo."
+   }
+  },
+  "rayo-vallecano": {
+   "fundacao": "1924",
+   "fontes": {
+    "clube": "https://en.wikipedia.org/wiki/Rayo_Vallecano",
+    "recordes": "https://es.wikipedia.org/wiki/Rayo_Vallecano_de_Madrid"
+   },
+   "cena": {
+    "tipo": "raio sobre Vallecas",
+    "elementos": [
+     "temporal",
+     "chuva",
+     "bairro"
+    ],
+    "historia": "O Rayo é o clube do bairro de Vallecas, em Madri, e o nome quer dizer raio. No temporal sobre o bairro, o raio cai, o céu clareia e a faísca sobe até o escudo."
+   }
+  },
+  "racing-de-santander": {
+   "fundacao": "1913",
+   "fontes": {
+    "clube": "https://en.wikipedia.org/wiki/Racing_de_Santander",
+    "recordes": "https://es.wikipedia.org/wiki/Real_Racing_Club_de_Santander"
+   },
+   "cena": {
+    "tipo": "veleiro na baía",
+    "elementos": [
+     "Palácio da Magdalena",
+     "baía de Santander",
+     "vela verde"
+    ],
+    "historia": "Santander se abre para o mar Cantábrico, com o Palácio da Magdalena na ponta da baía; o clube é verde e branco. O veleiro corta a baía e a vela verde leva o escudo."
+   }
+  },
+  "deportivo-la-coruna": {
+   "fundacao": "1906",
+   "fontes": {
+    "clube": "https://en.wikipedia.org/wiki/Deportivo_de_La_Coru%C3%B1a"
+   },
+   "cena": {
+    "tipo": "Torre de Hércules",
+    "elementos": [
+     "farol romano",
+     "facho girando",
+     "Atlântico"
+    ],
+    "historia": "A Torre de Hércules, farol romano ainda aceso, é o símbolo da Corunha, e os torcedores são os Herculinos. O facho gira sobre o Atlântico e a luz do farol vira o escudo."
+   }
+  },
+  "osasuna": {
+   "fundacao": "1920",
+   "fontes": {
+    "clube": "https://en.wikipedia.org/wiki/CA_Osasuna",
+    "recordes": "https://es.wikipedia.org/wiki/Club_Atl%C3%A9tico_Osasuna"
+   },
+   "cena": {
+    "tipo": "lenço de San Fermín",
+    "elementos": [
+     "foguetes",
+     "varandas com faixas",
+     "lenço vermelho"
+    ],
+    "historia": "Pamplona é a cidade da festa de San Fermín, do lenço vermelho no pescoço, e o Osasuna é o time dos Rojillos. Os foguetes sobem sobre as varandas e o lenço vermelho voa até o escudo."
+   }
+  },
+  "valencia": {
+   "fundacao": "1919",
+   "fontes": {
+    "clube": "https://en.wikipedia.org/wiki/Valencia_CF",
+    "recordes": "https://en.wikipedia.org/wiki/Valencia_CF"
+   },
+   "cena": {
+    "tipo": "noite das Fallas",
+    "elementos": [
+     "monumento de papel",
+     "fogo",
+     "fagulhas"
+    ],
+    "historia": "As Fallas, a festa em que Valência queima monumentos de papel, são a marca da cidade dos Ches. O monumento arde na noite e a fagulha mais alta sobe até o escudo."
+   }
+  },
+  "getafe": {
+   "fundacao": "1983",
+   "fontes": {
+    "clube": "https://en.wikipedia.org/wiki/Getafe_CF",
+    "recordes": "https://es.wikipedia.org/wiki/Getafe_Club_de_F%C3%BAtbol"
+   },
+   "cena": {
+    "tipo": "biplano do aeródromo",
+    "elementos": [
+     "pista",
+     "hangar",
+     "biplano azul"
+    ],
+    "historia": "Getafe teve o primeiro aeródromo da Espanha, berço da aviação do país, e o clube é o dos Azulones. O biplano azul decola da pista e voa até o escudo."
+   }
+  },
+  "celta-de-vigo": {
+   "fundacao": "1923",
+   "fontes": {
+    "clube": "https://en.wikipedia.org/wiki/RC_Celta_de_Vigo",
+    "recordes": "https://en.wikipedia.org/wiki/RC_Celta_de_Vigo"
+   },
+   "cena": {
+    "tipo": "trisquel na pedra",
+    "elementos": [
+     "ria de Vigo",
+     "bateias",
+     "ilhas Cíes"
+    ],
+    "historia": "O Celta leva no nome a herança celta da Galícia, e Vigo vive da ria, com as bateias de mexilhão e as ilhas Cíes. O trisquel gravado na pedra se acende e voa até o escudo."
+   }
+  },
+  "levante": {
+   "fundacao": "1909",
+   "fontes": {
+    "clube": "https://en.wikipedia.org/wiki/Levante_UD",
+    "recordes": "https://es.wikipedia.org/wiki/Levante_Uni%C3%B3n_Deportiva"
+   },
+   "cena": {
+    "tipo": "rã da horta",
+    "elementos": [
+     "horta de Valência",
+     "canal de irrigação",
+     "vaga-lumes"
+    ],
+    "historia": "Os torcedores do Levante são os Granotes, as rãs, por causa das hortas e canais em volta do primeiro campo do clube, em Valência. A rã salta do canal e voa até o escudo."
+   }
+  },
+  "elche": {
+   "fundacao": "1923",
+   "fontes": {
+    "clube": "https://en.wikipedia.org/wiki/Elche_CF",
+    "recordes": "https://es.wikipedia.org/wiki/Elche_Club_de_F%C3%BAtbol"
+   },
+   "cena": {
+    "tipo": "Palmeral de Elche",
+    "elementos": [
+     "palmeiras",
+     "pôr do sol",
+     "tâmara dourada"
+    ],
+    "historia": "O Palmeral de Elche, o maior bosque de palmeiras da Europa, é patrimônio da humanidade e símbolo da cidade dos Franjiverdes. As palmeiras balançam ao entardecer e uma tâmara dourada voa até o escudo."
+   }
+  },
+  "malaga": {
+   "fundacao": "1948",
+   "fontes": {
+    "clube": "https://en.wikipedia.org/wiki/M%C3%A1laga_CF"
+   },
+   "cena": {
+    "tipo": "cardume de boquerones",
+    "elementos": [
+     "Mediterrâneo",
+     "sol",
+     "peixes saltando"
+    ],
+    "historia": "O apelido Boquerones vem das anchovas da costa de Málaga, no Mediterrâneo. O cardume salta ao sol e o peixe mais alto voa até o escudo."
+   }
+  }
+ }
+}

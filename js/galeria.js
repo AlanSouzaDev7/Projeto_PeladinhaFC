@@ -1,6 +1,6 @@
 /* © 2026 Alan Evangelista de Souza Martins (AlanSouzaDev7). Todos os direitos reservados. Autor: Alan Evangelista de Souza Martins. Uso, cópia ou redistribuição só com autorização do autor (veja LICENSE). */
 /* ==========================================================================
-   Entre Linhas — galeria de aprovação das identidades (#/galeria/inglaterra)
+   Entre Linhas — galeria de aprovação das identidades (#/galeria/<país>: inglaterra, espanha...)
    Só para o dono, e só na prévia: exige PLACAR_CONFIG.galeria = true, que o site oficial não tem (js/config.js).
    Um clube por vez: cena de abertura com o GOL!, cartão, cortina, botões no tema do clube, ficha com as fontes e, no fim,
    um clube da Série A como referência de qualidade.
@@ -10,7 +10,10 @@
   const esc = (t) => window.SEG.esc(t);
   const { crest, kitBg, display, onColor } = window.GFX;
   const REF = ["flamengo", "cruzeiro", "botafogo"]; // referência da Série A
-  const LOTES = { inglaterra: { nome: "Inglaterra", lista: () => Object.values(window.CLUBES_INGLATERRA || {}), dados: "dados/identidades/premier-league.json" } };
+  // um lote por país com identidade feita à mão (js/clubes-<país>.js registra em IDENTIDADES_MAO)
+  const LOTES = new Proxy({}, { get: (_, k) => { const x = window.IDENTIDADES_MAO?.[k]; return x && { nome: x.nome, lista: () => Object.values(x.clubes), dados: `dados/identidades/${x.liga}.json` }; },
+    has: (_, k) => !!window.IDENTIDADES_MAO?.[k] });
+  const daMao = (cid) => Object.values(window.IDENTIDADES_MAO || {}).map((x) => x.clubes[cid]).find(Boolean);
   const fichas = {};
 
   function hero(c) {
@@ -24,16 +27,16 @@
   const cartao = (c) => `<div class="club-card gl-cartao" style="--k1:${esc(c.colors[0])};--k2:${esc(c.colors[1])}"><div class="kit-bg" style="background:${kitBg(c)}"></div><div class="crest-wrap">${crest(c, 80)}</div><div class="info"><h3>${esc(c.abbr)}</h3><p><span>${esc(window.SCENES.motto(c.id) || c.nick)}</span><span>${esc(c.city)}</span></p></div></div>`;
 
   function page(id) {
-    const lote = Object.hasOwn(LOTES, id || "") ? LOTES[id] : null;
+    const lote = (id || "") in LOTES ? LOTES[id] : null;
     if (!window.PLACAR_CONFIG?.galeria || !lote) return `<div class="empty" style="padding:120px 0"><h1 class="display">Página não encontrada</h1><p><a href="#/" style="color:var(--ink)">Voltar ao início</a></p></div>`;
     const l = lote.lista();
-    return `<div class="page-head"><div><div class="eyebrow">Galeria de aprovação · só na prévia</div><h1>${esc(lote.nome)}</h1><p>Primeiro lote: ${l.length} clubes. Toque num clube para ver a cena dele do começo; use "Ver de novo" para repetir.</p></div></div>
+    return `<div class="page-head"><div><div class="eyebrow">Galeria de aprovação · só na prévia</div><h1>${esc(lote.nome)}</h1><p>${l.length} clubes. Toque num clube para ver a cena dele do começo; use "Ver de novo" para repetir.</p></div></div>
       <div class="chips gl-clubes">${l.map((c, i) => `<button type="button" class="chip${i ? "" : " on"}" data-gl="${esc(c.id)}">${crest(c, 22)} ${esc(c.abbr)}</button>`).join("")}</div>
       <div class="chips gl-clubes"><span class="gl-rot">Referência da Série A:</span>${REF.map((x) => `<button type="button" class="chip" data-gl="${x}">${crest(window.PD.byId[x], 22)} ${esc(window.PD.byId[x].abbr)}</button>`).join("")}</div>
       <div data-galeria="${esc(id)}"></div>`;
   }
   function mostra(el, cid) {
-    const c = window.CLUBES_INGLATERRA?.[cid] || window.PD.byId[cid], f = fichas[el.dataset.galeria]?.clubes?.[cid], cor = display(c), rival = window.CLUBES_INGLATERRA?.[c.rival] || window.PD.byId[c.rival];
+    const c = daMao(cid) || window.PD.byId[cid], f = fichas[el.dataset.galeria]?.clubes?.[cid], cor = display(c), rival = daMao(c.rival) || window.PD.byId[c.rival];
     el.dataset.atual = cid;
     const linha = (a, b, u) => `<tr><th scope="row">${a}</th><td>${esc(b)}</td><td>${u ? `<a href="${esc(window.SEG.url(u))}" target="_blank" rel="noopener noreferrer" style="color:var(--ink)">fonte</a>` : ""}</td></tr>`;
     el.innerHTML = `${hero(c)}
@@ -43,7 +46,7 @@
         <div class="card"><div class="card-h">Tema da página</div><div class="gl-tema" style="--accent:${cor};--on-accent:${onColor(cor)}"><span class="gl-aba">Elenco</span><button type="button" class="gl-bt">Montar o meu ${esc(c.abbr)}</button><div class="gl-cores">${c.colors.map((x) => `<span><i style="background:${esc(x)}"></i>${esc(x)}</span>`).join("")}</div></div></div>
       </div>
       ${f ? `<div class="card"><div class="card-h">A ideia da cena</div><p class="gl-ideia">${esc(f.cena.historia)}</p></div>
-      <div class="card"><div class="card-h">Ficha</div><table class="table gl-ficha"><tbody>${linha("Fundação", f.fundacao, f.fontes.clube)}${linha("Estádio", c.stadium, f.fontes.clube)}${linha("Apelido", c.nick, f.fontes.clube)}${linha("Rival principal", rival?.name || "", f.fontes.clube)}${linha("Maior vitória", `${c.goleada[0]} a ${c.goleada[1]} no ${c.goleada[2]}, em ${c.goleada[3]}`, f.fontes.recordes)}</tbody></table></div>` : `<div class="source">Clube da Série A, só para comparar o nível do desenho.</div>`}`;
+      <div class="card"><div class="card-h">Ficha</div><table class="table gl-ficha"><tbody>${linha("Fundação", f.fundacao, f.fontes.clube)}${linha("Estádio", c.stadium, f.fontes.clube)}${linha("Apelido", c.nick, f.fontes.clube)}${linha("Rival principal", rival?.name || "", f.fontes.clube)}${linha("Maior vitória", c.goleada ? `${c.goleada[0]} a ${c.goleada[1]} no ${c.goleada[2]}, em ${c.goleada[3]}` : "sem número confiável na Wikipédia: o GOL! fica sem o relógio do feito", c.goleada ? f.fontes.recordes : null)}</tbody></table></div>` : `<div class="source">Clube da Série A, só para comparar o nível do desenho.</div>`}`;
     window.HERO_SCENES.mount(el); window.GOALBUG.mount(el);
   }
   function mount(root) {
