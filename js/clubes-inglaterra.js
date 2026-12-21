@@ -33,7 +33,8 @@
     ["sunderland", "Sunderland", "SUN", "Sunderland", "Sunderland", 1879, "Stadium of Light", "Black Cats", ["#eb172b", "#ffffff", "#211e1e"], "vstripes", 366, "newcastle", [11, 1, "Fairfield", "1895"]],
   ];
   // só os aprovados pelo dono (dados/identidades/aprovacoes.json) aparecem no site; na prévia (galeria ligada), todos
-  const APROVADOS = ["arsenal", "liverpool", "manchester-city", "manchester-united", "chelsea", "tottenham"];
+  const APROVADOS = ["arsenal", "liverpool", "manchester-city", "manchester-united", "chelsea", "tottenham", // lote 1 (20/12/2026)
+    "bournemouth", "aston-villa", "brentford", "brighton", "coventry-city", "crystal-palace", "everton", "fulham", "hull-city", "ipswich-town", "leeds", "newcastle", "nottingham-forest", "sunderland"]; // lote 2 (20/12/2026)
   const mostra = (id) => !!window.PLACAR_CONFIG?.galeria || APROVADOS.includes(id);
   window.CLUBES_INGLATERRA_MOSTRA = mostra;
   const CL = {};
