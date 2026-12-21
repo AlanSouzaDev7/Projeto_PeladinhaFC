@@ -66,8 +66,21 @@ for (const f of ["identidades.js", "identidades-mundo.js"]) {
   for (const m of t.matchAll(/"cidadeFoto":(\{[^}]*\})/g)) { const c = JSON.parse(m[1]); if (fs.existsSync(path.join(RAIZ, c.src))) ja.set(c.pagina, c); }
 }
 // a cidade da sugestão tem que ser a da ficha do clube (San Lorenzo é de Buenos Aires, não de Catamarca) e não um centro de treinamento
-const toks = (s) => semAc(s).toLowerCase().split(/[^a-z0-9]+/).filter((w) => w.length > 3 && !["commune", "comuna", "city", "cidade", "ciudad"].includes(w));
-const cidadeOk = (x, ficha) => !/entra[iî]nement|training|centro de treino|ciudad deportiva/i.test(x.cidade || "") && (!ficha.cidade || !x.cidade || toks(x.cidade).some((w) => toks(ficha.cidade).includes(w)));
+const toks = (s) => semAc(s).toLowerCase().split(/[^a-z0-9]+/).filter((w) => w.length > 2 && !["commune", "comuna", "city", "cidade", "ciudad"].includes(w));
+// cidade conferida à mão nas identidades (js/clubes-*.js): vale mais que a do Wikidata, que às vezes traz o CT ou o estádio
+const CONFERIDA = (() => {
+  const ids = JSON.parse(fs.readFileSync(path.join(RAIZ, "dados", "ligas", "clubes.json"), "utf8")).ids, porSid = {}, out = {};
+  for (const f of fs.readdirSync(path.join(RAIZ, "js")).filter((n) => /^clubes-[a-z-]+\.js$/.test(n))) {
+    const t = fs.readFileSync(path.join(RAIZ, "js", f), "utf8");
+    for (const m of t.matchAll(/^\s+\[(?:"[a-z0-9]+", )?"([a-z0-9-]+)", "[^"]*", "[A-Z0-9]{3}", "[^"]*", "([^"]+)", \d{4},/gm)) porSid[m[1]] = m[2];
+  }
+  for (const [espn, sid] of Object.entries(ids)) if (porSid[sid]) out[espn] = porSid[sid];
+  return out;
+})();
+const nomeDe = (x) => x.cidadeFixa || x.cidade || "";
+const naoCidade = (s) => /entra[iî]nement|training|centro de treino|ciudad deportiva|\b(parc|park|parque|stade|stadium|estadio|estádio|arena)\b/i.test(s);
+const casa = (a, b) => toks(a).some((w) => toks(b).includes(w));
+const cidadeOk = (x, ficha) => !naoCidade(x.cidade || "") && (CONFERIDA[x.id] && (casa(x.cidade || "", CONFERIDA[x.id]) || casa(x.cidadeFixa || "", CONFERIDA[x.id])) || (!x.cidadeFixa || !CONFERIDA[x.id]) && (!/entra[iî]nement|training|centro de treino|ciudad deportiva/i.test(x.cidade || "") && (!ficha.cidade || !x.cidade || toks(x.cidade).some((w) => toks(ficha.cidade).includes(w)))));
 // recusadas na conferência (21/12/2026), por id ESPN
 const RECUSA = {
   "112": "Lazio: a sugestão é de Formello, onde fica o CT; o clube é de Roma",
@@ -80,6 +93,51 @@ const RECUSA = {
 const RECUSA_FOTO = {
   "189:2": "New England Revolution: torcida no estádio, não a cidade",
   "9723:2": "Portland Timbers: close de rosas, não a cidade",
+  "18:1": "San Lorenzo: foto de satélite",
+  "4:1": "Belgrano (Córdoba): colagem com placa de texto",
+  "336:1": "Stoke City: colagem com placa de texto",
+  "273:2": "Lorient: estrutura de ferro, não a cidade",
+  "274:1": "Montpellier: colagem com close de estátua",
+  "352:2": "Wrexham: foto de um cavalo",
+  "374:2": "Derby County: fachada com placa",
+  "381:2": "Norwich City: rua com pessoas de perto",
+  "3243:1": "Reims: colagem com estádio",
+  "4050:2": "Cremonese: close de detalhe de pedra",
+  "7732:1": "Dunkerque: colagem com placa de memorial",
+  "7845:2": "San Martín (San Juan): interior com pessoas",
+  "9786:1": "All Boys: foto de satélite",
+  "10060:1": "Barracas Central: foto de satélite",
+  "11989:2": "Central Córdoba: close de escultura",
+  "11990:2": "Mitre (Santiago del Estero): close de escultura",
+  "17702:1": "Deportivo Riestra: foto de satélite",
+  "17832:1": "Louisville City FC: colagem com corrida de cavalos",
+  "18284:2": "Güemes: close de escultura",
+  "19145:1": "Racing (Córdoba): colagem com placa de texto",
+  "18459:1": "Al-Taawoun: campo vazio, não a cidade",
+  "21833:2": "Abha: praça em baixa qualidade",
+  "21964:1": "Al-Hazem: foto de satélite",
+  "22028:1": "Al-Kholood: foto de satélite",
+  "18:2": "San Lorenzo: troncos de árvore",
+  "9786:2": "All Boys: troncos de árvore",
+  "10060:2": "Barracas Central: troncos de árvore",
+  "17702:2": "Deportivo Riestra: troncos de árvore",
+  "274:2": "Montpellier: fachada de perto",
+  "336:2": "Stoke City: eclusa de canal, não a cidade",
+  "18:3": "San Lorenzo: telhados com árvores secas",
+  "10060:3": "Barracas Central: telhados com árvores secas",
+  "17702:3": "Deportivo Riestra: telhados com árvores secas",
+  "18:1": "San Lorenzo: a busca caiu na província de Buenos Aires, não na capital",
+  "18:4": "San Lorenzo: a busca caiu na província de Buenos Aires, não na capital",
+  "18:5": "San Lorenzo: a busca caiu na província de Buenos Aires, não na capital",
+  "18:6": "San Lorenzo: a busca caiu na província de Buenos Aires, não na capital",
+  "10060:1": "Barracas Central: a busca caiu na província de Buenos Aires, não na capital",
+  "10060:4": "Barracas Central: a busca caiu na província de Buenos Aires, não na capital",
+  "10060:5": "Barracas Central: a busca caiu na província de Buenos Aires, não na capital",
+  "10060:6": "Barracas Central: a busca caiu na província de Buenos Aires, não na capital",
+  "17702:1": "Deportivo Riestra: a busca caiu na província de Buenos Aires, não na capital",
+  "17702:4": "Deportivo Riestra: a busca caiu na província de Buenos Aires, não na capital",
+  "17702:5": "Deportivo Riestra: a busca caiu na província de Buenos Aires, não na capital",
+  "17702:6": "Deportivo Riestra: a busca caiu na província de Buenos Aires, não na capital",
 };
 const MIN_LARG = 960; // menor que isso fica borrada no fundo da cena
 let novas = 0, reuso = 0, nenhuma = 0, semFicha = [], erros = [], recusadas = [];
@@ -100,10 +158,15 @@ for (const [id, x] of Object.entries(sug)) {
   if (n === "nenhuma") { if (ficha) delete ficha.cidadeFoto; nenhuma++; continue; }
   const f = x.fotos?.[n - 1];
   if (!f || !f.livre) continue;
+  const algumaBoa = (x.fotos || []).some((p, i) => p.livre && p.larg >= MIN_LARG && !RECUSA_FOTO[`${id}:${i + 1}`]);
+  if (!algumaBoa && esc[id] == null && ficha && CONFERIDA[id]) {
+    const viz = Object.entries(fichas.clubes).find(([k, v]) => k !== id && v.cidadeFoto && CONFERIDA[k] && semAc(CONFERIDA[k]).toLowerCase() === semAc(CONFERIDA[id]).toLowerCase() && !Object.keys(RECUSA_FOTO).some((r) => r.startsWith(`${k}:`) && fichas.clubes[k].cidadeFoto.pagina === (sug[k]?.fotos?.[Number(r.split(":")[1]) - 1]?.pagina)));
+    if (viz) { ficha.cidadeFoto = { ...viz[1].cidadeFoto }; reuso++; console.log(`ok ${x.liga} · ${x.nome} · mesma foto de ${viz[1].nome || viz[0]} (mesma cidade)`); continue; }
+  }
   // cidade corrigida à mão (scripts/cidades-ligas.mjs, CIDADE_FIXA): a busca foi refeita e a recusa antiga não vale mais
   if (ficha && esc[id] == null && RECUSA[id] && !x.cidadeFixa) { delete ficha.cidadeFoto; recusadas.push(RECUSA[id]); continue; }
   if (ficha && esc[id] == null && RECUSA_FOTO[`${id}:${n}`]) { delete ficha.cidadeFoto; recusadas.push(RECUSA_FOTO[`${id}:${n}`]); continue; }
-  if (ficha && (!x.cidade || (!x.cidadeFixa && !cidadeOk(x, ficha)) || f.larg < MIN_LARG)) { delete ficha.cidadeFoto; recusadas.push(`${x.nome} (${f.larg < MIN_LARG ? `foto ${n} com ${f.larg} px` : `cidade ${x.cidade || "vazia"} não confere`})`); continue; }
+  if (ficha && (!x.cidade || !cidadeOk(x, ficha) || f.larg < MIN_LARG)) { delete ficha.cidadeFoto; recusadas.push(`${x.nome} (${f.larg < MIN_LARG ? `foto ${n} com ${f.larg} px` : `cidade ${x.cidade || "vazia"} não confere`})`); continue; }
   if (!ficha) { semFicha.push(x.nome); continue; }
   try {
     if (ficha.cidadeFoto?.pagina === f.pagina && fs.existsSync(path.join(RAIZ, ficha.cidadeFoto.src))) { ficha.cidadeFoto.autor = limpaAutor(f.autor); reuso++; continue; }
