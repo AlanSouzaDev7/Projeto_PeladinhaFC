@@ -29,7 +29,7 @@
     ["union-berlin", "Union Berlin", "FCU", "Union", "Berlim", 1966, "An der Alten Försterei", "Die Eisernen", ["#d4011d", "#ffffff", "#f6d300"], "solid", 598, "hertha", null],
     ["borussia-monchengladbach", "Borussia Mönchengladbach", "BMG", "Gladbach", "Mönchengladbach", 1900, "Borussia-Park", "Die Fohlen", ["#111111", "#ffffff", "#1a9145"], "solid", 268, "colonia", [12, 0, "Borussia Dortmund", "1978"]],
   ];
-  const APROVADOS = [];
+  const APROVADOS = L.map((x) => x[0]); // todos aprovados pelo dono em 21/12/2026
   const mostra = (id) => !!window.PLACAR_CONFIG?.galeria || APROVADOS.includes(id);
   const CL = {};
   for (const [id, name, short, abbr, city, founded, stadium, nick, colors, kit, espn, rival, goleada] of L) {

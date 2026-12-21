@@ -41,7 +41,7 @@
     ["sporting-kansas-city", "Sporting Kansas City", "SKC", "Sporting KC", "Kansas City", 1995, "Sporting Park", "Sporting", ["#002f65", "#91b0d5", "#ffffff"], "solid", 186, "st-louis-city-sc", null],
     ["cf-montreal", "CF Montréal", "MTL", "Montréal", "Montreal", 2010, "Stade Saputo", "Les Bleus", ["#0033a1", "#111111", "#ffffff"], "solid", 9720, "toronto-fc", null, "Canadá"],
   ];
-  const APROVADOS = [];
+  const APROVADOS = L.map((x) => x[0]); // todos aprovados pelo dono em 21/12/2026
   const mostra = (id) => !!window.PLACAR_CONFIG?.galeria || APROVADOS.includes(id);
   const CL = {};
   for (const [id, name, short, abbr, city, founded, stadium, nick, colors, kit, espn, rival, goleada, pais = "Estados Unidos"] of L) {

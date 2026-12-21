@@ -29,7 +29,7 @@
     ["al-fateh", "Al-Fateh", "FAT", "Al-Fateh", "Al-Ahsa", 1958, "Al-Fateh Club Stadium", "Al-Namouthaji", ["#2e68b3", "#72ad6b", "#ffffff"], "solid", 13033, "hajer", null],
     ["abha", "Abha", "ABH", "Abha", "Abha", 1966, "Prince Sultan bin Abdulaziz", "Al-Ghazal", ["#003974", "#ffd200", "#ffffff"], "solid", 21833, "damac", null],
   ];
-  const APROVADOS = [];
+  const APROVADOS = L.map((x) => x[0]); // todos aprovados pelo dono em 21/12/2026
   const mostra = (id) => !!window.PLACAR_CONFIG?.galeria || APROVADOS.includes(id);
   const CL = {};
   for (const [id, name, short, abbr, city, founded, stadium, nick, colors, kit, espn, rival, goleada] of L) {

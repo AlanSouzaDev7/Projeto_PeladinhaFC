@@ -165,975 +165,1290 @@
  },
  "serie-a-italia": {
   "lazio": {
-   "situacao": "pendente"
+   "situacao": "aprovado",
+   "em": "2026-12-21"
   },
   "inter-de-milao": {
-   "situacao": "pendente"
+   "situacao": "aprovado",
+   "em": "2026-12-21"
   },
   "milan": {
-   "situacao": "pendente"
+   "situacao": "aprovado",
+   "em": "2026-12-21"
   },
   "roma": {
-   "situacao": "pendente"
+   "situacao": "aprovado",
+   "em": "2026-12-21"
   },
   "como": {
-   "situacao": "pendente"
+   "situacao": "aprovado",
+   "em": "2026-12-21"
   },
   "juventus": {
-   "situacao": "pendente"
+   "situacao": "aprovado",
+   "em": "2026-12-21"
   },
   "frosinone": {
-   "situacao": "pendente"
+   "situacao": "aprovado",
+   "em": "2026-12-21"
   },
   "bologna": {
-   "situacao": "pendente"
+   "situacao": "aprovado",
+   "em": "2026-12-21"
   },
   "atalanta": {
-   "situacao": "pendente"
+   "situacao": "aprovado",
+   "em": "2026-12-21"
   },
   "napoli": {
-   "situacao": "pendente"
+   "situacao": "aprovado",
+   "em": "2026-12-21"
   },
   "torino": {
-   "situacao": "pendente"
+   "situacao": "aprovado",
+   "em": "2026-12-21"
   },
   "monza": {
-   "situacao": "pendente"
+   "situacao": "aprovado",
+   "em": "2026-12-21"
   },
   "cagliari": {
-   "situacao": "pendente"
+   "situacao": "aprovado",
+   "em": "2026-12-21"
   },
   "genoa": {
-   "situacao": "pendente"
+   "situacao": "aprovado",
+   "em": "2026-12-21"
   },
   "sassuolo": {
-   "situacao": "pendente"
+   "situacao": "aprovado",
+   "em": "2026-12-21"
   },
   "lecce": {
-   "situacao": "pendente"
+   "situacao": "aprovado",
+   "em": "2026-12-21"
   },
   "fiorentina": {
-   "situacao": "pendente"
+   "situacao": "aprovado",
+   "em": "2026-12-21"
   },
   "udinese": {
-   "situacao": "pendente"
+   "situacao": "aprovado",
+   "em": "2026-12-21"
   },
   "venezia": {
-   "situacao": "pendente"
+   "situacao": "aprovado",
+   "em": "2026-12-21"
   },
   "parma": {
-   "situacao": "pendente"
+   "situacao": "aprovado",
+   "em": "2026-12-21"
   }
  },
  "bundesliga": {
   "bayer-leverkusen": {
-   "situacao": "pendente"
+   "situacao": "aprovado",
+   "em": "2026-12-21"
   },
   "freiburg": {
-   "situacao": "pendente"
+   "situacao": "aprovado",
+   "em": "2026-12-21"
   },
   "borussia-dortmund": {
-   "situacao": "pendente"
+   "situacao": "aprovado",
+   "em": "2026-12-21"
   },
   "bayern-de-munique": {
-   "situacao": "pendente"
+   "situacao": "aprovado",
+   "em": "2026-12-21"
   },
   "rb-leipzig": {
-   "situacao": "pendente"
+   "situacao": "aprovado",
+   "em": "2026-12-21"
   },
   "augsburg": {
-   "situacao": "pendente"
+   "situacao": "aprovado",
+   "em": "2026-12-21"
   },
   "elversberg": {
-   "situacao": "pendente"
+   "situacao": "aprovado",
+   "em": "2026-12-21"
   },
   "eintracht-frankfurt": {
-   "situacao": "pendente"
+   "situacao": "aprovado",
+   "em": "2026-12-21"
   },
   "hoffenheim": {
-   "situacao": "pendente"
+   "situacao": "aprovado",
+   "em": "2026-12-21"
   },
   "werder-bremen": {
-   "situacao": "pendente"
+   "situacao": "aprovado",
+   "em": "2026-12-21"
   },
   "colonia": {
-   "situacao": "pendente"
+   "situacao": "aprovado",
+   "em": "2026-12-21"
   },
   "mainz": {
-   "situacao": "pendente"
+   "situacao": "aprovado",
+   "em": "2026-12-21"
   },
   "stuttgart": {
-   "situacao": "pendente"
+   "situacao": "aprovado",
+   "em": "2026-12-21"
   },
   "hamburgo": {
-   "situacao": "pendente"
+   "situacao": "aprovado",
+   "em": "2026-12-21"
   },
   "paderborn": {
-   "situacao": "pendente"
+   "situacao": "aprovado",
+   "em": "2026-12-21"
   },
   "schalke-04": {
-   "situacao": "pendente"
+   "situacao": "aprovado",
+   "em": "2026-12-21"
   },
   "union-berlin": {
-   "situacao": "pendente"
+   "situacao": "aprovado",
+   "em": "2026-12-21"
   },
   "borussia-monchengladbach": {
-   "situacao": "pendente"
+   "situacao": "aprovado",
+   "em": "2026-12-21"
   }
  },
  "ligue-1": {
   "psg": {
-   "situacao": "pendente"
+   "situacao": "aprovado",
+   "em": "2026-12-21"
   },
   "olympique-de-marselha": {
-   "situacao": "pendente"
+   "situacao": "aprovado",
+   "em": "2026-12-21"
   },
   "paris-fc": {
-   "situacao": "pendente"
+   "situacao": "aprovado",
+   "em": "2026-12-21"
   },
   "lyon": {
-   "situacao": "pendente"
+   "situacao": "aprovado",
+   "em": "2026-12-21"
   },
   "monaco": {
-   "situacao": "pendente"
+   "situacao": "aprovado",
+   "em": "2026-12-21"
   },
   "rennes": {
-   "situacao": "pendente"
+   "situacao": "aprovado",
+   "em": "2026-12-21"
   },
   "lille": {
-   "situacao": "pendente"
+   "situacao": "aprovado",
+   "em": "2026-12-21"
   },
   "lorient": {
-   "situacao": "pendente"
+   "situacao": "aprovado",
+   "em": "2026-12-21"
   },
   "brest": {
-   "situacao": "pendente"
+   "situacao": "aprovado",
+   "em": "2026-12-21"
   },
   "lens": {
-   "situacao": "pendente"
+   "situacao": "aprovado",
+   "em": "2026-12-21"
   },
   "nice": {
-   "situacao": "pendente"
+   "situacao": "aprovado",
+   "em": "2026-12-21"
   },
   "toulouse": {
-   "situacao": "pendente"
+   "situacao": "aprovado",
+   "em": "2026-12-21"
   },
   "le-mans": {
-   "situacao": "pendente"
+   "situacao": "aprovado",
+   "em": "2026-12-21"
   },
   "troyes": {
-   "situacao": "pendente"
+   "situacao": "aprovado",
+   "em": "2026-12-21"
   },
   "estrasburgo": {
-   "situacao": "pendente"
+   "situacao": "aprovado",
+   "em": "2026-12-21"
   },
   "auxerre": {
-   "situacao": "pendente"
+   "situacao": "aprovado",
+   "em": "2026-12-21"
   },
   "angers": {
-   "situacao": "pendente"
+   "situacao": "aprovado",
+   "em": "2026-12-21"
   },
   "le-havre": {
-   "situacao": "pendente"
+   "situacao": "aprovado",
+   "em": "2026-12-21"
   }
  },
  "liga-portugal": {
   "porto": {
-   "situacao": "pendente"
+   "situacao": "aprovado",
+   "em": "2026-12-21"
   },
   "benfica": {
-   "situacao": "pendente"
+   "situacao": "aprovado",
+   "em": "2026-12-21"
   },
   "sporting": {
-   "situacao": "pendente"
+   "situacao": "aprovado",
+   "em": "2026-12-21"
   },
   "santa-clara": {
-   "situacao": "pendente"
+   "situacao": "aprovado",
+   "em": "2026-12-21"
   },
   "gil-vicente": {
-   "situacao": "pendente"
+   "situacao": "aprovado",
+   "em": "2026-12-21"
   },
   "arouca": {
-   "situacao": "pendente"
+   "situacao": "aprovado",
+   "em": "2026-12-21"
   },
   "braga": {
-   "situacao": "pendente"
+   "situacao": "aprovado",
+   "em": "2026-12-21"
   },
   "academico-de-viseu": {
-   "situacao": "pendente"
+   "situacao": "aprovado",
+   "em": "2026-12-21"
   },
   "alverca": {
-   "situacao": "pendente"
+   "situacao": "aprovado",
+   "em": "2026-12-21"
   },
   "famalicao": {
-   "situacao": "pendente"
+   "situacao": "aprovado",
+   "em": "2026-12-21"
   },
   "nacional-da-madeira": {
-   "situacao": "pendente"
+   "situacao": "aprovado",
+   "em": "2026-12-21"
   },
   "moreirense": {
-   "situacao": "pendente"
+   "situacao": "aprovado",
+   "em": "2026-12-21"
   },
   "estrela-da-amadora": {
-   "situacao": "pendente"
+   "situacao": "aprovado",
+   "em": "2026-12-21"
   },
   "vitoria-de-guimaraes": {
-   "situacao": "pendente"
+   "situacao": "aprovado",
+   "em": "2026-12-21"
   },
   "rio-ave": {
-   "situacao": "pendente"
+   "situacao": "aprovado",
+   "em": "2026-12-21"
   },
   "casa-pia": {
-   "situacao": "pendente"
+   "situacao": "aprovado",
+   "em": "2026-12-21"
   },
   "maritimo": {
-   "situacao": "pendente"
+   "situacao": "aprovado",
+   "em": "2026-12-21"
   },
   "estoril": {
-   "situacao": "pendente"
+   "situacao": "aprovado",
+   "em": "2026-12-21"
   }
  },
  "saudi-pro-league": {
   "al-hilal": {
-   "situacao": "pendente"
+   "situacao": "aprovado",
+   "em": "2026-12-21"
   },
   "al-nassr": {
-   "situacao": "pendente"
+   "situacao": "aprovado",
+   "em": "2026-12-21"
   },
   "al-qadsiah": {
-   "situacao": "pendente"
+   "situacao": "aprovado",
+   "em": "2026-12-21"
   },
   "al-ahli": {
-   "situacao": "pendente"
+   "situacao": "aprovado",
+   "em": "2026-12-21"
   },
   "al-ittihad": {
-   "situacao": "pendente"
+   "situacao": "aprovado",
+   "em": "2026-12-21"
   },
   "al-shabab": {
-   "situacao": "pendente"
+   "situacao": "aprovado",
+   "em": "2026-12-21"
   },
   "neom": {
-   "situacao": "pendente"
+   "situacao": "aprovado",
+   "em": "2026-12-21"
   },
   "al-kholood": {
-   "situacao": "pendente"
+   "situacao": "aprovado",
+   "em": "2026-12-21"
   },
   "al-ettifaq": {
-   "situacao": "pendente"
+   "situacao": "aprovado",
+   "em": "2026-12-21"
   },
   "al-diriyah": {
-   "situacao": "pendente"
+   "situacao": "aprovado",
+   "em": "2026-12-21"
   },
   "al-khaleej": {
-   "situacao": "pendente"
+   "situacao": "aprovado",
+   "em": "2026-12-21"
   },
   "al-fayha": {
-   "situacao": "pendente"
+   "situacao": "aprovado",
+   "em": "2026-12-21"
   },
   "al-faisaly": {
-   "situacao": "pendente"
+   "situacao": "aprovado",
+   "em": "2026-12-21"
   },
   "al-hazem": {
-   "situacao": "pendente"
+   "situacao": "aprovado",
+   "em": "2026-12-21"
   },
   "al-riyadh": {
-   "situacao": "pendente"
+   "situacao": "aprovado",
+   "em": "2026-12-21"
   },
   "al-taawoun": {
-   "situacao": "pendente"
+   "situacao": "aprovado",
+   "em": "2026-12-21"
   },
   "al-fateh": {
-   "situacao": "pendente"
+   "situacao": "aprovado",
+   "em": "2026-12-21"
   },
   "abha": {
-   "situacao": "pendente"
+   "situacao": "aprovado",
+   "em": "2026-12-21"
   }
  },
  "mls": {
   "nashville-sc": {
-   "situacao": "pendente"
+   "situacao": "aprovado",
+   "em": "2026-12-21"
   },
   "vancouver-whitecaps": {
-   "situacao": "pendente"
+   "situacao": "aprovado",
+   "em": "2026-12-21"
   },
   "inter-miami-cf": {
-   "situacao": "pendente"
+   "situacao": "aprovado",
+   "em": "2026-12-21"
   },
   "new-england-revolution": {
-   "situacao": "pendente"
+   "situacao": "aprovado",
+   "em": "2026-12-21"
   },
   "fc-dallas": {
-   "situacao": "pendente"
+   "situacao": "aprovado",
+   "em": "2026-12-21"
   },
   "chicago-fire-fc": {
-   "situacao": "pendente"
+   "situacao": "aprovado",
+   "em": "2026-12-21"
   },
   "charlotte-fc": {
-   "situacao": "pendente"
+   "situacao": "aprovado",
+   "em": "2026-12-21"
   },
   "st-louis-city-sc": {
-   "situacao": "pendente"
+   "situacao": "aprovado",
+   "em": "2026-12-21"
   },
   "san-jose-earthquakes": {
-   "situacao": "pendente"
+   "situacao": "aprovado",
+   "em": "2026-12-21"
   },
   "houston-dynamo-fc": {
-   "situacao": "pendente"
+   "situacao": "aprovado",
+   "em": "2026-12-21"
   },
   "philadelphia-union": {
-   "situacao": "pendente"
+   "situacao": "aprovado",
+   "em": "2026-12-21"
   },
   "columbus-crew": {
-   "situacao": "pendente"
+   "situacao": "aprovado",
+   "em": "2026-12-21"
   },
   "lafc": {
-   "situacao": "pendente"
+   "situacao": "aprovado",
+   "em": "2026-12-21"
   },
   "portland-timbers": {
-   "situacao": "pendente"
+   "situacao": "aprovado",
+   "em": "2026-12-21"
   },
   "orlando-city-sc": {
-   "situacao": "pendente"
+   "situacao": "aprovado",
+   "em": "2026-12-21"
   },
   "seattle-sounders-fc": {
-   "situacao": "pendente"
+   "situacao": "aprovado",
+   "em": "2026-12-21"
   },
   "fc-cincinnati": {
-   "situacao": "pendente"
+   "situacao": "aprovado",
+   "em": "2026-12-21"
   },
   "real-salt-lake": {
-   "situacao": "pendente"
+   "situacao": "aprovado",
+   "em": "2026-12-21"
   },
   "minnesota-united-fc": {
-   "situacao": "pendente"
+   "situacao": "aprovado",
+   "em": "2026-12-21"
   },
   "la-galaxy": {
-   "situacao": "pendente"
+   "situacao": "aprovado",
+   "em": "2026-12-21"
   },
   "colorado-rapids": {
-   "situacao": "pendente"
+   "situacao": "aprovado",
+   "em": "2026-12-21"
   },
   "red-bull-new-york": {
-   "situacao": "pendente"
+   "situacao": "aprovado",
+   "em": "2026-12-21"
   },
   "new-york-city-fc": {
-   "situacao": "pendente"
+   "situacao": "aprovado",
+   "em": "2026-12-21"
   },
   "toronto-fc": {
-   "situacao": "pendente"
+   "situacao": "aprovado",
+   "em": "2026-12-21"
   },
   "san-diego-fc": {
-   "situacao": "pendente"
+   "situacao": "aprovado",
+   "em": "2026-12-21"
   },
   "austin-fc": {
-   "situacao": "pendente"
+   "situacao": "aprovado",
+   "em": "2026-12-21"
   },
   "atlanta-united-fc": {
-   "situacao": "pendente"
+   "situacao": "aprovado",
+   "em": "2026-12-21"
   },
   "d-c-united": {
-   "situacao": "pendente"
+   "situacao": "aprovado",
+   "em": "2026-12-21"
   },
   "sporting-kansas-city": {
-   "situacao": "pendente"
+   "situacao": "aprovado",
+   "em": "2026-12-21"
   },
   "cf-montreal": {
-   "situacao": "pendente"
+   "situacao": "aprovado",
+   "em": "2026-12-21"
   }
  },
  "liga-argentina": {
   "boca-juniors": {
-   "situacao": "pendente"
+   "situacao": "aprovado",
+   "em": "2026-12-21"
   },
   "river-plate": {
-   "situacao": "pendente"
+   "situacao": "aprovado",
+   "em": "2026-12-21"
   },
   "racing-club": {
-   "situacao": "pendente"
+   "situacao": "aprovado",
+   "em": "2026-12-21"
   },
   "independiente": {
-   "situacao": "pendente"
+   "situacao": "aprovado",
+   "em": "2026-12-21"
   },
   "san-lorenzo": {
-   "situacao": "pendente"
+   "situacao": "aprovado",
+   "em": "2026-12-21"
   },
   "estudiantes-de-la-plata": {
-   "situacao": "pendente"
+   "situacao": "aprovado",
+   "em": "2026-12-21"
   },
   "gimnasia-la-plata": {
-   "situacao": "pendente"
+   "situacao": "aprovado",
+   "em": "2026-12-21"
   },
   "velez-sarsfield": {
-   "situacao": "pendente"
+   "situacao": "aprovado",
+   "em": "2026-12-21"
   },
   "huracan": {
-   "situacao": "pendente"
+   "situacao": "aprovado",
+   "em": "2026-12-21"
   },
   "lanus": {
-   "situacao": "pendente"
+   "situacao": "aprovado",
+   "em": "2026-12-21"
   },
   "banfield": {
-   "situacao": "pendente"
+   "situacao": "aprovado",
+   "em": "2026-12-21"
   },
   "argentinos-juniors": {
-   "situacao": "pendente"
+   "situacao": "aprovado",
+   "em": "2026-12-21"
   },
   "rosario-central": {
-   "situacao": "pendente"
+   "situacao": "aprovado",
+   "em": "2026-12-21"
   },
   "newell-s-old-boys": {
-   "situacao": "pendente"
+   "situacao": "aprovado",
+   "em": "2026-12-21"
   },
   "talleres-cordoba": {
-   "situacao": "pendente"
+   "situacao": "aprovado",
+   "em": "2026-12-21"
   },
   "belgrano-cordoba": {
-   "situacao": "pendente"
+   "situacao": "aprovado",
+   "em": "2026-12-21"
   },
   "instituto-cordoba": {
-   "situacao": "pendente"
+   "situacao": "aprovado",
+   "em": "2026-12-21"
   },
   "union-santa-fe": {
-   "situacao": "pendente"
+   "situacao": "aprovado",
+   "em": "2026-12-21"
   },
   "gimnasia-mendoza": {
-   "situacao": "pendente"
+   "situacao": "aprovado",
+   "em": "2026-12-21"
   },
   "independiente-rivadavia": {
-   "situacao": "pendente"
+   "situacao": "aprovado",
+   "em": "2026-12-21"
   },
   "defensa-y-justicia": {
-   "situacao": "pendente"
+   "situacao": "aprovado",
+   "em": "2026-12-21"
   },
   "sarmiento-junin": {
-   "situacao": "pendente"
+   "situacao": "aprovado",
+   "em": "2026-12-21"
   },
   "tigre": {
-   "situacao": "pendente"
+   "situacao": "aprovado",
+   "em": "2026-12-21"
   },
   "platense": {
-   "situacao": "pendente"
+   "situacao": "aprovado",
+   "em": "2026-12-21"
   },
   "atletico-tucuman": {
-   "situacao": "pendente"
+   "situacao": "aprovado",
+   "em": "2026-12-21"
   },
   "central-cordoba": {
-   "situacao": "pendente"
+   "situacao": "aprovado",
+   "em": "2026-12-21"
   },
   "deportivo-riestra": {
-   "situacao": "pendente"
+   "situacao": "aprovado",
+   "em": "2026-12-21"
   },
   "aldosivi": {
-   "situacao": "pendente"
+   "situacao": "aprovado",
+   "em": "2026-12-21"
   },
   "estudiantes-de-rio-cuarto": {
-   "situacao": "pendente"
+   "situacao": "aprovado",
+   "em": "2026-12-21"
   },
   "barracas-central": {
-   "situacao": "pendente"
+   "situacao": "aprovado",
+   "em": "2026-12-21"
   }
  },
  "championship": {
   "middlesbrough": {
-   "situacao": "pendente"
+   "situacao": "aprovado",
+   "em": "2026-12-21"
   },
   "wolverhampton": {
-   "situacao": "pendente"
+   "situacao": "aprovado",
+   "em": "2026-12-21"
   },
   "west-bromwich": {
-   "situacao": "pendente"
+   "situacao": "aprovado",
+   "em": "2026-12-21"
   },
   "stoke-city": {
-   "situacao": "pendente"
+   "situacao": "aprovado",
+   "em": "2026-12-21"
   },
   "birmingham-city": {
-   "situacao": "pendente"
+   "situacao": "aprovado",
+   "em": "2026-12-21"
   },
   "southampton": {
-   "situacao": "pendente"
+   "situacao": "aprovado",
+   "em": "2026-12-21"
   },
   "swansea-city": {
-   "situacao": "pendente"
+   "situacao": "aprovado",
+   "em": "2026-12-21"
   },
   "west-ham": {
-   "situacao": "pendente"
+   "situacao": "aprovado",
+   "em": "2026-12-21"
   },
   "norwich-city": {
-   "situacao": "pendente"
+   "situacao": "aprovado",
+   "em": "2026-12-21"
   },
   "sheffield-united": {
-   "situacao": "pendente"
+   "situacao": "aprovado",
+   "em": "2026-12-21"
   },
   "queens-park-rangers": {
-   "situacao": "pendente"
+   "situacao": "aprovado",
+   "em": "2026-12-21"
   },
   "wrexham": {
-   "situacao": "pendente"
+   "situacao": "aprovado",
+   "em": "2026-12-21"
   },
   "bolton-wanderers": {
-   "situacao": "pendente"
+   "situacao": "aprovado",
+   "em": "2026-12-21"
   },
   "portsmouth": {
-   "situacao": "pendente"
+   "situacao": "aprovado",
+   "em": "2026-12-21"
   },
   "blackburn-rovers": {
-   "situacao": "pendente"
+   "situacao": "aprovado",
+   "em": "2026-12-21"
   },
   "cardiff-city": {
-   "situacao": "pendente"
+   "situacao": "aprovado",
+   "em": "2026-12-21"
   },
   "charlton-athletic": {
-   "situacao": "pendente"
+   "situacao": "aprovado",
+   "em": "2026-12-21"
   },
   "millwall": {
-   "situacao": "pendente"
+   "situacao": "aprovado",
+   "em": "2026-12-21"
   },
   "lincoln-city": {
-   "situacao": "pendente"
+   "situacao": "aprovado",
+   "em": "2026-12-21"
   },
   "watford": {
-   "situacao": "pendente"
+   "situacao": "aprovado",
+   "em": "2026-12-21"
   },
   "derby-county": {
-   "situacao": "pendente"
+   "situacao": "aprovado",
+   "em": "2026-12-21"
   },
   "bristol-city": {
-   "situacao": "pendente"
+   "situacao": "aprovado",
+   "em": "2026-12-21"
   },
   "burnley": {
-   "situacao": "pendente"
+   "situacao": "aprovado",
+   "em": "2026-12-21"
   },
   "preston-north-end": {
-   "situacao": "pendente"
+   "situacao": "aprovado",
+   "em": "2026-12-21"
   }
  },
  "laliga-2": {
   "castellon": {
-   "situacao": "pendente"
+   "situacao": "aprovado",
+   "em": "2026-12-21"
   },
   "almeria": {
-   "situacao": "pendente"
+   "situacao": "aprovado",
+   "em": "2026-12-21"
   },
   "burgos": {
-   "situacao": "pendente"
+   "situacao": "aprovado",
+   "em": "2026-12-21"
   },
   "eibar": {
-   "situacao": "pendente"
+   "situacao": "aprovado",
+   "em": "2026-12-21"
   },
   "mallorca": {
-   "situacao": "pendente"
+   "situacao": "aprovado",
+   "em": "2026-12-21"
   },
   "granada": {
-   "situacao": "pendente"
+   "situacao": "aprovado",
+   "em": "2026-12-21"
   },
   "girona": {
-   "situacao": "pendente"
+   "situacao": "aprovado",
+   "em": "2026-12-21"
   },
   "cordoba": {
-   "situacao": "pendente"
+   "situacao": "aprovado",
+   "em": "2026-12-21"
   },
   "real-valladolid": {
-   "situacao": "pendente"
+   "situacao": "aprovado",
+   "em": "2026-12-21"
   },
   "sporting-de-gijon": {
-   "situacao": "pendente"
+   "situacao": "aprovado",
+   "em": "2026-12-21"
   },
   "las-palmas": {
-   "situacao": "pendente"
+   "situacao": "aprovado",
+   "em": "2026-12-21"
   },
   "real-oviedo": {
-   "situacao": "pendente"
+   "situacao": "aprovado",
+   "em": "2026-12-21"
   },
   "sabadell": {
-   "situacao": "pendente"
+   "situacao": "aprovado",
+   "em": "2026-12-21"
   },
   "tenerife": {
-   "situacao": "pendente"
+   "situacao": "aprovado",
+   "em": "2026-12-21"
   },
   "fc-andorra": {
-   "situacao": "pendente"
+   "situacao": "aprovado",
+   "em": "2026-12-21"
   },
   "eldense": {
-   "situacao": "pendente"
+   "situacao": "aprovado",
+   "em": "2026-12-21"
   },
   "leganes": {
-   "situacao": "pendente"
+   "situacao": "aprovado",
+   "em": "2026-12-21"
   },
   "albacete": {
-   "situacao": "pendente"
+   "situacao": "aprovado",
+   "em": "2026-12-21"
   },
   "real-sociedad-b": {
-   "situacao": "pendente"
+   "situacao": "aprovado",
+   "em": "2026-12-21"
   },
   "celta-fortuna": {
-   "situacao": "pendente"
+   "situacao": "aprovado",
+   "em": "2026-12-21"
   },
   "cadiz": {
-   "situacao": "pendente"
+   "situacao": "aprovado",
+   "em": "2026-12-21"
   },
   "ceuta": {
-   "situacao": "pendente"
+   "situacao": "aprovado",
+   "em": "2026-12-21"
   }
  },
  "serie-b-italia": {
   "palermo": {
-   "situacao": "pendente"
+   "situacao": "aprovado",
+   "em": "2026-12-21"
   },
   "modena": {
-   "situacao": "pendente"
+   "situacao": "aprovado",
+   "em": "2026-12-21"
   },
   "mantova": {
-   "situacao": "pendente"
+   "situacao": "aprovado",
+   "em": "2026-12-21"
   },
   "sudtirol": {
-   "situacao": "pendente"
+   "situacao": "aprovado",
+   "em": "2026-12-21"
   },
   "avellino": {
-   "situacao": "pendente"
+   "situacao": "aprovado",
+   "em": "2026-12-21"
   },
   "ascoli": {
-   "situacao": "pendente"
+   "situacao": "aprovado",
+   "em": "2026-12-21"
   },
   "carrarese": {
-   "situacao": "pendente"
+   "situacao": "aprovado",
+   "em": "2026-12-21"
   },
   "benevento": {
-   "situacao": "pendente"
+   "situacao": "aprovado",
+   "em": "2026-12-21"
   },
   "pisa": {
-   "situacao": "pendente"
+   "situacao": "aprovado",
+   "em": "2026-12-21"
   },
   "sampdoria": {
-   "situacao": "pendente"
+   "situacao": "aprovado",
+   "em": "2026-12-21"
   },
   "hellas-verona": {
-   "situacao": "pendente"
+   "situacao": "aprovado",
+   "em": "2026-12-21"
   },
   "cremonese": {
-   "situacao": "pendente"
+   "situacao": "aprovado",
+   "em": "2026-12-21"
   },
   "cesena": {
-   "situacao": "pendente"
+   "situacao": "aprovado",
+   "em": "2026-12-21"
   },
   "arezzo": {
-   "situacao": "pendente"
+   "situacao": "aprovado",
+   "em": "2026-12-21"
   },
   "catanzaro": {
-   "situacao": "pendente"
+   "situacao": "aprovado",
+   "em": "2026-12-21"
   },
   "padova": {
-   "situacao": "pendente"
+   "situacao": "aprovado",
+   "em": "2026-12-21"
   },
   "juve-stabia": {
-   "situacao": "pendente"
+   "situacao": "aprovado",
+   "em": "2026-12-21"
   },
   "virtus-entella": {
-   "situacao": "pendente"
+   "situacao": "aprovado",
+   "em": "2026-12-21"
   },
   "empoli": {
-   "situacao": "pendente"
+   "situacao": "aprovado",
+   "em": "2026-12-21"
   },
   "vicenza": {
-   "situacao": "pendente"
+   "situacao": "aprovado",
+   "em": "2026-12-21"
   }
  },
  "bundesliga-2": {
   "hertha-berlim": {
-   "situacao": "pendente"
+   "situacao": "aprovado",
+   "em": "2026-12-21"
   },
   "magdeburg": {
-   "situacao": "pendente"
+   "situacao": "aprovado",
+   "em": "2026-12-21"
   },
   "wolfsburg": {
-   "situacao": "pendente"
+   "situacao": "aprovado",
+   "em": "2026-12-21"
   },
   "nuremberg": {
-   "situacao": "pendente"
+   "situacao": "aprovado",
+   "em": "2026-12-21"
   },
   "kaiserslautern": {
-   "situacao": "pendente"
+   "situacao": "aprovado",
+   "em": "2026-12-21"
   },
   "bochum": {
-   "situacao": "pendente"
+   "situacao": "aprovado",
+   "em": "2026-12-21"
   },
   "dynamo-dresden": {
-   "situacao": "pendente"
+   "situacao": "aprovado",
+   "em": "2026-12-21"
   },
   "heidenheim": {
-   "situacao": "pendente"
+   "situacao": "aprovado",
+   "em": "2026-12-21"
   },
   "hannover-96": {
-   "situacao": "pendente"
+   "situacao": "aprovado",
+   "em": "2026-12-21"
   },
   "arminia-bielefeld": {
-   "situacao": "pendente"
+   "situacao": "aprovado",
+   "em": "2026-12-21"
   },
   "st-pauli": {
-   "situacao": "pendente"
+   "situacao": "aprovado",
+   "em": "2026-12-21"
   },
   "darmstadt": {
-   "situacao": "pendente"
+   "situacao": "aprovado",
+   "em": "2026-12-21"
   },
   "eintracht-braunschweig": {
-   "situacao": "pendente"
+   "situacao": "aprovado",
+   "em": "2026-12-21"
   },
   "holstein-kiel": {
-   "situacao": "pendente"
+   "situacao": "aprovado",
+   "em": "2026-12-21"
   },
   "energie-cottbus": {
-   "situacao": "pendente"
+   "situacao": "aprovado",
+   "em": "2026-12-21"
   },
   "osnabruck": {
-   "situacao": "pendente"
+   "situacao": "aprovado",
+   "em": "2026-12-21"
   },
   "greuther-furth": {
-   "situacao": "pendente"
+   "situacao": "aprovado",
+   "em": "2026-12-21"
   },
   "karlsruher": {
-   "situacao": "pendente"
+   "situacao": "aprovado",
+   "em": "2026-12-21"
   }
  },
  "ligue-2": {
   "saint-etienne": {
-   "situacao": "pendente"
+   "situacao": "aprovado",
+   "em": "2026-12-21"
   },
   "nancy": {
-   "situacao": "pendente"
+   "situacao": "aprovado",
+   "em": "2026-12-21"
   },
   "reims": {
-   "situacao": "pendente"
+   "situacao": "aprovado",
+   "em": "2026-12-21"
   },
   "montpellier": {
-   "situacao": "pendente"
+   "situacao": "aprovado",
+   "em": "2026-12-21"
   },
   "dunkerque": {
-   "situacao": "pendente"
+   "situacao": "aprovado",
+   "em": "2026-12-21"
   },
   "metz": {
-   "situacao": "pendente"
+   "situacao": "aprovado",
+   "em": "2026-12-21"
   },
   "red-star": {
-   "situacao": "pendente"
+   "situacao": "aprovado",
+   "em": "2026-12-21"
   },
   "dijon": {
-   "situacao": "pendente"
+   "situacao": "aprovado",
+   "em": "2026-12-21"
   },
   "pau": {
-   "situacao": "pendente"
+   "situacao": "aprovado",
+   "em": "2026-12-21"
   },
   "annecy": {
-   "situacao": "pendente"
+   "situacao": "aprovado",
+   "em": "2026-12-21"
   },
   "boulogne": {
-   "situacao": "pendente"
+   "situacao": "aprovado",
+   "em": "2026-12-21"
   },
   "nantes": {
-   "situacao": "pendente"
+   "situacao": "aprovado",
+   "em": "2026-12-21"
   },
   "guingamp": {
-   "situacao": "pendente"
+   "situacao": "aprovado",
+   "em": "2026-12-21"
   },
   "rodez": {
-   "situacao": "pendente"
+   "situacao": "aprovado",
+   "em": "2026-12-21"
   },
   "sochaux": {
-   "situacao": "pendente"
+   "situacao": "aprovado",
+   "em": "2026-12-21"
   },
   "laval": {
-   "situacao": "pendente"
+   "situacao": "aprovado",
+   "em": "2026-12-21"
   },
   "clermont": {
-   "situacao": "pendente"
+   "situacao": "aprovado",
+   "em": "2026-12-21"
   },
   "grenoble": {
-   "situacao": "pendente"
+   "situacao": "aprovado",
+   "em": "2026-12-21"
   }
  },
  "usl-championship": {
   "tampa-bay-rowdies": {
-   "situacao": "pendente"
+   "situacao": "aprovado",
+   "em": "2026-12-21"
   },
   "charleston-battery": {
-   "situacao": "pendente"
+   "situacao": "aprovado",
+   "em": "2026-12-21"
   },
   "new-mexico-united": {
-   "situacao": "pendente"
+   "situacao": "aprovado",
+   "em": "2026-12-21"
   },
   "detroit-city-fc": {
-   "situacao": "pendente"
+   "situacao": "aprovado",
+   "em": "2026-12-21"
   },
   "sacramento-republic-fc": {
-   "situacao": "pendente"
+   "situacao": "aprovado",
+   "em": "2026-12-21"
   },
   "el-paso-locomotive-fc": {
-   "situacao": "pendente"
+   "situacao": "aprovado",
+   "em": "2026-12-21"
   },
   "lexington": {
-   "situacao": "pendente"
+   "situacao": "aprovado",
+   "em": "2026-12-21"
   },
   "louisville-city-fc": {
-   "situacao": "pendente"
+   "situacao": "aprovado",
+   "em": "2026-12-21"
   },
   "colorado-springs-switchbacks": {
-   "situacao": "pendente"
+   "situacao": "aprovado",
+   "em": "2026-12-21"
   },
   "pittsburgh-riverhounds": {
-   "situacao": "pendente"
+   "situacao": "aprovado",
+   "em": "2026-12-21"
   },
   "san-antonio-fc": {
-   "situacao": "pendente"
+   "situacao": "aprovado",
+   "em": "2026-12-21"
   },
   "fc-tulsa": {
-   "situacao": "pendente"
+   "situacao": "aprovado",
+   "em": "2026-12-21"
   },
   "hartford-athletic": {
-   "situacao": "pendente"
+   "situacao": "aprovado",
+   "em": "2026-12-21"
   },
   "rhode-island-fc": {
-   "situacao": "pendente"
+   "situacao": "aprovado",
+   "em": "2026-12-21"
   },
   "phoenix-rising-fc": {
-   "situacao": "pendente"
+   "situacao": "aprovado",
+   "em": "2026-12-21"
   },
   "orange-county-sc": {
-   "situacao": "pendente"
+   "situacao": "aprovado",
+   "em": "2026-12-21"
   },
   "oakland-roots": {
-   "situacao": "pendente"
+   "situacao": "aprovado",
+   "em": "2026-12-21"
   },
   "las-vegas-lights-fc": {
-   "situacao": "pendente"
+   "situacao": "aprovado",
+   "em": "2026-12-21"
   },
   "miami-fc": {
-   "situacao": "pendente"
+   "situacao": "aprovado",
+   "em": "2026-12-21"
   },
   "indy-eleven": {
-   "situacao": "pendente"
+   "situacao": "aprovado",
+   "em": "2026-12-21"
   },
   "loudoun-united-fc": {
-   "situacao": "pendente"
+   "situacao": "aprovado",
+   "em": "2026-12-21"
   },
   "birmingham-legion-fc": {
-   "situacao": "pendente"
+   "situacao": "aprovado",
+   "em": "2026-12-21"
   },
   "monterey-bay": {
-   "situacao": "pendente"
+   "situacao": "aprovado",
+   "em": "2026-12-21"
   },
   "brooklyn-fc": {
-   "situacao": "pendente"
+   "situacao": "aprovado",
+   "em": "2026-12-21"
   },
   "sporting-jax": {
-   "situacao": "pendente"
+   "situacao": "aprovado",
+   "em": "2026-12-21"
   }
  },
  "primera-nacional": {
   "godoy-cruz": {
-   "situacao": "pendente"
+   "situacao": "aprovado",
+   "em": "2026-12-21"
   },
   "ferro-carril-oeste": {
-   "situacao": "pendente"
+   "situacao": "aprovado",
+   "em": "2026-12-21"
   },
   "atlanta": {
-   "situacao": "pendente"
+   "situacao": "aprovado",
+   "em": "2026-12-21"
   },
   "deportivo-moron": {
-   "situacao": "pendente"
+   "situacao": "aprovado",
+   "em": "2026-12-21"
   },
   "temperley": {
-   "situacao": "pendente"
+   "situacao": "aprovado",
+   "em": "2026-12-21"
   },
   "tristan-suarez": {
-   "situacao": "pendente"
+   "situacao": "aprovado",
+   "em": "2026-12-21"
   },
   "deportivo-madryn": {
-   "situacao": "pendente"
+   "situacao": "aprovado",
+   "em": "2026-12-21"
   },
   "colon-santa-fe": {
-   "situacao": "pendente"
+   "situacao": "aprovado",
+   "em": "2026-12-21"
   },
   "gimnasia-y-esgrima-jujuy": {
-   "situacao": "pendente"
+   "situacao": "aprovado",
+   "em": "2026-12-21"
   },
   "midland": {
-   "situacao": "pendente"
+   "situacao": "aprovado",
+   "em": "2026-12-21"
   },
   "deportivo-maipu": {
-   "situacao": "pendente"
+   "situacao": "aprovado",
+   "em": "2026-12-21"
   },
   "colegiales": {
-   "situacao": "pendente"
+   "situacao": "aprovado",
+   "em": "2026-12-21"
   },
   "gimnasia-y-tiro-salta": {
-   "situacao": "pendente"
+   "situacao": "aprovado",
+   "em": "2026-12-21"
   },
   "san-martin-san-juan": {
-   "situacao": "pendente"
+   "situacao": "aprovado",
+   "em": "2026-12-21"
   },
   "almirante-brown": {
-   "situacao": "pendente"
+   "situacao": "aprovado",
+   "em": "2026-12-21"
   },
   "ciudad-de-bolivar": {
-   "situacao": "pendente"
+   "situacao": "aprovado",
+   "em": "2026-12-21"
   },
   "estudiantes-buenos-aires": {
-   "situacao": "pendente"
+   "situacao": "aprovado",
+   "em": "2026-12-21"
   },
   "atletico-de-rafaela": {
-   "situacao": "pendente"
+   "situacao": "aprovado",
+   "em": "2026-12-21"
   },
   "san-martin-tucuman": {
-   "situacao": "pendente"
+   "situacao": "aprovado",
+   "em": "2026-12-21"
   },
   "chaco-for-ever": {
-   "situacao": "pendente"
+   "situacao": "aprovado",
+   "em": "2026-12-21"
   },
   "agropecuario": {
-   "situacao": "pendente"
+   "situacao": "aprovado",
+   "em": "2026-12-21"
   },
   "quilmes": {
-   "situacao": "pendente"
+   "situacao": "aprovado",
+   "em": "2026-12-21"
   },
   "los-andes": {
-   "situacao": "pendente"
+   "situacao": "aprovado",
+   "em": "2026-12-21"
   },
   "chacarita-juniors": {
-   "situacao": "pendente"
+   "situacao": "aprovado",
+   "em": "2026-12-21"
   },
   "almagro": {
-   "situacao": "pendente"
+   "situacao": "aprovado",
+   "em": "2026-12-21"
   },
   "san-telmo": {
-   "situacao": "pendente"
+   "situacao": "aprovado",
+   "em": "2026-12-21"
   },
   "all-boys": {
-   "situacao": "pendente"
+   "situacao": "aprovado",
+   "em": "2026-12-21"
   },
   "racing-cordoba": {
-   "situacao": "pendente"
+   "situacao": "aprovado",
+   "em": "2026-12-21"
   },
   "mitre-santiago-del-estero": {
-   "situacao": "pendente"
+   "situacao": "aprovado",
+   "em": "2026-12-21"
   },
   "defensores-de-belgrano": {
-   "situacao": "pendente"
+   "situacao": "aprovado",
+   "em": "2026-12-21"
   },
   "patronato": {
-   "situacao": "pendente"
+   "situacao": "aprovado",
+   "em": "2026-12-21"
   },
   "central-norte": {
-   "situacao": "pendente"
+   "situacao": "aprovado",
+   "em": "2026-12-21"
   },
   "nueva-chicago": {
-   "situacao": "pendente"
+   "situacao": "aprovado",
+   "em": "2026-12-21"
   },
   "acassuso": {
-   "situacao": "pendente"
+   "situacao": "aprovado",
+   "em": "2026-12-21"
   },
   "san-miguel": {
-   "situacao": "pendente"
+   "situacao": "aprovado",
+   "em": "2026-12-21"
   },
   "guemes": {
-   "situacao": "pendente"
+   "situacao": "aprovado",
+   "em": "2026-12-21"
   }
  }
 }

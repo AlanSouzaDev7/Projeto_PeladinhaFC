@@ -15,7 +15,7 @@ window.PLACAR_CONFIG = {
   intervalo: 15,
   /* ligas: ids de js/ligas.js das ligas de fora já aprovadas pelo dono (ex.: ["premier-league", "championship"]). Vazio: só o
      Brasil aparece nos menus. */
-  ligas: [],
+  ligas: ["premier-league", "championship", "laliga", "laliga-2", "serie-a-italia", "serie-b-italia", "bundesliga", "bundesliga-2", "ligue-1", "ligue-2", "liga-portugal", "saudi-pro-league", "mls", "usl-championship", "liga-argentina", "primera-nacional"],
   /* hinos: reservado. O alerta de gol é silencioso desde 24/11/2026 (o som do gol saiu do site); se um dia voltar,
      aqui entram os ids dos clubes com o instrumental do hino LICENCIADO em media/hinos/<id>.mp3. */
   hinos: [],

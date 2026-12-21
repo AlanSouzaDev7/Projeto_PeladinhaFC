@@ -185,7 +185,7 @@
     ["argentina2", "guemes", "Güemes", "GUE", "Güemes", "Santiago del Estero", 1932, "Arturo Miranda", "Gaucho", ["#0055a5", "#ffffff", "#111111"], "solid", 18284, "Os gaúchos de Güemes", "tarde", "campo", "bandeira"],
   ];
   const mostraDe = (aprovados) => (id) => !!window.PLACAR_CONFIG?.galeria || aprovados.includes(id);
-  const APROVADOS = []; // ids aprovados pelo dono
+  const APROVADOS = L.map((x) => x[1]); // todos aprovados pelo dono em 21/12/2026
   const mostra = mostraDe(APROVADOS);
   const POR_PAIS = {}, MOTTO = {}, ESCOLHA = {};
   for (const [p, id, name, short, abbr, city, founded, stadium, nick, colors, kit, espn, motto, ceu, marco, pers] of L) {

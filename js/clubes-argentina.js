@@ -41,7 +41,7 @@
     ["estudiantes-de-rio-cuarto", "Estudiantes de Río Cuarto", "ERC", "Estudiantes RC", "Río Cuarto", 1912, "Antonio Candini", "Celeste", ["#3aa0e0", "#ffffff", "#111111"], "solid", 19685, "atenas-rio-cuarto", null],
     ["barracas-central", "Barracas Central", "BCE", "Barracas", "Buenos Aires", 1904, "Claudio Chiqui Tapia", "Guapo", ["#e2001a", "#ffffff", "#111111"], "solid", 10060, "deportivo-riestra", null],
   ];
-  const APROVADOS = [];
+  const APROVADOS = L.map((x) => x[0]); // todos aprovados pelo dono em 21/12/2026
   const mostra = (id) => !!window.PLACAR_CONFIG?.galeria || APROVADOS.includes(id);
   const CL = {};
   for (const [id, name, short, abbr, city, founded, stadium, nick, colors, kit, espn, rival, goleada] of L) {
