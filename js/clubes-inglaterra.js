@@ -32,6 +32,10 @@
     ["nottingham-forest", "Nottingham Forest", "NFO", "Nott'm Forest", "Nottingham", 1865, "City Ground", "Tricky Trees", ["#dd0000", "#ffffff", "#1a1a1a"], "solid", 393, "derby-county", [14, 0, "Clapton", "1891"]],
     ["sunderland", "Sunderland", "SUN", "Sunderland", "Sunderland", 1879, "Stadium of Light", "Black Cats", ["#eb172b", "#ffffff", "#211e1e"], "vstripes", 366, "newcastle", [11, 1, "Fairfield", "1895"]],
   ];
+  // só os aprovados pelo dono (dados/identidades/aprovacoes.json) aparecem no site; na prévia (galeria ligada), todos
+  const APROVADOS = ["arsenal", "liverpool", "manchester-city", "manchester-united", "chelsea", "tottenham"];
+  const mostra = (id) => !!window.PLACAR_CONFIG?.galeria || APROVADOS.includes(id);
+  window.CLUBES_INGLATERRA_MOSTRA = mostra;
   const CL = {};
   for (const [id, name, short, abbr, city, founded, stadium, nick, colors, kit, espn, rival, goleada] of L) {
     const c = { id, name, short, abbr, city, uf: "Inglaterra", pais: "Inglaterra", liga: "premier-league", founded, stadium, nick, colors, kit, espn: String(espn), rival, goleada, extra: true, idol: null, nomes: [name, abbr] };
@@ -45,7 +49,7 @@
   const MOTTO = { arsenal: "Fogo, Gunners!", liverpool: "Os Reds do Mersey", "manchester-city": "Lua azul de Manchester", "manchester-united": "Diabos Vermelhos", chelsea: "O leão azul de Londres", tottenham: "O galo do norte de Londres", bournemouth: "Cerejas da costa sul", "aston-villa": "Up the Villa!", brentford: "Zumbido do Tâmisa", brighton: "Voa, gaivota!", "coventry-city": "Céu azul de Coventry",
     "crystal-palace": "Palácio de cristal, águia no ar", everton: "Doce como caramelo", fulham: "O chalé do rio", "hull-city": "Rugido do Humber", "ipswich-town": "Trator ligado!",
     leeds: "Marching on Together", newcastle: "Asas sobre o Tyne", "nottingham-forest": "Flecha de Sherwood", sunderland: "Gatos pretos do Wear" };
-  for (const [id, m] of Object.entries(MOTTO)) window.SCENES?.registraMotto?.(id, m);
+  for (const [id, m] of Object.entries(MOTTO)) if (mostra(id)) window.SCENES?.registraMotto?.(id, m);
 
   /* ---------- placar do GOL! ---------- */
   const G = window.GOALBUG;
@@ -135,5 +139,5 @@
       sym: `<path d="M-12 20 V-16 M-12 -16 L18 -8 M-12 -16 L-18 -6 M-12 -2 L18 -8" stroke="#fff" stroke-width="3" fill="none"/><path d="M14 -8 V6" stroke="#fff" stroke-width="1.6"/><path d="M10 6 h8 v4 h-8 Z" fill="#fff"/><path d="M-20 20 H0" stroke="#fff" stroke-width="3"/>`,
       deco: () => `${[0, 1, 2].map((i) => `<path class="dk" style="--k:${i}" d="M${214 + i * 58} 90 V30 L${250 + i * 58} 40 M${214 + i * 58} 30 L${206 + i * 58} 44" stroke="#fff" stroke-width="4" fill="none"/>`).join("")}<path class="dk" style="--k:3" d="M200 82 H372" stroke="#fff" stroke-width="3"/>` },
   };
-  for (const [id, g] of Object.entries(GOL)) G.registra(id, { ...g, feito: [...CL[id].goleada, "maior vitória do clube em jogo oficial (Wikipédia)"] });
+  for (const [id, g] of Object.entries(GOL)) if (mostra(id)) G.registra(id, { ...g, feito: [...CL[id].goleada, "maior vitória do clube em jogo oficial (Wikipédia)"] });
 })();

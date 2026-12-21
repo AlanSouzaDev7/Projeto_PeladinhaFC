@@ -9,7 +9,9 @@
   const K = window.HERO_SCENES?.kit;
   if (!K?.pecas) return;
   const { clamp, lerp, span, ease, rand } = K;
-  const { sky, glow, starfield, stars, waves, shimmer, sun, bird, rooster, particles, raios, nevoa, toCrest, reg, ridge, drawRidge } = K.pecas;
+  const { sky, glow, starfield, stars, waves, shimmer, sun, bird, rooster, particles, raios, nevoa, toCrest, ridge, drawRidge } = K.pecas;
+  // cena de clube ainda não aprovado pelo dono só aparece na prévia (js/clubes-inglaterra.js, CLUBES_INGLATERRA_MOSTRA)
+  const reg = (id, cena) => { if (window.CLUBES_INGLATERRA_MOSTRA?.(id) ?? true) K.pecas.reg(id, cena); };
   const TAU = Math.PI * 2, fim = (t, a = 4.6, b = 5.1) => 1 - span(t, a, b);
   const tam = (w, h) => Math.min(h / 330, w / 560); // a cena acompanha a faixa; só a chegada acompanha o escudo (L.cs)
   const bloco = (ctx, x, y, w, h, cor) => { ctx.fillStyle = cor; ctx.fillRect(x, y, w, h); };

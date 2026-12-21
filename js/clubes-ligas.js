@@ -40,7 +40,7 @@
       espn: x.espn, liga: lid, extra: true, mundo: true, idol: null, rival: null, goleada: w.goleada || null, divisao: C.nome, comps: [lid], nomes: [x.name, w.oficial].filter(Boolean),
     };
     // identidade feita à mão e aprovada pelo dono (js/clubes-inglaterra.js): ficha, cores, rival e maior goleada vêm dela
-    const mao = window.CLUBES_INGLATERRA?.[x.id];
+    const mao = window.CLUBES_INGLATERRA_MOSTRA?.(x.id) ? window.CLUBES_INGLATERRA?.[x.id] : null;
     if (mao) for (const k of ["city", "founded", "stadium", "nick", "colors", "kit", "rival", "goleada", "short"]) if (mao[k] != null) c[k] = mao[k];
     if (K) c.mascote = K.mascote({ nome: x.name, apelido: w.apelido, oficial: w.oficial });
     Object.defineProperty(c, "logo", { enumerable: true, configurable: true, get: () => (window.PLACAR_CONFIG?.escudosOficiais === true ? x.logo || undefined : undefined) });
