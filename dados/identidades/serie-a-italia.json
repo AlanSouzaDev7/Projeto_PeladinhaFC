@@ -1,0 +1,313 @@
+{
+ "liga": "serie-a-italia",
+ "conferido": "2026-12-20",
+ "clubes": {
+  "lazio": {
+   "fundacao": "1900",
+   "fontes": {
+    "clube": "https://en.wikipedia.org/wiki/SS_Lazio",
+    "recordes": "https://en.wikipedia.org/wiki/List_of_SS_Lazio_records_and_statistics"
+   },
+   "cena": {
+    "tipo": "águia sobre Roma",
+    "elementos": [
+     "águia em voo",
+     "pinheiros e casario de Roma",
+     "céu azul-celeste"
+    ],
+    "historia": "A águia é o símbolo da Lazio, e antes dos jogos no Olímpico uma águia de verdade voa sobre a torcida. Na cena, ela atravessa o céu de Roma nas cores biancocelesti e pousa no escudo."
+   }
+  },
+  "inter-de-milao": {
+   "fundacao": "1908",
+   "fontes": {
+    "clube": "https://en.wikipedia.org/wiki/Inter_Milan",
+    "recordes": "https://en.wikipedia.org/wiki/List_of_Inter_Milan_records_and_statistics"
+   },
+   "cena": {
+    "tipo": "relógio da meia-noite",
+    "elementos": [
+     "relógio dourado",
+     "céu estrelado",
+     "casario de Milão"
+    ],
+    "historia": "A Inter nasceu em 1908 no restaurante L'Orologio, em Milão, e as cores lembram a noite com estrelas. Os ponteiros do relógio chegam à meia-noite, o céu acende em azul e uma estrela desce até o escudo."
+   }
+  },
+  "milan": {
+   "fundacao": "1899",
+   "fontes": {
+    "clube": "https://en.wikipedia.org/wiki/AC_Milan",
+    "recordes": "https://it.wikipedia.org/wiki/Associazione_Calcio_Milan"
+   },
+   "cena": {
+    "tipo": "agulhas do Duomo",
+    "elementos": [
+     "fachada do Duomo",
+     "agulhas acesas",
+     "faíscas vermelhas"
+    ],
+    "historia": "O Duomo de Milão, com suas agulhas de pedra, é o símbolo da cidade dos Rossoneri. As agulhas acendem em vermelho uma a uma, as faíscas sobem e a chama da agulha mais alta voa até o escudo."
+   }
+  },
+  "roma": {
+   "fundacao": "1927",
+   "fontes": {
+    "clube": "https://en.wikipedia.org/wiki/AS_Roma"
+   },
+   "cena": {
+    "tipo": "arcos do Coliseu",
+    "elementos": [
+     "Coliseu",
+     "pôr do sol",
+     "arcos iluminados"
+    ],
+    "historia": "O Coliseu é o monumento mais famoso de Roma, a cidade e o clube de mesmo nome. O sol se põe nas cores giallorosse, os arcos acendem andar por andar e a luz do arco do meio sobe até o escudo."
+   }
+  },
+  "como": {
+   "fundacao": "1907",
+   "fontes": {
+    "clube": "https://en.wikipedia.org/wiki/Como_1907"
+   },
+   "cena": {
+    "tipo": "funicular de Brunate",
+    "elementos": [
+     "vagão azul",
+     "trilho na encosta",
+     "lago de Como"
+    ],
+    "historia": "O funicular liga a cidade de Como ao vilarejo de Brunate desde 1894, subindo a encosta sobre o lago. O vagão azul sobe o trilho, chega ao alto e voa até o escudo do clube lariano."
+   }
+  },
+  "juventus": {
+   "fundacao": "1897",
+   "fontes": {
+    "clube": "https://en.wikipedia.org/wiki/Juventus_FC"
+   },
+   "cena": {
+    "tipo": "zebra na planície",
+    "elementos": [
+     "zebra listrada",
+     "Alpes ao fundo",
+     "entardecer dourado"
+    ],
+    "historia": "A Juventus é chamada de Zebra por causa da camisa listrada de preto e branco. Na planície de Turim, diante dos Alpes, a zebra atravessa o campo ao entardecer e salta até o escudo."
+   }
+  },
+  "frosinone": {
+   "fundacao": "1906",
+   "fontes": {
+    "clube": "https://en.wikipedia.org/wiki/Frosinone_Calcio"
+   },
+   "cena": {
+    "tipo": "canário nas colinas",
+    "elementos": [
+     "canário amarelo",
+     "colinas da Ciociaria",
+     "céu claro"
+    ],
+    "historia": "Os torcedores e jogadores do Frosinone são os Canarini, os canários, pela camisa amarela. O canário pula entre as colinas verdes da Ciociaria, canta e voa até o escudo."
+   }
+  },
+  "bologna": {
+   "fundacao": "1909",
+   "fontes": {
+    "clube": "https://en.wikipedia.org/wiki/Bologna_FC_1909"
+   },
+   "cena": {
+    "tipo": "as duas torres",
+    "elementos": [
+     "Asinelli e Garisenda",
+     "telhados vermelhos",
+     "pórticos"
+    ],
+    "historia": "As duas torres medievais, Asinelli e Garisenda, uma reta e outra torta, são o cartão-postal de Bolonha. A noite cai sobre os telhados vermelhos, a torre mais alta acende e sua luz voa até o escudo rossoblù."
+   }
+  },
+  "atalanta": {
+   "fundacao": "1907",
+   "fontes": {
+    "clube": "https://en.wikipedia.org/wiki/Atalanta_BC"
+   },
+   "cena": {
+    "tipo": "maçã de ouro",
+    "elementos": [
+     "maçã dourada",
+     "Città Alta na colina",
+     "noite azul"
+    ],
+    "historia": "O clube tem o nome de Atalanta, a corredora da mitologia grega que parou a corrida para pegar maçãs de ouro. Uma maçã dourada rola da Città Alta de Bérgamo e voa até o escudo da Dea."
+   }
+  },
+  "napoli": {
+   "fundacao": "1926",
+   "fontes": {
+    "clube": "https://en.wikipedia.org/wiki/SSC_Napoli",
+    "recordes": "https://en.wikipedia.org/wiki/List_of_SSC_Napoli_records_and_statistics"
+   },
+   "cena": {
+    "tipo": "Vesúvio sobre a baía",
+    "elementos": [
+     "vulcão fumegando",
+     "baía de Nápoles",
+     "brasa"
+    ],
+    "historia": "O Vesúvio domina a paisagem de Nápoles, sobre a baía. Ao anoitecer, o vulcão solta fumaça e brilho, o mar reflete as luzes e uma brasa sobe da cratera até o escudo azzurro."
+   }
+  },
+  "torino": {
+   "fundacao": "1906",
+   "fontes": {
+    "clube": "https://en.wikipedia.org/wiki/Torino_FC"
+   },
+   "cena": {
+    "tipo": "basílica de Superga",
+    "elementos": [
+     "colina de Superga",
+     "cúpula da basílica",
+     "céu granata"
+    ],
+    "historia": "A basílica de Superga fica no alto da colina sobre Turim e guarda a memória do Grande Torino, o time que morreu ali no acidente aéreo de 1949. A cúpula acende e sua luz sobe até o escudo granata."
+   }
+  },
+  "monza": {
+   "fundacao": "1912",
+   "fontes": {
+    "clube": "https://en.wikipedia.org/wiki/AC_Monza"
+   },
+   "cena": {
+    "tipo": "autódromo de Monza",
+    "elementos": [
+     "carro vermelho",
+     "bandeira quadriculada",
+     "pista"
+    ],
+    "historia": "Monza é a cidade do autódromo mais famoso da Itália, o Templo da Velocidade. O carro vermelho cruza a pista e passa a linha diante da bandeira quadriculada, rumo ao escudo biancorosso."
+   }
+  },
+  "cagliari": {
+   "fundacao": "1920",
+   "fontes": {
+    "clube": "https://en.wikipedia.org/wiki/Cagliari_Calcio",
+    "recordes": "https://it.wikipedia.org/wiki/Cagliari_Calcio"
+   },
+   "cena": {
+    "tipo": "flamingos dos lagos",
+    "elementos": [
+     "flamingos rosados",
+     "lago salgado",
+     "entardecer"
+    ],
+    "historia": "Os lagos salgados em volta de Cagliari, na Sardenha, recebem milhares de flamingos rosados. Ao entardecer, o bando levanta voo da água e o primeiro flamingo vai até o escudo rossoblù."
+   }
+  },
+  "genoa": {
+   "fundacao": "1893",
+   "fontes": {
+    "clube": "https://en.wikipedia.org/wiki/Genoa_CFC"
+   },
+   "cena": {
+    "tipo": "farol da Lanterna",
+    "elementos": [
+     "Lanterna",
+     "facho de luz",
+     "porto de Gênova"
+    ],
+    "historia": "A Lanterna é o farol do porto de Gênova e o símbolo da cidade do clube mais antigo da Itália. Ela acende ao anoitecer, o facho varre o mar e a luz do alto leva o escudo do Grifone."
+   }
+  },
+  "sassuolo": {
+   "fundacao": "1920",
+   "fontes": {
+    "clube": "https://en.wikipedia.org/wiki/US_Sassuolo_Calcio"
+   },
+   "cena": {
+    "tipo": "forno de cerâmica",
+    "elementos": [
+     "boca do forno",
+     "azulejo verde",
+     "fábrica e chaminé"
+    ],
+    "historia": "Sassuolo é a capital italiana da cerâmica, e o clube cresceu ligado às fábricas de azulejos da cidade. O forno acende, o azulejo verde e preto sai esmaltado e voa até o escudo neroverde."
+   }
+  },
+  "lecce": {
+   "fundacao": "1908",
+   "fontes": {
+    "clube": "https://en.wikipedia.org/wiki/US_Lecce"
+   },
+   "cena": {
+    "tipo": "rosácea barroca",
+    "elementos": [
+     "fachada de pedra",
+     "rosácea",
+     "sol do Salento"
+    ],
+    "historia": "Lecce é chamada de Florença do Barroco, e a fachada da basílica de Santa Croce é a sua joia. A rosácea de pedra acende em amarelo e vermelho, gira devagar e o seu centro voa até o escudo."
+   }
+  },
+  "fiorentina": {
+   "fundacao": "1926",
+   "fontes": {
+    "clube": "https://en.wikipedia.org/wiki/ACF_Fiorentina",
+    "recordes": "https://en.wikipedia.org/wiki/List_of_ACF_Fiorentina_records_and_statistics"
+   },
+   "cena": {
+    "tipo": "cúpula de Brunelleschi",
+    "elementos": [
+     "cúpula da catedral",
+     "rio Arno",
+     "pôr do sol violeta"
+    ],
+    "historia": "A cúpula de Brunelleschi, na catedral de Florença, é o símbolo da cidade da Viola. O pôr do sol pinta o céu de violeta, o Arno brilha e a lanterna do alto da cúpula voa até o escudo."
+   }
+  },
+  "udinese": {
+   "fundacao": "1896",
+   "fontes": {
+    "clube": "https://en.wikipedia.org/wiki/Udinese_Calcio"
+   },
+   "cena": {
+    "tipo": "anjo do castelo",
+    "elementos": [
+     "castelo na colina",
+     "anjo dourado",
+     "Alpes nevados"
+    ],
+    "historia": "No alto do castelo de Údine fica a estátua de um anjo, que a cidade vê de longe, com os Alpes ao fundo. O anjo brilha, abre as asas e voa até o escudo bianconero."
+   }
+  },
+  "venezia": {
+   "fundacao": "1907",
+   "fontes": {
+    "clube": "https://en.wikipedia.org/wiki/Venezia_FC"
+   },
+   "cena": {
+    "tipo": "gôndola no canal",
+    "elementos": [
+     "gôndola",
+     "palácios com janelas em arco",
+     "lanterna da proa"
+    ],
+    "historia": "A gôndola é o barco de Veneza, a cidade dos canais. À noite, ela desliza entre os palácios iluminados, a lanterna da proa acende em laranja e leva a luz até o escudo arancioneroverde."
+   }
+  },
+  "parma": {
+   "fundacao": "1913",
+   "fontes": {
+    "clube": "https://en.wikipedia.org/wiki/Parma_Calcio_1913",
+    "recordes": "https://en.wikipedia.org/wiki/List_of_Parma_Calcio_1913_records_and_statistics"
+   },
+   "cena": {
+    "tipo": "violetas de Parma",
+    "elementos": [
+     "campo de violetas",
+     "Batistério octogonal",
+     "céu de primavera"
+    ],
+    "historia": "A violeta de Parma é a flor da cidade e virou perfume famoso. Diante do Batistério de pedra rosada, o campo de violetas balança e uma flor sobe com o vento até o escudo dos Crociati."
+   }
+  }
+ }
+}

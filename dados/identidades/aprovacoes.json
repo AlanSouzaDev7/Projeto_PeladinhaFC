@@ -162,5 +162,67 @@
    "situacao": "aprovado",
    "em": "2026-12-20"
   }
+ },
+ "serie-a-italia": {
+  "lazio": {
+   "situacao": "pendente"
+  },
+  "inter-de-milao": {
+   "situacao": "pendente"
+  },
+  "milan": {
+   "situacao": "pendente"
+  },
+  "roma": {
+   "situacao": "pendente"
+  },
+  "como": {
+   "situacao": "pendente"
+  },
+  "juventus": {
+   "situacao": "pendente"
+  },
+  "frosinone": {
+   "situacao": "pendente"
+  },
+  "bologna": {
+   "situacao": "pendente"
+  },
+  "atalanta": {
+   "situacao": "pendente"
+  },
+  "napoli": {
+   "situacao": "pendente"
+  },
+  "torino": {
+   "situacao": "pendente"
+  },
+  "monza": {
+   "situacao": "pendente"
+  },
+  "cagliari": {
+   "situacao": "pendente"
+  },
+  "genoa": {
+   "situacao": "pendente"
+  },
+  "sassuolo": {
+   "situacao": "pendente"
+  },
+  "lecce": {
+   "situacao": "pendente"
+  },
+  "fiorentina": {
+   "situacao": "pendente"
+  },
+  "udinese": {
+   "situacao": "pendente"
+  },
+  "venezia": {
+   "situacao": "pendente"
+  },
+  "parma": {
+   "situacao": "pendente"
+  }
  }
 }
