@@ -93,7 +93,6 @@ const RECUSA = {
 const RECUSA_FOTO = {
   "189:2": "New England Revolution: torcida no estádio, não a cidade",
   "9723:2": "Portland Timbers: close de rosas, não a cidade",
-  "18:1": "San Lorenzo: foto de satélite",
   "4:1": "Belgrano (Córdoba): colagem com placa de texto",
   "336:1": "Stoke City: colagem com placa de texto",
   "273:2": "Lorient: estrutura de ferro, não a cidade",
@@ -106,10 +105,8 @@ const RECUSA_FOTO = {
   "7732:1": "Dunkerque: colagem com placa de memorial",
   "7845:2": "San Martín (San Juan): interior com pessoas",
   "9786:1": "All Boys: foto de satélite",
-  "10060:1": "Barracas Central: foto de satélite",
   "11989:2": "Central Córdoba: close de escultura",
   "11990:2": "Mitre (Santiago del Estero): close de escultura",
-  "17702:1": "Deportivo Riestra: foto de satélite",
   "17832:1": "Louisville City FC: colagem com corrida de cavalos",
   "18284:2": "Güemes: close de escultura",
   "19145:1": "Racing (Córdoba): colagem com placa de texto",

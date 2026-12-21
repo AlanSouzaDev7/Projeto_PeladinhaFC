@@ -306,7 +306,7 @@ for (const x of fila) {
     const velho = antigo.clubes[x.id];
     if (id && !id.cidadeFoto && velho?.cidadeFoto && velho.qid === id.qid) id.cidadeFoto = velho.cidadeFoto;
     if (id) { antigo.clubes[x.id] = id; delete antigo.sem[x.id]; ok++; console.log(`[${n}/${fila.length}] ok ${x.nome} -> ${id.oficial}${id.cidadeFoto ? " · cidade" : ""}${id.goleada ? ` · goleada ${id.goleada[0]}x${id.goleada[1]}` : ""}`); }
-    else { antigo.sem[x.id] = Date.now(); if (antigo.clubes[x.id]?.qid) delete antigo.clubes[x.id]; // a ficha mínima (sem verbete) guarda a foto da cidade console.log(`[${n}/${fila.length}] -- ${x.nome}: não achei no Wikidata`); }
+    else { antigo.sem[x.id] = Date.now(); if (antigo.clubes[x.id]?.qid) delete antigo.clubes[x.id]; /* a ficha mínima (sem verbete) guarda a foto da cidade */ console.log(`[${n}/${fila.length}] -- ${x.nome}: não achei no Wikidata`); }
   } catch (err) { console.log(`[${n}/${fila.length}] !! ${x.nome}: ${err.message}`); }
   if (n % 5 === 0) grava();
 }
