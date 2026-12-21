@@ -38,8 +38,14 @@ t("crônica: empate e goleada", () => {
 const saida = fs.mkdtempSync(path.join(os.tmpdir(), "cazestats-paginas-"));
 const html = fs.readFileSync(path.join(RAIZ, "index.html"), "utf8");
 const urls = geraPaginas({ raiz: RAIZ, saida, site: "https://exemplo.test/", html });
-t("uma página por clube (24: a Série A e os 4 que sobem), por jogo da janela e por jogador do elenco", () => {
-  assert.equal(urls.filter((u) => u.includes("/clube/")).length, 24);
+t("uma página por clube (24 do Brasil: a Série A e os 4 que sobem, mais os das ligas de fora ligadas), por jogo da janela e por jogador do elenco", () => {
+  const ix = JSON.parse(fs.readFileSync(path.join(RAIZ, "dados/ligas/clubes.json"), "utf8"));
+  const deFora = urls.filter((u) => u.includes("/clube/") && ix.liga[u.split("/clube/")[1]]).length;
+  assert.equal(urls.filter((u) => u.includes("/clube/")).length - deFora, 24);
+  assert.ok(deFora >= 300, `clubes de fora: ${deFora}`);
+  assert.ok(urls.some((u) => u.endsWith("/liga/premier-league")) && urls.some((u) => u.endsWith("/liga/champions-league")), "ligas e copas de fora");
+  const liga = fs.readFileSync(path.join(saida, "liga/premier-league.html"), "utf8");
+  assert.match(liga, /<h2>Classificação<\/h2><table>/, "tabela da liga no HTML, sem JavaScript");
   assert.ok(urls.filter((u) => u.includes("/jogo/")).length >= 10);
   assert.ok(urls.filter((u) => u.includes("/jogador/")).length >= 500);
 });
@@ -65,7 +71,9 @@ t("conteúdo no HTML, sem JavaScript: jogo com gols, escalações e números; cl
   for (const f of ["tabela-brasileirao-serie-a", "artilharia-brasileirao", "brasileirao-2027", "jogos-de-hoje", "estaduais/rio-de-janeiro", "flamengo/proximo-jogo", "comparar/flamengo-x-vasco", "elenco/flamengo"]) assert.ok(urls.includes(`https://exemplo.test/${f}`), f);
 });
 t("confrontos: uma página por par, a ordem invertida redireciona, e nenhum clube fica de fora", () => {
-  const l = fs.readdirSync(path.join(saida, "comparar")), clubes = fs.readdirSync(path.join(saida, "clube")).length;
+  // os confrontos são entre os clubes do Brasil (24): os clubes das ligas de fora têm página própria, sem confronto
+  const ix = JSON.parse(fs.readFileSync(path.join(RAIZ, "dados/ligas/clubes.json"), "utf8"));
+  const l = fs.readdirSync(path.join(saida, "comparar")), clubes = fs.readdirSync(path.join(saida, "clube")).filter((f) => !ix.liga[f.replace(".html", "")]).length;
   assert.equal(l.length, (clubes * (clubes - 1)) / 2);
   assert.ok(l.every((f) => { const [a, b] = f.replace(".html", "").split("-x-"); return a < b; }));
   const h = fs.readFileSync(path.join(saida, "comparar/flamengo-x-vasco.html"), "utf8");

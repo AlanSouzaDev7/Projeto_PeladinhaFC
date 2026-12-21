@@ -375,6 +375,55 @@ export function geraPaginas({ raiz, saida, site, html }) {
       `<p>Na janela de transferências do Entre Linhas você decide quem fica, quem sai e quem chega.${vt ? ` Hoje o elenco vale cerca de € ${num(vt / 1e6, 1)} milhões.` : ""}</p>${porPos.map(([p, x]) => `<h2>${{ G: "Goleiros", D: "Defensores", M: "Meio-campistas", F: "Atacantes" }[p]}</h2><ul>${x.map((r) => `<li>${linkJ(r[4], c.id, r[1])}${r[3] ? `, ${r[3]} anos` : ""}</li>`).join("")}</ul>`).join("")}<p>${linkC(c.id, `Página ${do_} ${c.name}`)}</p>`);
   }
   urls.confrontos = confrontos;
+
+  /* ---------- ligas e copas de fora do Brasil (dados/ligas/<id>.json, server/ligas_mundo.py) e os clubes delas ----------
+     /liga/<id>: tabela, jogos que vêm aí, últimos resultados e artilharia; /clube/<id>: posição, jogos e elenco */
+  const pastaLigas = path.join(raiz, "dados", "ligas");
+  const ixL = dado("ligas/clubes"), configLigas = (() => { const m = /ligas:\s*\[([^\]]*)\]/.exec(fs.readFileSync(path.join(raiz, "js/config.js"), "utf8")); return m ? [...m[1].matchAll(/"([a-z0-9-]+)"/g)].map((x) => x[1]) : []; })();
+  const ligasLigadas = new Set(configLigas);
+  const arquivosMundo = fs.existsSync(pastaLigas) ? fs.readdirSync(pastaLigas).filter((f) => /^[a-z0-9-]+\.json$/.test(f)).map((f) => [f.replace(/\.json$/, ""), lerJSON(path.join(pastaLigas, f), {})]).filter(([, d]) => d.mundo && d.jogos?.length) : [];
+  const sidDe = (espn) => ixL.ids?.[String(espn)];
+  const linkM = (t) => (sidDe(t.id) ? `<a href="/clube/${sidDe(t.id)}">${escH(t.nome)}</a>` : escH(t.nome));
+  const jogoM = (j) => `<li>${dataBR(j.data)}${j.hora ? `, ${escH(j.hora)}` : ""}: ${linkM(j.casa)} ${j.estado === "post" ? `${j.casa.gols ?? 0} x ${j.fora.gols ?? 0}` : "x"} ${linkM(j.fora)}${j.faseNome && j.faseNome !== "Pontos corridos" ? ` (${escH(j.faseNome)})` : ""}${j.local ? ` · ${escH(RESUMO.nomeEstadio(j.local))}` : ""}</li>`;
+  const ligasFeitas = [];
+  for (const [lid, D] of arquivosMundo) {
+    // liga desligada no site não ganha página; copa entra se o país dela tem liga ligada (o mesmo critério de js/mundo.js)
+    if (!D.copa && !ligasLigadas.has(lid)) continue;
+    const rows = (D.grupos?.length === 1 ? D.grupos[0].linhas : D.geral || []).filter((r) => r.j), vem = D.jogos.filter((j) => j.estado !== "post" && j.data >= hoje).slice(0, 20), foram = D.jogos.filter((j) => j.estado === "post").slice(-12).reverse();
+    const camp = D.encerrado && D.campeao?.nome ? `${D.campeao.nome} é o ${D.rotuloCampeao === "Vencedor" ? "vencedor" : "campeão"} de ${D.temporada}. ` : "";
+    const lider = !D.copa && rows[0] ? `${rows[0].nome} lidera com ${rows[0].p} pontos. ` : "";
+    const desc = `${D.nome} ${D.temporada}: ${camp}${lider}${D.copa ? `Fase atual: ${D.faseAtual}. ` : ""}Tabela, jogos e artilharia, com placar ao vivo.`;
+    ligasFeitas.push([lid, D.nome, D.copa]);
+    grava(`liga/${lid}`, pagina(html, { titulo: `${D.nome} ${D.temporada}: tabela, jogos e artilharia | Entre Linhas`, h1: `${D.nome} ${D.temporada}`, descricao: curta(desc), url: `${site}liga/${lid}`, imagem,
+      dados: [{ "@context": "https://schema.org", "@type": "SportsOrganization", name: D.nome, sport: "Futebol", url: `${site}liga/${lid}` }, trilha(site, [["Início", ""], [D.nome, `liga/${lid}`]])],
+      corpo: `<p>${escH(desc)}</p><p>Atualizado em ${escH(D.updated || "")}.</p>
+        ${rows.length && !D.copa ? `<h2>Classificação</h2>${tab(CAB, rows.map((r, i) => linhaT({ ...r, pos: r.pos || i + 1 }, linkM(r))))}` : ""}
+        ${(D.grupos || []).length && D.copa ? D.grupos.map((g) => `<h2>${escH(g.nome)}</h2>${tab(CAB, g.linhas.map((r, i) => linhaT({ ...r, pos: r.pos || i + 1 }, linkM(r))))}`).join("") : ""}
+        ${vem.length ? `<h2>Próximos jogos</h2><ul>${vem.map(jogoM).join("")}</ul>` : ""}${foram.length ? `<h2>Últimos resultados</h2><ul>${foram.map(jogoM).join("")}</ul>` : ""}
+        ${(D.artilharia || []).length ? `<h2>Artilharia</h2>${tab(["Jogador", "Clube", "Gols"], D.artilharia.slice(0, 15).map((a) => [escH(a.nome), escH(a.timeNome || ""), a.gols]))}` : ""}
+        <p>Fonte: ${escH(D.fonte || "ESPN")}.</p>` }), (foram[0] || {}).data);
+  }
+  if (ligasFeitas.length) entrada("ligas", "Campeonatos de fora do Brasil: ligas e copas", "Ligas e copas pelo mundo", `Tabela, jogos e artilharia de ${ligasFeitas.length} ligas e copas de fora do Brasil, com placar ao vivo.`,
+    `<h2>Ligas</h2><ul>${ligasFeitas.filter((x) => !x[2]).map(([id, nm]) => `<li><a href="/liga/${id}">${escH(nm)}</a></li>`).join("")}</ul><h2>Copas e torneios</h2><ul>${ligasFeitas.filter((x) => x[2]).map(([id, nm]) => `<li><a href="/liga/${id}">${escH(nm)}</a></li>`).join("")}</ul>`);
+  // clubes de fora: só os das ligas ligadas (o cadastro de cada liga em dados/ligas/site-<liga>.json)
+  for (const lid of configLigas) {
+    const S = dado(`ligas/site-${lid}`), D = arquivosMundo.find(([x]) => x === lid)?.[1];
+    if (!S.cadastro || !D) continue;
+    for (const [sid, c] of Object.entries(S.cadastro)) {
+      if (byId[sid]) continue; // homônimo de um clube do Brasil: a página do Brasil vale
+      const r = (D.geral || []).find((x) => String(x.id) === String(c.espn)), f = S.form?.[sid] || {}, el = S.squads?.[sid] || [];
+      const vem = (f.all || []).filter((e) => e.state !== "post" && e.date >= hoje).slice(0, 6), foram = (f.all || []).filter((e) => e.state === "post").slice(-6).reverse();
+      const li = (e) => `<li>${dataBR(e.date)}${e.time && e.state !== "post" ? `, ${escH(e.time)}` : ""}: ${e.home ? "em casa" : "fora"} contra ${e.oppId && ixL.liga?.[e.oppId] ? `<a href="/clube/${e.oppId}">${escH(e.opp)}</a>` : escH(e.opp)}${e.state === "post" ? ` (${e.gf} x ${e.ga})` : ""} · ${escH(e.comp || "")}</li>`;
+      const frase = `${c.name} ${r ? `está em ${r.pos}º na ${D.nome}, com ${r.p} pontos em ${r.j} jogos` : `joga a ${D.nome}`}.${vem[0] ? ` Próximo jogo: ${dataBR(vem[0].date)}, contra ${vem[0].opp}.` : ""}`;
+      grava(`clube/${sid}`, pagina(htmlClube, { titulo: `${c.name}: tabela, jogos e elenco | Entre Linhas`, h1: c.name, descricao: curta(`${frase} Jogos, resultados e elenco.`), url: `${site}clube/${sid}`, imagem,
+        dados: [{ "@context": "https://schema.org", "@type": "SportsTeam", name: c.name, sport: "Futebol", memberOf: { "@type": "SportsOrganization", name: D.nome }, url: `${site}clube/${sid}` },
+          trilha(site, [["Início", ""], [D.nome, `liga/${lid}`], [c.name, `clube/${sid}`]])],
+        corpo: `<p>${escH(frase)}</p>${c.stadium ? `<p>Estádio: ${escH(c.stadium)}.</p>` : ""}
+          ${vem.length ? `<h2>Próximos jogos</h2><ul>${vem.map(li).join("")}</ul>` : ""}${foram.length ? `<h2>Últimos resultados</h2><ul>${foram.map(li).join("")}</ul>` : ""}
+          ${el.length ? `<h2>Elenco</h2><ul>${el.slice(0, 40).map((x) => `<li>${escH(x[1])}${x[2] ? ` (${{ G: "goleiro", D: "defensor", M: "meio-campo", F: "atacante" }[x[2]] || escH(x[2])})` : ""}</li>`).join("")}</ul>` : ""}
+          <p><a href="/liga/${lid}">${escH(D.nome)}: tabela completa</a></p>` }), (foram[0] || {}).date);
+    }
+  }
   for (const ano of fs.existsSync(path.join(raiz, "dados/temporadas")) ? fs.readdirSync(path.join(raiz, "dados/temporadas")).map((f) => f.replace(/\.json$/, "")).filter((x) => /^20\d\d$/.test(x)) : []) {
     const T = dado(`temporadas/${ano}`), extra = { fortaleza: "Fortaleza", juventude: "Juventude", novorizontino: "Novorizontino", "vila-nova": "Vila Nova" };
     if (!T.jogos?.length) continue;

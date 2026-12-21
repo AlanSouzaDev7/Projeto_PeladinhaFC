@@ -15,6 +15,8 @@
     const cmp = /^\/comparar\/([a-z-]{2,30})-x-([a-z-]{2,30})$/.exec(c), el = /^\/elenco\/([a-z-]{2,30})(?:\/(v[mr][\w.-]{1,390}))?$/.exec(location.pathname.replace(/\/$/, ""));
     const mt = /^\/janela(?:\/([a-z-]{2,30}))?$/.exec(c);
     if (mt) return mt[1] ? `/clube/${mt[1]}/torcida` : "/janela"; // Mercado da torcida: a aba do clube ou o ranking geral
+    const lg = /^\/liga\/([a-z0-9-]{2,40})$/.exec(c);
+    if (lg) return `/copa/${lg[1]}`; // ligas e copas de fora: /liga/premier-league
     const cls = /^\/clubes(?:\/([a-z0-9-]{2,30}))?$/.exec(c);
     if (cls) return `/clubes${cls[1] ? `/${cls[1]}` : ""}`; // menu por liga, aberto na liga pedida
     if (cmp) return `/clube/${cmp[1]}/comparar/${cmp[2]}`; // confronto entre dois clubes
