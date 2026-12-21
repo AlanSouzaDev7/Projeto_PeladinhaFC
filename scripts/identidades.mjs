@@ -120,6 +120,8 @@ function confere(x, e) {
   // nem o estádio do clube ("Tottenham Hotspur Stadium")
   if (/\b(stadium|estádio|estadio|stadion|stade|arena|ground|park)\b/i.test(rotulo(e) + " " + desc) && !tipos.some((t) => CLUBE.has(t))) return 0;
   if (tipos.some((t) => ["Q483110", "Q1076486", "Q2310214"].includes(t))) return 0;
+  // nem o time reserva ("Bilbao Athletic", o B do Athletic)
+  if (/\b(reserve|reserva|filial|segundo equipo|b team)\b/i.test(desc)) return 0;
   const pais = vals(e, "P17").map(qid);
   if (x.br && pais.length && !pais.includes("Q155")) return 0;
   if (!x.br && pais.length && !pais.some((p) => PAISES[p])) return 0;
