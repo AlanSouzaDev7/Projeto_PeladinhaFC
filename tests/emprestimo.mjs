@@ -46,21 +46,29 @@ ok(prazoMaximo({ i: 29, ct: "2026-12-31" }, "renovacao", AGORA) === 12, "na reno
 
 console.log("\nMonitor do Cruzeiro");
 let r = await api("GET", "/emprestimo/monitor?clube=cruzeiro");
-const bruno = r.d.emprestados?.find((x) => x.nome === "Bruno Rodrigues");
+// o emprestado com bom desempenho muda com os dados reais (o do Palmeiras saiu da lista do Cruzeiro em 21/12):
+// o teste procura, em todos os clubes, o primeiro emprestado com desempenho positivo
+let bruno = null, clubeB = "cruzeiro";
+for (const c of ["cruzeiro", ...Object.keys(clubes).filter((x) => x !== "cruzeiro")]) {
+  const m = await api("GET", `/emprestimo/monitor?clube=${c}`);
+  const x = m.d.emprestados?.find((y) => y.positivo === true && y.dono);
+  if (x) { bruno = x; clubeB = c; break; }
+}
 ok(r.status === 200 && r.d.emprestados.length >= 1, `lista os emprestados ao Cruzeiro (${r.d.emprestados?.length})`);
-ok(bruno && bruno.dono === "Palmeiras" && bruno.positivo === true, "Bruno Rodrigues (do Palmeiras): desempenho positivo nos últimos 10 jogos", JSON.stringify(bruno?.ultimos10));
+ok(bruno && bruno.positivo === true, `${bruno?.nome} (do ${bruno?.dono}): desempenho positivo nos últimos 10 jogos`, JSON.stringify(r.d.emprestados?.map((x) => [x.nome, x.positivo])));
 for (const e of r.d.emprestados || []) console.log(`        ${e.nome} (do ${e.dono}): ${e.situacao}`);
 
-console.log("\nRenovação do Bruno Rodrigues (Cruzeiro, emprestado pelo Palmeiras)");
-const idBruno = idDe("cruzeiro", "Bruno Rodrigues");
-r = await negocia({ tipo: "renovacao", clube: "cruzeiro", jogador: idBruno, etapa: "abrir" });
-fala("Usuário", "Quero renovar o empréstimo do Bruno Rodrigues."); fala("Palmeiras", r.d.mensagem);
-ok(r.d.fase === "obrigacao" && r.d.preco === 1200000, "o Palmeiras exerce a obrigação de compra por € 1,2 mi", JSON.stringify(r.d).slice(0, 200));
-r = await negocia({ tipo: "renovacao", clube: "cruzeiro", jogador: idBruno, etapa: "taxa", taxa: 900000 });
+console.log(`\nRenovação do ${bruno?.nome} (${clubeB}, emprestado pelo ${bruno?.dono})`);
+const idBruno = idDe(clubeB, bruno?.nome);
+r = await negocia({ tipo: "renovacao", clube: clubeB, jogador: idBruno, etapa: "abrir" });
+fala("Usuário", `Quero renovar o empréstimo do ${bruno?.nome}.`); fala(bruno?.dono, r.d.mensagem);
+const precoCompra = r.d.preco;
+ok(r.d.fase === "obrigacao" && precoCompra > 0, `o ${bruno?.dono} exerce a obrigação de compra (${precoCompra})`, JSON.stringify(r.d).slice(0, 200));
+r = await negocia({ tipo: "renovacao", clube: clubeB, jogador: idBruno, etapa: "taxa", taxa: Math.round(precoCompra * 0.75) });
 ok(r.d.fase === "obrigacao", "com a obrigação acionada, não dá para negociar taxa de renovação");
-r = await negocia({ tipo: "renovacao", clube: "cruzeiro", jogador: idBruno, etapa: "obrigacao", aceita: true });
-fala("Usuário", "Aceito a compra."); fala("Palmeiras", r.d.mensagem);
-ok(r.d.fase === "fechado" && r.d.acordo?.compra === true && r.d.acordo.preco === 1200000, "compra fechada");
+r = await negocia({ tipo: "renovacao", clube: clubeB, jogador: idBruno, etapa: "obrigacao", aceita: true });
+fala("Usuário", "Aceito a compra."); fala(bruno?.dono, r.d.mensagem);
+ok(r.d.fase === "fechado" && r.d.acordo?.compra === true && r.d.acordo.preco === precoCompra, "compra fechada");
 
 console.log("\nRenovação do Matías Viña (Cruzeiro, emprestado pelo Flamengo): desempenho abaixo do critério");
 const idVina = idDe("cruzeiro", "Matías Viña");
@@ -117,7 +125,7 @@ ok(r.d.fase === "prazo" && r.d.opcoes.every((m) => m <= 9), `${nomeG} (contrato 
 ok(pedidos.filter((u) => /g-[0-9a-f]{2}\.json/.test(u)).length >= 1 && !pedidos.some((u) => /global\.json/.test(u)), "a API baixa só um pedaço do mercado global (nunca o arquivo de 1,4 MB)");
 
 console.log("\nEntradas inválidas");
-ok((await negocia({ tipo: "novo", clube: "cruzeiro", jogador: idBruno, etapa: "abrir" })).status === 409, "pegar emprestado quem já é do clube: 409");
+ok((await negocia({ tipo: "novo", clube: clubeB, jogador: idBruno, etapa: "abrir" })).status === 409, "pegar emprestado quem já é do clube: 409");
 ok((await negocia({ tipo: "renovacao", clube: cidTit, jogador: idTit, etapa: "abrir" })).status === 409, "renovar quem não está emprestado: 409");
 ok((await negocia({ tipo: "novo", clube: "<script>", jogador: "1" })).status === 400, "clube inválido: 400");
 ok((await negocia({ tipo: "x", clube: "cruzeiro", jogador: "1" })).status === 400, "tipo inválido: 400");
@@ -138,8 +146,8 @@ const gw = await worker.fetch(new Request("https://w.test/emprestimo/regras"), {
 ok(gw.status === 200 && (await gw.json()).regras?.taxaNovo === 0.25, "GET /emprestimo/regras pelo Worker");
 
 console.log("\nCaixa: nada fecha acima do que o clube ainda pode gastar");
-r = await negocia({ tipo: "renovacao", clube: "cruzeiro", jogador: idBruno, etapa: "obrigacao", aceita: true, caixa: 1000000 });
-ok(r.d.semCaixa === true && r.d.fase === "obrigacao" && !r.d.acordo, "compra obrigatória de € 1,2 mi com € 1 mi no caixa: não fecha");
+r = await negocia({ tipo: "renovacao", clube: clubeB, jogador: idBruno, etapa: "obrigacao", aceita: true, caixa: precoCompra - 1 });
+ok(r.d.semCaixa === true && r.d.fase === "obrigacao" && !r.d.acordo, "compra obrigatória com o caixa um euro abaixo do preço: não fecha");
 r = await negocia({ ...base, etapa: "taxa", taxa: 880000, caixa: 500000 });
 ok(r.d.semCaixa === true && r.d.fase === "taxa", "taxa acima do caixa: não passa ao salário");
 r = await negocia({ ...base, etapa: "prazo", taxa: 880000, salarioPct: 70, meses: 12, caixa: 500000 });

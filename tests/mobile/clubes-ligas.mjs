@@ -13,7 +13,9 @@ for (const [tela, vp] of [["PC", { viewport: { width: 1366, height: 900 } }], ["
   const abre = async (h) => { await p.goto(`${BASE}/?x=${Math.random()}#/${h}`, { waitUntil: "load" }); await p.waitForSelector("[data-ac-menu]", { timeout: 20000 }); await p.waitForTimeout(900); };
   await abre("clubes"); let e = await est(p);
   ok(e.brasil && e["serie-a"] && !e["serie-b"] && !e["serie-c"] && !e["serie-d"], `${tela} · começa com a Série A aberta`, JSON.stringify(e));
-  ok(!("meus" in e) && !("inglaterra" in e), `${tela} · sem favoritos não há "Meus clubes"; liga desligada não aparece`);
+  // a Inglaterra aparece só com a Premier League ligada em js/config.js (ligada desde 21/12/2026), e começa fechada
+  const ingLigada = await p.evaluate(() => (window.PLACAR_CONFIG?.ligas || []).includes("premier-league"));
+  ok(!("meus" in e) && ("inglaterra" in e) === ingLigada && !e.inglaterra, `${tela} · sem favoritos não há "Meus clubes"; liga aparece só se ligada, fechada`, JSON.stringify(e));
   ok(await p.locator('[data-ac="serie-a"] .club-card').count() === 24 && !pedidos.length, `${tela} · cartões da Série A; C e D ainda não baixadas`, `${pedidos.length} pedidos`);
   if (process.env.FOTOS) await p.screenshot({ path: `${process.env.FOTOS}/lg-${tela}-inicio.png` });
   await p.click(bt("serie-a")); await p.click(bt("serie-c")); await p.waitForSelector('[data-ac="serie-c"] [data-ac-item]'); await p.waitForTimeout(400); e = await est(p);
