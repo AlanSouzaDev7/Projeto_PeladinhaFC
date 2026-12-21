@@ -215,6 +215,8 @@
 /* animações dos cartões: param fora da tela e, depois da entrada, só continuam com o mouse em cima */
 .scene-card.idle *, .club-card:not(:hover) .scene-card.settled * { animation-play-state: paused !important; }
 .card-scene svg { border-radius: 18px; box-shadow: 0 0 0 1px rgb(255 255 255 / 0.2) inset; }
+/* quem sobe (e não tem a cena desenhada dos 20 da Série A): a cena de abertura do clube em miniatura (js/hero-scenes-acesso.js) */
+.card-scene-hero { display: block; width: 100%; aspect-ratio: 1; border-radius: 18px; box-shadow: 0 0 0 1px rgb(255 255 255 / 0.2) inset; }
 .club-card:hover .card-scene { transform: translateY(-4px) scale(1.06) rotate(-2deg); }
 
 @keyframes appear { from { opacity: 0; } }

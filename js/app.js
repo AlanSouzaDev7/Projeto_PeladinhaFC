@@ -1074,7 +1074,7 @@
   const cartaoClube = (c, i) => `
         <a class="club-card" href="#/clube/${c.id}" style="${clubVars(c)};--i:${i}" data-tilt>
           <div class="kit-bg" style="background:${kitBg(c)}"></div>
-          <div class="card-scene">${SCENES.scene(c, "card")}</div>
+          <div class="card-scene">${SCENES.scene(c, "card") || (window.HERO_SCENES?.has(c.id) ? `<canvas class="card-scene-hero" data-hero-scene="${c.id}" aria-hidden="true"></canvas>` : "")}</div>
           <div class="crest-wrap">${crest(c, 80, true)}</div>
           ${naSerieA(c.id) ? `<span class="rank">${rowOf(c.id).pos}º</span>` : ""}
           <div class="info"><h3 data-ac-nome>${c.abbr}</h3><p><span>${SCENES.caption(c.id) || c.nick}</span><span>${c.city} · ${c.uf}</span></p></div>
