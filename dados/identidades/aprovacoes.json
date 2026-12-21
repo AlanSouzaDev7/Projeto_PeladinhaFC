@@ -540,5 +540,97 @@
   "cf-montreal": {
    "situacao": "pendente"
   }
+ },
+ "liga-argentina": {
+  "boca-juniors": {
+   "situacao": "pendente"
+  },
+  "river-plate": {
+   "situacao": "pendente"
+  },
+  "racing-club": {
+   "situacao": "pendente"
+  },
+  "independiente": {
+   "situacao": "pendente"
+  },
+  "san-lorenzo": {
+   "situacao": "pendente"
+  },
+  "estudiantes-de-la-plata": {
+   "situacao": "pendente"
+  },
+  "gimnasia-la-plata": {
+   "situacao": "pendente"
+  },
+  "velez-sarsfield": {
+   "situacao": "pendente"
+  },
+  "huracan": {
+   "situacao": "pendente"
+  },
+  "lanus": {
+   "situacao": "pendente"
+  },
+  "banfield": {
+   "situacao": "pendente"
+  },
+  "argentinos-juniors": {
+   "situacao": "pendente"
+  },
+  "rosario-central": {
+   "situacao": "pendente"
+  },
+  "newell-s-old-boys": {
+   "situacao": "pendente"
+  },
+  "talleres-cordoba": {
+   "situacao": "pendente"
+  },
+  "belgrano-cordoba": {
+   "situacao": "pendente"
+  },
+  "instituto-cordoba": {
+   "situacao": "pendente"
+  },
+  "union-santa-fe": {
+   "situacao": "pendente"
+  },
+  "gimnasia-mendoza": {
+   "situacao": "pendente"
+  },
+  "independiente-rivadavia": {
+   "situacao": "pendente"
+  },
+  "defensa-y-justicia": {
+   "situacao": "pendente"
+  },
+  "sarmiento-junin": {
+   "situacao": "pendente"
+  },
+  "tigre": {
+   "situacao": "pendente"
+  },
+  "platense": {
+   "situacao": "pendente"
+  },
+  "atletico-tucuman": {
+   "situacao": "pendente"
+  },
+  "central-cordoba": {
+   "situacao": "pendente"
+  },
+  "deportivo-riestra": {
+   "situacao": "pendente"
+  },
+  "aldosivi": {
+   "situacao": "pendente"
+  },
+  "estudiantes-de-rio-cuarto": {
+   "situacao": "pendente"
+  },
+  "barracas-central": {
+   "situacao": "pendente"
+  }
  }
 }

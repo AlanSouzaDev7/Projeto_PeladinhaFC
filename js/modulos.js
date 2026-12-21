@@ -24,7 +24,7 @@
     "bora-pro-jogo": [...CENAS, ...ELENCO, ...CARTAO],
     tabela: CARTAO,
     bolao: ["bolao", ...CARTAO],
-    galeria: [...CENAS, "clubes-inglaterra", "hero-scenes-inglaterra", "clubes-espanha", "hero-scenes-espanha", "clubes-italia", "hero-scenes-italia", "clubes-alemanha", "hero-scenes-alemanha", "clubes-franca", "hero-scenes-franca", "clubes-portugal", "hero-scenes-portugal", "clubes-arabia", "hero-scenes-arabia", "clubes-eua", "hero-scenes-eua", "galeria"], // só na prévia (js/galeria.js)
+    galeria: [...CENAS, "clubes-inglaterra", "hero-scenes-inglaterra", "clubes-espanha", "hero-scenes-espanha", "clubes-italia", "hero-scenes-italia", "clubes-alemanha", "hero-scenes-alemanha", "clubes-franca", "hero-scenes-franca", "clubes-portugal", "hero-scenes-portugal", "clubes-arabia", "hero-scenes-arabia", "clubes-eua", "hero-scenes-eua", "clubes-argentina", "hero-scenes-argentina", "galeria"], // só na prévia (js/galeria.js)
     janela: ["mercado-torcida"],
     xg: ["xg"], previsao: ["chance", "previsao"], rodada: ["chutes", "rodada", ...CARTAO], pergunte: ["chance", "previsao", "pergunte"],
     status: ["status"], creditos: ["status"], widgets: ["widgets"], privacidade: ["privacidade"],
@@ -76,7 +76,7 @@
       const c = navigator.connection;
       if (c?.saveData || /2g|3g/.test(c?.effectiveType || "")) return;
       for (const [nome, src] of fontes) {
-        if (pedidos.has(nome) || /galeria|inglaterra|espanha|italia|alemanha|franca|portugal|arabia|eua/.test(nome)) continue; // liga de fora ainda desligada: não baixa
+        if (pedidos.has(nome) || /galeria|inglaterra|espanha|italia|alemanha|franca|portugal|arabia|eua|argentina/.test(nome)) continue; // liga de fora ainda desligada: não baixa
         const l = document.createElement("link");
         l.rel = "prefetch"; l.as = "script"; l.href = src;
         document.head.appendChild(l);

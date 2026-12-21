@@ -225,7 +225,7 @@
     init: () => ({ st: starfield(1161, 70, 0.4) }),
     draw({ t, ctx, w, h, L, m, d, fundo }) {
       const s = tam(w, h), pista = h * 0.74;
-      fundo(() => { sky(ctx, w, h, [[0, "#02030a"], [0.6, "#0a0e1e"], [1, "#1a1a2a"]]); stars(ctx, d.st, t, w, h, 0.6, 0); drawRidge(ctx, ridge(1163, 0.66, 0.06, 8), w, h, "#060810", 0);
+      fundo(() => { sky(ctx, w, h, [[0, "#04061a"], [0.55, "#2a1e4a"], [1, "#a04a3a"]]); stars(ctx, d.st, t, w, h, 0.6, 0); drawRidge(ctx, ridge(1163, 0.66, 0.06, 8), w, h, "#140c1c", 0); for (let i = 0; i < 8; i++) glow(ctx, w * (0.42 + i * 0.075), h * 0.62, 18 * tam(w, h), "rgba(255,220,160,A)", 0.5);
         ctx.fillStyle = "#1a1a1e"; ctx.beginPath(); ctx.moveTo(0, h); ctx.quadraticCurveTo(w * 0.6, pista - 40 * s, w, pista); ctx.lineTo(w, pista + 30 * s); ctx.quadraticCurveTo(w * 0.6, pista, 0, h); ctx.fill(); });
       for (let i = 0; i < 5; i++) { const k = ((t * 0.5 + i * 0.2) % 1); const x = lerp(w * 0.3, w * 1.05, k), y = lerp(h * 0.98, pista + 10 * s, k); ctx.strokeStyle = i % 2 ? "rgba(255,80,60,.7)" : "rgba(255,240,200,.8)"; ctx.lineWidth = 3 * s; ctx.beginPath(); ctx.moveTo(x, y); ctx.lineTo(x - 60 * s, y + 10 * s); ctx.stroke(); }
       const k = ease.out(span(t, 0, 1.6)), cx = lerp(w * 0.4, w * 0.74, k), cy = lerp(h * 0.94, pista + 16 * s, k);

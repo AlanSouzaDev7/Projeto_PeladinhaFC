@@ -1,0 +1,459 @@
+{
+ "liga": "liga-argentina",
+ "conferido": "2026-12-21",
+ "clubes": {
+  "boca-juniors": {
+   "fundacao": "1905",
+   "fontes": {
+    "clube": "https://en.wikipedia.org/wiki/Boca_Juniors",
+    "recordes": "https://en.wikipedia.org/wiki/Boca_Juniors"
+   },
+   "cena": {
+    "tipo": "navio sueco",
+    "elementos": [
+     "casas coloridas de La Boca",
+     "navio",
+     "bandeira azul e amarela"
+    ],
+    "historia": "Conta a história do clube que as cores azul e amarela foram copiadas da bandeira de um navio sueco que entrou no porto de La Boca. O navio chega diante das casas coloridas e a bandeira vai até o escudo."
+   }
+  },
+  "river-plate": {
+   "fundacao": "1901",
+   "fontes": {
+    "clube": "https://en.wikipedia.org/wiki/Club_Atlético_River_Plate"
+   },
+   "cena": {
+    "tipo": "faixa vermelha",
+    "elementos": [
+     "Rio da Prata",
+     "faixa diagonal",
+     "bairro"
+    ],
+    "historia": "O clube leva o nome do Rio da Prata, em inglês River Plate, e a camisa branca tem a famosa faixa vermelha na diagonal. A faixa atravessa o céu sobre o rio e vai até o escudo."
+   }
+  },
+  "racing-club": {
+   "fundacao": "1903",
+   "fontes": {
+    "clube": "https://en.wikipedia.org/wiki/Racing_Club_de_Avellaneda"
+   },
+   "cena": {
+    "tipo": "Cilindro iluminado",
+    "elementos": [
+     "estádio cilíndrico",
+     "refletores",
+     "noite"
+    ],
+    "historia": "O estádio do Racing, em Avellaneda, tem a forma de um cilindro e é conhecido como El Cilindro. Os refletores acendem à noite e a luz desce sobre o campo e vai até o escudo celeste."
+   }
+  },
+  "independiente": {
+   "fundacao": "1905",
+   "fontes": {
+    "clube": "https://en.wikipedia.org/wiki/Club_Atlético_Independiente"
+   },
+   "cena": {
+    "tipo": "taças do Rei de Copas",
+    "elementos": [
+     "vitrine",
+     "taças douradas",
+     "luzes"
+    ],
+    "historia": "O Independiente é o Rei de Copas, o maior campeão da Libertadores, com sete títulos. As taças acendem uma a uma na vitrine e a última vai até o escudo."
+   }
+  },
+  "san-lorenzo": {
+   "fundacao": "1908",
+   "fontes": {
+    "clube": "https://en.wikipedia.org/wiki/San_Lorenzo_de_Almagro"
+   },
+   "cena": {
+    "tipo": "corvos de Boedo",
+    "elementos": [
+     "corvos",
+     "torre da igreja",
+     "entardecer"
+    ],
+    "historia": "O San Lorenzo nasceu dos meninos que o padre Lorenzo Massa reunia para jogar, e os torcedores são os Cuervos, os corvos. Os corvos voam sobre Boedo ao entardecer e o primeiro pousa no escudo."
+   }
+  },
+  "estudiantes-de-la-plata": {
+   "fundacao": "1905",
+   "fontes": {
+    "clube": "https://en.wikipedia.org/wiki/Estudiantes_de_La_Plata"
+   },
+   "cena": {
+    "tipo": "catedral de La Plata",
+    "elementos": [
+     "catedral neogótica",
+     "torres",
+     "rosácea"
+    ],
+    "historia": "La Plata é uma cidade planejada, com a grande catedral neogótica no centro. A agulha da torre acende ao entardecer e sua luz vai até o escudo do Pincha."
+   }
+  },
+  "gimnasia-la-plata": {
+   "fundacao": "1887",
+   "fontes": {
+    "clube": "https://en.wikipedia.org/wiki/Club_de_Gimnasia_y_Esgrima_La_Plata"
+   },
+   "cena": {
+    "tipo": "lobo do bosque",
+    "elementos": [
+     "bosque",
+     "lua cheia",
+     "lobo"
+    ],
+    "historia": "O Gimnasia, o clube mais antigo da América, é o Lobo, e seu estádio fica no Bosque de La Plata. O lobo sai das árvores, uiva para a lua e salta até o escudo."
+   }
+  },
+  "velez-sarsfield": {
+   "fundacao": "1910",
+   "fontes": {
+    "clube": "https://en.wikipedia.org/wiki/Club_Atlético_Vélez_Sarsfield"
+   },
+   "cena": {
+    "tipo": "forte na planície",
+    "elementos": [
+     "paliçada de madeira",
+     "torre",
+     "bandeira com V"
+    ],
+    "historia": "O Vélez é o Fortín, o fortinho, apelido que veio do velho campo do clube em Liniers. A bandeira branca com o V azul sobe na torre do forte e vai até o escudo."
+   }
+  },
+  "huracan": {
+   "fundacao": "1908",
+   "fontes": {
+    "clube": "https://en.wikipedia.org/wiki/Club_Atlético_Huracán"
+   },
+   "cena": {
+    "tipo": "balão Huracán",
+    "elementos": [
+     "balão de ar",
+     "Parque Patricios",
+     "céu"
+    ],
+    "historia": "Em 1909, o balão Huracán cruzou o céu de Buenos Aires até o Uruguai, e o clube adotou o nome e o balão no escudo, daí o apelido Globo. O balão sobe sobre Parque Patricios até o escudo."
+   }
+  },
+  "lanus": {
+   "fundacao": "1915",
+   "fontes": {
+    "clube": "https://en.wikipedia.org/wiki/Club_Atlético_Lanús",
+    "recordes": "https://en.wikipedia.org/wiki/Club_Atl%C3%A9tico_Lan%C3%BAs"
+   },
+   "cena": {
+    "tipo": "pedra granada",
+    "elementos": [
+     "granada lapidada",
+     "céu noturno",
+     "subúrbio"
+    ],
+    "historia": "O Lanús é o Granate, pela cor grená da camisa, a cor da pedra granada. A pedra brilha no céu noturno do subúrbio e sobe até o escudo."
+   }
+  },
+  "banfield": {
+   "fundacao": "1896",
+   "fontes": {
+    "clube": "https://en.wikipedia.org/wiki/Club_Atlético_Banfield",
+    "recordes": "https://en.wikipedia.org/wiki/Club_Atl%C3%A9tico_Banfield"
+   },
+   "cena": {
+    "tipo": "taladro na estação",
+    "elementos": [
+     "broca",
+     "estação de trem inglesa",
+     "chão"
+    ],
+    "historia": "O Banfield nasceu de imigrantes ingleses ligados à ferrovia, e o apelido é Taladro, a furadeira. A broca gira e perfura o chão diante da estação de trem e a luz de dentro vai até o escudo."
+   }
+  },
+  "argentinos-juniors": {
+   "fundacao": "1904",
+   "fontes": {
+    "clube": "https://en.wikipedia.org/wiki/Argentinos_Juniors"
+   },
+   "cena": {
+    "tipo": "semente que brota",
+    "elementos": [
+     "campinho",
+     "broto",
+     "folhas"
+    ],
+    "historia": "O Argentinos Juniors é o Semillero del Mundo, a sementeira de craques onde Maradona começou. A semente brota no campinho de La Paternal, cresce, e a folha nova vai até o escudo."
+   }
+  },
+  "rosario-central": {
+   "fundacao": "1889",
+   "fontes": {
+    "clube": "https://en.wikipedia.org/wiki/Rosario_Central"
+   },
+   "cena": {
+    "tipo": "trem a vapor",
+    "elementos": [
+     "locomotiva",
+     "trilhos",
+     "fumaça"
+    ],
+    "historia": "O Rosario Central foi fundado em 1889 pelos ferroviários da companhia Central Argentine Railway. O trem a vapor chega a Rosário soltando fumaça e a luz do farol vai até o escudo."
+   }
+  },
+  "newell-s-old-boys": {
+   "fundacao": "1903",
+   "fontes": {
+    "clube": "https://en.wikipedia.org/wiki/Newell's_Old_Boys"
+   },
+   "cena": {
+    "tipo": "Monumento à Bandeira",
+    "elementos": [
+     "torre do monumento",
+     "rio Paraná",
+     "bandeira argentina"
+    ],
+    "historia": "Rosário é o berço da bandeira argentina, criada às margens do rio Paraná, onde hoje fica o Monumento à Bandeira. A bandeira sobe no mastro do monumento e vai até o escudo."
+   }
+  },
+  "talleres-cordoba": {
+   "fundacao": "1913",
+   "fontes": {
+    "clube": "https://en.wikipedia.org/wiki/Talleres_de_Córdoba"
+   },
+   "cena": {
+    "tipo": "engrenagens da oficina",
+    "elementos": [
+     "engrenagens",
+     "oficina ferroviária",
+     "janelas"
+    ],
+    "historia": "O Talleres nasceu nas oficinas, os talleres, da ferrovia em Córdoba. As engrenagens giram na oficina e a maior delas rola até o escudo."
+   }
+  },
+  "belgrano-cordoba": {
+   "fundacao": "1905",
+   "fontes": {
+    "clube": "https://en.wikipedia.org/wiki/Club_Atlético_Belgrano"
+   },
+   "cena": {
+    "tipo": "bandeira pirata",
+    "elementos": [
+     "morro",
+     "mastro",
+     "chapéu de pirata"
+    ],
+    "historia": "O Belgrano é o Pirata, apelido que ganhou ao levar jogadores de outros clubes. A bandeira pirata sobe no morro do bairro Alberdi e o chapéu voa até o escudo."
+   }
+  },
+  "instituto-cordoba": {
+   "fundacao": "1918",
+   "fontes": {
+    "clube": "https://en.wikipedia.org/wiki/Instituto_Atlético_Central_Córdoba"
+   },
+   "cena": {
+    "tipo": "louros da Gloria",
+    "elementos": [
+     "serras de Córdoba",
+     "sol nascendo",
+     "coroa de louros"
+    ],
+    "historia": "O Instituto é La Gloria, e a coroa de louros é o sinal da glória. O sol nasce sobre as serras de Córdoba com a coroa de louros e os dois sobem até o escudo."
+   }
+  },
+  "union-santa-fe": {
+   "fundacao": "1907",
+   "fontes": {
+    "clube": "https://en.wikipedia.org/wiki/Unión_de_Santa_Fe"
+   },
+   "cena": {
+    "tipo": "Ponte Pênsil",
+    "elementos": [
+     "ponte suspensa",
+     "rio",
+     "luzes"
+    ],
+    "historia": "A Ponte Pênsil é o símbolo de Santa Fé, sobre o rio. As luzes acendem uma a uma pelos cabos da ponte e a luz do alto da torre vai até o escudo."
+   }
+  },
+  "gimnasia-mendoza": {
+   "fundacao": "1908",
+   "fontes": {
+    "clube": "https://en.wikipedia.org/wiki/Gimnasia_y_Esgrima_de_Mendoza"
+   },
+   "cena": {
+    "tipo": "Aconcágua sobre as vinhas",
+    "elementos": [
+     "pico nevado",
+     "vinhas",
+     "sol"
+    ],
+    "historia": "Mendoza fica ao pé do Aconcágua, a montanha mais alta das Américas, cercada de vinhedos. O sol bate no pico nevado e o brilho vai até o escudo."
+   }
+  },
+  "independiente-rivadavia": {
+   "fundacao": "1913",
+   "fontes": {
+    "clube": "https://en.wikipedia.org/wiki/Independiente_Rivadavia"
+   },
+   "cena": {
+    "tipo": "condor dos Andes",
+    "elementos": [
+     "condor",
+     "Cordilheira",
+     "cidade"
+    ],
+    "historia": "O condor, a maior ave voadora dos Andes, plana sobre Mendoza e a Cordilheira. Ele cruza o céu ao entardecer e pousa no escudo."
+   }
+  },
+  "defensa-y-justicia": {
+   "fundacao": "1935",
+   "fontes": {
+    "clube": "https://en.wikipedia.org/wiki/Defensa_y_Justicia"
+   },
+   "cena": {
+    "tipo": "ônibus verde e amarelo",
+    "elementos": [
+     "ônibus",
+     "rua do bairro",
+     "falcão"
+    ],
+    "historia": "As cores verde e amarela do Defensa y Justicia vieram de uma linha de ônibus de Florencio Varela, e o clube é o Halcón, o falcão. O ônibus passa e o falcão sai voando até o escudo."
+   }
+  },
+  "sarmiento-junin": {
+   "fundacao": "1911",
+   "fontes": {
+    "clube": "https://en.wikipedia.org/wiki/Club_Atlético_Sarmiento_(Junín)"
+   },
+   "cena": {
+    "tipo": "livro de Sarmiento",
+    "elementos": [
+     "livro aberto",
+     "Laguna de Gómez",
+     "pampa"
+    ],
+    "historia": "O clube leva o nome de Domingo Faustino Sarmiento, o presidente professor que espalhou escolas pela Argentina. O livro se abre à beira da Laguna de Gómez e uma página voa até o escudo."
+   }
+  },
+  "tigre": {
+   "fundacao": "1902",
+   "fontes": {
+    "clube": "https://en.wikipedia.org/wiki/Club_Atlético_Tigre"
+   },
+   "cena": {
+    "tipo": "remo no delta",
+    "elementos": [
+     "canais do delta",
+     "casas sobre palafitas",
+     "barco a remo"
+    ],
+    "historia": "Tigre é a porta do delta do Paraná, com canais, clubes de remo e casas sobre palafitas. O barco a remo desliza pelo canal e a luz da proa vai até o escudo."
+   }
+  },
+  "platense": {
+   "fundacao": "1905",
+   "fontes": {
+    "clube": "https://en.wikipedia.org/wiki/Club_Atlético_Platense"
+   },
+   "cena": {
+    "tipo": "lula na chuva",
+    "elementos": [
+     "chuva",
+     "rio da Prata",
+     "lula"
+    ],
+    "historia": "O Platense é o Calamar, apelido que nasceu de um jogo sob chuva forte em que os jogadores pareciam lulas na lama. A lula sobe do rio da Prata na chuva e vai até o escudo."
+   }
+  },
+  "atletico-tucuman": {
+   "fundacao": "1902",
+   "fontes": {
+    "clube": "https://en.wikipedia.org/wiki/Atlético_Tucumán"
+   },
+   "cena": {
+    "tipo": "Casa Histórica",
+    "elementos": [
+     "casa colonial",
+     "colunas",
+     "porta"
+    ],
+    "historia": "Em Tucumán fica a Casa Histórica, onde a Argentina declarou a independência em 1816. O Decano, o clube mais antigo da província, abre a porta da casa e a luz vai até o escudo."
+   }
+  },
+  "central-cordoba": {
+   "fundacao": "1919",
+   "fontes": {
+    "clube": "https://en.wikipedia.org/wiki/Central_Córdoba_de_Santiago_del_Estero"
+   },
+   "cena": {
+    "tipo": "bombo legüero",
+    "elementos": [
+     "bombo de couro",
+     "baqueta",
+     "árvores do monte"
+    ],
+    "historia": "Santiago del Estero, a Mãe de Cidades, é a terra da chacarera e do bombo legüero, o tambor que se ouve a uma légua. O bombo bate e o som vai até o escudo."
+   }
+  },
+  "deportivo-riestra": {
+   "fundacao": "1931",
+   "fontes": {
+    "clube": "https://en.wikipedia.org/wiki/Deportivo_Riestra"
+   },
+   "cena": {
+    "tipo": "chapéu do malevo",
+    "elementos": [
+     "rua de paralelepípedo",
+     "poste",
+     "chapéu"
+    ],
+    "historia": "O Riestra, do Bajo Flores, é o Malevo, o valentão dos tangos antigos de Buenos Aires. Sob o poste da rua de paralelepípedos, o chapéu do malevo voa até o escudo."
+   }
+  },
+  "aldosivi": {
+   "fundacao": "1913",
+   "fontes": {
+    "clube": "https://en.wikipedia.org/wiki/Club_Atlético_Aldosivi"
+   },
+   "cena": {
+    "tipo": "barbatana do tubarão",
+    "elementos": [
+     "mar",
+     "lobos-marinhos de pedra",
+     "barbatana"
+    ],
+    "historia": "O Aldosivi é o Tiburón, o tubarão de Mar del Plata, cidade dos lobos-marinhos de pedra da Rambla. A barbatana corta o mar e salta até o escudo."
+   }
+  },
+  "estudiantes-de-rio-cuarto": {
+   "fundacao": "1912",
+   "fontes": {
+    "clube": "https://en.wikipedia.org/wiki/Estudiantes_de_Río_Cuarto"
+   },
+   "cena": {
+    "tipo": "trigal ao vento",
+    "elementos": [
+     "espigas",
+     "campo dourado",
+     "céu"
+    ],
+    "historia": "Río Cuarto fica no sul de Córdoba, terra de grandes plantações. O trigal dourado balança ao vento e uma espiga voa até o escudo celeste."
+   }
+  },
+  "barracas-central": {
+   "fundacao": "1904",
+   "fontes": {
+    "clube": "https://en.wikipedia.org/wiki/Club_Atlético_Barracas_Central"
+   },
+   "cena": {
+    "tipo": "mosaicos do Pasaje Lanín",
+    "elementos": [
+     "fachadas",
+     "cacos coloridos",
+     "rua"
+    ],
+    "historia": "No bairro de Barracas, as fachadas do Pasaje Lanín foram cobertas de mosaicos coloridos pelo artista Marino Santa María. Um caco vermelho se solta e voa até o escudo."
+   }
+  }
+ }
+}
