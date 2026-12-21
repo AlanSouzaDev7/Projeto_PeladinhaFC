@@ -1,0 +1,306 @@
+{
+ "liga": "serie-b-italia",
+ "conferido": "2026-12-21",
+ "clubes": {
+  "palermo": {
+   "fundacao": "1900",
+   "fontes": {
+    "clube": "https://www.wikidata.org/wiki/Q2674"
+   },
+   "cena": {
+    "tipo": "cúpula de Palermo",
+    "elementos": [
+     "cúpula",
+     "luz",
+     "pôr do sol"
+    ],
+    "historia": "Palermo, na Sicília, tem as cúpulas vermelhas da arte árabe-normanda, e o time é o rosanero, de rosa e preto. Na cena, cúpula ao pôr do sol, e a luz vai até o escudo."
+   }
+  },
+  "modena": {
+   "fundacao": "1912",
+   "fontes": {
+    "clube": "https://www.wikidata.org/wiki/Q8408"
+   },
+   "cena": {
+    "tipo": "torre da igreja de Módena",
+    "elementos": [
+     "torre da igreja",
+     "ave em voo",
+     "céu claro"
+    ],
+    "historia": "Módena tem a torre Ghirlandina, da catedral românica, e o time amarelo é o Canarini, os canários. Na cena, torre da igreja ao céu claro, e a ave em voo vai até o escudo."
+   }
+  },
+  "mantova": {
+   "fundacao": "1911",
+   "fontes": {
+    "clube": "https://www.wikidata.org/wiki/Q430993"
+   },
+   "cena": {
+    "tipo": "barco no rio de Mântua",
+    "elementos": [
+     "barco no rio",
+     "luz",
+     "névoa"
+    ],
+    "historia": "Mântua é cercada por três lagos formados pelo rio Mincio e foi a terra do poeta Virgílio. Na cena, barco no rio ao névoa, e a luz vai até o escudo."
+   }
+  },
+  "sudtirol": {
+   "fundacao": "1974",
+   "fontes": {
+    "clube": "https://www.wikidata.org/wiki/Q1387710"
+   },
+   "cena": {
+    "tipo": "montanhas nevadas de Bolzano",
+    "elementos": [
+     "montanhas nevadas",
+     "estrela",
+     "noite estrelada"
+    ],
+    "historia": "O Südtirol é de Bolzano, no Tirol do Sul, cercada pelas montanhas Dolomitas. Na cena, montanhas nevadas ao noite estrelada, e a estrela vai até o escudo."
+   }
+  },
+  "avellino": {
+   "fundacao": "1912",
+   "fontes": {
+    "clube": "https://www.wikidata.org/wiki/Q298217"
+   },
+   "cena": {
+    "tipo": "montanhas nevadas de Avellino",
+    "elementos": [
+     "montanhas nevadas",
+     "ave em voo",
+     "pôr do sol"
+    ],
+    "historia": "O Avellino é o Lupi, os lobos, da Irpinia, região de montanhas dos Apeninos. Na cena, montanhas nevadas ao pôr do sol, e a ave em voo vai até o escudo."
+   }
+  },
+  "ascoli": {
+   "fundacao": "1898",
+   "fontes": {
+    "clube": "https://www.wikidata.org/wiki/Q6630"
+   },
+   "cena": {
+    "tipo": "torre da igreja de Ascoli Piceno",
+    "elementos": [
+     "torre da igreja",
+     "luz",
+     "pôr do sol"
+    ],
+    "historia": "Ascoli Piceno é a cidade das cem torres, construída em travertino, e o time é bianconero. Na cena, torre da igreja ao pôr do sol, e a luz vai até o escudo."
+   }
+  },
+  "carrarese": {
+   "fundacao": "1908",
+   "fontes": {
+    "clube": "https://www.wikidata.org/wiki/Q650365"
+   },
+   "cena": {
+    "tipo": "montanhas nevadas de Carrara",
+    "elementos": [
+     "montanhas nevadas",
+     "luz",
+     "céu claro"
+    ],
+    "historia": "Carrara é a cidade do mármore branco, tirado das pedreiras nas montanhas Apuanas, e o time é o Marmifero. Na cena, montanhas nevadas ao céu claro, e a luz vai até o escudo."
+   }
+  },
+  "benevento": {
+   "fundacao": "1929",
+   "fontes": {
+    "clube": "https://www.wikidata.org/wiki/Q652516"
+   },
+   "cena": {
+    "tipo": "arco monumental de Benevento",
+    "elementos": [
+     "arco monumental",
+     "chama",
+     "noite estrelada"
+    ],
+    "historia": "Benevento tem o Arco de Trajano, romano, e a lenda das bruxas (streghe) que dá o apelido ao time. Na cena, arco monumental ao noite estrelada, e a chama vai até o escudo."
+   }
+  },
+  "pisa": {
+   "fundacao": "1909",
+   "fontes": {
+    "clube": "https://www.wikidata.org/wiki/Q289613"
+   },
+   "cena": {
+    "tipo": "torre da igreja de Pisa",
+    "elementos": [
+     "torre da igreja",
+     "bandeira do clube",
+     "céu claro"
+    ],
+    "historia": "Pisa tem a famosa torre inclinada, o campanário da catedral na Piazza dei Miracoli. Na cena, torre da igreja ao céu claro, e a bandeira do clube vai até o escudo."
+   }
+  },
+  "sampdoria": {
+   "fundacao": "1946",
+   "fontes": {
+    "clube": "https://www.wikidata.org/wiki/Q1457"
+   },
+   "cena": {
+    "tipo": "porto com guindastes de Gênova",
+    "elementos": [
+     "porto com guindastes",
+     "barco a vela",
+     "pôr do sol"
+    ],
+    "historia": "A Sampdoria é de Gênova, cidade de um dos maiores portos da Itália, e divide o estádio Luigi Ferraris com o Genoa. Na cena, porto com guindastes ao pôr do sol, e o barco a vela vai até o escudo."
+   }
+  },
+  "hellas-verona": {
+   "fundacao": "1903",
+   "fontes": {
+    "clube": "https://www.wikidata.org/wiki/Q8639"
+   },
+   "cena": {
+    "tipo": "arco monumental de Verona",
+    "elementos": [
+     "arco monumental",
+     "estrela",
+     "noite estrelada"
+    ],
+    "historia": "Verona tem a Arena, anfiteatro romano onde hoje se apresentam óperas, e foi o cenário de Romeu e Julieta. Na cena, arco monumental ao noite estrelada, e a estrela vai até o escudo."
+   }
+  },
+  "cremonese": {
+   "fundacao": "1903",
+   "fontes": {
+    "clube": "https://www.wikidata.org/wiki/Q759482"
+   },
+   "cena": {
+    "tipo": "torre da igreja de Cremona",
+    "elementos": [
+     "torre da igreja",
+     "estrela",
+     "pôr do sol"
+    ],
+    "historia": "Cremona é a cidade dos violinos de Stradivari e tem o Torrazzo, um dos campanários mais altos da Itália. Na cena, torre da igreja ao pôr do sol, e a estrela vai até o escudo."
+   }
+  },
+  "cesena": {
+   "fundacao": "2018",
+   "fontes": {
+    "clube": "https://www.wikidata.org/wiki/Q16848949"
+   },
+   "cena": {
+    "tipo": "praia de palmeiras de Cesena",
+    "elementos": [
+     "praia de palmeiras",
+     "peixe saltando",
+     "pôr do sol"
+    ],
+    "historia": "O Cesena é o cavalucci marini, os cavalos-marinhos, da Romanha, perto do mar Adriático. Na cena, praia de palmeiras ao pôr do sol, e o peixe saltando vai até o escudo."
+   }
+  },
+  "arezzo": {
+   "fundacao": "1923",
+   "fontes": {
+    "clube": "https://www.wikidata.org/wiki/Q297430"
+   },
+   "cena": {
+    "tipo": "muralhas antigas de Arezzo",
+    "elementos": [
+     "muralhas antigas",
+     "bandeira do clube",
+     "pôr do sol"
+    ],
+    "historia": "Arezzo, na Toscana, tem a Piazza Grande medieval, onde se faz a Giostra del Saracino, um torneio de cavaleiros. Na cena, muralhas antigas ao pôr do sol, e a bandeira do clube vai até o escudo."
+   }
+  },
+  "catanzaro": {
+   "fundacao": "1927",
+   "fontes": {
+    "clube": "https://www.wikidata.org/wiki/Q501372"
+   },
+   "cena": {
+    "tipo": "ponte em arcos sobre o rio de Catanzaro",
+    "elementos": [
+     "ponte em arcos sobre o rio",
+     "ave em voo",
+     "pôr do sol"
+    ],
+    "historia": "Catanzaro, na Calábria, tem a ponte Bisantis, um dos maiores arcos de concreto do mundo, e o time é as Aquile, as águias. Na cena, ponte em arcos sobre o rio ao pôr do sol, e a ave em voo vai até o escudo."
+   }
+  },
+  "padova": {
+   "fundacao": "1910",
+   "fontes": {
+    "clube": "https://www.wikidata.org/wiki/Q8428"
+   },
+   "cena": {
+    "tipo": "cúpula de Pádua",
+    "elementos": [
+     "cúpula",
+     "luz",
+     "amanhecer"
+    ],
+    "historia": "Pádua tem a basílica de Santo Antônio, de muitas cúpulas, e uma das universidades mais antigas do mundo. Na cena, cúpula ao amanhecer, e a luz vai até o escudo."
+   }
+  },
+  "juve-stabia": {
+   "fundacao": "1907",
+   "fontes": {
+    "clube": "https://www.wikidata.org/wiki/Q6748"
+   },
+   "cena": {
+    "tipo": "vulcão de Castellammare di Stabia",
+    "elementos": [
+     "vulcão",
+     "luz",
+     "pôr do sol"
+    ],
+    "historia": "Castellammare di Stabia fica no golfo de Nápoles, de frente para o Vesúvio, e o time é as Vespe, as vespas. Na cena, vulcão ao pôr do sol, e a luz vai até o escudo."
+   }
+  },
+  "virtus-entella": {
+   "fundacao": "1914",
+   "fontes": {
+    "clube": "https://www.wikidata.org/wiki/Q2276413"
+   },
+   "cena": {
+    "tipo": "praia de palmeiras de Chiavari",
+    "elementos": [
+     "praia de palmeiras",
+     "barco a vela",
+     "céu claro"
+    ],
+    "historia": "O Virtus Entella é de Chiavari, cidade da Riviera da Ligúria, à beira do mar. Na cena, praia de palmeiras ao céu claro, e o barco a vela vai até o escudo."
+   }
+  },
+  "empoli": {
+   "fundacao": "1920",
+   "fontes": {
+    "clube": "https://www.wikidata.org/wiki/Q6703"
+   },
+   "cena": {
+    "tipo": "colinas do campo de Empoli",
+    "elementos": [
+     "colinas do campo",
+     "luz",
+     "pôr do sol"
+    ],
+    "historia": "Empoli fica no vale do rio Arno, entre as colinas da Toscana, e é conhecida por revelar jogadores. Na cena, colinas do campo ao pôr do sol, e a luz vai até o escudo."
+   }
+  },
+  "vicenza": {
+   "fundacao": "1902",
+   "fontes": {
+    "clube": "https://www.wikidata.org/wiki/Q56542463"
+   },
+   "cena": {
+    "tipo": "cúpula de Vicenza",
+    "elementos": [
+     "cúpula",
+     "estrela",
+     "névoa"
+    ],
+    "historia": "Vicenza é a cidade do arquiteto Andrea Palladio, com a Basílica Palladiana e o Teatro Olímpico. Na cena, cúpula ao névoa, e a estrela vai até o escudo."
+   }
+  }
+ }
+}

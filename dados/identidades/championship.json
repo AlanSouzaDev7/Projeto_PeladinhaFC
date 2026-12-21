@@ -1,0 +1,366 @@
+{
+ "liga": "championship",
+ "conferido": "2026-12-21",
+ "clubes": {
+  "middlesbrough": {
+   "fundacao": "1876",
+   "fontes": {
+    "clube": "https://www.wikidata.org/wiki/Q18661"
+   },
+   "cena": {
+    "tipo": "ponte em arcos sobre o rio de Middlesbrough",
+    "elementos": [
+     "ponte em arcos sobre o rio",
+     "luz",
+     "pôr do sol"
+    ],
+    "historia": "Middlesbrough cresceu com o aço do rio Tees, onde fica a Transporter Bridge, uma ponte que leva carros e pessoas numa gôndola pendurada. Na cena, ponte em arcos sobre o rio ao pôr do sol, e a luz vai até o escudo."
+   }
+  },
+  "wolverhampton": {
+   "fundacao": "1877",
+   "fontes": {
+    "clube": "https://www.wikidata.org/wiki/Q19500"
+   },
+   "cena": {
+    "tipo": "chaminés da indústria de Wolverhampton",
+    "elementos": [
+     "chaminés da indústria",
+     "chama",
+     "noite estrelada"
+    ],
+    "historia": "Wolverhampton fica no Black Country, região de fornalhas e fábricas da Revolução Industrial, e o time é o Wolves, os lobos. Na cena, chaminés da indústria ao noite estrelada, e a chama vai até o escudo."
+   }
+  },
+  "west-bromwich": {
+   "fundacao": "1878",
+   "fontes": {
+    "clube": "https://www.wikidata.org/wiki/Q18744"
+   },
+   "cena": {
+    "tipo": "colinas do campo de West Bromwich",
+    "elementos": [
+     "colinas do campo",
+     "ave em voo",
+     "céu claro"
+    ],
+    "historia": "O escudo do West Brom tem um sabiá pousado num galho de espinheiro, a árvore que dá nome ao estádio The Hawthorns. Na cena, colinas do campo ao céu claro, e a ave em voo vai até o escudo."
+   }
+  },
+  "stoke-city": {
+   "fundacao": "1863",
+   "fontes": {
+    "clube": "https://www.wikidata.org/wiki/Q18736"
+   },
+   "cena": {
+    "tipo": "chaminés da indústria de Stoke-on-Trent",
+    "elementos": [
+     "chaminés da indústria",
+     "luz",
+     "amanhecer"
+    ],
+    "historia": "Stoke-on-Trent é a capital inglesa da cerâmica, com os velhos fornos em forma de garrafa, e por isso o time é o Potters, os oleiros. Na cena, chaminés da indústria ao amanhecer, e a luz vai até o escudo."
+   }
+  },
+  "birmingham-city": {
+   "fundacao": "1875",
+   "fontes": {
+    "clube": "https://www.wikidata.org/wiki/Q19444"
+   },
+   "cena": {
+    "tipo": "barco no rio de Birmingham",
+    "elementos": [
+     "barco no rio",
+     "luz",
+     "noite estrelada"
+    ],
+    "historia": "Birmingham tem uma rede de canais da Revolução Industrial, maior que a de Veneza, por onde passam os barcos estreitos chamados narrowboats. Na cena, barco no rio ao noite estrelada, e a luz vai até o escudo."
+   }
+  },
+  "southampton": {
+   "fundacao": "1885",
+   "fontes": {
+    "clube": "https://www.wikidata.org/wiki/Q18732"
+   },
+   "cena": {
+    "tipo": "porto com guindastes de Southampton",
+    "elementos": [
+     "porto com guindastes",
+     "luz",
+     "céu claro"
+    ],
+    "historia": "Southampton é um grande porto do sul da Inglaterra, de onde o Titanic partiu em 1912, e o time é o Saints, os santos. Na cena, porto com guindastes ao céu claro, e a luz vai até o escudo."
+   }
+  },
+  "swansea-city": {
+   "fundacao": "1912",
+   "fontes": {
+    "clube": "https://www.wikidata.org/wiki/Q18659"
+   },
+   "cena": {
+    "tipo": "praia de palmeiras de Swansea",
+    "elementos": [
+     "praia de palmeiras",
+     "ave em voo",
+     "pôr do sol"
+    ],
+    "historia": "Swansea fica na baía de mesmo nome, no País de Gales, e o time de branco é o Swans, os cisnes. Na cena, praia de palmeiras ao pôr do sol, e a ave em voo vai até o escudo."
+   }
+  },
+  "west-ham": {
+   "fundacao": "1895",
+   "fontes": {
+    "clube": "https://www.wikidata.org/wiki/Q18747"
+   },
+   "cena": {
+    "tipo": "porto com guindastes de Londres",
+    "elementos": [
+     "porto com guindastes",
+     "bola",
+     "noite estrelada"
+    ],
+    "historia": "O West Ham nasceu em 1895 como time dos operários do estaleiro Thames Ironworks, no leste de Londres, e por isso é o Hammers, os martelos. Na cena, porto com guindastes ao noite estrelada, e a bola vai até o escudo."
+   }
+  },
+  "norwich-city": {
+   "fundacao": "1902",
+   "fontes": {
+    "clube": "https://www.wikidata.org/wiki/Q18721"
+   },
+   "cena": {
+    "tipo": "catedral de Norwich",
+    "elementos": [
+     "catedral",
+     "ave em voo",
+     "céu claro"
+    ],
+    "historia": "Norwich tem uma catedral de quase mil anos e uma tradição antiga de criar canários, que deu o apelido Canaries ao time amarelo. Na cena, catedral ao céu claro, e a ave em voo vai até o escudo."
+   }
+  },
+  "sheffield-united": {
+   "fundacao": "1889",
+   "fontes": {
+    "clube": "https://www.wikidata.org/wiki/Q19607"
+   },
+   "cena": {
+    "tipo": "chaminés da indústria de Sheffield",
+    "elementos": [
+     "chaminés da indústria",
+     "raio",
+     "pôr do sol"
+    ],
+    "historia": "Sheffield ficou famosa no mundo todo pelas facas e pelo aço inoxidável, inventado na cidade, e o time é o Blades, as lâminas. Na cena, chaminés da indústria ao pôr do sol, e o raio vai até o escudo."
+   }
+  },
+  "queens-park-rangers": {
+   "fundacao": "1882",
+   "fontes": {
+    "clube": "https://www.wikidata.org/wiki/Q18723"
+   },
+   "cena": {
+    "tipo": "arranha-céus de Londres",
+    "elementos": [
+     "arranha-céus",
+     "bola",
+     "noite estrelada"
+    ],
+    "historia": "O QPR joga em Loftus Road, no oeste de Londres, com a camisa de listras horizontais que deu o apelido Hoops, os aros. Na cena, arranha-céus ao noite estrelada, e a bola vai até o escudo."
+   }
+  },
+  "wrexham": {
+   "fundacao": "1864",
+   "fontes": {
+    "clube": "https://www.wikidata.org/wiki/Q18529"
+   },
+   "cena": {
+    "tipo": "castelo no morro de Wrexham",
+    "elementos": [
+     "castelo no morro",
+     "chama",
+     "noite estrelada"
+    ],
+    "historia": "O Wrexham, um dos clubes mais antigos do mundo, é do norte do País de Gales, terra de castelos, e seu apelido é Red Dragons, os dragões vermelhos. Na cena, castelo no morro ao noite estrelada, e a chama vai até o escudo."
+   }
+  },
+  "bolton-wanderers": {
+   "fundacao": "1874",
+   "fontes": {
+    "clube": "https://www.wikidata.org/wiki/Q19451"
+   },
+   "cena": {
+    "tipo": "colinas do campo de Bolton",
+    "elementos": [
+     "colinas do campo",
+     "ave em voo",
+     "névoa"
+    ],
+    "historia": "Bolton fica ao pé das charnecas de West Pennine e cresceu com as fábricas de algodão; o Wanderers foi um dos fundadores da Football League. Na cena, colinas do campo ao névoa, e a ave em voo vai até o escudo."
+   }
+  },
+  "portsmouth": {
+   "fundacao": "1898",
+   "fontes": {
+    "clube": "https://www.wikidata.org/wiki/Q19604"
+   },
+   "cena": {
+    "tipo": "porto com guindastes de Portsmouth",
+    "elementos": [
+     "porto com guindastes",
+     "estrela",
+     "noite estrelada"
+    ],
+    "historia": "Portsmouth é a base da Marinha Real britânica, e o escudo do Pompey tem a estrela e a lua crescente do brasão da cidade. Na cena, porto com guindastes ao noite estrelada, e a estrela vai até o escudo."
+   }
+  },
+  "blackburn-rovers": {
+   "fundacao": "1875",
+   "fontes": {
+    "clube": "https://www.wikidata.org/wiki/Q19446"
+   },
+   "cena": {
+    "tipo": "chaminés da indústria de Blackburn",
+    "elementos": [
+     "chaminés da indústria",
+     "bandeira do clube",
+     "céu claro"
+    ],
+    "historia": "Blackburn foi uma das capitais do algodão na Revolução Industrial, e o Rovers foi um dos fundadores da Football League, em 1888. Na cena, chaminés da indústria ao céu claro, e a bandeira do clube vai até o escudo."
+   }
+  },
+  "cardiff-city": {
+   "fundacao": "1899",
+   "fontes": {
+    "clube": "https://www.wikidata.org/wiki/Q18662"
+   },
+   "cena": {
+    "tipo": "castelo no morro de Cardiff",
+    "elementos": [
+     "castelo no morro",
+     "ave em voo",
+     "céu claro"
+    ],
+    "historia": "O Cardiff é o Bluebirds, o pássaro azul, e a capital do País de Gales tem um castelo no meio do centro da cidade. Na cena, castelo no morro ao céu claro, e a ave em voo vai até o escudo."
+   }
+  },
+  "charlton-athletic": {
+   "fundacao": "1905",
+   "fontes": {
+    "clube": "https://www.wikidata.org/wiki/Q19462"
+   },
+   "cena": {
+    "tipo": "barco no rio de Londres",
+    "elementos": [
+     "barco no rio",
+     "peixe saltando",
+     "pôr do sol"
+    ],
+    "historia": "O apelido Addicks vem de haddock, o hadoque: um peixeiro do bairro servia peixe aos jogadores do Charlton depois dos jogos. Na cena, barco no rio ao pôr do sol, e o peixe saltando vai até o escudo."
+   }
+  },
+  "millwall": {
+   "fundacao": "1885",
+   "fontes": {
+    "clube": "https://www.wikidata.org/wiki/Q19487"
+   },
+   "cena": {
+    "tipo": "porto com guindastes de Londres",
+    "elementos": [
+     "porto com guindastes",
+     "luz",
+     "névoa"
+    ],
+    "historia": "O Millwall nasceu em 1885 entre os operários de uma fábrica de enlatados na Isle of Dogs, nas docas de Londres, e o time é o Lions. Na cena, porto com guindastes ao névoa, e a luz vai até o escudo."
+   }
+  },
+  "lincoln-city": {
+   "fundacao": "1884",
+   "fontes": {
+    "clube": "https://www.wikidata.org/wiki/Q18519"
+   },
+   "cena": {
+    "tipo": "catedral de Lincoln",
+    "elementos": [
+     "catedral",
+     "luz",
+     "noite estrelada"
+    ],
+    "historia": "Na catedral de Lincoln há a escultura do Lincoln Imp, um diabinho de pedra, que deu ao time o apelido de Imps. Na cena, catedral ao noite estrelada, e a luz vai até o escudo."
+   }
+  },
+  "watford": {
+   "fundacao": "1881",
+   "fontes": {
+    "clube": "https://www.wikidata.org/wiki/Q2714"
+   },
+   "cena": {
+    "tipo": "colinas do campo de Watford",
+    "elementos": [
+     "colinas do campo",
+     "bandeira do clube",
+     "céu claro"
+    ],
+    "historia": "O Watford é o Hornets, as vespas, pelas cores amarelo e preto, e fica a noroeste de Londres, em Hertfordshire. Na cena, colinas do campo ao céu claro, e a bandeira do clube vai até o escudo."
+   }
+  },
+  "derby-county": {
+   "fundacao": "1884",
+   "fontes": {
+    "clube": "https://www.wikidata.org/wiki/Q19470"
+   },
+   "cena": {
+    "tipo": "barco no rio de Derby",
+    "elementos": [
+     "barco no rio",
+     "luz",
+     "amanhecer"
+    ],
+    "historia": "O Derby é o Rams, o carneiro, e a cidade fica no vale do rio Derwent, onde nasceram as primeiras fábricas modernas do mundo. Na cena, barco no rio ao amanhecer, e a luz vai até o escudo."
+   }
+  },
+  "bristol-city": {
+   "fundacao": "1897",
+   "fontes": {
+    "clube": "https://www.wikidata.org/wiki/Q19456"
+   },
+   "cena": {
+    "tipo": "ponte em arcos sobre o rio de Bristol",
+    "elementos": [
+     "ponte em arcos sobre o rio",
+     "ave em voo",
+     "pôr do sol"
+    ],
+    "historia": "Bristol tem a ponte pênsil de Clifton sobre o desfiladeiro do rio Avon, e o time é o Robins, o pisco-de-peito-ruivo. Na cena, ponte em arcos sobre o rio ao pôr do sol, e a ave em voo vai até o escudo."
+   }
+  },
+  "burnley": {
+   "fundacao": "1882",
+   "fontes": {
+    "clube": "https://www.wikidata.org/wiki/Q19458"
+   },
+   "cena": {
+    "tipo": "colinas do campo de Burnley",
+    "elementos": [
+     "colinas do campo",
+     "luz",
+     "névoa"
+    ],
+    "historia": "Burnley é uma cidade de tecelagens entre as colinas dos Peninos, e o time é o Clarets, pela cor vinho da camisa. Na cena, colinas do campo ao névoa, e a luz vai até o escudo."
+   }
+  },
+  "preston-north-end": {
+   "fundacao": "1880",
+   "fontes": {
+    "clube": "https://www.wikidata.org/wiki/Q19612"
+   },
+   "cena": {
+    "tipo": "torre da igreja de Preston",
+    "elementos": [
+     "torre da igreja",
+     "estrela",
+     "noite estrelada"
+    ],
+    "historia": "O Preston foi o primeiro campeão da Football League, em 1888-89, sem perder nenhum jogo, e ficou conhecido como os Invencíveis. Na cena, torre da igreja ao noite estrelada, e a estrela vai até o escudo."
+   }
+  }
+ }
+}

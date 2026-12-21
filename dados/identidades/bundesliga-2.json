@@ -1,0 +1,276 @@
+{
+ "liga": "bundesliga-2",
+ "conferido": "2026-12-21",
+ "clubes": {
+  "hertha-berlim": {
+   "fundacao": "1892",
+   "fontes": {
+    "clube": "https://www.wikidata.org/wiki/Q102720"
+   },
+   "cena": {
+    "tipo": "arco monumental de Berlim",
+    "elementos": [
+     "arco monumental",
+     "luz",
+     "noite estrelada"
+    ],
+    "historia": "O Hertha é de Berlim, a cidade do Portão de Brandemburgo, e é chamado de Die alte Dame, a velha senhora. Na cena, arco monumental ao noite estrelada, e a luz vai até o escudo."
+   }
+  },
+  "magdeburg": {
+   "fundacao": "1965",
+   "fontes": {
+    "clube": "https://www.wikidata.org/wiki/Q155730"
+   },
+   "cena": {
+    "tipo": "catedral de Magdeburgo",
+    "elementos": [
+     "catedral",
+     "ave em voo",
+     "névoa"
+    ],
+    "historia": "Magdeburgo, às margens do rio Elba, tem a catedral gótica mais antiga da Alemanha, e o clube ganhou a Recopa Europeia em 1974. Na cena, catedral ao névoa, e a ave em voo vai até o escudo."
+   }
+  },
+  "wolfsburg": {
+   "fundacao": "1945",
+   "fontes": {
+    "clube": "https://www.wikidata.org/wiki/Q101859"
+   },
+   "cena": {
+    "tipo": "chaminés da indústria de Wolfsburg",
+    "elementos": [
+     "chaminés da indústria",
+     "luz",
+     "noite estrelada"
+    ],
+    "historia": "Wolfsburg foi fundada em 1938 junto com a grande fábrica de automóveis de quatro chaminés, e o time é o Die Wölfe, os lobos. Na cena, chaminés da indústria ao noite estrelada, e a luz vai até o escudo."
+   }
+  },
+  "nuremberg": {
+   "fundacao": "1900",
+   "fontes": {
+    "clube": "https://en.wikipedia.org/wiki/1._FC_N%C3%BCrnberg"
+   },
+   "cena": {
+    "tipo": "castelo no morro de Nuremberg",
+    "elementos": [
+     "castelo no morro",
+     "estrela",
+     "noite estrelada"
+    ],
+    "historia": "Nuremberg tem o castelo imperial no alto da cidade velha e um dos mercados de Natal mais famosos do mundo. Na cena, castelo no morro ao noite estrelada, e a estrela vai até o escudo."
+   }
+  },
+  "kaiserslautern": {
+   "fundacao": "1900",
+   "fontes": {
+    "clube": "https://www.wikidata.org/wiki/Q8466"
+   },
+   "cena": {
+    "tipo": "colinas do campo de Kaiserslautern",
+    "elementos": [
+     "colinas do campo",
+     "chama",
+     "noite estrelada"
+    ],
+    "historia": "O estádio Fritz Walter fica no alto do Betzenberg, e o time é o Die Roten Teufel, os diabos vermelhos. Na cena, colinas do campo ao noite estrelada, e a chama vai até o escudo."
+   }
+  },
+  "bochum": {
+   "fundacao": "1938",
+   "fontes": {
+    "clube": "https://www.wikidata.org/wiki/Q105861"
+   },
+   "cena": {
+    "tipo": "chaminés da indústria de Bochum",
+    "elementos": [
+     "chaminés da indústria",
+     "bandeira do clube",
+     "pôr do sol"
+    ],
+    "historia": "Bochum fica no Ruhr, região do carvão, e tem o Museu Alemão da Mineração com a sua torre de extração. Na cena, chaminés da indústria ao pôr do sol, e a bandeira do clube vai até o escudo."
+   }
+  },
+  "dynamo-dresden": {
+   "fundacao": "1953",
+   "fontes": {
+    "clube": "https://www.wikidata.org/wiki/Q141931"
+   },
+   "cena": {
+    "tipo": "cúpula de Dresden",
+    "elementos": [
+     "cúpula",
+     "luz",
+     "amanhecer"
+    ],
+    "historia": "Dresden reconstruiu a Frauenkirche, a igreja de cúpula de pedra destruída na guerra, às margens do rio Elba. Na cena, cúpula ao amanhecer, e a luz vai até o escudo."
+   }
+  },
+  "heidenheim": {
+   "fundacao": "2007",
+   "fontes": {
+    "clube": "https://www.wikidata.org/wiki/Q162251"
+   },
+   "cena": {
+    "tipo": "castelo no morro de Heidenheim",
+    "elementos": [
+     "castelo no morro",
+     "bandeira do clube",
+     "céu claro"
+    ],
+    "historia": "Heidenheim, na Suábia, tem o castelo Hellenstein no alto do morro, e o clube subiu das divisões amadoras até a Bundesliga. Na cena, castelo no morro ao céu claro, e a bandeira do clube vai até o escudo."
+   }
+  },
+  "hannover-96": {
+   "fundacao": "1896",
+   "fontes": {
+    "clube": "https://www.wikidata.org/wiki/Q33748"
+   },
+   "cena": {
+    "tipo": "cúpula de Hanôver",
+    "elementos": [
+     "cúpula",
+     "ave em voo",
+     "amanhecer"
+    ],
+    "historia": "Hanôver tem a Prefeitura Nova, de grande cúpula, junto ao lago Maschsee. Na cena, cúpula ao amanhecer, e a ave em voo vai até o escudo."
+   }
+  },
+  "arminia-bielefeld": {
+   "fundacao": "1905",
+   "fontes": {
+    "clube": "https://www.wikidata.org/wiki/Q105844"
+   },
+   "cena": {
+    "tipo": "castelo no morro de Bielefeld",
+    "elementos": [
+     "castelo no morro",
+     "luz",
+     "noite estrelada"
+    ],
+    "historia": "Bielefeld tem o castelo de Sparrenburg sobre a floresta de Teutoburgo, e o clube leva o nome de Armínio, o líder germânico. Na cena, castelo no morro ao noite estrelada, e a luz vai até o escudo."
+   }
+  },
+  "st-pauli": {
+   "fundacao": "1910",
+   "fontes": {
+    "clube": "https://www.wikidata.org/wiki/Q6463"
+   },
+   "cena": {
+    "tipo": "porto com guindastes de Hamburgo",
+    "elementos": [
+     "porto com guindastes",
+     "bandeira do clube",
+     "noite estrelada"
+    ],
+    "historia": "O St. Pauli é do bairro do porto de Hamburgo, e a torcida adotou a bandeira pirata, com caveira, como símbolo. Na cena, porto com guindastes ao noite estrelada, e a bandeira do clube vai até o escudo."
+   }
+  },
+  "darmstadt": {
+   "fundacao": "1898",
+   "fontes": {
+    "clube": "https://www.wikidata.org/wiki/Q479351"
+   },
+   "cena": {
+    "tipo": "torre da igreja de Darmstadt",
+    "elementos": [
+     "torre da igreja",
+     "folha ao vento",
+     "céu claro"
+    ],
+    "historia": "Darmstadt tem a Torre do Casamento, com o topo em forma de cinco dedos, e o time é o Die Lilien, os lírios. Na cena, torre da igreja ao céu claro, e a folha ao vento vai até o escudo."
+   }
+  },
+  "eintracht-braunschweig": {
+   "fundacao": "1895",
+   "fontes": {
+    "clube": "https://www.wikidata.org/wiki/Q154053"
+   },
+   "cena": {
+    "tipo": "castelo no morro de Brunsvique",
+    "elementos": [
+     "castelo no morro",
+     "luz",
+     "pôr do sol"
+    ],
+    "historia": "Brunsvique é a cidade do leão de Henrique, o Leão, cuja estátua de bronze fica diante do castelo Dankwarderode. Na cena, castelo no morro ao pôr do sol, e a luz vai até o escudo."
+   }
+  },
+  "holstein-kiel": {
+   "fundacao": "1900",
+   "fontes": {
+    "clube": "https://www.wikidata.org/wiki/Q157828"
+   },
+   "cena": {
+    "tipo": "porto com guindastes de Kiel",
+    "elementos": [
+     "porto com guindastes",
+     "barco a vela",
+     "céu claro"
+    ],
+    "historia": "Kiel é a cidade da maior regata de vela do mundo, a Semana de Kiel, e o time é o Die Störche, as cegonhas. Na cena, porto com guindastes ao céu claro, e o barco a vela vai até o escudo."
+   }
+  },
+  "energie-cottbus": {
+   "fundacao": "1966",
+   "fontes": {
+    "clube": "https://www.wikidata.org/wiki/Q107818"
+   },
+   "cena": {
+    "tipo": "chaminés da indústria de Cottbus",
+    "elementos": [
+     "chaminés da indústria",
+     "raio",
+     "pôr do sol"
+    ],
+    "historia": "Cottbus fica na Lusácia, região de usinas de energia, que dão nome ao clube Energie. Na cena, chaminés da indústria ao pôr do sol, e o raio vai até o escudo."
+   }
+  },
+  "osnabruck": {
+   "fundacao": "1899",
+   "fontes": {
+    "clube": "https://www.wikidata.org/wiki/Q160530"
+   },
+   "cena": {
+    "tipo": "catedral de Osnabrück",
+    "elementos": [
+     "catedral",
+     "ave em voo",
+     "amanhecer"
+    ],
+    "historia": "Em Osnabrück foi assinada a Paz de Vestfália, em 1648, e a cidade é conhecida como a Cidade da Paz. Na cena, catedral ao amanhecer, e a ave em voo vai até o escudo."
+   }
+  },
+  "greuther-furth": {
+   "fundacao": "1903",
+   "fontes": {
+    "clube": "https://www.wikidata.org/wiki/Q153539"
+   },
+   "cena": {
+    "tipo": "torre da igreja de Fürth",
+    "elementos": [
+     "torre da igreja",
+     "folha ao vento",
+     "céu claro"
+    ],
+    "historia": "O Greuther Fürth é o Kleeblatt, o trevo de três folhas do brasão de Fürth, cidade vizinha de Nuremberg. Na cena, torre da igreja ao céu claro, e a folha ao vento vai até o escudo."
+   }
+  },
+  "karlsruher": {
+   "fundacao": "1894",
+   "fontes": {
+    "clube": "https://www.wikidata.org/wiki/Q105853"
+   },
+   "cena": {
+    "tipo": "castelo no morro de Karlsruhe",
+    "elementos": [
+     "castelo no morro",
+     "luz",
+     "amanhecer"
+    ],
+    "historia": "Karlsruhe foi planejada em forma de leque, com as ruas saindo do palácio, e o clube é o KSC. Na cena, castelo no morro ao amanhecer, e a luz vai até o escudo."
+   }
+  }
+ }
+}

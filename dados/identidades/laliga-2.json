@@ -1,0 +1,336 @@
+{
+ "liga": "laliga-2",
+ "conferido": "2026-12-21",
+ "clubes": {
+  "castellon": {
+   "fundacao": "1922",
+   "fontes": {
+    "clube": "https://www.wikidata.org/wiki/Q743557"
+   },
+   "cena": {
+    "tipo": "praia de palmeiras de Castellón de la Plana",
+    "elementos": [
+     "praia de palmeiras",
+     "luz",
+     "pôr do sol"
+    ],
+    "historia": "Castellón de la Plana fica na costa do Mediterrâneo, entre laranjais, e o time alvinegro é um dos mais antigos da Comunidade Valenciana. Na cena, praia de palmeiras ao pôr do sol, e a luz vai até o escudo."
+   }
+  },
+  "almeria": {
+   "fundacao": "1989",
+   "fontes": {
+    "clube": "https://www.wikidata.org/wiki/Q10407"
+   },
+   "cena": {
+    "tipo": "castelo no morro de Almería",
+    "elementos": [
+     "castelo no morro",
+     "luz",
+     "céu claro"
+    ],
+    "historia": "Almería é dominada pela Alcazaba, a fortaleza árabe no alto do morro, e o indalo, figura pré-histórica, é o símbolo da região. Na cena, castelo no morro ao céu claro, e a luz vai até o escudo."
+   }
+  },
+  "burgos": {
+   "fundacao": "1922",
+   "fontes": {
+    "clube": "https://www.wikidata.org/wiki/Q852079"
+   },
+   "cena": {
+    "tipo": "catedral de Burgos",
+    "elementos": [
+     "catedral",
+     "ave em voo",
+     "névoa"
+    ],
+    "historia": "Burgos tem uma das catedrais góticas mais famosas da Espanha, Patrimônio da Humanidade, no Caminho de Santiago. Na cena, catedral ao névoa, e a ave em voo vai até o escudo."
+   }
+  },
+  "eibar": {
+   "fundacao": "1940",
+   "fontes": {
+    "clube": "https://www.wikidata.org/wiki/Q770740"
+   },
+   "cena": {
+    "tipo": "montanhas nevadas de Eibar",
+    "elementos": [
+     "montanhas nevadas",
+     "raio",
+     "névoa"
+    ],
+    "historia": "Eibar é uma pequena cidade basca entre montanhas, de tradição de armeiros, e chegou à primeira divisão com um dos menores estádios do país. Na cena, montanhas nevadas ao névoa, e o raio vai até o escudo."
+   }
+  },
+  "mallorca": {
+   "fundacao": "1916",
+   "fontes": {
+    "clube": "https://www.wikidata.org/wiki/Q8835"
+   },
+   "cena": {
+    "tipo": "catedral de Palma",
+    "elementos": [
+     "catedral",
+     "barco a vela",
+     "pôr do sol"
+    ],
+    "historia": "Em Palma, a catedral gótica La Seu fica de frente para o Mediterrâneo, e o Mallorca é o clube da maior ilha das Baleares. Na cena, catedral ao pôr do sol, e o barco a vela vai até o escudo."
+   }
+  },
+  "granada": {
+   "fundacao": "1931",
+   "fontes": {
+    "clube": "https://www.wikidata.org/wiki/Q8812"
+   },
+   "cena": {
+    "tipo": "castelo no morro de Granada",
+    "elementos": [
+     "castelo no morro",
+     "luz",
+     "pôr do sol"
+    ],
+    "historia": "Granada tem a Alhambra, os palácios dos reis nazaríes, com a Serra Nevada ao fundo, e o time é o Nazarí. Na cena, castelo no morro ao pôr do sol, e a luz vai até o escudo."
+   }
+  },
+  "girona": {
+   "fundacao": "1930",
+   "fontes": {
+    "clube": "https://www.wikidata.org/wiki/Q11945"
+   },
+   "cena": {
+    "tipo": "barco no rio de Girona",
+    "elementos": [
+     "barco no rio",
+     "luz",
+     "pôr do sol"
+    ],
+    "historia": "Girona tem as casas coloridas debruçadas sobre o rio Onyar e a catedral no alto de uma grande escadaria. Na cena, barco no rio ao pôr do sol, e a luz vai até o escudo."
+   }
+  },
+  "cordoba": {
+   "fundacao": "1906",
+   "fontes": {
+    "clube": "https://www.wikidata.org/wiki/Q10499"
+   },
+   "cena": {
+    "tipo": "ponte em arcos sobre o rio de Córdoba",
+    "elementos": [
+     "ponte em arcos sobre o rio",
+     "luz",
+     "noite estrelada"
+    ],
+    "historia": "Córdoba foi capital do califado, com a Mesquita-Catedral e a ponte romana sobre o Guadalquivir, e o time é o Califa. Na cena, ponte em arcos sobre o rio ao noite estrelada, e a luz vai até o escudo."
+   }
+  },
+  "real-valladolid": {
+   "fundacao": "1928",
+   "fontes": {
+    "clube": "https://www.wikidata.org/wiki/Q10319"
+   },
+   "cena": {
+    "tipo": "barco no rio de Valladolid",
+    "elementos": [
+     "barco no rio",
+     "ave em voo",
+     "noite estrelada"
+    ],
+    "historia": "Valladolid, às margens do rio Pisuerga, foi capital da Espanha no começo do século 17, e o time é o Pucela. Na cena, barco no rio ao noite estrelada, e a ave em voo vai até o escudo."
+   }
+  },
+  "sporting-de-gijon": {
+   "fundacao": "1905",
+   "fontes": {
+    "clube": "https://www.wikidata.org/wiki/Q12278"
+   },
+   "cena": {
+    "tipo": "praia de palmeiras de Gijón",
+    "elementos": [
+     "praia de palmeiras",
+     "ave em voo",
+     "névoa"
+    ],
+    "historia": "Gijón fica no mar Cantábrico, com a praia de San Lorenzo, e o Sporting é um dos clubes mais tradicionais das Astúrias. Na cena, praia de palmeiras ao névoa, e a ave em voo vai até o escudo."
+   }
+  },
+  "las-palmas": {
+   "fundacao": "1949",
+   "fontes": {
+    "clube": "https://www.wikidata.org/wiki/Q11979"
+   },
+   "cena": {
+    "tipo": "praia de palmeiras de Las Palmas",
+    "elementos": [
+     "praia de palmeiras",
+     "peixe saltando",
+     "céu claro"
+    ],
+    "historia": "Las Palmas, na ilha de Gran Canaria, tem a praia de Las Canteras e o time amarelo e azul das Canárias. Na cena, praia de palmeiras ao céu claro, e o peixe saltando vai até o escudo."
+   }
+  },
+  "real-oviedo": {
+   "fundacao": "1926",
+   "fontes": {
+    "clube": "https://www.wikidata.org/wiki/Q271574"
+   },
+   "cena": {
+    "tipo": "torre da igreja de Oviedo",
+    "elementos": [
+     "torre da igreja",
+     "folha ao vento",
+     "névoa"
+    ],
+    "historia": "Os torcedores do Oviedo são os Carbayones, nome do grande carvalho (carbayón) que existia no centro da cidade. Na cena, torre da igreja ao névoa, e a folha ao vento vai até o escudo."
+   }
+  },
+  "sabadell": {
+   "fundacao": "1903",
+   "fontes": {
+    "clube": "https://www.wikidata.org/wiki/Q12260"
+   },
+   "cena": {
+    "tipo": "chaminés da indústria de Sabadell",
+    "elementos": [
+     "chaminés da indústria",
+     "bandeira do clube",
+     "céu claro"
+    ],
+    "historia": "Sabadell cresceu com a indústria têxtil da Catalunha, e o time de camisa azul e branca é o Arlequinat. Na cena, chaminés da indústria ao céu claro, e a bandeira do clube vai até o escudo."
+   }
+  },
+  "tenerife": {
+   "fundacao": "1922",
+   "fontes": {
+    "clube": "https://www.wikidata.org/wiki/Q216661"
+   },
+   "cena": {
+    "tipo": "vulcão de Santa Cruz de Tenerife",
+    "elementos": [
+     "vulcão",
+     "luz",
+     "pôr do sol"
+    ],
+    "historia": "Tenerife tem o Teide, o vulcão que é a montanha mais alta da Espanha, e os torcedores são os Chicharreros. Na cena, vulcão ao pôr do sol, e a luz vai até o escudo."
+   }
+  },
+  "fc-andorra": {
+   "fundacao": "1942",
+   "fontes": {
+    "clube": "https://en.wikipedia.org/wiki/FC_Andorra"
+   },
+   "cena": {
+    "tipo": "montanhas nevadas de Andorra la Vella",
+    "elementos": [
+     "montanhas nevadas",
+     "bandeira do clube",
+     "céu claro"
+    ],
+    "historia": "O FC Andorra é do pequeno país entre as montanhas dos Pireneus, entre a Espanha e a França, e joga a liga espanhola. Na cena, montanhas nevadas ao céu claro, e a bandeira do clube vai até o escudo."
+   }
+  },
+  "eldense": {
+   "fundacao": "1921",
+   "fontes": {
+    "clube": "https://www.wikidata.org/wiki/Q600232"
+   },
+   "cena": {
+    "tipo": "chaminés da indústria de Elda",
+    "elementos": [
+     "chaminés da indústria",
+     "estrela",
+     "noite estrelada"
+    ],
+    "historia": "Elda, no interior de Alicante, é conhecida pela indústria de calçados, e o Eldense é o clube azul e grená da cidade. Na cena, chaminés da indústria ao noite estrelada, e a estrela vai até o escudo."
+   }
+  },
+  "leganes": {
+   "fundacao": "1928",
+   "fontes": {
+    "clube": "https://www.wikidata.org/wiki/Q856119"
+   },
+   "cena": {
+    "tipo": "colinas do campo de Leganés",
+    "elementos": [
+     "colinas do campo",
+     "folha ao vento",
+     "céu claro"
+    ],
+    "historia": "Leganés, perto de Madri, tinha hortas famosas de pepino, e por isso o time é o Pepinero. Na cena, colinas do campo ao céu claro, e a folha ao vento vai até o escudo."
+   }
+  },
+  "albacete": {
+   "fundacao": "1940",
+   "fontes": {
+    "clube": "https://www.wikidata.org/wiki/Q576285"
+   },
+   "cena": {
+    "tipo": "moinho de vento de Albacete",
+    "elementos": [
+     "moinho de vento",
+     "luz",
+     "pôr do sol"
+    ],
+    "historia": "Albacete fica na Mancha, a terra dos moinhos de vento de Dom Quixote. Na cena, moinho de vento ao pôr do sol, e a luz vai até o escudo."
+   }
+  },
+  "real-sociedad-b": {
+   "fundacao": "1955",
+   "fontes": {
+    "clube": "https://en.wikipedia.org/wiki/Real_Sociedad_B"
+   },
+   "cena": {
+    "tipo": "colinas do campo de San Sebastián",
+    "elementos": [
+     "colinas do campo",
+     "bola",
+     "névoa"
+    ],
+    "historia": "O Sanse, time B da Real Sociedad, treina em Zubieta, nas colinas verdes perto de San Sebastián, onde se formam os jogadores do clube. Na cena, colinas do campo ao névoa, e a bola vai até o escudo."
+   }
+  },
+  "celta-fortuna": {
+   "fundacao": "1927",
+   "fontes": {
+    "clube": "https://en.wikipedia.org/wiki/RC_Celta_Fortuna"
+   },
+   "cena": {
+    "tipo": "porto com guindastes de Vigo",
+    "elementos": [
+     "porto com guindastes",
+     "barco a vela",
+     "névoa"
+    ],
+    "historia": "O Celta Fortuna é o time B do Celta, de Vigo, cidade de um dos maiores portos de pesca da Europa. Na cena, porto com guindastes ao névoa, e o barco a vela vai até o escudo."
+   }
+  },
+  "cadiz": {
+   "fundacao": "1910",
+   "fontes": {
+    "clube": "https://www.wikidata.org/wiki/Q460448"
+   },
+   "cena": {
+    "tipo": "cúpula de Cádiz",
+    "elementos": [
+     "cúpula",
+     "luz",
+     "pôr do sol"
+    ],
+    "historia": "Cádiz, uma das cidades mais antigas da Europa, tem a catedral de cúpula dourada à beira do mar. Na cena, cúpula ao pôr do sol, e a luz vai até o escudo."
+   }
+  },
+  "ceuta": {
+   "fundacao": "1996",
+   "fontes": {
+    "clube": "https://www.wikidata.org/wiki/Q290841"
+   },
+   "cena": {
+    "tipo": "muralhas antigas de Ceuta",
+    "elementos": [
+     "muralhas antigas",
+     "barco a vela",
+     "céu claro"
+    ],
+    "historia": "Ceuta, cidade espanhola no norte da África, tem as Muralhas Reais à beira do estreito de Gibraltar. Na cena, muralhas antigas ao céu claro, e o barco a vela vai até o escudo."
+   }
+  }
+ }
+}

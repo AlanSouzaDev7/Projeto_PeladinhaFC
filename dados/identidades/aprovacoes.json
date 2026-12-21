@@ -632,5 +632,508 @@
   "barracas-central": {
    "situacao": "pendente"
   }
+ },
+ "championship": {
+  "middlesbrough": {
+   "situacao": "pendente"
+  },
+  "wolverhampton": {
+   "situacao": "pendente"
+  },
+  "west-bromwich": {
+   "situacao": "pendente"
+  },
+  "stoke-city": {
+   "situacao": "pendente"
+  },
+  "birmingham-city": {
+   "situacao": "pendente"
+  },
+  "southampton": {
+   "situacao": "pendente"
+  },
+  "swansea-city": {
+   "situacao": "pendente"
+  },
+  "west-ham": {
+   "situacao": "pendente"
+  },
+  "norwich-city": {
+   "situacao": "pendente"
+  },
+  "sheffield-united": {
+   "situacao": "pendente"
+  },
+  "queens-park-rangers": {
+   "situacao": "pendente"
+  },
+  "wrexham": {
+   "situacao": "pendente"
+  },
+  "bolton-wanderers": {
+   "situacao": "pendente"
+  },
+  "portsmouth": {
+   "situacao": "pendente"
+  },
+  "blackburn-rovers": {
+   "situacao": "pendente"
+  },
+  "cardiff-city": {
+   "situacao": "pendente"
+  },
+  "charlton-athletic": {
+   "situacao": "pendente"
+  },
+  "millwall": {
+   "situacao": "pendente"
+  },
+  "lincoln-city": {
+   "situacao": "pendente"
+  },
+  "watford": {
+   "situacao": "pendente"
+  },
+  "derby-county": {
+   "situacao": "pendente"
+  },
+  "bristol-city": {
+   "situacao": "pendente"
+  },
+  "burnley": {
+   "situacao": "pendente"
+  },
+  "preston-north-end": {
+   "situacao": "pendente"
+  }
+ },
+ "laliga-2": {
+  "castellon": {
+   "situacao": "pendente"
+  },
+  "almeria": {
+   "situacao": "pendente"
+  },
+  "burgos": {
+   "situacao": "pendente"
+  },
+  "eibar": {
+   "situacao": "pendente"
+  },
+  "mallorca": {
+   "situacao": "pendente"
+  },
+  "granada": {
+   "situacao": "pendente"
+  },
+  "girona": {
+   "situacao": "pendente"
+  },
+  "cordoba": {
+   "situacao": "pendente"
+  },
+  "real-valladolid": {
+   "situacao": "pendente"
+  },
+  "sporting-de-gijon": {
+   "situacao": "pendente"
+  },
+  "las-palmas": {
+   "situacao": "pendente"
+  },
+  "real-oviedo": {
+   "situacao": "pendente"
+  },
+  "sabadell": {
+   "situacao": "pendente"
+  },
+  "tenerife": {
+   "situacao": "pendente"
+  },
+  "fc-andorra": {
+   "situacao": "pendente"
+  },
+  "eldense": {
+   "situacao": "pendente"
+  },
+  "leganes": {
+   "situacao": "pendente"
+  },
+  "albacete": {
+   "situacao": "pendente"
+  },
+  "real-sociedad-b": {
+   "situacao": "pendente"
+  },
+  "celta-fortuna": {
+   "situacao": "pendente"
+  },
+  "cadiz": {
+   "situacao": "pendente"
+  },
+  "ceuta": {
+   "situacao": "pendente"
+  }
+ },
+ "serie-b-italia": {
+  "palermo": {
+   "situacao": "pendente"
+  },
+  "modena": {
+   "situacao": "pendente"
+  },
+  "mantova": {
+   "situacao": "pendente"
+  },
+  "sudtirol": {
+   "situacao": "pendente"
+  },
+  "avellino": {
+   "situacao": "pendente"
+  },
+  "ascoli": {
+   "situacao": "pendente"
+  },
+  "carrarese": {
+   "situacao": "pendente"
+  },
+  "benevento": {
+   "situacao": "pendente"
+  },
+  "pisa": {
+   "situacao": "pendente"
+  },
+  "sampdoria": {
+   "situacao": "pendente"
+  },
+  "hellas-verona": {
+   "situacao": "pendente"
+  },
+  "cremonese": {
+   "situacao": "pendente"
+  },
+  "cesena": {
+   "situacao": "pendente"
+  },
+  "arezzo": {
+   "situacao": "pendente"
+  },
+  "catanzaro": {
+   "situacao": "pendente"
+  },
+  "padova": {
+   "situacao": "pendente"
+  },
+  "juve-stabia": {
+   "situacao": "pendente"
+  },
+  "virtus-entella": {
+   "situacao": "pendente"
+  },
+  "empoli": {
+   "situacao": "pendente"
+  },
+  "vicenza": {
+   "situacao": "pendente"
+  }
+ },
+ "bundesliga-2": {
+  "hertha-berlim": {
+   "situacao": "pendente"
+  },
+  "magdeburg": {
+   "situacao": "pendente"
+  },
+  "wolfsburg": {
+   "situacao": "pendente"
+  },
+  "nuremberg": {
+   "situacao": "pendente"
+  },
+  "kaiserslautern": {
+   "situacao": "pendente"
+  },
+  "bochum": {
+   "situacao": "pendente"
+  },
+  "dynamo-dresden": {
+   "situacao": "pendente"
+  },
+  "heidenheim": {
+   "situacao": "pendente"
+  },
+  "hannover-96": {
+   "situacao": "pendente"
+  },
+  "arminia-bielefeld": {
+   "situacao": "pendente"
+  },
+  "st-pauli": {
+   "situacao": "pendente"
+  },
+  "darmstadt": {
+   "situacao": "pendente"
+  },
+  "eintracht-braunschweig": {
+   "situacao": "pendente"
+  },
+  "holstein-kiel": {
+   "situacao": "pendente"
+  },
+  "energie-cottbus": {
+   "situacao": "pendente"
+  },
+  "osnabruck": {
+   "situacao": "pendente"
+  },
+  "greuther-furth": {
+   "situacao": "pendente"
+  },
+  "karlsruher": {
+   "situacao": "pendente"
+  }
+ },
+ "ligue-2": {
+  "saint-etienne": {
+   "situacao": "pendente"
+  },
+  "nancy": {
+   "situacao": "pendente"
+  },
+  "reims": {
+   "situacao": "pendente"
+  },
+  "montpellier": {
+   "situacao": "pendente"
+  },
+  "dunkerque": {
+   "situacao": "pendente"
+  },
+  "metz": {
+   "situacao": "pendente"
+  },
+  "red-star": {
+   "situacao": "pendente"
+  },
+  "dijon": {
+   "situacao": "pendente"
+  },
+  "pau": {
+   "situacao": "pendente"
+  },
+  "annecy": {
+   "situacao": "pendente"
+  },
+  "boulogne": {
+   "situacao": "pendente"
+  },
+  "nantes": {
+   "situacao": "pendente"
+  },
+  "guingamp": {
+   "situacao": "pendente"
+  },
+  "rodez": {
+   "situacao": "pendente"
+  },
+  "sochaux": {
+   "situacao": "pendente"
+  },
+  "laval": {
+   "situacao": "pendente"
+  },
+  "clermont": {
+   "situacao": "pendente"
+  },
+  "grenoble": {
+   "situacao": "pendente"
+  }
+ },
+ "usl-championship": {
+  "tampa-bay-rowdies": {
+   "situacao": "pendente"
+  },
+  "charleston-battery": {
+   "situacao": "pendente"
+  },
+  "new-mexico-united": {
+   "situacao": "pendente"
+  },
+  "detroit-city-fc": {
+   "situacao": "pendente"
+  },
+  "sacramento-republic-fc": {
+   "situacao": "pendente"
+  },
+  "el-paso-locomotive-fc": {
+   "situacao": "pendente"
+  },
+  "lexington": {
+   "situacao": "pendente"
+  },
+  "louisville-city-fc": {
+   "situacao": "pendente"
+  },
+  "colorado-springs-switchbacks-fc": {
+   "situacao": "pendente"
+  },
+  "pittsburgh-riverhounds": {
+   "situacao": "pendente"
+  },
+  "san-antonio-fc": {
+   "situacao": "pendente"
+  },
+  "fc-tulsa": {
+   "situacao": "pendente"
+  },
+  "hartford-athletic": {
+   "situacao": "pendente"
+  },
+  "rhode-island-fc": {
+   "situacao": "pendente"
+  },
+  "phoenix-rising-fc": {
+   "situacao": "pendente"
+  },
+  "orange-county-sc": {
+   "situacao": "pendente"
+  },
+  "oakland-roots": {
+   "situacao": "pendente"
+  },
+  "las-vegas-lights-fc": {
+   "situacao": "pendente"
+  },
+  "miami-fc": {
+   "situacao": "pendente"
+  },
+  "indy-eleven": {
+   "situacao": "pendente"
+  },
+  "loudoun-united-fc": {
+   "situacao": "pendente"
+  },
+  "birmingham-legion-fc": {
+   "situacao": "pendente"
+  },
+  "monterey-bay": {
+   "situacao": "pendente"
+  },
+  "brooklyn-fc": {
+   "situacao": "pendente"
+  },
+  "sporting-jax": {
+   "situacao": "pendente"
+  }
+ },
+ "primera-nacional": {
+  "godoy-cruz": {
+   "situacao": "pendente"
+  },
+  "ferro-carril-oeste": {
+   "situacao": "pendente"
+  },
+  "atlanta": {
+   "situacao": "pendente"
+  },
+  "deportivo-moron": {
+   "situacao": "pendente"
+  },
+  "temperley": {
+   "situacao": "pendente"
+  },
+  "tristan-suarez": {
+   "situacao": "pendente"
+  },
+  "deportivo-madryn": {
+   "situacao": "pendente"
+  },
+  "colon-santa-fe": {
+   "situacao": "pendente"
+  },
+  "gimnasia-y-esgrima-jujuy": {
+   "situacao": "pendente"
+  },
+  "midland": {
+   "situacao": "pendente"
+  },
+  "deportivo-maipu": {
+   "situacao": "pendente"
+  },
+  "colegiales": {
+   "situacao": "pendente"
+  },
+  "gimnasia-y-tiro-salta": {
+   "situacao": "pendente"
+  },
+  "san-martin-san-juan": {
+   "situacao": "pendente"
+  },
+  "almirante-brown": {
+   "situacao": "pendente"
+  },
+  "ciudad-de-bolivar": {
+   "situacao": "pendente"
+  },
+  "estudiantes-buenos-aires": {
+   "situacao": "pendente"
+  },
+  "atletico-de-rafaela": {
+   "situacao": "pendente"
+  },
+  "san-martin-tucuman": {
+   "situacao": "pendente"
+  },
+  "chaco-for-ever": {
+   "situacao": "pendente"
+  },
+  "agropecuario": {
+   "situacao": "pendente"
+  },
+  "quilmes": {
+   "situacao": "pendente"
+  },
+  "los-andes": {
+   "situacao": "pendente"
+  },
+  "chacarita-juniors": {
+   "situacao": "pendente"
+  },
+  "almagro": {
+   "situacao": "pendente"
+  },
+  "san-telmo": {
+   "situacao": "pendente"
+  },
+  "all-boys": {
+   "situacao": "pendente"
+  },
+  "racing-cordoba": {
+   "situacao": "pendente"
+  },
+  "mitre-santiago-del-estero": {
+   "situacao": "pendente"
+  },
+  "defensores-de-belgrano": {
+   "situacao": "pendente"
+  },
+  "patronato": {
+   "situacao": "pendente"
+  },
+  "central-norte": {
+   "situacao": "pendente"
+  },
+  "nueva-chicago": {
+   "situacao": "pendente"
+  },
+  "acassuso": {
+   "situacao": "pendente"
+  },
+  "san-miguel": {
+   "situacao": "pendente"
+  },
+  "guemes": {
+   "situacao": "pendente"
+  }
  }
 }

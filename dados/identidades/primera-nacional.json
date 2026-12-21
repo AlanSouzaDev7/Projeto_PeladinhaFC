@@ -1,0 +1,546 @@
+{
+ "liga": "primera-nacional",
+ "conferido": "2026-12-21",
+ "clubes": {
+  "godoy-cruz": {
+   "fundacao": "1921",
+   "fontes": {
+    "clube": "https://www.wikidata.org/wiki/Q80882"
+   },
+   "cena": {
+    "tipo": "montanhas nevadas de Godoy Cruz",
+    "elementos": [
+     "montanhas nevadas",
+     "luz",
+     "pôr do sol"
+    ],
+    "historia": "O Godoy Cruz é da Grande Mendoza, ao pé da Cordilheira dos Andes, e o time é o Tomba. Na cena, montanhas nevadas ao pôr do sol, e a luz vai até o escudo."
+   }
+  },
+  "ferro-carril-oeste": {
+   "fundacao": "1904",
+   "fontes": {
+    "clube": "https://www.wikidata.org/wiki/Q910444"
+   },
+   "cena": {
+    "tipo": "arranha-céus de Buenos Aires",
+    "elementos": [
+     "arranha-céus",
+     "luz",
+     "noite estrelada"
+    ],
+    "historia": "O Ferro Carril Oeste nasceu dos trabalhadores da ferrovia Oeste, no bairro de Caballito, em Buenos Aires. Na cena, arranha-céus ao noite estrelada, e a luz vai até o escudo."
+   }
+  },
+  "atlanta": {
+   "fundacao": "1904",
+   "fontes": {
+    "clube": "https://www.wikidata.org/wiki/Q1022904"
+   },
+   "cena": {
+    "tipo": "arranha-céus de Buenos Aires",
+    "elementos": [
+     "arranha-céus",
+     "estrela",
+     "noite estrelada"
+    ],
+    "historia": "O Atlanta é de Villa Crespo, bairro tradicional de Buenos Aires, e o time é o Bohemio. Na cena, arranha-céus ao noite estrelada, e a estrela vai até o escudo."
+   }
+  },
+  "deportivo-moron": {
+   "fundacao": "1947",
+   "fontes": {
+    "clube": "https://www.wikidata.org/wiki/Q2318771"
+   },
+   "cena": {
+    "tipo": "torre da igreja de Morón",
+    "elementos": [
+     "torre da igreja",
+     "ave em voo",
+     "amanhecer"
+    ],
+    "historia": "O Deportivo Morón é o Gallo, o galo, da cidade de Morón, na Grande Buenos Aires. Na cena, torre da igreja ao amanhecer, e a ave em voo vai até o escudo."
+   }
+  },
+  "temperley": {
+   "fundacao": "1912",
+   "fontes": {
+    "clube": "https://www.wikidata.org/wiki/Q2778591"
+   },
+   "cena": {
+    "tipo": "colinas do campo de Temperley",
+    "elementos": [
+     "colinas do campo",
+     "bandeira do clube",
+     "céu claro"
+    ],
+    "historia": "O Temperley é do bairro de mesmo nome, no sul da Grande Buenos Aires, e o time celeste é o Gasolero. Na cena, colinas do campo ao céu claro, e a bandeira do clube vai até o escudo."
+   }
+  },
+  "tristan-suarez": {
+   "fundacao": "1929",
+   "fontes": {
+    "clube": "https://www.wikidata.org/wiki/Q2979984"
+   },
+   "cena": {
+    "tipo": "colinas do campo de Tristán Suárez",
+    "elementos": [
+     "colinas do campo",
+     "luz",
+     "amanhecer"
+    ],
+    "historia": "Tristán Suárez fica numa região de tambos, as fazendas de leite, e o time é o Lechero. Na cena, colinas do campo ao amanhecer, e a luz vai até o escudo."
+   }
+  },
+  "deportivo-madryn": {
+   "fundacao": "1924",
+   "fontes": {
+    "clube": "https://www.wikidata.org/wiki/Q919761"
+   },
+   "cena": {
+    "tipo": "praia de palmeiras de Puerto Madryn",
+    "elementos": [
+     "praia de palmeiras",
+     "peixe saltando",
+     "céu claro"
+    ],
+    "historia": "Puerto Madryn, na Patagônia, fica no Golfo Nuevo, onde as baleias-francas chegam todo ano. Na cena, praia de palmeiras ao céu claro, e o peixe saltando vai até o escudo."
+   }
+  },
+  "colon-santa-fe": {
+   "fundacao": "1905",
+   "fontes": {
+    "clube": "https://www.wikidata.org/wiki/Q80897"
+   },
+   "cena": {
+    "tipo": "barco no rio de Santa Fé",
+    "elementos": [
+     "barco no rio",
+     "peixe saltando",
+     "céu claro"
+    ],
+    "historia": "O Colón é o Sabalero, nome do sábalo, peixe dos rios de Santa Fé. Na cena, barco no rio ao céu claro, e o peixe saltando vai até o escudo."
+   }
+  },
+  "gimnasia-y-esgrima-jujuy": {
+   "fundacao": "1931",
+   "fontes": {
+    "clube": "https://www.wikidata.org/wiki/Q1022923"
+   },
+   "cena": {
+    "tipo": "montanhas nevadas de San Salvador de Jujuy",
+    "elementos": [
+     "montanhas nevadas",
+     "luz",
+     "céu claro"
+    ],
+    "historia": "Jujuy, no norte argentino, tem as montanhas coloridas da Quebrada de Humahuaca. Na cena, montanhas nevadas ao céu claro, e a luz vai até o escudo."
+   }
+  },
+  "midland": {
+   "fundacao": "1914",
+   "fontes": {
+    "clube": "https://www.wikidata.org/wiki/Q5136249"
+   },
+   "cena": {
+    "tipo": "colinas do campo de Libertad",
+    "elementos": [
+     "colinas do campo",
+     "luz",
+     "noite estrelada"
+    ],
+    "historia": "O Midland nasceu dos trabalhadores da ferrovia Midland, na zona oeste da Grande Buenos Aires. Na cena, colinas do campo ao noite estrelada, e a luz vai até o escudo."
+   }
+  },
+  "deportivo-maipu": {
+   "fundacao": "1927",
+   "fontes": {
+    "clube": "https://www.wikidata.org/wiki/Q3775566"
+   },
+   "cena": {
+    "tipo": "colinas do campo de Maipú",
+    "elementos": [
+     "colinas do campo",
+     "folha ao vento",
+     "pôr do sol"
+    ],
+    "historia": "Maipú, em Mendoza, é terra de vinhedos e olivais, e o Deportivo Maipú é o Cruzado. Na cena, colinas do campo ao pôr do sol, e a folha ao vento vai até o escudo."
+   }
+  },
+  "colegiales": {
+   "fundacao": "1908",
+   "fontes": {
+    "clube": "https://www.wikidata.org/wiki/Q2057734"
+   },
+   "cena": {
+    "tipo": "arranha-céus de Munro",
+    "elementos": [
+     "arranha-céus",
+     "bandeira do clube",
+     "céu claro"
+    ],
+    "historia": "O Colegiales nasceu no bairro de Colegiales e hoje joga em Munro, na Grande Buenos Aires. Na cena, arranha-céus ao céu claro, e a bandeira do clube vai até o escudo."
+   }
+  },
+  "gimnasia-y-tiro-salta": {
+   "fundacao": "1902",
+   "fontes": {
+    "clube": "https://www.wikidata.org/wiki/Q2759870"
+   },
+   "cena": {
+    "tipo": "montanhas nevadas de Salta",
+    "elementos": [
+     "montanhas nevadas",
+     "estrela",
+     "noite estrelada"
+    ],
+    "historia": "Salta, a Linda, fica num vale cercado de montanhas, com o teleférico que sobe o morro San Bernardo. Na cena, montanhas nevadas ao noite estrelada, e a estrela vai até o escudo."
+   }
+  },
+  "san-martin-san-juan": {
+   "fundacao": "1907",
+   "fontes": {
+    "clube": "https://www.wikidata.org/wiki/Q80921"
+   },
+   "cena": {
+    "tipo": "deserto e mesas de San Juan",
+    "elementos": [
+     "deserto e mesas",
+     "luz",
+     "pôr do sol"
+    ],
+    "historia": "San Juan tem o Vale da Lua, Ischigualasto, com rochas de milhões de anos no meio do deserto. Na cena, deserto e mesas ao pôr do sol, e a luz vai até o escudo."
+   }
+  },
+  "almirante-brown": {
+   "fundacao": "1912",
+   "fontes": {
+    "clube": "https://www.wikidata.org/wiki/Q1102931"
+   },
+   "cena": {
+    "tipo": "barco no rio de Isidro Casanova",
+    "elementos": [
+     "barco no rio",
+     "barco a vela",
+     "pôr do sol"
+    ],
+    "historia": "O Almirante Brown leva o nome do almirante que fundou a Marinha argentina, e o estádio se chama Fragata Presidente Sarmiento. Na cena, barco no rio ao pôr do sol, e o barco a vela vai até o escudo."
+   }
+  },
+  "ciudad-de-bolivar": {
+   "fundacao": "2002",
+   "fontes": {
+    "clube": "https://en.wikipedia.org/wiki/Club_Ciudad_de_Bol%C3%ADvar"
+   },
+   "cena": {
+    "tipo": "colinas do campo de Bolívar",
+    "elementos": [
+     "colinas do campo",
+     "luz",
+     "pôr do sol"
+    ],
+    "historia": "O Ciudad de Bolívar é do interior da província de Buenos Aires, no meio da pampa, e subiu rápido até a Primera Nacional. Na cena, colinas do campo ao pôr do sol, e a luz vai até o escudo."
+   }
+  },
+  "estudiantes-buenos-aires": {
+   "fundacao": "1898",
+   "fontes": {
+    "clube": "https://www.wikidata.org/wiki/Q2333719"
+   },
+   "cena": {
+    "tipo": "arranha-céus de Caseros",
+    "elementos": [
+     "arranha-céus",
+     "bola",
+     "noite estrelada"
+    ],
+    "historia": "O Estudiantes de Buenos Aires, de Caseros, é um dos clubes mais antigos da Argentina, fundado em 1898. Na cena, arranha-céus ao noite estrelada, e a bola vai até o escudo."
+   }
+  },
+  "atletico-de-rafaela": {
+   "fundacao": "1907",
+   "fontes": {
+    "clube": "https://en.wikipedia.org/wiki/Atl%C3%A9tico_de_Rafaela"
+   },
+   "cena": {
+    "tipo": "colinas do campo de Rafaela",
+    "elementos": [
+     "colinas do campo",
+     "luz",
+     "amanhecer"
+    ],
+    "historia": "Rafaela fica no centro da bacia leiteira de Santa Fé, e o Atlético é La Crema. Na cena, colinas do campo ao amanhecer, e a luz vai até o escudo."
+   }
+  },
+  "san-martin-tucuman": {
+   "fundacao": "1909",
+   "fontes": {
+    "clube": "https://www.wikidata.org/wiki/Q1022938"
+   },
+   "cena": {
+    "tipo": "montanhas nevadas de San Miguel de Tucumán",
+    "elementos": [
+     "montanhas nevadas",
+     "estrela",
+     "amanhecer"
+    ],
+    "historia": "O San Martín é o Santo de San Miguel de Tucumán, o Jardim da República, ao pé das serras. Na cena, montanhas nevadas ao amanhecer, e a estrela vai até o escudo."
+   }
+  },
+  "chaco-for-ever": {
+   "fundacao": "1913",
+   "fontes": {
+    "clube": "https://www.wikidata.org/wiki/Q3781627"
+   },
+   "cena": {
+    "tipo": "barco no rio de Resistencia",
+    "elementos": [
+     "barco no rio",
+     "luz",
+     "pôr do sol"
+    ],
+    "historia": "Resistencia, no Chaco, é a cidade das esculturas, espalhadas pelas ruas e praças. Na cena, barco no rio ao pôr do sol, e a luz vai até o escudo."
+   }
+  },
+  "agropecuario": {
+   "fundacao": "2011",
+   "fontes": {
+    "clube": "https://www.wikidata.org/wiki/Q5772949"
+   },
+   "cena": {
+    "tipo": "colinas do campo de Carlos Casares",
+    "elementos": [
+     "colinas do campo",
+     "folha ao vento",
+     "céu claro"
+    ],
+    "historia": "O Agropecuario, de Carlos Casares, nasceu ligado ao agronegócio, no meio dos campos de soja da pampa. Na cena, colinas do campo ao céu claro, e a folha ao vento vai até o escudo."
+   }
+  },
+  "quilmes": {
+   "fundacao": "1887",
+   "fontes": {
+    "clube": "https://www.wikidata.org/wiki/Q775966"
+   },
+   "cena": {
+    "tipo": "chaminés da indústria de Quilmes",
+    "elementos": [
+     "chaminés da indústria",
+     "luz",
+     "pôr do sol"
+    ],
+    "historia": "O Quilmes, um dos clubes mais antigos da Argentina, é o Cervecero, pela cervejaria que leva o nome da cidade. Na cena, chaminés da indústria ao pôr do sol, e a luz vai até o escudo."
+   }
+  },
+  "los-andes": {
+   "fundacao": "1917",
+   "fontes": {
+    "clube": "https://www.wikidata.org/wiki/Q2317584"
+   },
+   "cena": {
+    "tipo": "arranha-céus de Lomas de Zamora",
+    "elementos": [
+     "arranha-céus",
+     "bandeira do clube",
+     "noite estrelada"
+    ],
+    "historia": "O Los Andes é de Lomas de Zamora, e a camisa de listras finas deu o apelido Milrayitas, as mil listrinhas. Na cena, arranha-céus ao noite estrelada, e a bandeira do clube vai até o escudo."
+   }
+  },
+  "chacarita-juniors": {
+   "fundacao": "1906",
+   "fontes": {
+    "clube": "https://www.wikidata.org/wiki/Q853053"
+   },
+   "cena": {
+    "tipo": "arranha-céus de Villa Maipú",
+    "elementos": [
+     "arranha-céus",
+     "luz",
+     "noite estrelada"
+    ],
+    "historia": "O Chacarita nasceu no bairro de Chacarita, em Buenos Aires, e hoje joga em San Martín, na Grande Buenos Aires. Na cena, arranha-céus ao noite estrelada, e a luz vai até o escudo."
+   }
+  },
+  "almagro": {
+   "fundacao": "1911",
+   "fontes": {
+    "clube": "https://en.wikipedia.org/wiki/Club_Almagro"
+   },
+   "cena": {
+    "tipo": "arranha-céus de José Ingenieros",
+    "elementos": [
+     "arranha-céus",
+     "bola",
+     "noite estrelada"
+    ],
+    "historia": "O Almagro nasceu no bairro de Almagro e hoje joga em José Ingenieros, na Grande Buenos Aires. Na cena, arranha-céus ao noite estrelada, e a bola vai até o escudo."
+   }
+  },
+  "san-telmo": {
+   "fundacao": "1904",
+   "fontes": {
+    "clube": "https://www.wikidata.org/wiki/Q2979822"
+   },
+   "cena": {
+    "tipo": "porto com guindastes de Dock Sud",
+    "elementos": [
+     "porto com guindastes",
+     "luz",
+     "pôr do sol"
+    ],
+    "historia": "O San Telmo nasceu no bairro de San Telmo e joga na Isla Maciel, junto ao porto do Dock Sud. Na cena, porto com guindastes ao pôr do sol, e a luz vai até o escudo."
+   }
+  },
+  "all-boys": {
+   "fundacao": "1913",
+   "fontes": {
+    "clube": "https://en.wikipedia.org/wiki/All_Boys"
+   },
+   "cena": {
+    "tipo": "arranha-céus de Buenos Aires",
+    "elementos": [
+     "arranha-céus",
+     "bandeira do clube",
+     "noite estrelada"
+    ],
+    "historia": "O All Boys é do bairro de Floresta, em Buenos Aires, e o time de branco é o Albo. Na cena, arranha-céus ao noite estrelada, e a bandeira do clube vai até o escudo."
+   }
+  },
+  "racing-cordoba": {
+   "fundacao": "1924",
+   "fontes": {
+    "clube": "https://www.wikidata.org/wiki/Q632805"
+   },
+   "cena": {
+    "tipo": "catedral de Córdoba",
+    "elementos": [
+     "catedral",
+     "luz",
+     "pôr do sol"
+    ],
+    "historia": "O Racing de Córdoba é do bairro de Nueva Italia, e Córdoba tem a catedral mais antiga da Argentina ainda em uso. Na cena, catedral ao pôr do sol, e a luz vai até o escudo."
+   }
+  },
+  "mitre-santiago-del-estero": {
+   "fundacao": "1907",
+   "fontes": {
+    "clube": "https://www.wikidata.org/wiki/Q5487437"
+   },
+   "cena": {
+    "tipo": "colinas do campo de Santiago del Estero",
+    "elementos": [
+     "colinas do campo",
+     "luz",
+     "noite estrelada"
+    ],
+    "historia": "O Mitre é de Santiago del Estero e leva o nome da ferrovia Mitre, por onde passavam os trens da cidade. Na cena, colinas do campo ao noite estrelada, e a luz vai até o escudo."
+   }
+  },
+  "defensores-de-belgrano": {
+   "fundacao": "1906",
+   "fontes": {
+    "clube": "https://www.wikidata.org/wiki/Q2979817"
+   },
+   "cena": {
+    "tipo": "arranha-céus de Buenos Aires",
+    "elementos": [
+     "arranha-céus",
+     "chama",
+     "noite estrelada"
+    ],
+    "historia": "O Defensores de Belgrano é o Dragón, do bairro de Núñez, em Buenos Aires. Na cena, arranha-céus ao noite estrelada, e a chama vai até o escudo."
+   }
+  },
+  "patronato": {
+   "fundacao": "1914",
+   "fontes": {
+    "clube": "https://www.wikidata.org/wiki/Q1773830"
+   },
+   "cena": {
+    "tipo": "barco no rio de Paraná",
+    "elementos": [
+     "barco no rio",
+     "barco a vela",
+     "pôr do sol"
+    ],
+    "historia": "O Patronato, fundado por um padre em 1914, é da cidade de Paraná, às margens do rio Paraná. Na cena, barco no rio ao pôr do sol, e o barco a vela vai até o escudo."
+   }
+  },
+  "central-norte": {
+   "fundacao": "1921",
+   "fontes": {
+    "clube": "https://www.wikidata.org/wiki/Q3384346"
+   },
+   "cena": {
+    "tipo": "montanhas nevadas de Salta",
+    "elementos": [
+     "montanhas nevadas",
+     "ave em voo",
+     "pôr do sol"
+    ],
+    "historia": "O Central Norte é o Cuervo de Salta, cidade cercada de montanhas no norte da Argentina. Na cena, montanhas nevadas ao pôr do sol, e a ave em voo vai até o escudo."
+   }
+  },
+  "nueva-chicago": {
+   "fundacao": "1911",
+   "fontes": {
+    "clube": "https://www.wikidata.org/wiki/Q744555"
+   },
+   "cena": {
+    "tipo": "arranha-céus de Buenos Aires",
+    "elementos": [
+     "arranha-céus",
+     "bandeira do clube",
+     "pôr do sol"
+    ],
+    "historia": "O Nueva Chicago é o Torito de Mataderos, bairro do antigo mercado de gado de Buenos Aires. Na cena, arranha-céus ao pôr do sol, e a bandeira do clube vai até o escudo."
+   }
+  },
+  "acassuso": {
+   "fundacao": "1922",
+   "fontes": {
+    "clube": "https://www.wikidata.org/wiki/Q5136122"
+   },
+   "cena": {
+    "tipo": "barco no rio de San Isidro",
+    "elementos": [
+     "barco no rio",
+     "barco a vela",
+     "céu claro"
+    ],
+    "historia": "O Acassuso é de San Isidro, à beira do Rio da Prata, e o estádio se chama La Quema. Na cena, barco no rio ao céu claro, e o barco a vela vai até o escudo."
+   }
+  },
+  "san-miguel": {
+   "fundacao": "1922",
+   "fontes": {
+    "clube": "https://www.wikidata.org/wiki/Q972701"
+   },
+   "cena": {
+    "tipo": "colinas do campo de Los Polvorines",
+    "elementos": [
+     "colinas do campo",
+     "raio",
+     "noite estrelada"
+    ],
+    "historia": "O San Miguel é o Trueno Verde, o trovão verde, de Los Polvorines, na Grande Buenos Aires. Na cena, colinas do campo ao noite estrelada, e o raio vai até o escudo."
+   }
+  },
+  "guemes": {
+   "fundacao": "1932",
+   "fontes": {
+    "clube": "https://www.wikidata.org/wiki/Q5773135"
+   },
+   "cena": {
+    "tipo": "colinas do campo de Santiago del Estero",
+    "elementos": [
+     "colinas do campo",
+     "bandeira do clube",
+     "pôr do sol"
+    ],
+    "historia": "O Güemes, de Santiago del Estero, leva o nome do general Martín Miguel de Güemes, líder dos gaúchos do norte. Na cena, colinas do campo ao pôr do sol, e a bandeira do clube vai até o escudo."
+   }
+  }
+ }
+}

@@ -1,0 +1,381 @@
+{
+ "liga": "usl-championship",
+ "conferido": "2026-12-21",
+ "clubes": {
+  "tampa-bay-rowdies": {
+   "fundacao": "2008",
+   "fontes": {
+    "clube": "https://www.wikidata.org/wiki/Q1046445"
+   },
+   "cena": {
+    "tipo": "praia de palmeiras de São Petersburgo (Flórida)",
+    "elementos": [
+     "praia de palmeiras",
+     "bola",
+     "pôr do sol"
+    ],
+    "historia": "Os Rowdies jogam no estádio Al Lang, à beira da baía de Tampa, em São Petersburgo, na Flórida. Na cena, praia de palmeiras ao pôr do sol, e a bola vai até o escudo."
+   }
+  },
+  "charleston-battery": {
+   "fundacao": "1993",
+   "fontes": {
+    "clube": "https://www.wikidata.org/wiki/Q1066683"
+   },
+   "cena": {
+    "tipo": "porto com guindastes de Charleston",
+    "elementos": [
+     "porto com guindastes",
+     "luz",
+     "pôr do sol"
+    ],
+    "historia": "O nome vem da Battery, o calçadão com canhões à beira do porto de Charleston, na Carolina do Sul. Na cena, porto com guindastes ao pôr do sol, e a luz vai até o escudo."
+   }
+  },
+  "new-mexico-united": {
+   "fundacao": "2018",
+   "fontes": {
+    "clube": "https://www.wikidata.org/wiki/Q55075003"
+   },
+   "cena": {
+    "tipo": "deserto e mesas de Albuquerque",
+    "elementos": [
+     "deserto e mesas",
+     "balão",
+     "amanhecer"
+    ],
+    "historia": "Albuquerque tem a maior festa de balões do mundo, a Balloon Fiesta, com o deserto e as montanhas Sandia ao fundo. Na cena, deserto e mesas ao amanhecer, e o balão vai até o escudo."
+   }
+  },
+  "detroit-city-fc": {
+   "fundacao": "2012",
+   "fontes": {
+    "clube": "https://www.wikidata.org/wiki/Q8355144"
+   },
+   "cena": {
+    "tipo": "chaminés da indústria de Detroit",
+    "elementos": [
+     "chaminés da indústria",
+     "luz",
+     "noite estrelada"
+    ],
+    "historia": "Detroit é a Motor City, a capital da indústria automobilística americana. Na cena, chaminés da indústria ao noite estrelada, e a luz vai até o escudo."
+   }
+  },
+  "sacramento-republic-fc": {
+   "fundacao": "2012",
+   "fontes": {
+    "clube": "https://www.wikidata.org/wiki/Q7397036"
+   },
+   "cena": {
+    "tipo": "ponte em arcos sobre o rio de Sacramento",
+    "elementos": [
+     "ponte em arcos sobre o rio",
+     "luz",
+     "pôr do sol"
+    ],
+    "historia": "Sacramento, capital da Califórnia, tem a ponte levadiça Tower Bridge, pintada de dourado, sobre o rio Sacramento. Na cena, ponte em arcos sobre o rio ao pôr do sol, e a luz vai até o escudo."
+   }
+  },
+  "el-paso-locomotive-fc": {
+   "fundacao": "2018",
+   "fontes": {
+    "clube": "https://www.wikidata.org/wiki/Q54871337"
+   },
+   "cena": {
+    "tipo": "deserto e mesas de El Paso",
+    "elementos": [
+     "deserto e mesas",
+     "luz",
+     "pôr do sol"
+    ],
+    "historia": "El Paso cresceu com a chegada da ferrovia, no deserto de Chihuahua, na fronteira com o México. Na cena, deserto e mesas ao pôr do sol, e a luz vai até o escudo."
+   }
+  },
+  "lexington": {
+   "fundacao": "2021",
+   "fontes": {
+    "clube": "https://www.wikidata.org/wiki/Q111951146"
+   },
+   "cena": {
+    "tipo": "colinas do campo de Lexington",
+    "elementos": [
+     "colinas do campo",
+     "bandeira do clube",
+     "céu claro"
+    ],
+    "historia": "Lexington, no Kentucky, é a capital mundial dos cavalos, cercada pelas fazendas da região do Bluegrass. Na cena, colinas do campo ao céu claro, e a bandeira do clube vai até o escudo."
+   }
+  },
+  "louisville-city-fc": {
+   "fundacao": "2014",
+   "fontes": {
+    "clube": "https://www.wikidata.org/wiki/Q17182219"
+   },
+   "cena": {
+    "tipo": "barco no rio de Louisville",
+    "elementos": [
+     "barco no rio",
+     "luz",
+     "pôr do sol"
+    ],
+    "historia": "Louisville fica às margens do rio Ohio, onde ainda navega o velho barco a vapor Belle of Louisville. Na cena, barco no rio ao pôr do sol, e a luz vai até o escudo."
+   }
+  },
+  "colorado-springs-switchbacks-fc": {
+   "fundacao": "2013",
+   "fontes": {
+    "clube": "https://www.wikidata.org/wiki/Q16837600"
+   },
+   "cena": {
+    "tipo": "montanhas nevadas de Colorado Springs",
+    "elementos": [
+     "montanhas nevadas",
+     "luz",
+     "amanhecer"
+    ],
+    "historia": "Colorado Springs fica ao pé do Pikes Peak, e as switchbacks são as curvas em zigue-zague das estradas de montanha. Na cena, montanhas nevadas ao amanhecer, e a luz vai até o escudo."
+   }
+  },
+  "pittsburgh-riverhounds": {
+   "fundacao": "1998",
+   "fontes": {
+    "clube": "https://www.wikidata.org/wiki/Q570256"
+   },
+   "cena": {
+    "tipo": "ponte em arcos sobre o rio de Pittsburgh",
+    "elementos": [
+     "ponte em arcos sobre o rio",
+     "luz",
+     "noite estrelada"
+    ],
+    "historia": "Pittsburgh é a cidade das pontes, onde três rios se encontram, e cresceu com a indústria do aço. Na cena, ponte em arcos sobre o rio ao noite estrelada, e a luz vai até o escudo."
+   }
+  },
+  "san-antonio-fc": {
+   "fundacao": "2016",
+   "fontes": {
+    "clube": "https://www.wikidata.org/wiki/Q22025437"
+   },
+   "cena": {
+    "tipo": "muralhas antigas de San Antonio",
+    "elementos": [
+     "muralhas antigas",
+     "estrela",
+     "pôr do sol"
+    ],
+    "historia": "San Antonio tem o Álamo, a velha missão de pedra da história do Texas, e o passeio às margens do rio, o River Walk. Na cena, muralhas antigas ao pôr do sol, e a estrela vai até o escudo."
+   }
+  },
+  "fc-tulsa": {
+   "fundacao": "2013",
+   "fontes": {
+    "clube": "https://www.wikidata.org/wiki/Q16858470"
+   },
+   "cena": {
+    "tipo": "colinas do campo de Tulsa",
+    "elementos": [
+     "colinas do campo",
+     "ave em voo",
+     "pôr do sol"
+    ],
+    "historia": "O FC Tulsa é o Scissortails, a tesourinha, ave símbolo de Oklahoma. Na cena, colinas do campo ao pôr do sol, e a ave em voo vai até o escudo."
+   }
+  },
+  "hartford-athletic": {
+   "fundacao": "2018",
+   "fontes": {
+    "clube": "https://www.wikidata.org/wiki/Q55613461"
+   },
+   "cena": {
+    "tipo": "cúpula de Hartford",
+    "elementos": [
+     "cúpula",
+     "luz",
+     "céu claro"
+    ],
+    "historia": "Hartford, capital de Connecticut, tem o Capitólio estadual de cúpula dourada. Na cena, cúpula ao céu claro, e a luz vai até o escudo."
+   }
+  },
+  "rhode-island-fc": {
+   "fundacao": "2019",
+   "fontes": {
+    "clube": "https://en.wikipedia.org/wiki/Rhode_Island_FC"
+   },
+   "cena": {
+    "tipo": "farol de Pawtucket",
+    "elementos": [
+     "farol",
+     "luz",
+     "noite estrelada"
+    ],
+    "historia": "Rhode Island é o Ocean State, o estado do oceano, cheio de baías e faróis. Na cena, farol ao noite estrelada, e a luz vai até o escudo."
+   }
+  },
+  "phoenix-rising-fc": {
+   "fundacao": "2014",
+   "fontes": {
+    "clube": "https://www.wikidata.org/wiki/Q111516"
+   },
+   "cena": {
+    "tipo": "deserto e mesas de Phoenix",
+    "elementos": [
+     "deserto e mesas",
+     "chama",
+     "pôr do sol"
+    ],
+    "historia": "Phoenix fica no deserto de Sonora, entre cactos gigantes, e o nome lembra a fênix que renasce das cinzas. Na cena, deserto e mesas ao pôr do sol, e a chama vai até o escudo."
+   }
+  },
+  "orange-county-sc": {
+   "fundacao": "2010",
+   "fontes": {
+    "clube": "https://www.wikidata.org/wiki/Q64884"
+   },
+   "cena": {
+    "tipo": "praia de palmeiras de Irvine",
+    "elementos": [
+     "praia de palmeiras",
+     "bola",
+     "pôr do sol"
+    ],
+    "historia": "O Orange County SC é do sul da Califórnia, terra de praias, de surfe e dos antigos laranjais que deram nome ao condado. Na cena, praia de palmeiras ao pôr do sol, e a bola vai até o escudo."
+   }
+  },
+  "oakland-roots": {
+   "fundacao": "2018",
+   "fontes": {
+    "clube": "https://www.wikidata.org/wiki/Q65966164"
+   },
+   "cena": {
+    "tipo": "ponte em arcos sobre o rio de Oakland",
+    "elementos": [
+     "ponte em arcos sobre o rio",
+     "folha ao vento",
+     "noite estrelada"
+    ],
+    "historia": "Oakland fica do outro lado da baía de São Francisco, ligada pela Bay Bridge, e o nome Oakland vem dos seus carvalhos. Na cena, ponte em arcos sobre o rio ao noite estrelada, e a folha ao vento vai até o escudo."
+   }
+  },
+  "las-vegas-lights-fc": {
+   "fundacao": "2017",
+   "fontes": {
+    "clube": "https://www.wikidata.org/wiki/Q38221432"
+   },
+   "cena": {
+    "tipo": "arranha-céus de Las Vegas",
+    "elementos": [
+     "arranha-céus",
+     "luz",
+     "noite estrelada"
+    ],
+    "historia": "Las Vegas é a cidade das luzes de neon no meio do deserto de Nevada. Na cena, arranha-céus ao noite estrelada, e a luz vai até o escudo."
+   }
+  },
+  "miami-fc": {
+   "fundacao": "2015",
+   "fontes": {
+    "clube": "https://en.wikipedia.org/wiki/Miami_FC"
+   },
+   "cena": {
+    "tipo": "praia de palmeiras de Miami",
+    "elementos": [
+     "praia de palmeiras",
+     "ave em voo",
+     "céu claro"
+    ],
+    "historia": "O Miami FC é do sul da Flórida, terra de praias, palmeiras e da baía de Biscayne. Na cena, praia de palmeiras ao céu claro, e a ave em voo vai até o escudo."
+   }
+  },
+  "indy-eleven": {
+   "fundacao": "2013",
+   "fontes": {
+    "clube": "https://www.wikidata.org/wiki/Q6023905"
+   },
+   "cena": {
+    "tipo": "torre da igreja de Indianápolis",
+    "elementos": [
+     "torre da igreja",
+     "bandeira do clube",
+     "pôr do sol"
+    ],
+    "historia": "Indianápolis tem o Monumento aos Soldados e Marinheiros no centro, e o nome Eleven lembra o 11º regimento do estado na Guerra Civil. Na cena, torre da igreja ao pôr do sol, e a bandeira do clube vai até o escudo."
+   }
+  },
+  "loudoun-united-fc": {
+   "fundacao": "2018",
+   "fontes": {
+    "clube": "https://www.wikidata.org/wiki/Q56063633"
+   },
+   "cena": {
+    "tipo": "colinas do campo de Leesburg",
+    "elementos": [
+     "colinas do campo",
+     "bandeira do clube",
+     "céu claro"
+    ],
+    "historia": "O Loudoun United é de Leesburg, no condado de Loudoun, na Virgínia, região de fazendas e vinhedos. Na cena, colinas do campo ao céu claro, e a bandeira do clube vai até o escudo."
+   }
+  },
+  "birmingham-legion-fc": {
+   "fundacao": "2017",
+   "fontes": {
+    "clube": "https://www.wikidata.org/wiki/Q38806632"
+   },
+   "cena": {
+    "tipo": "chaminés da indústria de Birmingham (Alabama)",
+    "elementos": [
+     "chaminés da indústria",
+     "chama",
+     "noite estrelada"
+    ],
+    "historia": "Birmingham, no Alabama, é a Magic City, que cresceu com o aço das fornalhas Sloss. Na cena, chaminés da indústria ao noite estrelada, e a chama vai até o escudo."
+   }
+  },
+  "monterey-bay": {
+   "fundacao": "2021",
+   "fontes": {
+    "clube": "https://en.wikipedia.org/wiki/Monterey_Bay_FC"
+   },
+   "cena": {
+    "tipo": "praia de palmeiras de Seaside",
+    "elementos": [
+     "praia de palmeiras",
+     "peixe saltando",
+     "névoa"
+    ],
+    "historia": "A baía de Monterey, na Califórnia, é famosa pelas lontras-marinhas, pela névoa e pelo grande aquário. Na cena, praia de palmeiras ao névoa, e o peixe saltando vai até o escudo."
+   }
+  },
+  "brooklyn-fc": {
+   "fundacao": "1949",
+   "fontes": {
+    "clube": "https://www.wikidata.org/wiki/Q4974864"
+   },
+   "cena": {
+    "tipo": "ponte em arcos sobre o rio de Nova York",
+    "elementos": [
+     "ponte em arcos sobre o rio",
+     "estrela",
+     "noite estrelada"
+    ],
+    "historia": "O Brooklyn FC é de Nova York, do bairro ligado a Manhattan pela famosa ponte do Brooklyn. Na cena, ponte em arcos sobre o rio ao noite estrelada, e a estrela vai até o escudo."
+   }
+  },
+  "sporting-jax": {
+   "fundacao": "2022",
+   "fontes": {
+    "clube": "https://www.wikidata.org/wiki/Q123846321"
+   },
+   "cena": {
+    "tipo": "barco no rio de Jacksonville",
+    "elementos": [
+     "barco no rio",
+     "ave em voo",
+     "pôr do sol"
+    ],
+    "historia": "Jacksonville é cortada pelo largo rio St. Johns, cheio de pontes, perto do oceano Atlântico. Na cena, barco no rio ao pôr do sol, e a ave em voo vai até o escudo."
+   }
+  }
+ }
+}
