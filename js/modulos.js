@@ -43,19 +43,60 @@
 
   const fontes = new Map([...document.querySelectorAll("script[data-mod]")].map((s) => [s.dataset.mod, s.getAttribute("src")]));
   const feitos = new Set(), pedidos = new Map(), dadosOk = new Set();
-  function baixa(nome) {
-    if (pedidos.has(nome)) return pedidos.get(nome);
+  /* reparo automático: um arquivo que não veio é pedido de novo uma vez (rede que piscou). Se falhar de novo, é quase
+     sempre um site novo no ar com a página antiga aberta (a versão ?v= mudou): a página se recarrega sozinha, uma vez
+     por visita, e volta para o mesmo endereço. */
+  const recarregaUmaVez = () => {
+    try { if (sessionStorage.getItem("placar:reparo-recarga")) return false; sessionStorage.setItem("placar:reparo-recarga", String(Date.now())); } catch { return false; }
+    location.reload();
+    return true;
+  };
+  function baixa(nome, tentativa = 0) {
+    if (pedidos.has(nome) && !tentativa) return pedidos.get(nome);
     const p = new Promise((ok, erro) => {
       const s = document.createElement("script");
-      s.src = fontes.get(nome);
+      const src = fontes.get(nome);
+      s.src = tentativa ? `${src}${src.includes("?") ? "&" : "?"}r=${Date.now()}` : src;
       s.async = false; // baixam juntos, rodam na ordem em que foram pedidos
       s.onload = () => { feitos.add(nome); ok(); };
-      s.onerror = () => { pedidos.delete(nome); s.remove(); erro(new Error(`não carregou: ${nome}`)); };
+      s.onerror = () => {
+        s.remove();
+        if (!tentativa && navigator.onLine !== false) { baixa(nome, 1).then(ok, erro); return; }
+        pedidos.delete(nome);
+        if (navigator.onLine !== false && recarregaUmaVez()) return;
+        erro(new Error(`não carregou: ${nome}`));
+      };
       document.head.appendChild(s);
     });
     pedidos.set(nome, p);
     return p;
   }
+  // a visita deu certo por 30 s depois de uma recarga de reparo: libera uma nova recarga mais adiante
+  setTimeout(() => { try { sessionStorage.removeItem("placar:reparo-recarga"); } catch { /* ok */ } }, 30e3);
+  /* reparo automático da página parada: 15 s depois de trocar de página, se ela ainda está em "Carregando…" (ou vazia)
+     com internet, o site manda desenhar de novo, uma vez por endereço. */
+  const vigiadas = new Set();
+  const vigia = () => {
+    const alvo = location.hash;
+    setTimeout(() => {
+      const v = document.getElementById("view");
+      if (!v || location.hash !== alvo || vigiadas.has(alvo) || navigator.onLine === false || document.hidden) return;
+      const parada = !v.textContent.trim() || (/^Carregando/.test(v.textContent.trim()) && v.textContent.trim().length < 40);
+      if (!parada) return;
+      vigiadas.add(alvo);
+      dispatchEvent(new HashChangeEvent("hashchange"));
+    }, 15e3);
+  };
+  addEventListener("hashchange", (e) => { if (e.isTrusted) vigia(); });
+  vigia();
+  /* reparo automático do que fica guardado no aparelho: preferência gravada pela metade (aparelho sem espaço, versão
+     antiga do site) quebraria a página toda vez que fosse lida. Só some a chave do Entre Linhas que não abre. */
+  try {
+    for (let i = localStorage.length - 1; i >= 0; i--) {
+      const k = localStorage.key(i), v = k && k.startsWith("placar:") ? localStorage.getItem(k) : null;
+      if (v && /^[[{]/.test(v)) { try { JSON.parse(v); } catch { localStorage.removeItem(k); } }
+    }
+  } catch { /* sem armazenamento */ }
   const modulos = (lista) => Promise.all([...new Set(lista)].filter((n) => fontes.has(n)).map(baixa));
   const dados = (lista) => Promise.all(lista.map((n) => (dadosOk.has(n) ? null : window.DADOS.carrega(n).then(() => dadosOk.add(n)))));
   const pronto = (r) => precisa(r).every((n) => feitos.has(n) || !fontes.has(n)) && dadosDe(r).every((n) => dadosOk.has(n));

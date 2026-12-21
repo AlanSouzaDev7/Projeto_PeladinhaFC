@@ -88,6 +88,9 @@ jobs:
       - name: Robôs de notícias dos clubes (assunto, rumor, homônimos e fatos confirmados)
         timeout-minutes: 2
         run: python -X utf8 tests/noticias_clubes_casos.py
+      - name: Robôs de manutenção (defeitos plantados são achados e consertados)
+        timeout-minutes: 2
+        run: python -X utf8 tests/manutencao_casos.py
       - name: API das competições
         timeout-minutes: 3
         run: python -X utf8 tests/competicoes_api.py

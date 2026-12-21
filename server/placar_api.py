@@ -832,6 +832,8 @@ import noticias_clubes as NCL  # noqa: E402
 NCL.P, NCL.LM, NCL.COMP = sys.modules[__name__], LM, COMP
 import conferencia_ligas as CONFL  # noqa: E402
 CONFL.P, CONFL.LM = sys.modules[__name__], LM
+import manutencao as MANUT  # noqa: E402
+MANUT.P, MANUT.LM = sys.modules[__name__], LM
 import tecnicos_api as TECN  # noqa: E402
 TECN.P = sys.modules[__name__]
 import escudos as ESC  # noqa: E402
@@ -887,6 +889,10 @@ def update_ligas_mundo():
         CONFL.atualizar()
     except Exception as ex:
         log("falha na conferência das ligas", ex)
+    try:  # robôs de manutenção: consertam o que é seguro consertar (server/manutencao.py)
+        MANUT.atualizar()
+    except Exception as ex:
+        log("falha na manutenção automática", ex)
 
 
 def update_competicoes():
