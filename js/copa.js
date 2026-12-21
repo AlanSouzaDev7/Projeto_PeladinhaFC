@@ -182,9 +182,11 @@
     const tick = async () => {
       if (!document.querySelector(`[data-copa="${id}"]`)) return clearInterval(vivoTimer);
       try {
-        const sb = await SEG.json(await fetch(`https://site.web.api.espn.com/apis/site/v2/sports/soccer/${C[id].lg}/scoreboard?dates=${mundo(id) ? MUNDO.diaEspn() : hoje.replace(/-/g, "")}`, { cache: "no-store" }));
+        // hoje e o dia de qualquer jogo que ficou "ao vivo" de véspera (sem isso ele congela até o robô regravar)
+        const datas = [...new Set([mundo(id) ? MUNDO.diaEspn() : hoje.replace(/-/g, ""), ...D.jogos.filter((x) => x.estado === "in" && dias.includes(x.data) && x.data !== hoje).map((x) => x.data.replace(/-/g, ""))])];
+        const sbs = await Promise.all(datas.map(async (d) => SEG.json(await fetch(`https://site.web.api.espn.com/apis/site/v2/sports/soccer/${C[id].lg}/scoreboard?dates=${d}`, { cache: "no-store" }))));
         let mudou = false;
-        for (const ev of sb.events || []) {
+        for (const ev of sbs.flatMap((sb) => sb.events || [])) {
           const j = D.jogos.find((x) => x.id === ev.id);
           if (!j) continue;
           const c = ev.competitions[0], tp = c.status?.type, st = tp?.state === "post" && tp.completed === false ? "pre" : tp?.state; // adiado não é encerrado
