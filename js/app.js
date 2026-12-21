@@ -2731,5 +2731,33 @@
   // voltar e avançar entre uma página com endereço próprio e o resto do site: muda o caminho, e aí o navegador não avisa pelo hashchange
   let caminhoAtual = location.pathname;
   addEventListener("popstate", () => { if (location.pathname !== caminhoAtual) { caminhoAtual = location.pathname; onRoute(); } });
+  /* ---------- menu suspenso "Clubes" no cabeçalho (computador): a mesma sanfona da página Clubes (js/ligas.js), com
+     país e liga; cada liga leva aos clubes dela, à tabela e aos jogos. Abre no clique da setinha ao lado de "Clubes" ou
+     pelo teclado; fecha com Esc, clique fora ou ao trocar de página. No celular a barra de baixo leva à página Clubes. */
+  (() => {
+    const link = document.querySelector('.nav a[data-nav="clubes"]');
+    if (!link || !window.LIGAS) return;
+    const bt = document.createElement("button");
+    bt.type = "button"; bt.className = "nav-mais"; bt.setAttribute("aria-expanded", "false"); bt.setAttribute("aria-controls", "nav-clubes"); bt.setAttribute("aria-label", "Abrir o menu de clubes por liga");
+    bt.innerHTML = '<svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+    const painel = document.createElement("div");
+    painel.id = "nav-clubes"; painel.className = "nav-clubes"; painel.hidden = true;
+    link.after(bt, painel);
+    const folha = (l) => `<ul class="nav-cl-l"><li><a href="#/clubes/${l.id}">Clubes${l.clubes ? ` <small>${l.clubes}</small>` : ""}</a></li><li><a href="${l.id === "serie-a" ? "#/tabela" : `#/copa/${l.id}/classificacao`}">Tabela</a></li><li><a href="${l.id === "serie-a" ? "#/" : `#/copa/${l.id}/jogos`}">Jogos</a></li></ul>`;
+    const grupos = () => LIGAS.PAISES.map((p) => ({ id: `nav-${p.id}`, nome: p.nome, icone: window.MUNDO?.bandeira ? MUNDO.bandeira(p.id, 20) : "",
+      filhos: p.ligas.map((l) => ({ ...l, pais: p.id })).filter(LIGAS.ligada).map((l) => ({ id: `nav-${l.id}`, nome: l.nome, n: l.clubes, pronto: folha(l) })) })).filter((p) => p.filhos.length);
+    const fecha = (foco) => { if (painel.hidden) return; painel.hidden = true; bt.setAttribute("aria-expanded", "false"); if (foco) bt.focus(); };
+    bt.addEventListener("click", () => {
+      if (!painel.hidden) return fecha();
+      painel.innerHTML = `${LIGAS.menu({ grupos: grupos(), padrao: ["nav-brasil"], chave: "placar:menu-clubes", compacto: true })}<a class="nav-cl-todos" href="#/clubes">Todos os clubes ›</a>`;
+      LIGAS.monta(painel);
+      painel.hidden = false; bt.setAttribute("aria-expanded", "true");
+      painel.querySelector("button, a")?.focus();
+    });
+    painel.addEventListener("click", (e) => { if (e.target.closest("a[href]")) fecha(); });
+    document.addEventListener("keydown", (e) => { if (e.key === "Escape") fecha(painel.contains(document.activeElement)); });
+    document.addEventListener("click", (e) => { if (!painel.hidden && !painel.contains(e.target) && !bt.contains(e.target)) fecha(); });
+    addEventListener("hashchange", () => fecha());
+  })();
   render();
 })();

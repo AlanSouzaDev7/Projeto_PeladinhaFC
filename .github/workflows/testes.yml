@@ -91,6 +91,9 @@ jobs:
       - name: Robôs de manutenção (defeitos plantados são achados e consertados)
         timeout-minutes: 2
         run: python -X utf8 tests/manutencao_casos.py
+      - name: Cadastro único de clubes, competições e temporadas (um clube, uma divisão por temporada)
+        timeout-minutes: 2
+        run: node scripts/cadastro.mjs --confere
       - name: API das competições
         timeout-minutes: 3
         run: python -X utf8 tests/competicoes_api.py

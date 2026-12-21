@@ -55,26 +55,32 @@
   const esc = (t) => window.SEG.esc(t);
   const norm = (t) => String(t || "").normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase().trim();
   const CHAVE = "placar:clubes-abertos"; // fica só no aparelho (fora da lista da conta, js/conta.js)
-  const le = () => { try { const v = JSON.parse(localStorage.getItem(CHAVE)); return v && typeof v === "object" ? v : {}; } catch { return {}; } };
-  const guarda = (m) => { try { localStorage.setItem(CHAVE, JSON.stringify(m)); } catch { /* sem armazenamento: vale só nesta visita */ } };
+  const le = (k = CHAVE) => { try { const v = JSON.parse(localStorage.getItem(k)); return v && typeof v === "object" ? v : {}; } catch { return {}; } };
+  const guardaEm = (k, m) => { try { localStorage.setItem(k, JSON.stringify(m)); } catch { /* sem armazenamento: vale só nesta visita */ } };
   const reduz = () => matchMedia("(prefers-reduced-motion: reduce)").matches;
   const seta = '<svg class="ac-seta" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>';
-  let atual = null; // { grupos, mem, padrao }
+  // cada menu na tela tem o seu estado (a página Clubes e o menu suspenso do cabeçalho podem estar abertos juntos)
+  const estados = new Map();
+  let seq = 0, atual = null; // atual: o estado do menu que está sendo desenhado
 
   const todosGrupos = (gs) => gs.flatMap((g) => [g, ...(g.filhos ? todosGrupos(g.filhos) : [])]);
-  const aberto = (id) => atual.mem[id] ?? atual.padrao.includes(id);
+  const aberto = (id, A = atual) => A.mem[id] ?? A.padrao.includes(id);
   function grupoHTML(g, nivel) {
-    const on = aberto(g.id), h = nivel === 1 ? "h2" : "h3";
-    return `<section class="ac ac-n${nivel}" data-ac="${esc(g.id)}"><${h} class="ac-h"><button type="button" id="ac-b-${esc(g.id)}" aria-expanded="${on}" aria-controls="ac-p-${esc(g.id)}">${g.icone || ""}<span>${esc(g.nome)}</span>${g.n ? `<small>${g.n} clube${g.n === 1 ? "" : "s"}</small>` : ""}${seta}</button></${h}>
-      <div class="ac-p" id="ac-p-${esc(g.id)}" role="region" aria-labelledby="ac-b-${esc(g.id)}"${on ? "" : " hidden"}>${g.filhos ? g.filhos.map((f) => grupoHTML(f, nivel + 1)).join("") : g.pronto || ""}</div></section>`;
+    const on = aberto(g.id), h = nivel === 1 ? "h2" : "h3", x = atual.pref; // x: prefixo dos ids (dois menus na mesma tela)
+    return `<section class="ac ac-n${nivel}" data-ac="${esc(g.id)}"><${h} class="ac-h"><button type="button" id="ac-b-${x}${esc(g.id)}" aria-expanded="${on}" aria-controls="ac-p-${x}${esc(g.id)}">${g.icone || ""}<span>${esc(g.nome)}</span>${g.n ? `<small>${g.n} clube${g.n === 1 ? "" : "s"}</small>` : ""}${seta}</button></${h}>
+      <div class="ac-p" id="ac-p-${x}${esc(g.id)}" role="region" aria-labelledby="ac-b-${x}${esc(g.id)}"${on ? "" : " hidden"}>${g.filhos ? g.filhos.map((f) => grupoHTML(f, nivel + 1)).join("") : g.pronto || ""}</div></section>`;
   }
   /* grupos: os do topo; padrao: ids abertos na primeira visita; foco: id pedido no endereço (abre junto com o país dele) */
-  function menu({ grupos, padrao, foco }) {
+  function menu({ grupos, padrao, foco, chave = CHAVE, compacto = false }) {
     // país com uma divisão só: abre direto nela
     const gs = grupos.map((g) => (g.filhos?.length === 1 ? g.filhos[0] : g));
-    atual = { grupos: gs, mem: le(), padrao, foco };
+    const k = String(++seq);
+    atual = { grupos: gs, mem: le(chave), padrao, foco, chave, pref: compacto ? `m${k}-` : "" };
+    estados.set(k, atual);
+    if (estados.size > 8) estados.delete(estados.keys().next().value); // menus que já saíram da tela
     if (foco) for (const g of gs) if (g.id === foco || g.filhos?.some((f) => f.id === foco)) { atual.mem = { ...atual.mem, [g.id]: true, [foco]: true }; }
-    return `<div class="ac-menu" data-ac-menu><div class="ac-barra"><label class="ac-busca"><span class="sr-only">Buscar clube</span><input type="search" data-ac-busca placeholder="Buscar clube" autocomplete="off" spellcheck="false" /></label>
+    if (compacto) return `<div class="ac-menu ac-compacto" data-ac-menu="${k}"><p class="ac-aviso" role="status" aria-live="polite" data-ac-aviso></p>${gs.map((g) => grupoHTML(g, 1)).join("")}</div>`;
+    return `<div class="ac-menu" data-ac-menu="${k}"><div class="ac-barra"><label class="ac-busca"><span class="sr-only">Buscar clube</span><input type="search" data-ac-busca placeholder="Buscar clube" autocomplete="off" spellcheck="false" /></label>
         <button type="button" class="chip" data-ac-tudo="1">Expandir tudo</button><button type="button" class="chip" data-ac-tudo="">Recolher tudo</button></div>
       <p class="ac-aviso" role="status" aria-live="polite" data-ac-aviso></p>${gs.map((g) => grupoHTML(g, 1)).join("")}</div>`;
   }
@@ -90,7 +96,7 @@
     });
   }
   async function enche(menuEl, g) {
-    const p = menuEl.querySelector(`#${CSS.escape(`ac-p-${g.id}`)}`);
+    const p = menuEl.querySelector(`#${CSS.escape(`ac-p-${estados.get(menuEl.dataset.acMenu)?.pref || ""}${g.id}`)}`);
     if (!p || !g.itens || p.dataset.cheio) return;
     p.dataset.cheio = "1";
     p.innerHTML = `<div class="${g.classe || "cl-serie"} ac-esq" aria-hidden="true">${"<i></i>".repeat(Math.min(12, g.n || 6))}</div>`;
@@ -116,11 +122,15 @@
     return null;
   }
   function monta(root) {
-    const m = root.querySelector("[data-ac-menu]");
-    if (!m || m.__ac || !atual) return;
+    root.querySelectorAll("[data-ac-menu]").forEach(montaUm);
+  }
+  function montaUm(m) {
+    const A = estados.get(m.dataset.acMenu);
+    if (!m || m.__ac || !A) return;
     m.__ac = 1;
-    const A = atual, todos = todosGrupos(A.grupos), acha = (id) => todos.find((g) => g.id === id), campo = m.querySelector("[data-ac-busca]"), aviso = m.querySelector("[data-ac-aviso]");
-    for (const g of todos) if (aberto(g.id)) enche(m, g);
+    const guarda = (mem) => guardaEm(A.chave, mem);
+    const todos = todosGrupos(A.grupos), acha = (id) => todos.find((g) => g.id === id), campo = m.querySelector("[data-ac-busca]"), aviso = m.querySelector("[data-ac-aviso]");
+    for (const g of todos) if (aberto(g.id, A)) enche(m, g);
     if (A.foco) requestAnimationFrame(() => m.querySelector(`[data-ac="${CSS.escape(A.foco)}"]`)?.scrollIntoView({ block: "start", behavior: "instant" }));
     m.addEventListener("click", (e) => {
       const t = e.target.closest("[data-ac-tudo]");
@@ -129,7 +139,7 @@
       if (!b) return;
       const g = acha(b.closest("[data-ac]").dataset.ac), on = b.getAttribute("aria-expanded") !== "true";
       abre(m, g, on);
-      if (!campo.value.trim()) { A.mem[g.id] = on; guarda(A.mem); } // durante a busca, abrir e fechar não muda o que fica lembrado
+      if (!campo?.value.trim()) { A.mem[g.id] = on; guarda(A.mem); } // durante a busca, abrir e fechar não muda o que fica lembrado
     });
     let vez = 0, espera = 0;
     const filtra = async () => {
@@ -152,6 +162,7 @@
       destaca(m, q);
       aviso.textContent = achou ? `${achou} clube${achou === 1 ? "" : "s"} com “${campo.value.trim()}”.` : `Nenhum clube com “${campo.value.trim()}”.`;
     };
+    if (!campo) return; // menu compacto (cabeçalho): sem busca
     campo.addEventListener("input", () => { clearTimeout(espera); espera = setTimeout(filtra, 120); });
     campo.addEventListener("keydown", (e) => { if (e.key === "Escape" && campo.value) { e.preventDefault(); campo.value = ""; filtra(); } });
   }

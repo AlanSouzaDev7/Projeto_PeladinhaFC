@@ -219,7 +219,21 @@ img, svg { display: block; }
   50% { box-shadow: 0 0 0 5px transparent; }
 }
 
-.nav { display: flex; gap: 4px; }
+.nav { display: flex; gap: 4px; position: relative; align-items: center; }
+/* menu suspenso "Clubes" (js/app.js): a setinha ao lado de Clubes e o painel com a sanfona por país e liga */
+.nav-mais { display: grid; place-items: center; width: 28px; height: 32px; margin-left: -6px; border: 0; border-radius: 999px; background: none; color: var(--text-2); cursor: pointer; }
+.nav-mais:hover, .nav-mais[aria-expanded="true"] { color: var(--text); background: var(--surface-2); }
+.nav-mais[aria-expanded="true"] svg { transform: rotate(180deg); }
+.nav-mais:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.nav-clubes { position: absolute; top: calc(100% + 8px); left: 60px; z-index: 60; width: min(360px, 80vw); max-height: min(70vh, 560px); overflow: auto; padding: 8px; border-radius: 16px;
+  background: var(--surface); box-shadow: 0 18px 50px rgb(0 0 0 / .35), inset 0 0 0 1px var(--line); }
+.nav-clubes .ac-compacto .ac { margin: 0; }
+.nav-clubes .ac-compacto .ac-h button { min-height: 40px; font-size: 14px; }
+.nav-cl-l { list-style: none; display: flex; flex-wrap: wrap; gap: 6px; margin: 0; padding: 4px 8px 10px 12px; }
+.nav-cl-l a { display: inline-flex; align-items: center; gap: 6px; padding: 6px 12px; border-radius: 999px; background: var(--surface-2); color: var(--text); font-weight: 600; font-size: 13px; }
+.nav-cl-l a:hover { background: var(--surface-3, var(--surface-2)); color: var(--text); }
+.nav-cl-l small { color: var(--text-3); font-weight: 600; }
+.nav-cl-todos { display: block; margin: 4px 8px 6px; padding: 8px 4px; color: var(--accent); font-weight: 700; font-size: 13.5px; }
 .nav a {
   position: relative;
   padding: 8px 14px;
