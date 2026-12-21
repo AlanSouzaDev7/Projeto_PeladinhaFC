@@ -79,9 +79,7 @@ const RECUSA = {
 // fotos recusadas uma a uma ("<id ESPN>:<número da sugestão>"): o clube passa para a seguinte
 const RECUSA_FOTO = {
   "189:2": "New England Revolution: torcida no estádio, não a cidade",
-  "273:2": "Lorient: estrutura de ferro, não a cidade",
   "9723:2": "Portland Timbers: close de rosas, não a cidade",
-  "21833:2": "Abha: praça em baixa qualidade",
 };
 const MIN_LARG = 960; // menor que isso fica borrada no fundo da cena
 let novas = 0, reuso = 0, nenhuma = 0, semFicha = [], erros = [], recusadas = [];
@@ -102,9 +100,10 @@ for (const [id, x] of Object.entries(sug)) {
   if (n === "nenhuma") { if (ficha) delete ficha.cidadeFoto; nenhuma++; continue; }
   const f = x.fotos?.[n - 1];
   if (!f || !f.livre) continue;
-  if (ficha && esc[id] == null && RECUSA[id]) { delete ficha.cidadeFoto; recusadas.push(RECUSA[id]); continue; }
+  // cidade corrigida à mão (scripts/cidades-ligas.mjs, CIDADE_FIXA): a busca foi refeita e a recusa antiga não vale mais
+  if (ficha && esc[id] == null && RECUSA[id] && !x.cidadeFixa) { delete ficha.cidadeFoto; recusadas.push(RECUSA[id]); continue; }
   if (ficha && esc[id] == null && RECUSA_FOTO[`${id}:${n}`]) { delete ficha.cidadeFoto; recusadas.push(RECUSA_FOTO[`${id}:${n}`]); continue; }
-  if (ficha && (!x.cidade || !cidadeOk(x, ficha) || f.larg < MIN_LARG)) { delete ficha.cidadeFoto; recusadas.push(`${x.nome} (${f.larg < MIN_LARG ? `foto ${n} com ${f.larg} px` : `cidade ${x.cidade || "vazia"} não confere`})`); continue; }
+  if (ficha && (!x.cidade || (!x.cidadeFixa && !cidadeOk(x, ficha)) || f.larg < MIN_LARG)) { delete ficha.cidadeFoto; recusadas.push(`${x.nome} (${f.larg < MIN_LARG ? `foto ${n} com ${f.larg} px` : `cidade ${x.cidade || "vazia"} não confere`})`); continue; }
   if (!ficha) { semFicha.push(x.nome); continue; }
   try {
     if (ficha.cidadeFoto?.pagina === f.pagina && fs.existsSync(path.join(RAIZ, ficha.cidadeFoto.src))) { ficha.cidadeFoto.autor = limpaAutor(f.autor); reuso++; continue; }

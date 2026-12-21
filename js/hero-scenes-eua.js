@@ -113,7 +113,7 @@
       const s = tam(w, h), cx = w * 0.7, base = h * 0.9;
       fundo(() => { sky(ctx, w, h, [[0, "#0a0a1a"], [0.6, "#3a1a1a"], [1, "#8a3a1a"]]); skyline(ctx, w, h, base, 1533, "#120e14", "rgba(255,190,120,.5)", 0.46, m.x * -4);
         ctx.fillStyle = "#d8c8a8"; ctx.fillRect(cx - 30 * s, base - 80 * s, 60 * s, 80 * s); ctx.fillRect(cx - 12 * s, base - 170 * s, 24 * s, 90 * s); pinta(ctx, "#d8c8a8", [[cx - 12 * s, base - 170 * s], [cx, base - 200 * s], [cx + 12 * s, base - 170 * s]]); });
-      for (const p of d.f) { const q = (t * 0.5 * p.v + p.y) % 1; ctx.fillStyle = `rgba(255,${120 + p.s * 60},40,${0.6 * (1 - q)})`; ctx.fillRect(cx + (p.x - 0.5) * 60 * s, base - 200 * s - q * 60 * s, 2, 3); }
+      for (const p of d.f) { const q = ((t * 0.5 * p.v + p.y) % 1 + 1) % 1; ctx.fillStyle = `rgba(255,${120 + p.s * 60},40,${0.6 * (1 - q)})`; ctx.fillRect(cx + (p.x - 0.5) * 60 * s, base - 200 * s - q * 60 * s, 2, 3); }
       const fx = cx, fy = base - 210 * s, chama = (x, y, z) => { pinta(ctx, "#ff7a2a", [[x, y - 16 * z], [x + 9 * z, y + 2 * z], [x, y + 10 * z], [x - 9 * z, y + 2 * z]]); pinta(ctx, "#ffd27a", [[x, y - 6 * z], [x + 4 * z, y + 4 * z], [x - 4 * z, y + 4 * z]]); glow(ctx, x, y, 26 * z, "rgba(255,120,40,A)", 0.8); };
       if (t < 1.4) chama(fx, fy, s * span(t, 0.2, 0.8));
       viagem(ctx, t, L, s, fx, fy, 1.3, 4.5, chama, "rgba(175,38,38,A)");
@@ -229,7 +229,7 @@
       fundo(() => { sky(ctx, w, h, DIA); drawRidge(ctx, ridge(1603, 0.4, 0.2, 5, 1), w, h, "#f2f6fa", m.x * -2); for (let i = 0; i < 14; i++) { const x = w * (0.38 + i * 0.046); pinta(ctx, "#1a3a2a", [[x - 14 * s, h * 0.7], [x, h * 0.7 - 80 * s], [x + 14 * s, h * 0.7]]); } chao(ctx, w, h, h * 0.7, "#3a5a2a"); });
       ctx.fillStyle = "#8a5a2a"; ctx.fillRect(tx - 60 * s, ty - 16 * s, 120 * s, 32 * s); ctx.fillStyle = "#c89a5a"; ctx.beginPath(); ctx.ellipse(tx + 60 * s, ty, 8 * s, 16 * s, 0, 0, TAU); ctx.fill();
       const serra = Math.sin(t * 20) * 8 * s * (1 - span(t, 0.9, 1.0)); ctx.fillStyle = "#c8ccd4"; ctx.fillRect(tx + 30 * s + serra, ty - 40 * s, 4 * s, 50 * s);
-      for (const p of d.p) { const q = (t * 0.6 * p.v + p.y) % 1; if (t < 1.0) { ctx.fillStyle = "rgba(220,180,120,.7)"; ctx.fillRect(tx + 32 * s + (p.x - 0.5) * 40 * s, ty + q * 20 * s, 2, 2); } }
+      for (const p of d.p) { const q = ((t * 0.6 * p.v + p.y) % 1 + 1) % 1; if (t < 1.0) { ctx.fillStyle = "rgba(220,180,120,.7)"; ctx.fillRect(tx + 32 * s + (p.x - 0.5) * 40 * s, ty + q * 20 * s, 2, 2); } }
       const voa = span(t, 1.0, 1.4), fx = tx + 50 * s, fy = ty - voa * 40 * s;
       if (t > 0.9 && t < 1.5) fatia(ctx, fx, fy, s, voa * 3);
       viagem(ctx, t, L, s, fx, fy, 1.4, 4.5, (x, y, z, k) => fatia(ctx, x, y, z, k * 6), "rgba(214,154,0,A)");
@@ -306,7 +306,7 @@
       const s = tam(w, h), lago = h * 0.62;
       fundo(() => { sky(ctx, w, h, [[0, "#3a5a8a"], [0.6, "#d8b8b0"], [1, "#f8e8d8"]]); for (let i = 0; i < 16; i++) { const x = w * (0.36 + i * 0.042); pinta(ctx, "#1a2a24", [[x - 10 * s, lago], [x, lago - 50 * s - (i % 3) * 10 * s], [x + 10 * s, lago]]); } });
       waves(ctx, t, w, h, lago / h, 1, "#5a7a9a", 0.3); shimmer(ctx, t, w, h, lago / h + 0.01, 0.97, "rgba(255,230,210,A)", 50);
-      for (let i = 0; i < 3; i++) { const r = ((t * 0.6 + i * 0.33) % 1) * 80 * s; ctx.strokeStyle = `rgba(255,255,255,${0.5 * (1 - r / (80 * s))})`; ctx.beginPath(); ctx.ellipse(w * 0.7, h * 0.8, r, r * 0.25, 0, 0, TAU); ctx.stroke(); }
+      for (let i = 0; i < 3; i++) { const r = (((t * 0.6 + i * 0.33) % 1 + 1) % 1) * 80 * s; ctx.strokeStyle = `rgba(255,255,255,${0.5 * (1 - r / (80 * s))})`; ctx.beginPath(); ctx.ellipse(w * 0.7, h * 0.8, r, r * 0.25, 0, 0, TAU); ctx.stroke(); }
       const voa = span(t, 0.8, 1.6), mx = w * 0.7 + voa * 20 * s, my = h * 0.8 - voa * 60 * s;
       if (t < 1.7) mobelha(ctx, mx, my, s);
       viagem(ctx, t, L, s, mx, my, 1.6, 4.5, (x, y, z) => mobelha(ctx, x, y, z), "rgba(140,210,244,A)");
@@ -334,7 +334,7 @@
       const s = tam(w, h);
       fundo(() => { sky(ctx, w, h, DIA); drawRidge(ctx, ridge(1663, 0.36, 0.26, 6, 1), w, h, "#e8eef4", m.x * -2); drawRidge(ctx, ridge(1665, 0.5, 0.2, 8), w, h, "#5a4a5a", m.x * -3); pinta(ctx, "#2a3a2a", [[w * 0.4, h], [w * 0.5, h * 0.6], [w * 0.62, h * 0.56], [w * 0.62, h], ]); });
       ctx.fillStyle = "#5a9ad0"; ctx.beginPath(); ctx.moveTo(w * 0.62, h * 0.56); ctx.quadraticCurveTo(w * 0.7, h * 0.6, w * 0.72, h * 0.8); ctx.lineTo(w, h * 0.86); ctx.lineTo(w, h); ctx.lineTo(w * 0.6, h); ctx.fill();
-      for (const p of d.e) { const q = (t * p.v + p.y) % 1, x = lerp(w * 0.64, w * 0.9, q) + (p.x - 0.5) * 20 * s, y = lerp(h * 0.6, h * 0.9, q) - Math.abs(Math.sin(q * 12 + p.p)) * 10 * s; ctx.fillStyle = "rgba(255,255,255,.8)"; ctx.fillRect(x, y, 3, 2); }
+      for (const p of d.e) { const q = ((t * p.v + p.y) % 1 + 1) % 1, x = lerp(w * 0.64, w * 0.9, q) + (p.x - 0.5) * 20 * s, y = lerp(h * 0.6, h * 0.9, q) - Math.abs(Math.sin(q * 12 + p.p)) * 10 * s; ctx.fillStyle = "rgba(255,255,255,.8)"; ctx.fillRect(x, y, 3, 2); }
       const sx = w * 0.72, sy = h * 0.8 - span(t, 0.5, 1.4) * 40 * s;
       viagem(ctx, t, L, s, sx, sy, 1.4, 4.5, (x, y, z) => luz(ctx, x, y, z, "rgba(156,194,234,A)"), "rgba(150,10,44,A)");
     },
@@ -422,7 +422,7 @@
     draw({ t, ctx, w, h, L, m, d, fundo }) {
       const s = tam(w, h), base = h * 0.9;
       fundo(() => { sky(ctx, w, h, [[0, "#0a0408"], [0.6, "#3a0a10"], [1, "#8a2a10"]]); skyline(ctx, w, h, base, 1723, "#14080a", "rgba(255,170,100,.5)", 0.4, m.x * -4); });
-      for (const p of d.b) { const q = (t * 0.4 * p.v + p.y) % 1; ctx.fillStyle = `rgba(255,${120 + p.s * 80},40,${0.7 * (1 - q)})`; ctx.fillRect(w * (0.5 + p.x * 0.4), base - q * 120 * s, 2, 2); }
+      for (const p of d.b) { const q = ((t * 0.4 * p.v + p.y) % 1 + 1) % 1; ctx.fillStyle = `rgba(255,${120 + p.s * 80},40,${0.7 * (1 - q)})`; ctx.fillRect(w * (0.5 + p.x * 0.4), base - q * 120 * s, 2, 2); }
       const sobe = ease.out(span(t, 0.2, 1.5)), fx = w * 0.7, fy = lerp(base - 10 * s, h * 0.4, sobe);
       if (t < 1.6) fenix(ctx, fx, fy, s * (0.4 + 0.8 * sobe), t * 6);
       viagem(ctx, t, L, s, fx, fy, 1.5, 4.5, (x, y, z) => fenix(ctx, x, y, z, t * 6), "rgba(128,0,10,A)");
@@ -466,7 +466,7 @@
       const s = tam(w, h), mx = w * 0.72;
       fundo(() => { sky(ctx, w, h, [[0, "#020818"], [0.6, "#0e1e40"], [1, "#2a3a5a"]]); pinta(ctx, "#0a1424", [[w * 0.42, h * 0.7], [mx, h * 0.34], [w, h * 0.6], [w, h * 0.7]]); skyline(ctx, w, h, h * 0.94, 1753, "#06101e", "rgba(255,220,160,.5)", 0.26, m.x * -4); });
       ctx.strokeStyle = "rgba(255,255,255,.9)"; ctx.lineWidth = 3 * s; ctx.beginPath(); ctx.moveTo(mx, h * 0.34); ctx.lineTo(mx, h * 0.2); ctx.moveTo(mx - 10 * s, h * 0.25); ctx.lineTo(mx + 10 * s, h * 0.25); ctx.stroke(); glow(ctx, mx, h * 0.26, 30 * s, "rgba(220,230,255,A)", 0.5);
-      for (const p of d.n) { const q = (t * 0.15 * p.v + p.y) % 1; ctx.fillStyle = "rgba(255,255,255,.8)"; ctx.fillRect(w * (0.38 + p.x * 0.62) + Math.sin(t + p.p) * 6, h * q, 2, 2); }
+      for (const p of d.n) { const q = ((t * 0.15 * p.v + p.y) % 1 + 1) % 1; ctx.fillStyle = "rgba(255,255,255,.8)"; ctx.fillRect(w * (0.38 + p.x * 0.62) + Math.sin(t + p.p) * 6, h * q, 2, 2); }
       const lx = w * 0.6, ly = h * 0.5 - span(t, 0.4, 1.3) * 20 * s;
       if (t < 1.4) lis(ctx, lx, ly, s * span(t, 0.1, 0.8));
       viagem(ctx, t, L, s, lx, ly, 1.3, 4.5, (x, y, z) => lis(ctx, x, y, z), "rgba(0,51,161,A)");

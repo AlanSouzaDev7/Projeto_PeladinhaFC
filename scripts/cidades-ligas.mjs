@@ -22,6 +22,8 @@ const PAIS = { "premier-league": "Q145", laliga: "Q29", "serie-a-italia": "Q38",
 const OUTRO_PAIS = { "Q142": ["Q235"], "Q30": ["Q16"] }; // Monaco joga a Ligue 1; clubes do Canadá jogam a MLS
 // --galeria: só monta a página com o que já foi achado (não procura nada)
 const SO_GALERIA = process.argv.includes("--galeria");
+// --so-cidade: só as fotos escolhidas pela comunidade (imagem da cidade no Wikidata e faixa do Wikivoyage), sem a busca extra no Commons
+const SO_CIDADE = process.argv.includes("--so-cidade");
 const REFAZ = process.argv.includes("--refaz") ? process.argv[process.argv.indexOf("--refaz") + 1].split(",") : [];
 const ARGS = process.argv.slice(2).filter((a, i, l) => !a.startsWith("--") && l[i - 1] !== "--refaz");
 // id ESPN -> cidade certa (nome em inglês, para achar no Wikidata), conferida em 21/12/2026
@@ -106,7 +108,7 @@ async function doCommons(cidade, pais, mais = false) {
     if (out.length >= (mais ? 4 : 2)) break;
     if (out.some((f) => f.arquivo === s.title.replace(/^File:/, ""))) continue;
     const nome = s.title.replace(/^File:/, "");
-    if (!nome.toLowerCase().includes(cidade.toLowerCase().split(/[ ,]/)[0])) continue; // a cidade tem de estar no nome do arquivo
+    if (!cidade || !nome.toLowerCase().includes(cidade.toLowerCase().split(/[ ,]/)[0])) continue; // a cidade tem de estar no nome do arquivo (sem nome, nada de busca extra)
     const f = await foto(nome, "Commons: busca");
     if (f?.livre && f.deitada && f.grande) out.push(f);
   }
@@ -137,10 +139,10 @@ for (const liga of LIGAS) {
         const E = (await ent([cid]))[cid], fotos = [];
         for (const [p, nomeP] of [["P18", "Wikidata: imagem da cidade"], ["P948", "Wikivoyage: faixa panorâmica"]]) for (const a of val(E, p).slice(0, 1)) { const f = await foto(a, nomeP); if (f?.livre) fotos.push(f); }
         const en = E?.labels?.en?.value || rot(E);
-        porCidade[chave] = { nome: rot(E), fotos: [...fotos, ...(await doCommons(en, PAIS[liga], !!fixa))] };
+        porCidade[chave] = { nome: rot(E), fotos: [...fotos, ...(SO_CIDADE ? [] : await doCommons(en, PAIS[liga], !!fixa))] };
         await espera(600);
       }
-      o.cidade = porCidade[chave].nome;
+      o.cidade = porCidade[chave].nome || (fixa ? fixa.split(",")[0] : "");
       o.fotos = porCidade[chave].fotos;
     } catch (e) { o.aviso = String(e.message || e); }
     res[t.id] = o;

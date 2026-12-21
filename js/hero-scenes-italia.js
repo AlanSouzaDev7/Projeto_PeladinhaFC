@@ -65,7 +65,7 @@
       const acende = span(t, 0.2, 1.6);
       ctx.fillStyle = "#1a0405"; ctx.fillRect(dx - 110 * s, base - 90 * s, 220 * s, 90 * s); // a fachada do Duomo
       for (let i = -6; i <= 6; i++) { const x = dx + i * 18 * s, alt = (60 + (6 - Math.abs(i)) * 12) * s; ctx.fillStyle = "#1a0405"; ctx.beginPath(); ctx.moveTo(x - 4 * s, base - 90 * s); ctx.lineTo(x, base - 90 * s - alt); ctx.lineTo(x + 4 * s, base - 90 * s); ctx.fill(); glow(ctx, x, base - 90 * s - alt, 12 * s, "rgba(251,9,11,A)", acende * (0.5 + 0.5 * Math.sin(t * 6 + i))); }
-      for (const p of d.ch) { const q = (t * 0.4 * p.v + p.y) % 1; ctx.fillStyle = `rgba(255,${80 + p.s * 60},40,${0.6 * (1 - q) * acende})`; ctx.fillRect(dx + (p.x - 0.5) * 220 * s, base - 90 * s - q * h * 0.5, 2, 2); }
+      for (const p of d.ch) { const q = ((t * 0.4 * p.v + p.y) % 1 + 1) % 1; ctx.fillStyle = `rgba(255,${80 + p.s * 60},40,${0.6 * (1 - q) * acende})`; ctx.fillRect(dx + (p.x - 0.5) * 220 * s, base - 90 * s - q * h * 0.5, 2, 2); }
       viagem(ctx, t, L, s, dx, base - 252 * s, 1.6, 4.5, (x, y, z) => luz(ctx, x, y, z, "rgba(251,9,11,A)"), "rgba(251,9,11,A)");
     },
   });
@@ -179,7 +179,7 @@
         ctx.fillStyle = "#2a2a3a"; ctx.beginPath(); ctx.moveTo(w * 0.42, h * 0.7); ctx.lineTo(vx - 24 * s, topo); ctx.lineTo(vx + 24 * s, topo); ctx.lineTo(w * 1.0, h * 0.7); ctx.fill(); // o Vesúvio
       });
       waves(ctx, t, w, h, 0.72, 2.6, "#1a4a7a", 0.7); shimmer(ctx, t, w, h, 0.73, 0.96, "rgba(255,210,150,A)", 60);
-      for (const p of d.fu) { const q = (t * 0.15 * p.v + p.y) % 1; ctx.fillStyle = `rgba(200,200,210,${0.35 * (1 - q)})`; ctx.beginPath(); ctx.arc(vx + q * 60 * s + (p.x - 0.5) * 30 * s, topo - q * 120 * s, (6 + q * 20) * s, 0, TAU); ctx.fill(); }
+      for (const p of d.fu) { const q = ((t * 0.15 * p.v + p.y) % 1 + 1) % 1; ctx.fillStyle = `rgba(200,200,210,${0.35 * (1 - q)})`; ctx.beginPath(); ctx.arc(vx + q * 60 * s + (p.x - 0.5) * 30 * s, topo - q * 120 * s, (6 + q * 20) * s, 0, TAU); ctx.fill(); }
       glow(ctx, vx, topo, 50 * s, "rgba(255,120,60,A)", 0.5 + 0.3 * Math.sin(t * 5));
       viagem(ctx, t, L, s, vx, topo, 1.4, 4.5, (x, y, z) => { glow(ctx, x, y, 26 * z, "rgba(255,140,70,A)", 0.9); ctx.fillStyle = "#ffcf8a"; ctx.beginPath(); ctx.arc(x, y, 6 * z, 0, TAU); ctx.fill(); }, "rgba(18,160,215,A)");
     },

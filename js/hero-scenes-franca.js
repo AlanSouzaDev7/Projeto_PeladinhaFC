@@ -213,7 +213,7 @@
       const s = tam(w, h), base = h * 0.86;
       fundo(() => { sky(ctx, w, h, [[0, "#0a0620"], [0.6, "#3a1a5a"], [1, "#c06a6a"]]); stars(ctx, d.st, t, w, h, 0.7, 0); casario(ctx, w, h, base, 1155, "#8a4a3a", m.x * -4); });
       const sobe = ease.inOut(span(t, 0.3, 1.6)), fx = w * 0.7, fy = base - 40 * s - sobe * 140 * s;
-      for (const p of d.fu) { const q = (t * 0.6 * p.v + p.y) % 1; ctx.fillStyle = `rgba(230,230,240,${0.3 * (1 - q) * span(t, 0.2, 0.6)})`; ctx.beginPath(); ctx.arc(fx + (p.x - 0.5) * 50 * s, base - 30 * s - q * 20 * s, (6 + q * 16) * s, 0, TAU); ctx.fill(); }
+      for (const p of d.fu) { const q = ((t * 0.6 * p.v + p.y) % 1 + 1) % 1; ctx.fillStyle = `rgba(230,230,240,${0.3 * (1 - q) * span(t, 0.2, 0.6)})`; ctx.beginPath(); ctx.arc(fx + (p.x - 0.5) * 50 * s, base - 30 * s - q * 20 * s, (6 + q * 16) * s, 0, TAU); ctx.fill(); }
       if (t < 1.7) foguete(ctx, fx, fy, s * 1.3, 0.6 + 0.4 * Math.sin(t * 30));
       viagem(ctx, t, L, s, fx, fy, 1.6, 4.5, (x, y, z) => foguete(ctx, x, y, z, 1), "rgba(91,45,142,A)");
     },

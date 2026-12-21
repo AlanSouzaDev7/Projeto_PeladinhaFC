@@ -134,7 +134,7 @@
       fundo(() => { sky(ctx, w, h, [[0, "#1a3a6a"], [0.6, "#8ab0d0"], [1, "#e8f0e0"]]); drawRidge(ctx, ridge(953, 0.74, 0.08, 7), w, h, "#4a6a3a", m.x * -3); chao(ctx, w, h, base, "#3a5a2a");
         ctx.fillStyle = "#4a3020"; ctx.fillRect(tx - 10 * s, base - 120 * s, 20 * s, 120 * s); });
       for (let i = 0; i < 9; i++) { ctx.fillStyle = i % 2 ? "#2f6a2a" : "#3a7a32"; ctx.beginPath(); ctx.arc(tx + Math.cos(i) * 56 * s, base - 150 * s + Math.sin(i * 2) * 30 * s, (42 + (i % 3) * 8) * s, 0, TAU); ctx.fill(); }
-      for (const [i, p] of d.f.entries()) { const q = (t * 0.2 * p.v + p.y) % 1; folha(ctx, tx + (p.x - 0.5) * 160 * s + q * 60 * s, base - 160 * s + q * 160 * s, s * 0.5, t + i); }
+      for (const [i, p] of d.f.entries()) { const q = ((t * 0.2 * p.v + p.y) % 1 + 1) % 1; folha(ctx, tx + (p.x - 0.5) * 160 * s + q * 60 * s, base - 160 * s + q * 160 * s, s * 0.5, t + i); }
       const solta = span(t, 0.3, 1.5), fx = tx + 30 * s + solta * 40 * s, fy = base - 170 * s + Math.sin(solta * 6) * 10 * s;
       if (t < 1.6) folha(ctx, fx, fy, s * 1.2, t * 2);
       viagem(ctx, t, L, s, fx, fy, 1.5, 4.5, (x, y, z, k) => folha(ctx, x, y, z * 1.2, k * 5), "rgba(74,154,58,A)");
@@ -217,7 +217,7 @@
       const s = tam(w, h), cx = w * 0.72, base = h * 0.86;
       fundo(() => { sky(ctx, w, h, [[0, "#1a1030"], [0.6, "#5a3050"], [1, "#c07a6a"]]);
         ctx.fillStyle = "#8a3a2a"; ctx.fillRect(cx - 60 * s, base - 110 * s, 120 * s, 110 * s); ctx.fillRect(cx - 14 * s, base - 200 * s, 28 * s, 100 * s); ctx.beginPath(); ctx.moveTo(cx - 16 * s, base - 200 * s); ctx.lineTo(cx, base - 236 * s); ctx.lineTo(cx + 16 * s, base - 200 * s); ctx.fill(); chao(ctx, w, h, base, "#3a2a2a"); });
-      for (const p of d.c) { const q = (t * 0.25 * p.v + p.y) % 1; ctx.fillStyle = ["#fff", "#f6d300", "#1d6bb5", "#c3141e"][Math.floor(p.s * 3)]; ctx.fillRect(w * (0.4 + p.x * 0.6), h * q, 5 * s, 5 * s * (0.5 + Math.abs(Math.sin(t * 6 + p.p)))); }
+      for (const p of d.c) { const q = ((t * 0.25 * p.v + p.y) % 1 + 1) % 1; ctx.fillStyle = ["#fff", "#f6d300", "#1d6bb5", "#c3141e"][Math.floor(p.s * 3)]; ctx.fillRect(w * (0.4 + p.x * 0.6), h * q, 5 * s, 5 * s * (0.5 + Math.abs(Math.sin(t * 6 + p.p)))); }
       const hx = cx, hy = base - 40 * s - span(t, 0.4, 1.4) * 60 * s;
       if (t < 1.5) chapeu(ctx, hx, hy, s * 1.3);
       viagem(ctx, t, L, s, hx, hy, 1.4, 4.5, (x, y, z) => chapeu(ctx, x, y, z * 1.2), "rgba(195,20,30,A)");

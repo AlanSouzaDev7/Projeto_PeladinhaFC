@@ -212,7 +212,7 @@
       fundo(() => { sky(ctx, w, h, [[0, "#2a3a6a"], [0.6, "#e0a080"], [1, "#fbe0b0"]]); drawRidge(ctx, ridge(1341, 0.7, 0.1, 7), w, h, "#3a6a3a", m.x * -3);
         ctx.fillStyle = "#f2ead8"; ctx.fillRect(tx - 18 * s, base - 170 * s, 36 * s, 170 * s); pinta(ctx, "#f2ead8", [[tx - 20 * s, base - 170 * s], [tx, base - 200 * s], [tx + 20 * s, base - 170 * s]]); ctx.fillStyle = "#2a2a2a"; ctx.fillRect(tx - 10 * s, base - 150 * s, 20 * s, 24 * s); });
       const bal = Math.sin(t * 8) * 0.4 * (1 - span(t, 1.2, 1.6)); ctx.save(); ctx.translate(tx, base - 150 * s); ctx.rotate(bal); pinta(ctx, "#c8a24a", [[-8 * s, 20 * s], [-6 * s, 4 * s], [0, 0], [6 * s, 4 * s], [8 * s, 20 * s]]); ctx.restore();
-      for (let i = 0; i < 4; i++) { const r = ((t * 0.8 + i * 0.25) % 1) * 120 * s; ctx.strokeStyle = `rgba(255,255,255,${0.6 * (1 - r / (120 * s))})`; ctx.lineWidth = 2; ctx.beginPath(); ctx.arc(tx, base - 140 * s, r, Math.PI * 1.1, Math.PI * 1.9); ctx.stroke(); }
+      for (let i = 0; i < 4; i++) { const r = (((t * 0.8 + i * 0.25) % 1 + 1) % 1) * 120 * s; ctx.strokeStyle = `rgba(255,255,255,${0.6 * (1 - r / (120 * s))})`; ctx.lineWidth = 2; ctx.beginPath(); ctx.arc(tx, base - 140 * s, r, Math.PI * 1.1, Math.PI * 1.9); ctx.stroke(); }
       viagem(ctx, t, L, s, tx, base - 140 * s, 1.4, 4.5, (x, y, z) => luz(ctx, x, y, z, "rgba(200,162,74,A)"), "rgba(26,122,58,A)");
     },
   });

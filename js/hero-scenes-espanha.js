@@ -58,7 +58,7 @@
       ctx.fillStyle = "#cfd8e8"; ctx.beginPath(); ctx.ellipse(fx, fy + 18 * s, 110 * s, 18 * s, 0, 0, TAU); ctx.fill(); ctx.fillStyle = "#3d6db5"; ctx.beginPath(); ctx.ellipse(fx, fy + 14 * s, 96 * s, 12 * s, 0, 0, TAU); ctx.fill(); // o lago
       ctx.fillStyle = "#e8e2d4"; ctx.fillRect(fx - 10 * s, fy - 40 * s, 20 * s, 54 * s); ctx.beginPath(); ctx.arc(fx, fy - 46 * s, 12 * s, 0, TAU); ctx.fill(); // a estátua
       const jato = span(t, 0.2, 1.4);
-      for (const p of d.go) { const q = (t * 0.7 * p.v + p.y) % 1, a = -Math.PI / 2 + (p.x - 0.5) * 1.1, v = 110 * s * jato; ctx.fillStyle = `rgba(210,235,255,${0.6 * (1 - q)})`; ctx.fillRect(fx + Math.cos(a) * v * q, fy - 50 * s + Math.sin(a) * v * q + q * q * 90 * s, 2, 3); }
+      for (const p of d.go) { const q = ((t * 0.7 * p.v + p.y) % 1 + 1) % 1, a = -Math.PI / 2 + (p.x - 0.5) * 1.1, v = 110 * s * jato; ctx.fillStyle = `rgba(210,235,255,${0.6 * (1 - q)})`; ctx.fillRect(fx + Math.cos(a) * v * q, fy - 50 * s + Math.sin(a) * v * q + q * q * 90 * s, 2, 3); }
       glow(ctx, fx, fy - 60 * s, 90 * s, "rgba(254,190,16,A)", 0.35 * jato);
       viagem(ctx, t, L, s, fx, fy - 110 * s, 1.5, 4.5, (x, y, z) => { glow(ctx, x, y, 28 * z, "rgba(254,220,120,A)", 0.9); ctx.fillStyle = "#fff"; ctx.beginPath(); ctx.moveTo(x, y - 9 * z); ctx.quadraticCurveTo(x + 7 * z, y + 2 * z, x, y + 6 * z); ctx.quadraticCurveTo(x - 7 * z, y + 2 * z, x, y - 9 * z); ctx.fill(); }, "rgba(254,190,16,A)");
     },
@@ -128,7 +128,7 @@
       ctx.fillStyle = "#ffe114"; ctx.beginPath(); ctx.ellipse(sx, sy, 110 * s, 26 * s, 0, 0, TAU); ctx.fill(); // o casco amarelo
       ctx.fillRect(sx - 18 * s, sy - 50 * s, 36 * s, 30 * s); ctx.fillStyle = "#005187"; ctx.fillRect(sx - 2 * s, sy - 78 * s, 5 * s, 30 * s); ctx.fillRect(sx - 2 * s, sy - 78 * s, 18 * s, 5 * s);
       for (let i = -2; i <= 2; i++) { ctx.fillStyle = "#005187"; ctx.beginPath(); ctx.arc(sx + i * 34 * s, sy, 6 * s, 0, TAU); ctx.fill(); }
-      for (const p of d.bo) { const q = (t * 0.25 * p.v + p.y) % 1; ctx.strokeStyle = `rgba(220,245,255,${0.6 * (1 - q)})`; ctx.lineWidth = 1.4; ctx.beginPath(); ctx.arc(w * (0.45 + p.x * 0.45), h - q * h * 0.5, 2 + p.s * 3, 0, TAU); ctx.stroke(); }
+      for (const p of d.bo) { const q = ((t * 0.25 * p.v + p.y) % 1 + 1) % 1; ctx.strokeStyle = `rgba(220,245,255,${0.6 * (1 - q)})`; ctx.lineWidth = 1.4; ctx.beginPath(); ctx.arc(w * (0.45 + p.x * 0.45), h - q * h * 0.5, 2 + p.s * 3, 0, TAU); ctx.stroke(); }
       viagem(ctx, t, L, s, sx + 14 * s, sy - 80 * s, 1.6, 4.5, (x, y, z) => { ctx.strokeStyle = "#ffffff"; ctx.lineWidth = 2.4; ctx.beginPath(); ctx.arc(x, y, 10 * z, 0, TAU); ctx.stroke(); ctx.fillStyle = "rgba(255,225,20,.5)"; ctx.fill(); }, "rgba(255,225,20,A)");
     },
   });
@@ -212,7 +212,7 @@
     draw({ t, ctx, w, h, L, m, d, fundo }) {
       const s = tam(w, h), rx = w * 0.68, clarao = span(t, 1.0, 1.1) * (1 - span(t, 1.1, 1.8));
       fundo(() => { sky(ctx, w, h, [[0, "#06070c"], [0.6, "#1c1e2a"], [1, "#3a2a2e"]]); casario(ctx, w, h, h * 0.86, 603, "#0b0c12", m.x * -5); });
-      for (const p of d.ch) { const q = (t * 1.6 * p.v + p.y) % 1; ctx.strokeStyle = "rgba(180,190,210,.35)"; ctx.lineWidth = 1; ctx.beginPath(); ctx.moveTo(p.x * w + q * 20, q * h); ctx.lineTo(p.x * w + q * 20 + 4, q * h + 12); ctx.stroke(); } // chuva
+      for (const p of d.ch) { const q = ((t * 1.6 * p.v + p.y) % 1 + 1) % 1; ctx.strokeStyle = "rgba(180,190,210,.35)"; ctx.lineWidth = 1; ctx.beginPath(); ctx.moveTo(p.x * w + q * 20, q * h); ctx.lineTo(p.x * w + q * 20 + 4, q * h + 12); ctx.stroke(); } // chuva
       if (clarao > 0.01) { ctx.fillStyle = `rgba(255,240,240,${0.35 * clarao})`; ctx.fillRect(0, 0, w, h); ctx.strokeStyle = `rgba(255,255,255,${clarao})`; ctx.lineWidth = 4 * s; ctx.beginPath(); ctx.moveTo(rx - 30 * s, 0); ctx.lineTo(rx + 10 * s, h * 0.3); ctx.lineTo(rx - 14 * s, h * 0.38); ctx.lineTo(rx + 20 * s, h * 0.8); ctx.stroke(); ctx.strokeStyle = `rgba(229,48,39,${clarao})`; ctx.lineWidth = 9 * s; ctx.globalAlpha = 0.4; ctx.stroke(); ctx.globalAlpha = 1; }
       viagem(ctx, t, L, s, rx + 20 * s, h * 0.8, 1.5, 4.5, (x, y, z) => { glow(ctx, x, y, 30 * z, "rgba(255,120,100,A)", 0.9); ctx.fillStyle = "#fff"; ctx.beginPath(); ctx.moveTo(x + 4 * z, y - 10 * z); ctx.lineTo(x - 5 * z, y + 2 * z); ctx.lineTo(x + 1 * z, y + 2 * z); ctx.lineTo(x - 3 * z, y + 10 * z); ctx.lineTo(x + 6 * z, y - 2 * z); ctx.lineTo(x, y - 2 * z); ctx.fill(); }, "rgba(229,48,39,A)");
     },
@@ -284,9 +284,9 @@
       fundo(() => { sky(ctx, w, h, [[0, "#0a0504"], [0.6, "#3a120a"], [1, "#7a2a10"]]); casario(ctx, w, h, h * 0.9, 643, "#140806", m.x * -4); });
       const arde = span(t, 0.2, 1.4);
       ctx.fillStyle = "#e8d6b0"; ctx.beginPath(); ctx.moveTo(fx - 50 * s, fy); ctx.lineTo(fx - 20 * s, fy - 120 * s); ctx.lineTo(fx + 20 * s, fy - 120 * s); ctx.lineTo(fx + 50 * s, fy); ctx.fill(); ctx.beginPath(); ctx.arc(fx, fy - 140 * s, 22 * s, 0, TAU); ctx.fill(); // o monumento de papel
-      for (let i = 0; i < 26; i++) { const q = (t * 1.4 + i * 0.13) % 1, x = fx + Math.sin(i * 2.1 + t * 4) * 40 * s * (1 - q), y = fy - q * 190 * s * arde; ctx.fillStyle = `rgba(255,${120 + (i % 5) * 25},40,${0.6 * arde * (1 - q)})`; ctx.beginPath(); ctx.arc(x, y, (14 - q * 10) * s, 0, TAU); ctx.fill(); }
+      for (let i = 0; i < 26; i++) { const q = ((t * 1.4 + i * 0.13) % 1 + 1) % 1, x = fx + Math.sin(i * 2.1 + t * 4) * 40 * s * (1 - q), y = fy - q * 190 * s * arde; ctx.fillStyle = `rgba(255,${120 + (i % 5) * 25},40,${0.6 * arde * (1 - q)})`; ctx.beginPath(); ctx.arc(x, y, (14 - q * 10) * s, 0, TAU); ctx.fill(); }
       glow(ctx, fx, fy - 80 * s, 160 * s, "rgba(255,140,60,A)", 0.4 * arde);
-      for (const p of d.fa) { const q = (t * 0.5 * p.v + p.y) % 1; ctx.fillStyle = `rgba(255,${160 + p.s * 40},80,${0.7 * (1 - q) * arde})`; ctx.fillRect(fx + (p.x - 0.5) * 140 * s, fy - 60 * s - q * h * 0.6, 2, 2); }
+      for (const p of d.fa) { const q = ((t * 0.5 * p.v + p.y) % 1 + 1) % 1; ctx.fillStyle = `rgba(255,${160 + p.s * 40},80,${0.7 * (1 - q) * arde})`; ctx.fillRect(fx + (p.x - 0.5) * 140 * s, fy - 60 * s - q * h * 0.6, 2, 2); }
       viagem(ctx, t, L, s, fx, fy - 190 * s, 1.5, 4.5, (x, y, z) => { glow(ctx, x, y, 30 * z, "rgba(255,170,80,A)", 0.9); ctx.fillStyle = "#fff1c8"; ctx.beginPath(); ctx.arc(x, y, 5 * z, 0, TAU); ctx.fill(); }, "rgba(238,53,36,A)");
     },
   });
@@ -373,7 +373,7 @@
       fundo(() => { sky(ctx, w, h, [[0, "#3a8ad0"], [0.6, "#9cd0f0"], [1, "#fff2d0"]]); drawRidge(ctx, ridge(683, 0.6, 0.08, 7), w, h, "#7a9a7a", m.x * -3); });
       sun(ctx, w * 0.86, h * 0.2, 26 * s, "#fff2c0", "rgba(255,230,150,A)");
       waves(ctx, t, w, h, 0.66, 3, "#1b6aaa", 1); shimmer(ctx, t, w, h, 0.67, 0.97, "rgba(255,255,255,A)", 70);
-      for (const [i, p] of d.pe.entries()) { const q = (t * 0.6 + p.y) % 1, x = w * (0.46 + p.x * 0.5), arco = Math.sin(q * Math.PI); if (arco > 0.05) boqueron(ctx, x + q * 30 * s, h * 0.7 - arco * 60 * s * p.v, s * 0.9, -Math.cos(q * Math.PI) * 0.9 + i * 0); }
+      for (const [i, p] of d.pe.entries()) { const q = ((t * 0.6 + p.y) % 1 + 1) % 1, x = w * (0.46 + p.x * 0.5), arco = Math.sin(q * Math.PI); if (arco > 0.05) boqueron(ctx, x + q * 30 * s, h * 0.7 - arco * 60 * s * p.v, s * 0.9, -Math.cos(q * Math.PI) * 0.9 + i * 0); }
       viagem(ctx, t, L, s, w * 0.66, h * 0.6, 1.4, 4.5, (x, y, z, k) => boqueron(ctx, x, y, z, -0.6 + k), "rgba(103,163,221,A)");
     },
   });

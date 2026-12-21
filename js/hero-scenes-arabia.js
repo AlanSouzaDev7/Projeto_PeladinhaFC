@@ -95,7 +95,7 @@
       fundo(() => { sky(ctx, w, h, [[0, "#06102a"], [0.6, "#2a3a6a"], [1, "#d08a5a"]]); const r = rand(1423); for (let x = w * 0.38; x < w; x += 30 * s) { const bh = (20 + r() * 50) * s; ctx.fillStyle = "#0a1020"; ctx.fillRect(x, agua - 20 * s - bh, 26 * s, bh); } });
       waves(ctx, t, w, h, agua / h, 2, "#1a3a5a", 0.5); shimmer(ctx, t, w, h, agua / h + 0.01, 0.97, "rgba(255,230,180,A)", 60);
       const alt = ease.out(span(t, 0, 1.2)) * 260 * s, topo = agua - alt;
-      for (const p of d.g) { const q = (t * 0.8 * p.v + p.y) % 1, y = lerp(agua, topo, q), x = fx + (p.x - 0.5) * 10 * s * (1 + q * 2); ctx.fillStyle = `rgba(230,245,255,${0.7 * (1 - q * 0.5)})`; ctx.fillRect(x, y, 2, 3); }
+      for (const p of d.g) { const q = ((t * 0.8 * p.v + p.y) % 1 + 1) % 1, y = lerp(agua, topo, q), x = fx + (p.x - 0.5) * 10 * s * (1 + q * 2); ctx.fillStyle = `rgba(230,245,255,${0.7 * (1 - q * 0.5)})`; ctx.fillRect(x, y, 2, 3); }
       glow(ctx, fx, topo, 30 * s, "rgba(220,240,255,A)", 0.6);
       viagem(ctx, t, L, s, fx, topo, 1.3, 4.5, (x, y, z) => luz(ctx, x, y, z, "rgba(246,211,0,A)"), "rgba(246,211,0,A)");
     },
@@ -181,7 +181,7 @@
       const s = tam(w, h), sup = h * 0.36;
       fundo(() => { sky(ctx, w, h, [[0, "#3a7ab0"], [0.3, "#a0d0e8"], [0.36, "#2a8ab0"], [1, "#0a3a5a"]]); });
       shimmer(ctx, t, w, h, 0.36, 0.42, "rgba(255,255,255,A)", 40);
-      for (const p of d.b) { const q = (t * 0.4 * p.v + p.y) % 1; ctx.strokeStyle = `rgba(255,255,255,${0.5 * (1 - q)})`; ctx.beginPath(); ctx.arc(w * (0.5 + p.x * 0.4), lerp(h, sup, q), 2 + p.s * 2, 0, TAU); ctx.stroke(); }
+      for (const p of d.b) { const q = ((t * 0.4 * p.v + p.y) % 1 + 1) % 1; ctx.strokeStyle = `rgba(255,255,255,${0.5 * (1 - q)})`; ctx.beginPath(); ctx.arc(w * (0.5 + p.x * 0.4), lerp(h, sup, q), 2 + p.s * 2, 0, TAU); ctx.stroke(); }
       const sobe = ease.out(span(t, 0, 1.4)), ox = w * 0.7, oy = lerp(h * 0.9, sup + 40 * s, sobe);
       pinta(ctx, "#8a8a7a", [[ox - 22 * s, oy], [ox, oy - 14 * s], [ox + 22 * s, oy]]); pinta(ctx, "#6a6a5a", [[ox - 22 * s, oy], [ox, oy + 10 * s], [ox + 22 * s, oy]]);
       if (t < 1.5) perola(ctx, ox, oy - 4 * s, s);

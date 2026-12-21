@@ -22,3 +22,9 @@ O motor (palco, escudo, paralaxe, movimento reduzido, pausa fora da tela) está 
 - Dois clubes não podem ter o mesmo tipo de cena com os mesmos elementos.
 - Fatos e fontes ficam em `dados/identidades/<liga>.json`; a decisão do dono, em `dados/identidades/aprovacoes.json`.
 - A liga só liga em `js/config.js` com todos os clubes aprovados.
+
+## Segundas divisões de fora: cena composta
+- Nas sete segundas divisões (Championship, LaLiga 2, Serie B, 2. Bundesliga, Ligue 2, USL Championship e Primera Nacional), a cena é composta: um marco da cidade (torre, catedral, ponte, porto, castelo, montanha, farol...), um personagem (ave, luz, bandeira, estrela...) e um céu, nas cores do clube. Motor: `js/hero-scenes-acesso-mundo.js`; escolhas e cadastro: `js/clubes-acesso-mundo.js`.
+- A combinação marco + personagem + céu + cor não se repete em nenhum clube, e a descrição da cena não se repete dentro do país.
+- Sem rival inventado: o campo fica vazio quando não há rival conferido.
+- Um clube pode ganhar cena feita à mão depois, no lugar da composta, com a mesma aprovação do dono.
