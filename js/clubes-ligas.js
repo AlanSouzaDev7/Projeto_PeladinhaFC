@@ -39,6 +39,9 @@
       stadium: w.estadio || x.stadium || "", nick: w.apelido || x.name, oficial: w.oficial, colors: [cores[0] || "#4b5563", cores[1] || "#ffffff", "#111111"], kit: "solid",
       espn: x.espn, liga: lid, extra: true, mundo: true, idol: null, rival: null, goleada: w.goleada || null, divisao: C.nome, comps: [lid], nomes: [x.name, w.oficial].filter(Boolean),
     };
+    // identidade feita à mão e aprovada pelo dono (js/clubes-inglaterra.js): ficha, cores, rival e maior goleada vêm dela
+    const mao = window.CLUBES_INGLATERRA?.[x.id];
+    if (mao) for (const k of ["city", "founded", "stadium", "nick", "colors", "kit", "rival", "goleada", "short"]) if (mao[k] != null) c[k] = mao[k];
     if (K) c.mascote = K.mascote({ nome: x.name, apelido: w.apelido, oficial: w.oficial });
     Object.defineProperty(c, "logo", { enumerable: true, configurable: true, get: () => (window.PLACAR_CONFIG?.escudosOficiais === true ? x.logo || undefined : undefined) });
     byId[c.id] = c;
@@ -59,7 +62,9 @@
     if (byId[id]?.liga && ligas[byId[id].liga]) { await ligas[byId[id].liga]; return byId[id]; }
     const ix = await carregaIndice(), lid = ix?.liga?.[id];
     if (!lid || !window.MUNDO?.tem(lid)) return null;
-    await Promise.all([window.MODULOS?.carrega(["identidades-mundo"]).catch(() => null), window.DADOS.carrega("club-form").catch(() => null), window.DADOS.carrega("squads").catch(() => null)]);
+    // os 6 primeiros da Inglaterra têm cena, GOL! e bordão feitos à mão (aprovados em 20/12/2026)
+    const mao = lid === "premier-league" ? ["clubes-inglaterra", "hero-scenes-inglaterra"] : [];
+    await Promise.all([window.MODULOS?.carrega(["identidades-mundo", ...mao]).catch(() => null), window.DADOS.carrega("club-form").catch(() => null), window.DADOS.carrega("squads").catch(() => null)]);
     await carregaLiga(lid);
     return byId[id] || null;
   }

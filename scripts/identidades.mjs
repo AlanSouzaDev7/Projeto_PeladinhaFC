@@ -63,6 +63,10 @@ const ESPN_ACESSO = new Set([...acesso.matchAll(/"(?:solid|vstripes3?|hstripes|h
 const antigo = fs.existsSync(SAIDA) ? JSON.parse(/\/\*JSON\*\/([\s\S]*)\/\*FIM\*\//.exec(fs.readFileSync(SAIDA, "utf8"))[1]) : { clubes: {}, sem: {} };
 const times = new Map();
 const PASTA_DADOS = path.join(RAIZ, "dados", MUNDO ? "ligas" : "competicoes");
+// país de cada liga de fora no Wikidata: o clube tem de ser DESSE país ("Arsenal" da Premier League não é o Arsenal de Sarandí)
+const PAIS_DA_LIGA = { "premier-league": ["Q145", "Q21"], championship: ["Q145", "Q21", "Q25"], laliga: ["Q29"], "laliga-2": ["Q29", "Q228"], "serie-a-italia": ["Q38"], "serie-b-italia": ["Q38"],
+  bundesliga: ["Q183"], "bundesliga-2": ["Q183"], "ligue-1": ["Q142", "Q235"], "ligue-2": ["Q142"], "liga-portugal": ["Q45"], "saudi-pro-league": ["Q851"],
+  mls: ["Q30", "Q16"], "usl-championship": ["Q30"], "liga-argentina": ["Q414"], "primera-nacional": ["Q414"] };
 // ligas de fora: primeiras divisões antes (é o lote que vai primeiro para o dono)
 const PRIMEIRAS = ["premier-league", "laliga", "serie-a-italia", "bundesliga", "ligue-1", "liga-portugal", "saudi-pro-league", "mls", "liga-argentina"];
 const ordem = (f) => (MUNDO ? (PRIMEIRAS.indexOf(f.replace(".json", "")) + 1 || 99) : 0);
@@ -72,6 +76,7 @@ for (const f of fs.readdirSync(PASTA_DADOS).filter((f) => !MUNDO || !/^(clubes|e
     if (!t || !t.id || !t.nome || t.clube || ESPN_A.has(t.id) || ESPN_ACESSO.has(t.id)) return;
     const x = times.get(t.id) || { id: t.id, nome: t.nome, logo: t.logo, comps: new Set(), cidades: {} };
     x.comps.add(d.id); if (cidade) x.cidades[cidade] = (x.cidades[cidade] || 0) + 1; if (!x.logo && t.logo) x.logo = t.logo;
+    if (MUNDO && PAIS_DA_LIGA[d.id]) x.paisLiga = PAIS_DA_LIGA[d.id];
     times.set(t.id, x);
   };
   for (const j of d.jogos || []) { add(j.casa, j.cidade); add(j.fora); }
@@ -118,6 +123,7 @@ function confere(x, e) {
   const pais = vals(e, "P17").map(qid);
   if (x.br && pais.length && !pais.includes("Q155")) return 0;
   if (!x.br && pais.length && !pais.some((p) => PAISES[p])) return 0;
+  if (x.paisLiga && !pais.some((p) => x.paisLiga.includes(p))) return 0;
   const tx = tokens(x.nome.replace(UFS, "")), uf = UFS.exec(x.nome)?.[1];
   if (!tx.length) return 0;
   let melhor = 0;
