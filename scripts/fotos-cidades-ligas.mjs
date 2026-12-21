@@ -76,6 +76,13 @@ const RECUSA = {
   "21964": "Al-Hazem: foto de satélite, não da cidade",
   "22028": "Al-Kholood: foto de satélite, não da cidade",
 };
+// fotos recusadas uma a uma ("<id ESPN>:<número da sugestão>"): o clube passa para a seguinte
+const RECUSA_FOTO = {
+  "189:2": "New England Revolution: torcida no estádio, não a cidade",
+  "273:2": "Lorient: estrutura de ferro, não a cidade",
+  "9723:2": "Portland Timbers: close de rosas, não a cidade",
+  "21833:2": "Abha: praça em baixa qualidade",
+};
 const MIN_LARG = 960; // menor que isso fica borrada no fundo da cena
 let novas = 0, reuso = 0, nenhuma = 0, semFicha = [], erros = [], recusadas = [];
 // clube sem sugestão que já tem foto aprovada no site (Libertadores, js/identidades.js): usa a mesma
@@ -88,13 +95,15 @@ let novas = 0, reuso = 0, nenhuma = 0, semFicha = [], erros = [], recusadas = []
 }
 for (const [id, x] of Object.entries(sug)) {
   if (so && id !== so) continue;
-  const n = esc[id] ?? 1;
+  // sem escolha do dono: a 1ª sugestão; se ela for pequena demais, a próxima com licença livre e tamanho bom (aprovado em 21/12/2026)
+  const n = esc[id] ?? Math.max(1, (x.fotos || []).findIndex((p, i) => p.livre && p.larg >= MIN_LARG && !RECUSA_FOTO[`${id}:${i + 1}`]) + 1);
   // clube sem ficha do Wikidata (verbete não achado ou recusado): ficha mínima, só com nome, cidade e foto
   const ficha = fichas.clubes[id] || (x.fotos?.length && esc[id] !== "nenhuma" ? (fichas.clubes[id] = { nome: x.nome, espn: id, br: false, comps: [x.liga], cidade: x.cidade }) : null);
   if (n === "nenhuma") { if (ficha) delete ficha.cidadeFoto; nenhuma++; continue; }
   const f = x.fotos?.[n - 1];
   if (!f || !f.livre) continue;
   if (ficha && esc[id] == null && RECUSA[id]) { delete ficha.cidadeFoto; recusadas.push(RECUSA[id]); continue; }
+  if (ficha && esc[id] == null && RECUSA_FOTO[`${id}:${n}`]) { delete ficha.cidadeFoto; recusadas.push(RECUSA_FOTO[`${id}:${n}`]); continue; }
   if (ficha && (!x.cidade || !cidadeOk(x, ficha) || f.larg < MIN_LARG)) { delete ficha.cidadeFoto; recusadas.push(`${x.nome} (${f.larg < MIN_LARG ? `foto ${n} com ${f.larg} px` : `cidade ${x.cidade || "vazia"} não confere`})`); continue; }
   if (!ficha) { semFicha.push(x.nome); continue; }
   try {
