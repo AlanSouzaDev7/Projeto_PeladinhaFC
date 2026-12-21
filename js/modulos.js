@@ -72,7 +72,8 @@
     return p;
   }
   // a visita deu certo por 30 s depois de uma recarga de reparo: libera uma nova recarga mais adiante
-  setTimeout(() => { try { sessionStorage.removeItem("placar:reparo-recarga"); } catch { /* ok */ } }, 30e3);
+  const noNavegador = typeof setTimeout === "function" && typeof addEventListener === "function"; // a montagem do site lê este arquivo fora do navegador
+  if (noNavegador) setTimeout(() => { try { sessionStorage.removeItem("placar:reparo-recarga"); } catch { /* ok */ } }, 30e3);
   /* reparo automático da página parada: 15 s depois de trocar de página, se ela ainda está em "Carregando…" (ou vazia)
      com internet, o site manda desenhar de novo, uma vez por endereço. */
   const vigiadas = new Set();
@@ -87,8 +88,7 @@
       dispatchEvent(new HashChangeEvent("hashchange"));
     }, 15e3);
   };
-  addEventListener("hashchange", (e) => { if (e.isTrusted) vigia(); });
-  vigia();
+  if (noNavegador) { addEventListener("hashchange", (e) => { if (e.isTrusted) vigia(); }); vigia(); }
   /* reparo automático do que fica guardado no aparelho: preferência gravada pela metade (aparelho sem espaço, versão
      antiga do site) quebraria a página toda vez que fosse lida. Só some a chave do Entre Linhas que não abre. */
   try {
