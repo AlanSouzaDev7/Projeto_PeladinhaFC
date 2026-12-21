@@ -151,6 +151,7 @@ L.coleta, L.COMP.noticias, L.COMP.tabelas = _col, _not, _tab
 
 # 9) segunda fonte (server/conferencia_ligas.py): casa os nomes e só compara clube com os mesmos jogos
 import conferencia_ligas as CF  # noqa: E402
+import json as _json  # noqa: E402
 espn = [{"id": "1", "nome": "Bayern de Munique", "original": "Bayern Munich", "j": 15, "p": 38, "gp": 40, "gc": 10},
         {"id": "2", "nome": "Leverkusen", "original": "Bayer Leverkusen", "j": 15, "p": 30, "gp": 30, "gc": 15},
         {"id": "3", "nome": "Mainz", "original": "Mainz", "j": 15, "p": 20, "gp": 20, "gc": 20},
@@ -167,8 +168,26 @@ caso("conferência: ponto diferente é divergente, com o clube na lista", st == 
 for o2 in outra:
     o2["intPlayed"] = "14"
 caso("conferência: outra base uma rodada atrás fica pendente, sem acusar erro", CF.compara(espn, outra)[0] == "pendente")
+# 3 rodadas conferidas: o histórico guarda uma leitura por rodada e o aceite sai na 3ª rodada sem diferença
+_get2, _pub2, _grava2 = a.get, L.publicado, L.grava
+estado_conf = {"conferencia": {}}
+L.publicado = lambda k: estado_conf.get(k) or ({"geral": [dict(r) for r in espn]} if k == "bundesliga" else {})
+L.grava = lambda k, v: estado_conf.__setitem__(k, v)
+CF.P, CF.LM, CF.PAUSA = a, L, 0
+_tsdb = CF.TSDB
+CF.TSDB = {"bundesliga": (4331, "eu")}
+for j in (13, 14, 15):
+    for r in espn:
+        r["j"] = j
+    tabela_ok = [{"strTeam": r["original"], "intPlayed": str(j), "intPoints": str(r["p"]), "intGoalsFor": str(r["gp"]), "intGoalsAgainst": str(r["gc"])} for r in espn]
+    a.get = lambda url, _t=tabela_ok, **k: _json.dumps({"table": _t}).encode()
+    if "bundesliga" in estado_conf["conferencia"]:
+        estado_conf["conferencia"]["bundesliga"]["lido"] = 0
+    CF.atualizar(agora=1_800_000_000 + j * 86400)
+v = estado_conf["conferencia"]["bundesliga"]
+caso("3 rodadas: o histórico marca as rodadas conferidas e o aceite", v["rodadasConferidas"] == [13, 14, 15] and v["tresRodadas"])
+a.get, L.publicado, L.grava, CF.TSDB = _get2, _pub2, _grava2, _tsdb
 # plano B: a ESPN caiu; o placar final do jogo de hoje vem da fonte reserva, casado pela data e pelos nomes
-import json as _json  # noqa: E402
 CF.P, CF.LM, CF.PAUSA = a, L, 0
 _get = a.get
 a.get = lambda url, **k: _json.dumps({"events": [{"strStatus": "FT", "strHomeTeam": "FSV Mainz 05", "strAwayTeam": "Bayern Munich", "intHomeScore": "1", "intAwayScore": "3"}]}).encode()

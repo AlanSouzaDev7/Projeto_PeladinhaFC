@@ -109,8 +109,16 @@ def atualizar(agora=None):
             mudou = True
             continue
         st, n, dif = compara(linhas, outra)
+        # histórico por rodada (o maior número de jogos da tabela): o aceite da liga pede 3 rodadas conferidas (plano 7.6)
+        rodada = max((x.get("j") or 0) for x in linhas)
+        hist = [h for h in (pub.get(lid) or {}).get("historico") or [] if h["rodada"] != rodada or st == "pendente"]
+        if st != "pendente":
+            hist.append({"rodada": rodada, "status": st, "quando": int(agora)})
+        hist = sorted(hist, key=lambda h: h["rodada"])[-12:]
+        boas = sorted({h["rodada"] for h in hist if h["status"] == "conferida"})
         pub[lid] = {"fonte": "TheSportsDB", "status": st, "conferidos": n, "quando": time.strftime("%d/%m às %H:%M", time.gmtime(agora - 3 * 3600)),
-                    "divergencias": dif[:8], "lido": int(agora)}
+                    "divergencias": dif[:8], "lido": int(agora), "historico": hist, "rodadasConferidas": boas,
+                    "tresRodadas": len(boas) >= 3 and not any(h["status"] == "divergente" for h in hist if h["rodada"] >= boas[-3])}
         mudou = True
         P.log(f"conferência {lid}: {st}, {n} clubes comparados, {len(dif)} diferença(s)")
     if mudou:
