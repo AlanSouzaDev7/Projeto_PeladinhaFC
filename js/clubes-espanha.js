@@ -32,7 +32,8 @@
     ["malaga", "Málaga", "MCF", "Málaga", "Málaga", 1948, "La Rosaleda", "Boquerones", ["#67a3dd", "#ffffff", "#111111"], "vstripes", 99, "granada", null],
   ];
   // só os aprovados pelo dono (dados/identidades/aprovacoes.json) aparecem no site; na prévia (galeria ligada), todos
-  const APROVADOS = [];
+  const APROVADOS = ["barcelona", "real-madrid", "atletico-de-madrid", "betis", "sevilla", "villarreal", "real-sociedad", "athletic-bilbao", "alaves", "espanyol", "rayo-vallecano",
+    "racing-de-santander", "deportivo-la-coruna", "osasuna", "valencia", "getafe", "celta-de-vigo", "levante", "elche", "malaga"]; // aprovados pelo dono em 20/12/2026
   const mostra = (id) => !!window.PLACAR_CONFIG?.galeria || APROVADOS.includes(id);
   const CL = {};
   for (const [id, name, short, abbr, city, founded, stadium, nick, colors, kit, espn, rival, goleada] of L) {
