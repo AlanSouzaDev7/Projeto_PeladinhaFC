@@ -1,7 +1,8 @@
 /* © 2026 Alan Evangelista de Souza Martins (AlanSouzaDev7). Todos os direitos reservados. Autor: Alan Evangelista de Souza Martins. Uso, cópia ou redistribuição só com autorização do autor (veja LICENSE). */
 /* ==========================================================================
    Entre Linhas — widget para outros sites (blogs, rádios, sites de torcida colarem com <iframe>)
-   Endereço: /widget/?tipo=tabela|clube|jogo&clube=<id>&jogo=<id>&tema=escuro|claro&linhas=<n>
+   Endereço: /widget/?tipo=tabela|clube|jogo|jogos&clube=<id>&jogo=<id>&liga=<id>&tema=escuro|claro&linhas=<n>
+     · liga: uma liga de fora (premier-league, laliga...): tabela dela, ou os jogos dela com tipo=jogos
      · tabela: classificação do Brasileirão (as N primeiras linhas, padrão 20)
      · clube: posição, último resultado e próximos jogos de um clube
      · jogo: placar de um jogo (ao vivo, com o minuto)
@@ -13,7 +14,8 @@
   const API = ((window.PLACAR_CONFIG && window.PLACAR_CONFIG.api) || "").replace(/\/+$/, "");
   const SITE = "https://entrelinhasfc.pages.dev/";
   const q = new URLSearchParams(location.search);
-  const tipo = ["tabela", "clube", "jogo"].includes(q.get("tipo")) ? q.get("tipo") : "tabela";
+  const tipo = ["tabela", "clube", "jogo", "jogos"].includes(q.get("tipo")) ? q.get("tipo") : "tabela";
+  const liga = /^[a-z][a-z0-9-]{2,40}$/.test(q.get("liga") || "") ? q.get("liga") : "";
   const clube = /^[a-z-]{2,30}$/.test(q.get("clube") || "") ? q.get("clube") : "";
   const jogo = /^[a-z-]{2,30}-x-[a-z-]{2,30}-r\d{1,2}$/.test(q.get("jogo") || "") ? q.get("jogo") : "";
   const linhas = Math.min(20, Math.max(4, parseInt(q.get("linhas") || "20", 10) || 20));
@@ -40,7 +42,7 @@
   const nome = (id) => CLUBES[id]?.a || id;
   const DIAS = ["dom", "seg", "ter", "qua", "qui", "sex", "sáb"];
   const quando = (d, h) => (d ? `${DIAS[new Date(`${d}T12:00:00-03:00`).getUTCDay()]} ${d.slice(8, 10)}/${d.slice(5, 7)}${h ? ` · ${h}` : ""}` : "data a definir");
-  const marca = (link, txt) => `<footer class="w-marca"><span>${esc(txt)}</span><a href="${esc(link)}" target="_blank" rel="noopener">Caz<span>é</span>Stats.TV ↗</a></footer>`;
+  const marca = (link, txt) => `<footer class="w-marca"><span>${esc(txt)}</span><a href="${esc(link)}" target="_blank" rel="noopener">Entre Linhas ↗</a></footer>`;
 
   function jogos(d) {
     const out = [];
@@ -82,7 +84,28 @@
       ${marca(`${SITE}clube/${clube}`, "Tudo sobre o clube")}`;
   }
 
+  /* liga de fora: o arquivo dela no site (server/ligas_mundo.py), com a tabela da ESPN e os jogos da temporada */
+  const sig = (r) => `<span class="w-sigla" style="background:#2a3544;color:#fff">${esc(String(r.abrev || r.nome || "").slice(0, 4).toUpperCase())}</span>`;
+  function desenhaLiga(D) {
+    const rows = (D.grupos?.length === 1 ? D.grupos[0].linhas : D.geral || []).filter((r) => r.j || D.geral.length);
+    if (tipo === "jogos") {
+      const hoje = new Date(Date.now() - 3 * 3600e3).toISOString().slice(0, 10);
+      const js = D.jogos.filter((j) => j.estado === "in" || j.data >= hoje).slice(0, 6), ult = D.jogos.filter((j) => j.estado === "post").slice(-4).reverse();
+      const li = (j) => `<li class="w-jogo"><span class="c">${esc(j.casa.nome)}</span><span class="p">${j.estado === "pre" ? "x" : `${j.casa.gols ?? 0} - ${j.fora.gols ?? 0}`}</span><span class="c">${esc(j.fora.nome)}</span><small>${j.estado === "in" ? `<span class="vivo">● ao vivo${j.relogio ? ` · ${esc(j.relogio)}` : ""}</span>` : j.estado === "post" ? "encerrado" : esc(quando(j.data, j.hora))}</small></li>`;
+      el.innerHTML = `<div class="w-h"><b>${esc(D.nome)}</b><small>${esc(D.temporada || "")}</small></div><ul class="w-jogos">${[...js, ...ult].slice(0, 8).map(li).join("")}</ul>${marca(`${SITE}#/copa/${liga}/jogos`, "Todos os jogos")}`;
+      return;
+    }
+    el.innerHTML = `<div class="w-h"><b>${esc(D.nome)}</b><small>${esc(D.temporada || "")}</small></div>
+      <table class="w-tab"><thead><tr><th>#</th><th>Clube</th><th>P</th><th>J</th><th>SG</th></tr></thead><tbody>
+      ${rows.slice(0, linhas).map((r, i) => `<tr><td>${esc(r.pos || i + 1)}</td><td>${sig(r)}<span>${esc(r.nome)}</span></td><td class="pts">${esc(r.p)}</td><td>${esc(r.j)}</td><td>${r.gp - r.gc > 0 ? "+" : ""}${esc(r.gp - r.gc)}</td></tr>`).join("")}
+      </tbody></table>${marca(`${SITE}#/copa/${liga}/classificacao`, "Tabela completa")}`;
+  }
   async function atualiza() {
+    if (liga) {
+      try { desenhaLiga(await json(`../dados/ligas/${liga}.json`)); } catch { el.innerHTML = `<p class="w-msg">Não deu para carregar agora. Tentando de novo em 1 minuto.</p>${marca(SITE, "")}`; }
+      try { parent.postMessage({ cazestats: "altura", altura: document.documentElement.scrollHeight }, "*"); } catch { /* fora de iframe */ }
+      return;
+    }
     try { desenha(await dados()); } catch { if (!el.querySelector(".w-marca")) el.innerHTML = `<p class="w-msg">Não deu para carregar agora. Tentando de novo em 1 minuto.</p>${marca(SITE, "")}`; }
     // avisa a página de fora a altura certa (opcional: quem cola o widget pode ajustar o iframe)
     try { parent.postMessage({ cazestats: "altura", altura: document.documentElement.scrollHeight }, "*"); } catch { /* fora de iframe */ }

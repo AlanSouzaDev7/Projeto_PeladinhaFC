@@ -620,6 +620,8 @@ def escalacoes(lid, d, anterior):
         t.update({k: r.get(k) or 0 for k in ("j", "gp", "gc")})
         t["pct"] = round(100 * (r.get("p") or 0) / (3 * r["j"])) if r.get("j") else 50
         t["nome"], t["cores"] = r.get("nome") or t["nome"], d["cores"].get(tid)
+        if r.get("abrev"):
+            t["abrev"] = r["abrev"]  # a sigla da ESPN (RMA), para a prancheta e o seletor do Bora pro jogo
         t["vs"] = NOMES.get(t["vs"], t["vs"])
     return {"times": times}
 

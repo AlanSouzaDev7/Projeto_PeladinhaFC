@@ -209,7 +209,53 @@
     return { ok: false, intencao: e.intencao, texto: e.clubes.length ? `Ainda não sei responder isso sobre o ${e.clubes[0].name}. Tente uma destas:` : "Ainda não sei responder essa. Tente uma destas:", sugestoes: SUGESTOES };
   }
 
-  const api = { entende, responde, clubesNa, SUGESTOES, _norm: norm };
+  /* ---------- ligas de fora: "quem lidera a Premier League?", "quando o Real Madrid joga?" ----------
+     A liga sai do nome dela na pergunta ou do clube citado (dados/ligas/clubes.json). Os números são os da página da
+     liga (server/ligas_mundo.py). Ordem: o nome mais específico primeiro ("2. Bundesliga" antes de "Bundesliga"). */
+  const LIGAS_PERGUNTA = [
+    ["laliga-2", /laliga 2|segunda (divisao )?espanhola|segunda division/], ["serie-b-italia", /serie b (italiana|da italia)/], ["bundesliga-2", /2 bundesliga|segunda (divisao )?alema/],
+    ["ligue-2", /ligue 2|segunda (divisao )?francesa/], ["championship", /championship|segunda (divisao )?inglesa/], ["primera-nacional", /primera nacional|segunda (divisao )?argentina/],
+    ["usl-championship", /\busl\b/], ["premier-league", /premier league|\bpremier\b|campeonato ingles|liga inglesa/], ["laliga", /\blaliga\b|la liga|campeonato espanhol|liga espanhola/],
+    ["serie-a-italia", /serie a (italiana|da italia)|campeonato italiano|liga italiana|calcio/], ["bundesliga", /bundesliga|campeonato alemao|liga alema/],
+    ["ligue-1", /ligue 1|campeonato frances|liga francesa/], ["liga-portugal", /liga portugal|campeonato portugues|liga portuguesa/], ["saudi-pro-league", /saudi|liga saudita|liga arabe|arabia/],
+    ["mls", /\bmls\b|liga americana|futebol americano de clubes/], ["liga-argentina", /liga argentina|campeonato argentino|liga profesional/],
+  ];
+  function ligaDaPergunta(q, ix) {
+    const t = norm(q);
+    const porNome = LIGAS_PERGUNTA.find(([, re]) => re.test(t));
+    // clube de fora citado: o nome inteiro, como palavra (o mais longo vence: "Manchester City" antes de "City")
+    let clube = null;
+    if (ix?.nomes) {
+      for (const [espn, nome] of Object.entries(ix.nomes)) {
+        const n = norm(nome).trim();
+        if (n.length >= 4 && t.includes(` ${n} `) && (!clube || n.length > clube.n.length)) clube = { espn, nome, n, sid: ix.ids?.[espn] };
+      }
+    }
+    const lid = porNome?.[0] || (clube?.sid && ix.liga?.[clube.sid]) || null;
+    return lid ? { lid, clube } : null;
+  }
+  function respondeLiga(q, lid, D, clube) {
+    const t = norm(q), nomeL = D.nome, rows = (D.geral || []).filter((r) => r.j).sort((a, b) => (a.pos || 99) - (b.pos || 99)), link = [[`Ver a ${nomeL}`, `#/copa/${lid}`]];
+    const r = clube ? (D.geral || []).find((x) => String(x.id) === String(clube.espn)) : null;
+    const js = r ? D.jogos.filter((j) => j.casa.id === r.id || j.fora.id === r.id) : [];
+    const contra = (j) => (j.casa.id === r.id ? j.fora.nome : j.casa.nome);
+    if (/artilheir|goleador|mais gols/.test(t) && !r) { const a = (D.artilharia || [])[0]; return a ? resposta(`O artilheiro da ${nomeL} é ${a.nome} (${a.timeNome}), com ${a.gols} gols.`, [[`Rankings da ${nomeL}`, `#/copa/${lid}/rankings`]]) : null; }
+    if (/lanterna|ultimo lugar|ultimo colocado/.test(t) && rows.length) { const u = rows[rows.length - 1]; return resposta(`O lanterna da ${nomeL} é o ${u.nome}, com ${u.p} pontos em ${u.j} jogos.`, link); }
+    if (/lider|primeiro lugar|quem lidera|em primeiro|quem esta na frente/.test(t) && rows.length > 1 && !r) { const [a, b] = rows; return resposta(`${a.nome} lidera a ${nomeL} com ${a.p} pontos, ${a.p - b.p} à frente do ${b.nome} (${b.p}).`, link); }
+    if (!r) return rows.length ? resposta(`Na ${nomeL}, o líder é o ${rows[0].nome}, com ${rows[0].p} pontos. Pergunte também pelo artilheiro, pelo lanterna ou por um clube.`, link) : null;
+    if (/proximo|joga quando|quando .*joga|vai jogar|proxima/.test(t)) {
+      const j = js.find((x) => x.estado !== "post");
+      return j ? resposta(`O ${r.nome} enfrenta o ${contra(j)} em ${dm(j.data)}${j.hora ? `, às ${j.hora} (Brasília)` : ""}${j.local ? `, no ${j.local}` : ""}.`, [["Ver o jogo", `#/copa/${lid}/jogo/${j.id}`]]) : resposta(`O ${r.nome} não tem jogo marcado na ${nomeL} agora.`, link);
+    }
+    if (/ultimo|como foi|quanto foi|resultado/.test(t)) {
+      const j = [...js].reverse().find((x) => x.estado === "post");
+      return j ? resposta(`No último jogo pela ${nomeL}, em ${dm(j.data)}: ${j.casa.nome} ${j.casa.gols} x ${j.fora.gols} ${j.fora.nome}.`, [["Ver o jogo", `#/copa/${lid}/jogo/${j.id}`]]) : null;
+    }
+    return resposta(`O ${r.nome} está em ${r.pos}º na ${nomeL}, com ${r.p} pontos em ${r.j} jogos (${r.v} vitórias, ${r.e} empates e ${r.d} derrotas).`, [[`Ver o ${r.nome}`, ix2site(clube)]]);
+  }
+  const ix2site = (c) => (c?.sid ? `#/clube/${c.sid}` : "#/clubes");
+
+  const api = { entende, responde, clubesNa, SUGESTOES, ligaDaPergunta, respondeLiga, _norm: norm };
   if (typeof module === "object" && module.exports) module.exports = api;
 
   /* ---------- página (navegador) ---------- */
@@ -236,7 +282,7 @@
     return dadosP;
   }
   function page() {
-    return `<div class="page-head"><div><h1>Pergunte ao Entre Linhas</h1><p>Pergunte em português sobre o Brasileirão. A resposta sai dos dados do site, com o link de onde ela vem.</p></div></div>
+    return `<div class="page-head"><div><h1>Pergunte ao Entre Linhas</h1><p>Pergunte em português sobre o Brasileirão e as ligas de fora (Premier League, LaLiga, Bundesliga...). A resposta sai dos dados do site, com o link de onde ela vem.</p></div></div>
       <section class="pg-caixa" data-pergunte>
         <form class="pg-form" data-pg-form><label for="pg-q" class="sr-only">Sua pergunta</label>
           <input id="pg-q" name="q" type="text" maxlength="200" autocomplete="off" enterkeyhint="send" placeholder="Ex.: quando o Cruzeiro joga?" />
@@ -252,7 +298,13 @@
     li.innerHTML = `<p class="pg-q">${esc(q)}</p><div class="pg-r"><p>Procurando…</p></div>`;
     lista.prepend(li);
     let r;
-    try { r = responde(q, await dados()); } catch { r = { ok: false, texto: "Não deu para carregar os dados agora. Tente de novo." }; }
+    try {
+      // liga de fora primeiro: só quando a pergunta cita a liga ou um clube dela (o Brasileirão continua sendo o padrão)
+      const ix = window.MUNDO?.ids.length ? (window.LIGAS_DADOS?.clubes || await DADOS.carrega("ligas/clubes").catch(() => null)) : null;
+      const lg = ix && ligaDaPergunta(q, ix);
+      const D = lg && window.COPA ? await COPA.carrega(lg.lid) : null;
+      r = (D && respondeLiga(q, lg.lid, D, lg.clube)) || responde(q, await dados());
+    } catch { r = { ok: false, texto: "Não deu para carregar os dados agora. Tente de novo." }; }
     li.querySelector(".pg-r").innerHTML = `<p>${esc(r.texto)}</p>${r.links?.length ? `<p class="pg-links">${r.links.map(([t, h]) => `<a href="${esc(window.SEG.url(h))}">${esc(t)} ›</a>`).join("")}</p>` : ""}
       ${r.sugestoes ? `<div class="pg-sug">${r.sugestoes.slice(0, 4).map((s) => `<button type="button" data-pg-sug>${esc(s)}</button>`).join("")}</div>` : ""}`;
     li.dataset.pgOk = r.ok ? "1" : "0";

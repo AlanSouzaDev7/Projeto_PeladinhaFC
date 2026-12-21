@@ -21,7 +21,7 @@
     const base = window.CLUBES_ACESSO?.deTime(quem) || window.CLUBES_MUNDO?.deTime(quem);
     let h = 0; for (const ch of t.nome) h = (h * 31 + ch.charCodeAt(0)) >>> 0;
     const nomes = t.nome.normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[^A-Za-z ]/g, " ").split(/\s+/).filter((w) => w.length > 2);
-    const sigla = (nomes.length > 1 ? nomes[0].slice(0, 2) + nomes[1][0] : (nomes[0] || "CLU").slice(0, 3)).toUpperCase();
+    const sigla = (t.abrev && /^[A-Z0-9]{2,5}$/.test(t.abrev) ? t.abrev : (nomes.length > 1 ? nomes[0].slice(0, 2) + nomes[1][0] : (nomes[0] || "CLU").slice(0, 3))).toUpperCase();
     const c = { id: cid, name: base?.name || t.nome, abbr: base?.abbr || sigla, short: base?.short || sigla, kit: base?.kit || "solid", city: base?.city || "", uf: base?.uf || "",
       colors: base?.colors || (t.cores && [t.cores[0], t.cores[1] || "#ffffff", "#111111"]) || [`hsl(${h % 360} 55% 38%)`, "#ffffff", "#111111"], comp: t.comp, espn: k, extra: true };
     const logo = base?.logo || `https://a.espncdn.com/i/teamlogos/soccer/500/${k}.png`;
@@ -323,6 +323,25 @@
     return F[s.f].map(([role, g, l, dd, da], i) => ({ role, g, l, dd, da, p: map[s.xi[i]] }));
   }
 
+  /* nível de cada liga, para o confronto hipotético entre ligas (Flamengo x Real Madrid): 1 = a mais forte. Estimativa
+     do site a partir do peso das ligas nos rankings públicos de clubes (UEFA e afins), arredondada; serve só para que os
+     gols por jogo de campeonatos diferentes não sejam comparados como se fossem do mesmo nível. */
+  const FORCA = { "premier-league": 1, laliga: 0.96, "serie-a-italia": 0.93, bundesliga: 0.93, "ligue-1": 0.87, "liga-portugal": 0.83, "serie-a": 0.85,
+    "liga-argentina": 0.79, championship: 0.78, mls: 0.75, "saudi-pro-league": 0.74, "laliga-2": 0.7, "bundesliga-2": 0.7, "serie-b-italia": 0.68, "serie-b": 0.66,
+    "ligue-2": 0.66, "primera-nacional": 0.6, "usl-championship": 0.58, "serie-c": 0.55, "serie-d": 0.45 };
+  const NOME_LIGA = { "serie-a": "Brasileirão Série A", "serie-b": "Série B", "serie-c": "Série C", "serie-d": "Série D" };
+  function ligaDe(cid) {
+    const c = clubeDe(cid);
+    if (!c) return null;
+    if (!c.extra) return byId[cid]?.liga || (window.PD.CLUBS?.some((x) => x.id === cid) ? "serie-a" : window.CLUBES_ACESSO?.serieDe?.(cid) || "serie-b");
+    return c.comp;
+  }
+  function entreLigas(a, b) {
+    const la = ligaDe(a), lb = ligaDe(b), fa = FORCA[la], fb = FORCA[lb];
+    if (!la || !lb || la === lb || !fa || !fb) return null;
+    const nome = (l) => NOME_LIGA[l] || window.MUNDO?.C[l]?.nome || window.COPA?.C[l]?.nome || l;
+    return { r: fa / fb, la: nome(la), lb: nome(lb) };
+  }
   function analyse(a, b) {
     const A = rowOf(a), B = rowOf(b), fa = load(a).f, fb = load(b).f;
     const cnt = (f, g) => F[f].filter((x) => x[1] === g).length;
@@ -331,6 +350,8 @@
     const mA = cnt(fa, "M"), mB = cnt(fb, "M"), fwA = cnt(fa, "F"), fwB = cnt(fb, "F");
     let xA = (A.gf / A.j + B.ga / B.j) / 2 + (fwA - 2.5) * 0.08 - (backs(fb) - 2) * 0.06 + 0.15;
     let xB = (B.gf / B.j + A.ga / A.j) / 2 + (fwB - 2.5) * 0.08 - (backs(fa) - 2) * 0.06;
+    const el = entreLigas(a, b);
+    if (el) { xA *= el.r; xB /= el.r; } // liga mais forte cria mais e sofre menos contra a mais fraca
     xA = Math.max(0.2, xA); xB = Math.max(0.2, xB);
     const pois = (l, k) => Math.exp(-l) * l ** k / [1, 1, 2, 6, 24, 120, 720][k];
     let win = 0, draw = 0, loss = 0;
@@ -345,7 +366,8 @@
     notes.push([wa === wb ? "Amplitude parecida" : `${wa > wb ? ca : cb} joga mais aberto`, `${ca} ataca com ${wa} jogador${wa === 1 ? "" : "es"} pelas pontas; ${cb} com ${wb}. ${wa > wb && backs(fb) >= 3 ? `Contra 3 zagueiros, os corredores do ${ca} são a chave.` : wb > wa && backs(fa) >= 3 ? `Contra 3 zagueiros, os corredores do ${cb} são a chave.` : "Quem vencer o duelo pelos lados cria mais cruzamentos."}`]);
     if (!A.semJogos && !B.semJogos) notes.push([`Ataque x defesa`, `${ca} marca ${dec(A.gf / A.j)} gols por jogo e encara uma defesa que sofre ${dec(B.ga / B.j)}; ${cb} marca ${dec(B.gf / B.j)} contra ${dec(A.ga / A.j)} sofridos.`]);
     if (fwA !== fwB) notes.push([`${fwA > fwB ? ca : cb} mais agressivo`, `${Math.max(fwA, fwB)} atacantes contra ${Math.min(fwA, fwB)}: mais presença na área, mas mais espaço para o contra-ataque adversário.`]);
-    return { xA, xB, win: win / tot, draw: draw / tot, loss: loss / tot, poss, notes };
+    if (el) notes.unshift(["Confronto hipotético entre ligas", `${ca} joga a ${el.la} e ${cb} a ${el.lb}. A estimativa ajusta os números de cada um pelo nível de cada liga: é um exercício, não um jogo marcado.`]);
+    return { xA, xB, win: win / tot, draw: draw / tot, loss: loss / tot, poss, notes, entreLigas: el };
   }
 
   // na prancheta cabem só nomes curtos (os atacantes dos dois times se encontram no meio): nome longo vira o sobrenome
@@ -454,7 +476,7 @@
         <div>
           <div class="card"><div class="card-h">Leitura tática <small>estimativa a partir das formações e dos números reais</small></div>
             <div class="card-b bp-notes">${an.notes.map(([t, d]) => `<div><b>${t}</b><p>${d}</p></div>`).join("")}</div></div>
-          <div class="card"><div class="card-h">Tendência do jogo <small>modelo simples, não é previsão oficial</small></div>
+          <div class="card"><div class="card-h">Tendência do jogo <small>${an.entreLigas ? "confronto hipotético entre ligas, estimativa" : "modelo simples, não é previsão oficial"}</small></div>
             <div class="card-b">
               <div class="bp-prob"><div style="flex:${an.win};background:${ca}"><b>${pct(an.win)}</b>${A.abbr}</div><div style="flex:${an.draw};background:var(--surface-3)"><b>${pct(an.draw)}</b>Empate</div><div style="flex:${an.loss};background:${cb}"><b>${pct(an.loss)}</b>${B.abbr}</div></div>
               <div class="bp-kpis"><div><small>Gols esperados</small><b>${dec(an.xA, 1)} x ${dec(an.xB, 1)}</b></div><div><small>Posse estimada</small><b>${an.poss}% x ${100 - an.poss}%</b></div></div>
@@ -516,11 +538,13 @@
     const [, , a = "flamengo", b = "palmeiras"] = location.hash.split("/"), lado = bt.dataset.bpEscolhe;
     const abre = () => window.ESCOLHE_CLUBE.abre({
       titulo: lado === "a" ? "Clube mandante" : "Clube visitante", itens: itensBora(), atual: lado === "a" ? a : b, desativado: (id) => id === (lado === "a" ? b : a),
-      dica: "Série A com os elencos completos; nas outras competições, o time do último jogo de cada clube (súmula da ESPN).",
+      dica: "Série A com os elencos completos; nas outras competições e nas ligas de fora, o time do último jogo de cada clube (súmula da ESPN). Clubes de ligas diferentes viram um confronto hipotético.",
       aoEscolher: (id) => { location.hash = lado === "a" ? `#/bora-pro-jogo/${id}/${b}` : `#/bora-pro-jogo/${a}/${id}`; },
     });
-    if (window.ESCALACOES_COMP || !window.DADOS) abre();
-    else { bt.setAttribute("aria-busy", "true"); window.DADOS.carrega("escalacoes-comp").catch(() => null).finally(() => { bt.removeAttribute("aria-busy"); abre(); }); }
+    // todas as ligas de fora entram no seletor (Flamengo x Real Madrid): o time do último jogo de cada uma vem junto
+    const todas = () => Promise.all([window.ESCALACOES_COMP || window.DADOS.carrega("escalacoes-comp").catch(() => null), ...(window.MUNDO?.ids || []).map((l) => window.MUNDO.escalacoes(l).catch(() => false))]);
+    if (!window.DADOS) abre();
+    else { bt.setAttribute("aria-busy", "true"); todas().finally(() => { bt.removeAttribute("aria-busy"); abre(); }); }
   });
 
   /* ---------- mapa de calor de quem está sendo arrastado ---------- */

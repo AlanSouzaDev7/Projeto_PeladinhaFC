@@ -100,4 +100,18 @@ t("o que não entende, diz que não sabe e sugere perguntas", () => {
   const s = P.responde("<img src=x onerror=alert(1)>", D);
   assert.equal(s.ok, false, "texto estranho não quebra nada");
 });
+t("ligas de fora: a liga pelo nome ou pelo clube citado, com os números da página da liga", () => {
+  const ix = JSON.parse(readFileSync(new URL("../dados/ligas/clubes.json", import.meta.url), "utf8"));
+  const PL = JSON.parse(readFileSync(new URL("../dados/ligas/premier-league.json", import.meta.url), "utf8"));
+  assert.equal(P.ligaDaPergunta("quem lidera a Premier League?", ix).lid, "premier-league");
+  assert.equal(P.ligaDaPergunta("como está a 2. Bundesliga", ix).lid, "bundesliga-2", "a divisão mais específica vence");
+  assert.equal(P.ligaDaPergunta("quando o Manchester City joga?", ix).lid, "premier-league", "o clube leva à liga dele");
+  assert.equal(P.ligaDaPergunta("quem lidera o Brasileirão?", ix), null, "pergunta do Brasileirão continua no Brasileirão");
+  const lider = [...PL.geral].sort((a, b) => a.pos - b.pos)[0];
+  const r = P.respondeLiga("quem lidera a premier league", "premier-league", PL, null);
+  assert.ok(r.ok && r.texto.includes(lider.nome) && r.texto.includes(String(lider.p)), r.texto);
+  const c = P.ligaDaPergunta("em que posição está o Manchester City", ix);
+  const pos = P.respondeLiga("em que posição está o Manchester City", "premier-league", PL, c.clube);
+  assert.ok(/Manchester City está em \d+º na Premier League/.test(pos.texto), pos.texto);
+});
 console.log(`\n${ok} testes do Pergunte ao Entre Linhas passaram`);

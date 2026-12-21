@@ -10,12 +10,14 @@
   const ALTURA = { tabela: 640, clube: 430, jogo: 150 };
 
   function page() {
+    const ligas = window.MUNDO?.ids || []; // ligas de fora ligadas no site
     const clubes = typeof byId !== "undefined" ? Object.values(byId).filter((c) => !c.liga).sort((a, b) => a.name.localeCompare(b.name, "pt-BR")) : [];
     return `<div class="page-head"><div><h1>Widgets do Entre Linhas</h1>
       <p>Tabela, jogos do seu clube ou placar de um jogo para colar no seu site, blog ou portal. Grátis, atualiza sozinho a cada minuto e não usa cookies.</p></div></div>
       <div class="wg-grade" data-widgets>
         <section class="card"><div class="card-b wg-form">
-          <label>Tipo<select data-wg="tipo"><option value="tabela">Tabela do Brasileirão</option><option value="clube">Jogos de um clube</option><option value="jogo">Placar de um jogo</option></select></label>
+          <label>Tipo<select data-wg="tipo"><option value="tabela">Tabela do Brasileirão</option><option value="clube">Jogos de um clube</option><option value="jogo">Placar de um jogo</option>${ligas.length ? '<option value="liga">Tabela de uma liga de fora</option><option value="jogos">Jogos de uma liga de fora</option>' : ""}</select></label>
+          <label data-wg-campo="liga" hidden>Liga<select data-wg="liga">${ligas.map((l) => `<option value="${esc(l)}">${esc(window.COPA.C[l].nome)} · ${esc(window.COPA.C[l].paisNome || "")}</option>`).join("")}</select></label>
           <label data-wg-campo="clube" hidden>Clube<select data-wg="clube">${clubes.map((c) => `<option value="${esc(c.id)}">${esc(c.name)}</option>`).join("")}</select></label>
           <label data-wg-campo="jogo" hidden>Jogo<select data-wg="jogo"></select></label>
           <label data-wg-campo="linhas">Linhas da tabela<select data-wg="linhas"><option value="20">20 (todas)</option><option value="10">10</option><option value="6">6</option></select></label>
@@ -35,13 +37,15 @@
   function atualiza(root) {
     const v = (k) => root.querySelector(`[data-wg="${k}"]`).value;
     const tipo = v("tipo");
-    root.querySelectorAll("[data-wg-campo]").forEach((c) => { c.hidden = c.dataset.wgCampo !== tipo && !(c.dataset.wgCampo === "linhas" && tipo === "tabela"); });
-    const p = new URLSearchParams({ tipo });
+    const deLiga = tipo === "liga" || tipo === "jogos";
+    root.querySelectorAll("[data-wg-campo]").forEach((c) => { c.hidden = !(c.dataset.wgCampo === tipo || (c.dataset.wgCampo === "linhas" && (tipo === "tabela" || tipo === "liga")) || (c.dataset.wgCampo === "liga" && deLiga)); });
+    const p = new URLSearchParams({ tipo: tipo === "liga" ? "tabela" : tipo });
+    if (deLiga) p.set("liga", v("liga"));
     if (tipo === "clube") p.set("clube", v("clube"));
     if (tipo === "jogo" && v("jogo")) p.set("jogo", v("jogo"));
-    if (tipo === "tabela" && v("linhas") !== "20") p.set("linhas", v("linhas"));
+    if ((tipo === "tabela" || tipo === "liga") && v("linhas") !== "20") p.set("linhas", v("linhas"));
     if (v("tema") === "claro") p.set("tema", "claro");
-    const altura = tipo === "tabela" ? Math.round(ALTURA.tabela * (Number(v("linhas")) / 20)) + 90 : ALTURA[tipo];
+    const altura = tipo === "jogos" ? 420 : tipo === "tabela" || tipo === "liga" ? Math.round(ALTURA.tabela * (Number(v("linhas")) / 20)) + 90 : ALTURA[tipo];
     const local = `widget/?${p}`, publico = `${SITE}widget/?${p}`;
     root.querySelector('[data-wg="codigo"]').value = `<iframe src="${publico}" title="Entre Linhas" width="100%" height="${altura}" style="border:0;max-width:480px" loading="lazy"></iframe>`;
     const f = root.querySelector('[data-wg="previa"]');
