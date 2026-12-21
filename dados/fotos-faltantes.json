@@ -1,7 +1,7 @@
 {
- "atualizado": "2026-12-21T17:25:05-0300",
+ "atualizado": "2026-12-21T17:40:26-0300",
  "total": 1179,
- "comFoto": 1098,
+ "comFoto": 1100,
  "achadasNestaRodada": 0,
  "faltam": [
   {
@@ -30,26 +30,6 @@
    "nome": "Emerson Lima",
    "nasc": "2001-05-13",
    "min": 264,
-   "emprestadoA": null,
-   "buscas": 1,
-   "resultado": "sem-ficha"
-  },
-  {
-   "clube": "juventude",
-   "id": "218273",
-   "nome": "Lucas Alves",
-   "nasc": "2002-04-21",
-   "min": 131,
-   "emprestadoA": null,
-   "buscas": 1,
-   "resultado": "sem-foto"
-  },
-  {
-   "clube": "novorizontino",
-   "id": "298858",
-   "nome": "Carlos Lora",
-   "nasc": "2000-10-24",
-   "min": 98,
    "emprestadoA": null,
    "buscas": 1,
    "resultado": "sem-ficha"
