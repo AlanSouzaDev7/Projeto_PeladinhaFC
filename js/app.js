@@ -1896,6 +1896,14 @@
     if (r.page !== "bora-pro-jogo") { try { sessionStorage.removeItem("placar:tema-bora"); } catch { /* ok */ } }
     return "brasileirao";
   }
+  /* competição da ABERTURA animada: o clube de uma liga de fora pertence à liga dele (antes era "Brasileirão", e ir do jogo
+     da Premier League para a página do Chelsea, ou voltar, tocava a abertura com a taça do Brasileirão) */
+  function competicaoDaAbertura(r) {
+    const c = competicaoDa(r);
+    if (c !== "brasileirao" || r.page !== "clube") return c;
+    const l = byId[r.id]?.liga || window.LIGAS_DADOS?.clubes?.liga?.[r.id];
+    return l && COPA.C[l] ? l : c;
+  }
   let desenhada = false; // já há uma página do site na tela?
   function render() {
     const r = parse();
@@ -1914,9 +1922,9 @@
     applyTheme(club || COPA.tema(comp));
     const serie = COPA.SERIES.includes(comp);
     if (fam === "brasileirao" && !serie) delete root.dataset.comp; else root.dataset.comp = serie ? comp : COPA.C[comp]?.tipo === "estadual" ? `est-${COPA.C[comp].uf.toLowerCase()}` : fam;
-    const antes = compAtual;
-    compAtual = COPA.C[comp]?.tipo === "estadual" || serie ? comp : fam;
-    if (antes !== compAtual && !semIntro) COPA.intro(comp === "brasileirao" ? "brasileirao" : comp);
+    const antes = compAtual, ab = competicaoDaAbertura(r), famAb = COPA.familia(ab === "brasileirao" ? "" : ab);
+    compAtual = COPA.C[ab]?.tipo === "estadual" || serie ? ab : famAb;
+    if (antes !== compAtual && !semIntro) COPA.intro(ab === "brasileirao" ? "brasileirao" : ab);
     view.getAnimations().forEach((a) => a.cancel()); // a saída da página anterior (troca) acaba aqui
     view.innerHTML = pageHTML(r);
     // a cor da nova competição varre a faixa uma vez (a classe sai no fim, para a animação não se repetir)
@@ -2062,12 +2070,12 @@
     if (enteringClub && window.GOALBUG) { vezTroca++; barraDesliga(); return curtain(byId[next.id]); }
     const sDe = serieDe(antesR), sPara = serieDe(next);
     const serie = sDe && sPara && sDe !== sPara && sDe.split(":")[0] === sPara.split(":")[0] ? (sPara > sDe ? 1 : -1) : 0;
-    const compDe = (r) => { const c = competicaoDa(r), f = COPA.familia(c === "brasileirao" ? "" : c); return COPA.C[c]?.tipo === "estadual" || COPA.SERIES.includes(c) ? c : f; };
+    const compDe = (r) => { const c = competicaoDaAbertura(r), f = COPA.familia(c === "brasileirao" ? "" : c); return COPA.C[c]?.tipo === "estadual" || COPA.SERIES.includes(c) ? c : f; };
     // outra competição: a abertura em tela cheia já cobre a página, não precisa de saída
     // A abertura entra ANTES da montagem: antes as duas rodavam na mesma tarefa e a abertura só começava depois de a
     // página nova inteira ser desenhada (~0,3 s parada no celular). Agora ela pinta, a montagem acontece por baixo dela.
     if (!serie && compDe(next) !== compAtual) {
-      const vez = ++vezTroca, c = competicaoDa(next);
+      const vez = ++vezTroca, c = competicaoDaAbertura(next);
       COPA.intro(c);
       const dados = next.page === "copa" && COPA.C[next.id] ? Promise.race([COPA.carrega(next.id), sleep(400)]) : null;
       await Promise.all([new Promise((ok) => requestAnimationFrame(() => requestAnimationFrame(ok))), dados]);
