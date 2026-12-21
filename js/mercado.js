@@ -342,8 +342,8 @@
     const disp = k.orcamento + k.receita;
     // caixa: orçamento divulgado (ge/ESPN) ou o que o clube gastou na última janela (balanço do ge), com a observação
     const origemCaixa = k.real || e.caixa == null ? (fin.orcamento?.tipo === "noticia" ? `orçamento divulgado (${esc(fin.orcamento.fonte)}, ${data(fin.orcamento.data)})`
-      : fin.orcamento?.tipo === "ultima-janela" ? `base: ${esc(fin.orcamento.obs)}` : "estimativa: duas folhas mensais") : "valor definido por você";
-    const origemFolha = fin.folha ? (fin.folha.tipo === "estimativa" ? "estimativa do Entre Linhas" : `${esc(fin.folha.fonte)}, ${data(fin.folha.data)}`) : "estimativa do Entre Linhas";
+      : fin.orcamento?.tipo === "ultima-janela" ? `base: ${esc(fin.orcamento.obs)}` : D.estimativa?.caixa ? `estimativa do Entre Linhas: ${esc(D.estimativa.caixa)}` : "estimativa: duas folhas mensais") : "valor definido por você";
+    const origemFolha = fin.folha ? (fin.folha.tipo === "estimativa" ? "estimativa do Entre Linhas" : `${esc(fin.folha.fonte)}, ${data(fin.folha.data)}`) : D.estimativa?.folha ? `estimativa do Entre Linhas: ${esc(D.estimativa.folha)}` : "estimativa do Entre Linhas";
     return `<section class="jt-mesa" style="--c1:${c.colors[0]};--c2:${c.colors[1]};--c3:${c.colors[2] || c.colors[1]};--tom:${onColor(c.colors[0]) === "#111111" ? c.colors[1] : c.colors[0]}">
       <svg class="jt-globo" viewBox="0 0 200 200" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width=".8"><circle cx="100" cy="100" r="96"/><ellipse cx="100" cy="100" rx="40" ry="96"/><ellipse cx="100" cy="100" rx="72" ry="96"/><path d="M4 100h192M14 52h172M14 148h172"/></g></svg>
       <div class="jt-mesa-topo">
