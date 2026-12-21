@@ -407,7 +407,7 @@
     const prox = js.find((j) => j.estado !== "post");
     return prox ? prox.rodada : js[js.length - 1].rodada;
   }
-  const selo = (v) => (!v ? "" : v.status === "conferida" ? ` · <span class="cp-selo ok" title="Pontos e jogos de ${v.conferidos} clubes iguais nas duas fontes">conferida com o ge em ${esc(v.quando)}</span>` : v.status === "divergente" ? ` · <span class="cp-selo dif" title="${esc(v.divergencias.join(" · "))}">${v.divergencias.length} diferença(s) com o ge: o robô confere de novo na próxima rodada</span>` : v.status === "so-ge" ? " · tabela do ge" : "");
+  const selo = (v) => (!v ? "" : v.status === "conferida" ? ` · <span class="cp-selo ok" title="Pontos e jogos de ${v.conferidos} clubes iguais nas duas fontes">${v.fonte && v.fonte !== "ge" ? `${v.conferidos} clubes conferidos` : "conferida"} com o ${esc(v.fonte || "ge")} em ${esc(v.quando)}</span>` : v.status === "divergente" ? ` · <span class="cp-selo dif" title="${esc(v.divergencias.join(" · "))}">${v.divergencias.length} diferença(s) com o ${esc(v.fonte || "ge")}: o robô confere de novo na próxima rodada</span>` : v.status === "so-ge" ? " · tabela do ge" : "");
   const fonteDe = (D) => `${esc(D.fonte || "ESPN")}${selo(D.validacao)}${D.fonteUrl ? ` · <a href="${esc(window.SEG.url(D.fonteUrl))}" target="_blank" rel="noopener noreferrer" style="color:var(--ink)">artigo da temporada</a>` : ""}`;
   /* ---------- rodada no mesmo desenho do início do Brasileirão: hora, escudos, placar e a estrela ----------
      Favoritos das ligas ficam só no aparelho (placar:favs-ligas), separados dos clubes do site */

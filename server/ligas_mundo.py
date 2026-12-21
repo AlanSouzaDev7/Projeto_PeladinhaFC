@@ -1054,6 +1054,10 @@ def atualizar(so=None):
                 d["noticias"] = pub.get("noticias") or []
             escudos(d)
             nomes(d)
+            # segunda fonte (server/conferencia_ligas.py): o selo "conferida com o TheSportsDB" na tabela
+            v = (publicado("conferencia") or {}).get(lid)
+            if v and v.get("status") in ("conferida", "divergente"):
+                d["validacao"] = {k: v[k] for k in ("fonte", "status", "conferidos", "quando", "divergencias") if k in v}
             grava(lid, d)
             n += 1
             grava(f"escalacoes-{lid}", escalacoes(lid, d, publicado(f"escalacoes-{lid}")))
@@ -1062,6 +1066,14 @@ def atualizar(so=None):
                 grava(f"elencos-{lid}", e)
         except Exception as ex:
             P.log("liga", lid, ex)
+            # plano B: com jogo de hoje ou de ontem ainda aberto, o placar final vem da fonte reserva
+            try:
+                import conferencia_ligas as CF
+                CF.P, CF.LM = P, sys.modules[__name__]
+                if pub.get("jogos") and CF.plano_b(lid, pub):
+                    grava(lid, pub)
+            except Exception as ex2:
+                P.log("liga", lid, "plano B", ex2)
     # nome de cada clube no site, para a página dos jogos de hoje (que lê o placar direto da ESPN)
     todos = {}
     for lid in LIGAS:

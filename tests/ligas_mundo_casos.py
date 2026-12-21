@@ -4,6 +4,7 @@ Uso: python -X utf8 tests/ligas_mundo_casos.py"""
 import os
 import re
 import sys
+import time
 
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "server"))
 import placar_api as a  # noqa: E402
@@ -147,4 +148,33 @@ d = com_jogos([mj(1, "a", "b", "2026-12-10", "league-phase", 1, 0), mj(2, "a", "
                mj(4, "c", "a", "2026-12-17", "league-phase", 0, 0)])
 caso("copa parada entre fases (mata-mata ainda sem sorteio): não aparece encerrada", not d["encerrado"] and "a definir" in d["faseAtual"])
 L.coleta, L.COMP.noticias, L.COMP.tabelas = _col, _not, _tab
+
+# 9) segunda fonte (server/conferencia_ligas.py): casa os nomes e só compara clube com os mesmos jogos
+import conferencia_ligas as CF  # noqa: E402
+espn = [{"id": "1", "nome": "Bayern de Munique", "original": "Bayern Munich", "j": 15, "p": 38, "gp": 40, "gc": 10},
+        {"id": "2", "nome": "Leverkusen", "original": "Bayer Leverkusen", "j": 15, "p": 30, "gp": 30, "gc": 15},
+        {"id": "3", "nome": "Mainz", "original": "Mainz", "j": 15, "p": 20, "gp": 20, "gc": 20},
+        {"id": "4", "nome": "St. Pauli", "original": "St. Pauli", "j": 15, "p": 15, "gp": 15, "gc": 25}]
+outra = [{"strTeam": "Bayern Munich", "intPlayed": "15", "intPoints": "38", "intGoalsFor": "40", "intGoalsAgainst": "10"},
+         {"strTeam": "Bayer Leverkusen", "intPlayed": "15", "intPoints": "30", "intGoalsFor": "30", "intGoalsAgainst": "15"},
+         {"strTeam": "FSV Mainz 05", "intPlayed": "15", "intPoints": "20", "intGoalsFor": "20", "intGoalsAgainst": "20"},
+         {"strTeam": "FC St. Pauli", "intPlayed": "15", "intPoints": "15", "intGoalsFor": "15", "intGoalsAgainst": "25"}]
+caso("conferência: nomes diferentes casam (FSV Mainz 05, FC St. Pauli)", len(CF.casa(espn, outra)) == 4)
+caso("conferência: tudo igual é conferida", CF.compara(espn, outra)[0] == "conferida")
+outra[0]["intPoints"] = "37"
+st, n, dif = CF.compara(espn, outra)
+caso("conferência: ponto diferente é divergente, com o clube na lista", st == "divergente" and "Bayern de Munique" in dif[0])
+for o2 in outra:
+    o2["intPlayed"] = "14"
+caso("conferência: outra base uma rodada atrás fica pendente, sem acusar erro", CF.compara(espn, outra)[0] == "pendente")
+# plano B: a ESPN caiu; o placar final do jogo de hoje vem da fonte reserva, casado pela data e pelos nomes
+import json as _json  # noqa: E402
+CF.P, CF.LM, CF.PAUSA = a, L, 0
+_get = a.get
+a.get = lambda url, **k: _json.dumps({"events": [{"strStatus": "FT", "strHomeTeam": "FSV Mainz 05", "strAwayTeam": "Bayern Munich", "intHomeScore": "1", "intAwayScore": "3"}]}).encode()
+hoje = time.strftime("%Y-%m-%d", time.gmtime(time.time() - 3 * 3600))
+pub = {"fonte": "ESPN", "jogos": [{"data": hoje, "estado": "in", "relogio": "80'", "casa": {"nome": "Mainz", "gols": 1}, "fora": {"nome": "Bayern de Munique", "gols": 2}}]}
+n_pb = CF.plano_b("bundesliga", pub)
+a.get = _get
+caso("plano B: placar final da fonte reserva entra no jogo aberto", n_pb == 1 and pub["jogos"][0]["estado"] == "post" and pub["jogos"][0]["fora"]["gols"] == 3 and "reserva" in pub["fonte"])
 print(f"\n{ok} casos das ligas de fora passaram")
