@@ -302,8 +302,12 @@
     };
     const pecas = window.JOGO_LIGA?.cards({ D, j, lg: c.lg, mapa: c.mapa !== false && c.tipo !== "estadual" && id !== "serie-b" }) || { lances: "", lado: "" };
     const corC = (t, r) => (mundo(id) ? display(MUNDO.clube(D, t)) : corTime(t, r));
-    const parA = { home: j.casa.clube, away: j.fora.clube, espn: j.id };
-    const confrontoBanco = window.CONFRONTO && j.casa.clube && j.fora.clube ? CONFRONTO.card(parA) : "";
+    // ligas e copas de fora: os mesmos quadros da partida do Brasileirão (resumo, na tabela, artilheiros, confronto direto)
+    const sid = (t) => siteId(id, t);
+    if (mundo(id) && window.CONFRONTO) for (const t of [j.casa, j.fora]) if (sid(t)) { const k = MUNDO.clube(D, t); CONFRONTO.registra(sid(t), { name: t.nome, abbr: t.nome, short: k.short, colors: k.colors }); }
+    const parA = mundo(id) ? { home: sid(j.casa), away: sid(j.fora), espn: j.id } : { home: j.casa.clube, away: j.fora.clube, espn: j.id };
+    const confrontoBanco = window.CONFRONTO && parA.home && parA.away ? CONFRONTO.card(parA) : "";
+    const extras = mundo(id) ? quadrosMundo(id, D, j) : { resumo: "", lado: "" };
     return `<section class="match-hero cpj-hero${drone ? " has-drone" : ""}" data-jogo="${esc(j.id)}" data-estado="${j.estado}" style="--h1:${corC(j.casa, e1)};--a1:${corC(j.fora, e3)};--e1:${e1};--e2:${e2};--e3:${e3}">
         ${drone || estadioArte(j)}<h1 class="sr-only">${esc(j.casa.nome)} x ${esc(j.fora.nome)} — ${situacao}</h1>
         <div style="text-align:center;margin-bottom:18px"><span class="${vivo ? "pill" : "pill muted"}">${esc(c.nome)} · ${esc(j.rodada ? rotulo(D, j.rodada) : j.faseNome)}</span></div>
@@ -316,18 +320,43 @@
           <div class="card"><div class="card-h">Informações do confronto</div><div class="card-b cpj-info">
             ${info.map(([k, v]) => `<div><span>${k}</span><b>${v}</b></div>`).join("")}
           </div></div>
+          ${extras.resumo}
           ${pecas.lances}
           ${pecas.lances && !fim ? "" : `<div class="card"><div class="card-h">Lances <small>gols e cartões · ESPN</small></div>${lances ? `<ul class="timeline">${lances}</ul>` : `<div class="empty" style="padding:22px">${comecou ? "Sem lances registrados pela fonte." : "Os lances aparecem aqui quando a bola rolar."}</div>`}</div>`}
           ${entre.length > 1 ? `<div class="card"><div class="card-h">Os dois nesta ${esc(c.nome)}</div>${listaPorData(id, entre)}</div>` : ""}
         </div>
         <div>
           ${pecas.lado}
+          ${extras.lado}
           ${confrontoBanco}
           ${campanha(j.casa)}
           ${campanha(j.fora)}
         </div>
       </div>
       <p class="source"><a href="#/copa/${id}/jogos" style="color:var(--ink)">‹ Todos os jogos da ${esc(c.nome)}</a> · fonte: ${fonteDe(D)}</p>`;
+  }
+  /* quadros da partida do Brasileirão para os jogos das ligas e copas de fora: o resumo escrito pelas regras do site
+     (js/resumo.js), os dois na tabela, os artilheiros de cada um na competição */
+  function quadrosMundo(id, D, j) {
+    const c = C[id], lado = { [j.casa.id]: "h", [j.fora.id]: "a" };
+    const grupoDe = (t) => (D.grupos || []).find((g) => g.linhas.some((r) => r.id === t.id));
+    const linhaDe = (t) => grupoDe(t)?.linhas.find((r) => r.id === t.id) || (c.tipo === "liga" ? D.geral.find((r) => r.id === t.id) : null);
+    let resumo = "";
+    if (window.RESUMO) {
+      const gols = (j.lances || []).filter((l) => l.t === "gol").map((l) => ({ nome: l.nome, clube: lado[l.time], pen: !!l.pen, contra: !!l.contra })).filter((g) => g.clube);
+      const fase = j.rodada ? rotulo(D, j.rodada) : j.faseNome;
+      const r = RESUMO.partida({ home: "h", away: "a", hs: j.casa.gols, as: j.fora.gols, status: j.estado === "post" ? "ft" : j.estado === "in" ? "progress" : "ns", clock: j.relogio,
+        date: j.data, time: j.hora, venue: RESUMO.nomeEstadio(j.local), gols, rotulo: `${/rodada/.test(fase) ? `${fase} da ${c.nome}` : `${c.nome} (${fase})`}` },
+      { nome: (k) => (k === "h" ? j.casa.nome : j.fora.nome), tabela: (k) => { const x = linhaDe(k === "h" ? j.casa : j.fora); return x && x.j ? { pos: x.pos, p: x.p } : null; } });
+      resumo = `<div class="card resumo-jogo"><div class="card-h">Resumo <small>texto automático do Entre Linhas</small></div><div class="card-b"><p>${esc(r.texto)}</p></div></div>`;
+    }
+    const lh = linhaDe(j.casa), la = linhaDe(j.fora);
+    const g = grupoDe(j.casa), mesmoGrupo = g && g === grupoDe(j.fora);
+    const naTabela = lh && la && (c.tipo === "liga" || mesmoGrupo) ? `<div class="card"><div class="card-h">Na tabela <small>${esc(mesmoGrupo && D.grupos.length > 1 ? g.nome : c.nome)}</small></div>${tabela(id, [lh, la].sort((x, y) => (x.pos || 99) - (y.pos || 99)), D.zonas?.length ? zonaLiga(D) : zonasDe(id), true)}</div>` : "";
+    const art = (t) => (D.artilharia || []).filter((a) => a.time === t.id).slice(0, 3);
+    const col = (t) => `<div><h3 class="cpj-art-h">${escudo(t, 20)} ${nomeT(t)}</h3>${art(t).length ? `<ul class="squad-list">${art(t).map((a) => `<li><div style="flex:1;min-width:0"><b>${esc(a.nome)}</b>${a.pen ? `<small class="sl-sub">${a.pen} de pênalti</small>` : ""}</div><b class="goals">${a.gols}</b></li>`).join("")}</ul>` : `<p class="tc-txt">Ninguém marcou ainda nesta competição.</p>`}</div>`;
+    const artilheiros = art(j.casa).length || art(j.fora).length ? `<div class="card"><div class="card-h">Artilheiros dos dois times <small>${esc(c.nome)}</small></div><div class="card-b cpj-art">${col(j.casa)}${col(j.fora)}</div></div>` : "";
+    return { resumo, lado: `${naTabela}${artilheiros}` };
   }
   // tabela no mesmo desenho da classificação do Brasileirão
   function tabela(id, linhas, zonas = () => "", compacta = false) {

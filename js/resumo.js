@@ -67,7 +67,7 @@
   /* m: { home, away, hs, as, status ("ns"|"progress"|"ft"), clock, round, date, time, venue, gols: [{nome, clube, pen, contra}] }
      ctx: { nome(id) -> nome curto, tabela(id) -> {pos, p}, forma(id) -> "VVEDV" } */
   function partida(m, ctx) {
-    const H = ctx.nome(m.home), A = ctx.nome(m.away), rodada = m.round ? `, pela ${m.round}ª rodada do Brasileirão` : "";
+    const H = ctx.nome(m.home), A = ctx.nome(m.away), rodada = m.rotulo ? `, pela ${m.rotulo}` : m.round ? `, pela ${m.round}ª rodada do Brasileirão` : "";
     const local = estadio(m.venue);
     if (m.status === "ft" && m.hs != null && m.as != null) {
       const placar = `${Math.max(m.hs, m.as)} a ${Math.min(m.hs, m.as)}`;

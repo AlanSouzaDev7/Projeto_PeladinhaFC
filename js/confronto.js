@@ -9,12 +9,17 @@
   "use strict";
   const esc = (t) => SEG.esc(t);
   const { byId } = window.PD;
+  // clubes das ligas de fora na página do jogo delas (js/copa.js registra nome, sigla e cores): o histórico do banco já
+  // guarda esses jogos com o id do site ("brighton"), então o confronto direto funciona igual ao da Série A
+  const extra = {};
+  const ficha = (id) => byId[id] || extra[id];
+  const registra = (id, c) => { if (ID_OK.test(id || "") && !byId[id]) extra[id] = c; };
   const { display } = window.GFX;
   const API = ((window.PLACAR_CONFIG && window.PLACAR_CONFIG.api) || "").replace(/\/+$/, "");
-  const ID_OK = /^[a-z][a-z-]{1,30}$/;
+  const ID_OK = /^[a-z][a-z0-9-]{1,40}$/;
   const cache = new Map(); // "h|a" -> promessa dos jogos (uma consulta por par por visita)
 
-  const sigla = (id) => byId[id]?.short || byId[id]?.abbr || id;
+  const sigla = (id) => ficha(id)?.short || ficha(id)?.abbr || id;
   const dataBR = (iso) => `${iso.slice(8, 10)}/${iso.slice(5, 7)}/${iso.slice(2, 4)}`;
 
   // jogos do histórico do banco, já no formato da tabela (casa_id, fora_id, gols_casa...)
@@ -69,7 +74,7 @@
   }
 
   function html(el, { jogos, fonte }) {
-    const h = el.dataset.h, a = el.dataset.a, H = byId[h], A = byId[a];
+    const h = el.dataset.h, a = el.dataset.a, H = ficha(h), A = ficha(a);
     const lista = jogos.filter((x) => x.id !== el.dataset.jogo && x.estado === "post" && x.gols_casa != null && x.gols_fora != null); // só jogos encerrados com placar
     const r = resumo(lista, h);
     const anos = lista.map((x) => x.data.slice(0, 4)).sort();
@@ -102,7 +107,7 @@
 
   /* o card (vazio) que a página da partida coloca; mount() preenche */
   function card(m) {
-    if (!ID_OK.test(m.home || "") || !ID_OK.test(m.away || "") || !byId[m.home] || !byId[m.away]) return "";
+    if (!ID_OK.test(m.home || "") || !ID_OK.test(m.away || "") || !ficha(m.home) || !ficha(m.away)) return "";
     return `<div class="card confronto" data-confronto data-h="${m.home}" data-a="${m.away}" data-jogo="${esc(String(m.espn || ""))}">
       <div class="card-h">Confronto direto <small>${esc(sigla(m.home))} x ${esc(sigla(m.away))} · todas as competições</small></div>
       <div class="card-b cd-corpo"><div class="empty" style="padding:18px">Buscando o histórico…</div></div></div>`;
@@ -116,5 +121,5 @@
     });
   }
 
-  window.CONFRONTO = { card, mount, _resumo: resumo };
+  window.CONFRONTO = { card, mount, registra, _resumo: resumo };
 })();

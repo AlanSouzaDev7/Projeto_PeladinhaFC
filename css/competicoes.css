@@ -612,3 +612,8 @@ a.cp-meio:hover, a.cp-meio:focus-visible { background: color-mix(in srgb, var(--
 .cp-mov small { margin-left: auto; color: var(--text-2); }
 .rd-mov { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
 @media (max-width: 560px) { .rd-mov { grid-template-columns: 1fr; } }
+
+/* página do jogo das ligas de fora: artilheiros dos dois times lado a lado */
+.cpj-art { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+.cpj-art-h { display: flex; align-items: center; gap: 8px; margin: 0 0 6px; font: 700 14px var(--font-label); }
+@media (max-width: 520px) { .cpj-art { grid-template-columns: 1fr; } }
