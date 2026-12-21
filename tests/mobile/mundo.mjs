@@ -27,9 +27,10 @@ const texto = (p) => p.innerText("#view");
 for (const [tela, vp] of [["PC", { viewport: { width: 1366, height: 900 } }], ["celular", { viewport: { width: 360, height: 780 }, isMobile: true, hasTouch: true }]]) {
   const { ctx, p, erros } = await novo(vp, TODAS);
   await p.goto(`${BASE}/#/copa/serie-b`, { waitUntil: "load" }); await p.waitForSelector(".mu-trilho", { timeout: 20000 });
-  ok((await p.$$(".mu-trilho .mu-p")).length === 11, `${tela} · faixa com Ao vivo, Brasil e os 9 países`);
+  ok((await p.$$(".mu-trilho .mu-p")).length === 12, `${tela} · faixa com Ao vivo, Brasil, Europa (copas da UEFA) e os 9 países`);
   await p.click('.mu-trilho a[href="#/copa/premier-league"]'); await p.waitForSelector('[data-copa="premier-league"] .cp-tab', { timeout: 20000 }); await p.waitForFunction(() => /rodada/.test(document.querySelector("[data-cp-fase]")?.innerText || ""), null, { timeout: 10000 }).catch(() => {});
-  ok(/Premier League/.test(await p.innerText(".cpx-faixa")) && (await p.$$(".mu-div a")).length === 2, `${tela} · um toque troca para a Premier League, com as duas divisões`);
+  ok(/Premier League/.test(await p.innerText(".cpx-faixa")) && (await p.$$(".mu-div:not(.mu-copas) a")).length === 2 && (await p.$$(".mu-copas a")).length === 4,
+    `${tela} · um toque troca para a Premier League, com as duas divisões e as 4 copas da Inglaterra`);
   const vagas = await p.evaluate(() => [...document.querySelectorAll(".cp-tab .pos")].map((x) => x.className).join(" "));
   ok(/lib/.test(vagas) && /rel/.test(vagas), `${tela} · tabela com vagas e rebaixamento`);
   ok(/rodada/.test(await p.innerText("[data-cp-fase]")), `${tela} · rodada atual na faixa`);

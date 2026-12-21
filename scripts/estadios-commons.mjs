@@ -8,7 +8,9 @@
      4) lê autor, licença e página no Wikimedia Commons (só licenças livres: CC BY, CC BY-SA, CC0, domínio público);
      5) grava a foto em img/livres/estadios/<nome>-<hash>.webp (1600 px, WebP) e o catálogo em js/estadios.js.
    Roda de novo sem refazer o que já está no catálogo (estádios novos de 2027 entram sozinhos).
-   Uso: node scripts/estadios-commons.mjs [--limite N] [--so "Nome do estádio"]
+   Uso: node scripts/estadios-commons.mjs [--limite N] [--so "Nome do estádio"] [--mundo]
+   --mundo: estádios das ligas e copas de fora do Brasil (dados/ligas/*.json), num catálogo à parte (js/estadios-mundo.js,
+   window.ESTADIOS_MUNDO), que só é baixado na página de um jogo delas; a busca usa a língua do país (de, it, fr...).
    Requer o pacote sharp (npm i --no-save sharp) para converter as fotos em WebP.
    ========================================================================== */
 import fs from "node:fs";
@@ -19,13 +21,17 @@ import { fileURLToPath } from "node:url";
 
 const RAIZ = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const args = process.argv.slice(2), arg = (k) => { const i = args.indexOf(k); return i >= 0 ? args[i + 1] : null; };
-const LIMITE = +(arg("--limite") || 1e9), SO = arg("--so");
+const LIMITE = +(arg("--limite") || 1e9), SO = arg("--so"), MUNDO = args.includes("--mundo");
 const require = createRequire(import.meta.url);
 let sharp;
 try { sharp = require(process.env.SHARP_PATH || "sharp"); } catch { throw new Error("instale o sharp: npm i --no-save sharp (ou SHARP_PATH=<pasta>/node_modules/sharp)"); }
 
 const UA = "EntreLinhasEstadios/1.0 (catalogo de fotos livres de estadios; contato via GitHub do projeto)";
-const PASTA = path.join(RAIZ, "img", "livres", "estadios"), SAIDA = path.join(RAIZ, "js", "estadios.js");
+const PASTA = path.join(RAIZ, "img", "livres", "estadios"), SAIDA = path.join(RAIZ, "js", MUNDO ? "estadios-mundo.js" : "estadios.js");
+const VAR = MUNDO ? "ESTADIOS_MUNDO" : "ESTADIOS_EXTRA", LARGURA = MUNDO ? 1280 : 1600;
+// língua da busca pelo começo do código da competição na ESPN (eng.1, ger.dfb_pokal, uefa.champions...)
+const LINGUAS = { eng: ["en"], esp: ["es", "en"], ita: ["it", "en"], ger: ["de", "en"], fra: ["fr", "en"], por: ["pt", "en"], ksa: ["en", "ar"], usa: ["en", "es"],
+  concacaf: ["en", "es"], arg: ["es", "en"], uefa: ["en", "de"], fifa: ["en", "es"] };
 const espera = (ms) => new Promise((r) => setTimeout(r, ms));
 async function json(url) {
   await espera(250); // educado com as APIs da Wikimedia (limite de pedidos por segundo)
@@ -45,11 +51,16 @@ const drone = fs.readFileSync(path.join(RAIZ, "js", "drone.js"), "utf8");
 const NOMES = [...drone.matchAll(/\[\/(.+?)\/i, "([a-z-]+)"\]/g)].map((m) => new RegExp(m[1], "i"));
 const antigo = fs.existsSync(SAIDA) ? JSON.parse(/\/\*JSON\*\/([\s\S]*)\/\*FIM\*\//.exec(fs.readFileSync(SAIDA, "utf8"))[1]) : { est: {}, nomes: {}, sem: {}, recusados: {} };
 const locais = new Map();
-for (const f of fs.readdirSync(path.join(RAIZ, "dados", "competicoes"))) {
-  const d = JSON.parse(fs.readFileSync(path.join(RAIZ, "dados", "competicoes", f), "utf8"));
+// no catálogo do mundo, o estádio que já está no catálogo das competições sul-americanas (La Bombonera) não é baixado de novo
+const jaNoExtra = MUNDO && fs.existsSync(path.join(RAIZ, "js", "estadios.js")) ? JSON.parse(/\/\*JSON\*\/([\s\S]*)\/\*FIM\*\//.exec(fs.readFileSync(path.join(RAIZ, "js", "estadios.js"), "utf8"))[1]).nomes : {};
+const pastaDados = path.join(RAIZ, "dados", MUNDO ? "ligas" : "competicoes");
+for (const f of fs.readdirSync(pastaDados)) {
+  if (!f.endsWith(".json")) continue;
+  const d = JSON.parse(fs.readFileSync(path.join(pastaDados, f), "utf8"));
+  if (MUNDO && !d.mundo) continue;
   for (const j of d.jogos || []) {
-    if (!j.local || NOMES.some((re) => re.test(j.local)) || antigo.nomes[j.local]) continue;
-    const x = locais.get(j.local) || { local: j.local, cidade: j.cidade, n: 0, comp: d.id, casa: {} };
+    if (!j.local || (!MUNDO && NOMES.some((re) => re.test(j.local))) || antigo.nomes[j.local] || jaNoExtra[j.local]) continue;
+    const x = locais.get(j.local) || { local: j.local, cidade: j.cidade, n: 0, comp: d.id, lg: d.lg, casa: {} };
     x.n++; x.casa[j.casa.nome] = (x.casa[j.casa.nome] || 0) + 1; locais.set(j.local, x);
   }
 }
@@ -65,13 +76,13 @@ const ESTADIO = new Set(["Q483110", "Q1154710", "Q15206070", "Q641226", "Q107648
 const LIVRE = /^(CC[- ]BY(-SA)?( \d\.\d)?.*|CC0|Public domain|PD.*|Attribution|GFDL.*)$/i;
 // jogo no Brasil: competição nacional, ou cidade brasileira conhecida nas copas da CONMEBOL
 const CIDADES_BR = /Rio de Janeiro|S[ãa]o Paulo|Belo Horizonte|Porto Alegre|Curitiba|Salvador|Recife|Fortaleza|Bel[ée]m|Bragan[çc]a|Goi[âa]nia|Bras[íi]lia|Cuiab[áa]|Mirass|Santos|Florian|Chapec|Manaus|Macei|Natal|Jo[ãa]o Pessoa|Campinas|Ribeir[ãa]o|Novo Horizonte/i;
-const noBrasil = (x) => !["libertadores", "sul-americana"].includes(x.comp) || CIDADES_BR.test(x.cidade || "");
+const noBrasil = (x) => !MUNDO && (!["libertadores", "sul-americana"].includes(x.comp) || CIDADES_BR.test(x.cidade || ""));
 const nacional = (x) => !["libertadores", "sul-americana"].includes(x.comp) || /Brasil|Rio|Paulo|Janeiro|Belo/.test(x.cidade || "");
 async function artigo(x) {
   // variações do nome: inteiro, sem o parêntese e só o apelido do parêntese ("Raimundo Sampaio (Independência)")
   const sem = x.local.replace(/\s*\([^)]*\)/g, "").trim(), apelido = /\(([^)]+)\)/.exec(x.local)?.[1];
   const variantes = [...new Set([x.local, sem, apelido, sem.replace(/\b(Est[áa]dio|Estadio|Stadium|Arena)\b/gi, "").trim()].filter((s) => s && s.length > 2))];
-  const langs = nacional(x) ? ["pt", "en", "es"] : ["es", "en", "pt"];
+  const langs = MUNDO ? [...new Set([...(LINGUAS[String(x.lg || "").split(".")[0]] || ["en"]), "en"])] : nacional(x) ? ["pt", "en", "es"] : ["es", "en", "pt"];
   // 1) direto no Wikidata: a busca já compara com o nome e os apelidos de cada item
   for (const q of variantes) {
     for (const lang of langs.slice(0, 2)) {
@@ -124,7 +135,7 @@ async function escolhe(x, ids, langs) {
   return null;
 }
 async function commons(arquivo) {
-  const d = await json(`https://commons.wikimedia.org/w/api.php?action=query&titles=${encodeURIComponent(`File:${arquivo}`)}&prop=imageinfo&iiprop=url|size|extmetadata|mime&iiurlwidth=1600&format=json&origin=*`);
+  const d = await json(`https://commons.wikimedia.org/w/api.php?action=query&titles=${encodeURIComponent(`File:${arquivo}`)}&prop=imageinfo&iiprop=url|size|extmetadata|mime&iiurlwidth=${LARGURA}&format=json&origin=*`);
   const ii = Object.values(d.query.pages)[0]?.imageinfo?.[0];
   if (!ii || !/jpeg|png|webp/.test(ii.mime)) return null;
   const m = ii.extmetadata || {}, lic = semHtml(m.LicenseShortName?.value);
@@ -141,7 +152,7 @@ const ordena = (o) => Object.fromEntries(Object.entries(o).sort(([a], [b]) => a.
 function grava() {
   const txt = `/* Entre Linhas · autor: Alan Evangelista de Souza Martins — fotos livres (Wikimedia Commons) dos estádios fora do catálogo
    principal de js/drone.js, achadas pelo Wikidata (vista aérea P8592 ou imagem P18). Gerado por: node scripts/estadios-commons.mjs */
-window.ESTADIOS_EXTRA = /*JSON*/${JSON.stringify({ est: ordena(cat.est), nomes: ordena(cat.nomes), sem: ordena(cat.sem), recusados: ordena(cat.recusados || {}) }, null, 1)}/*FIM*/;
+window.${VAR} = /*JSON*/${JSON.stringify({ est: ordena(cat.est), nomes: ordena(cat.nomes), sem: ordena(cat.sem), recusados: ordena(cat.recusados || {}) }, null, MUNDO ? 0 : 1)}/*FIM*/;
 `;
   fs.writeFileSync(SAIDA + ".tmp", txt);
   fs.renameSync(SAIDA + ".tmp", SAIDA);
@@ -157,7 +168,7 @@ for (const x of fila) {
     const r = await fetch(c.url, { headers: { "user-agent": UA } });
     if (!r.ok) throw new Error(`foto HTTP ${r.status}`);
     const bruto = Buffer.from(await r.arrayBuffer());
-    const webp = await sharp(bruto).rotate().resize({ width: 1600, withoutEnlargement: true }).webp({ quality: 70 }).toBuffer();
+    const webp = await sharp(bruto).rotate().resize({ width: LARGURA, withoutEnlargement: true }).webp({ quality: 70 }).toBuffer();
     const meta = await sharp(webp).metadata();
     const nome = `${slug(a.arquivo.replace(/\.[a-z]+$/i, ""))}-${crypto.createHash("sha1").update(webp).digest("hex").slice(0, 8)}.webp`;
     fs.writeFileSync(path.join(PASTA, nome), webp);

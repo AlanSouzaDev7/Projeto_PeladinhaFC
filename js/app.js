@@ -899,6 +899,18 @@
     if (!l.length) return "";
     return `<div class="card reveal"><div class="card-h">Artilheiros do ${SEG.esc(c.abbr)} <small>${SEG.esc(COPA.C[c.liga]?.nome || "")}</small></div><ul class="squad-list">${l.map((a, i) => `<li><span class="n">${i + 1}º</span><div style="flex:1;min-width:0"><b>${SEG.esc(a.nome)}</b>${a.pen ? `<small class="sl-sub">${a.pen} de pênalti</small>` : ""}</div><b class="goals">${a.gols}</b></li>`).join("")}</ul></div>`;
   }
+  /* manchetes do próprio clube, lidas pelos robôs de notícias (server/noticias_clubes.py): veículo, quando, o assunto e
+     se é rumor. Fato que dois veículos confiáveis diferentes deram aparece no alto, com quantos confirmaram. */
+  const QUANDO = (ts) => { const h = Math.max(0, (Date.now() / 1000 - ts) / 3600); return h < 1 ? "agora há pouco" : h < 24 ? `há ${Math.floor(h)} h` : `há ${Math.floor(h / 24)} d`; };
+  function noticiasClube(id, lid) {
+    const c = window.LIGAS_DADOS?.[`noticias-${lid}`]?.clubes?.[id];
+    if (!c?.itens?.length) return noticiasLiga(lid);
+    const e = SEG.esc, ab = byId[id]?.abbr || "";
+    const fatos = (c.fatos || []).slice(0, 2).map((f) => `<li class="nc-fato"><a href="${e(SEG.url(f.link))}" target="_blank" rel="noopener noreferrer"><span class="nc-selo">${e(f.nome)} · confirmado por ${f.fontes} veículos</span><b>${e(f.titulo)}</b><small>${e(f.veiculos.join(", "))}</small></a></li>`).join("");
+    const itens = c.itens.slice(0, 8).map((x) => `<li><a href="${e(SEG.url(x.link))}" target="_blank" rel="noopener noreferrer"><b>${e(x.title)}</b><small>${e(x.source || "")}${x.confiavel ? "" : " · veículo não conferido"} · ${QUANDO(x.ts)}${x.rumor ? ' · <i class="nc-rumor">rumor</i>' : ""}</small></a></li>`).join("");
+    return `<div class="card news"><div class="card-h">Notícias do ${e(ab)} <small>Google Notícias · em português e na imprensa local</small></div><ul>${fatos}${itens}</ul>
+      <div class="source">Só título, veículo, data e link. Um fato só aparece como confirmado quando dois veículos conferidos, de grupos diferentes, dão a mesma notícia.</div></div>`;
+  }
   function noticiasLiga(lid) {
     const n = (window.LIGAS_DADOS?.[lid]?.noticias || []).slice(0, 6);
     return n.length ? `<div class="card news"><div class="card-h">Últimas notícias <small>${SEG.esc(COPA.C[lid]?.nome || "")} · Google Notícias</small></div><ul>${n.map((x) => `<li><a href="${SEG.esc(SEG.url(x.link))}" target="_blank" rel="noopener noreferrer"><b>${SEG.esc(x.title)}</b><small>${SEG.esc(x.source || "")}</small></a></li>`).join("")}</ul></div>` : "";
@@ -1154,7 +1166,7 @@
             <div class="card reveal" data-proximo="${id}"${proximoHTML(id) ? "" : " hidden"}>${proximoHTML(id)}</div>
             ${lid ? artilheirosLiga(id) : scorersCard(5, id)}
             ${c.idol ? `<div class="card idol reveal${c.idolPhoto ? " has-photo" : ""}">${c.idolPhoto ? `<img class="idol-photo" src="${c.idolPhoto}" alt="" loading="lazy" referrerpolicy="no-referrer" data-sem-foto />` : ""}<div class="eyebrow" style="color:inherit;opacity:.92;text-shadow:0 1px 3px rgb(0 0 0 / .5)">Ídolo eterno</div><h4>${c.idol}</h4>${c.idolPhoto ? `<small class="idol-credit">Foto: Wikimedia Commons</small>` : ""}</div>` : ""}
-            ${lid ? noticiasLiga(lid) : ""}${!lid && LIVE.hasNews() ? `<div class="card news" data-news="${id}"><div class="card-h">Últimas notícias <small>Google Notícias</small></div><ul><li class="mam-empty">Buscando notícias…</li></ul></div>` : ""}
+            ${lid ? noticiasClube(id, lid) : ""}${!lid && LIVE.hasNews() ? `<div class="card news" data-news="${id}"><div class="card-h">Últimas notícias <small>Google Notícias</small></div><ul><li class="mam-empty">Buscando notícias…</li></ul></div>` : ""}
             <div class="card reveal">
               <div class="card-h">Ficha do clube</div>
               <div class="card-b" style="display:grid;gap:10px">

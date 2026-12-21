@@ -568,6 +568,21 @@ a.cp-meio:hover, a.cp-meio:focus-visible { background: color-mix(in srgb, var(--
 .cpx-mundo .cpx-emb .mu-bd { width: 70px; height: 70px; color: #fff; filter: drop-shadow(0 6px 14px rgb(0 0 0 / .35)); }
 .cpx-intro.cpx-mundo .mu-bd { width: 120px; height: 120px; color: #fff; }
 .mu-div a { max-width: 22ch; overflow: hidden; text-overflow: ellipsis; }
+/* país com copas: a fase e as pílulas (divisões e copas) descem para uma linha própria, e o nome da competição fica
+   com a largura toda (antes "Champions League" se quebrava letra a letra ao lado das pílulas) */
+.cpx-faixa:has(.mu-copas) { grid-template-columns: auto minmax(0, 1fr); }
+.cpx-faixa:has(.mu-copas) .cpx-lado { grid-column: 1 / -1; grid-template-columns: auto minmax(0, 1fr); align-items: center; justify-items: start; gap: 8px 14px; }
+.cpx-faixa:has(.mu-copas) .cpx-lado .cp-topo-fase { grid-row: span 2; justify-items: start; }
+.cpx-faixa:has(.mu-copas) .mu-copas { grid-column: 2; }
+@media (max-width: 760px) {
+  .cpx-faixa:has(.mu-copas) .cpx-lado { grid-template-columns: minmax(0, 1fr); }
+  .cpx-faixa:has(.mu-copas) .cpx-lado .cp-topo-fase { grid-row: auto; }
+  .cpx-faixa:has(.mu-copas) .mu-copas { grid-column: 1; }
+}
+/* copas do país: uma fila que rola de lado quando não cabe (a Inglaterra tem 4, a Europa 8) */
+.cpx-lado .mu-copas { max-width: 100%; overflow-x: auto; scrollbar-width: none; overscroll-behavior-x: contain; }
+.cpx-lado .mu-copas::-webkit-scrollbar { display: none; }
+.cpx-lado .mu-copas a { flex: none; font-size: 12.5px; }
 .mu-ini { margin-top: 8px; padding: 5px 11px; min-height: 32px; border: 0; border-radius: 999px; background: rgb(0 0 0 / .28); color: #fff; font: 600 12.5px var(--font); cursor: pointer; box-shadow: inset 0 0 0 1px rgb(255 255 255 / .22); }
 .mu-ini[aria-pressed="true"] { background: var(--e3); color: var(--e2); }
 .mu-ini:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }

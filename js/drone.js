@@ -289,21 +289,27 @@ window.DRONE = (() => {
   // catálogo extra (js/estadios.js, gerado por scripts/estadios-commons.mjs): estádios dos jogos das outras competições,
   // pelo nome exato que a ESPN publica; a chave ganha o prefixo "x:" para não se confundir com o catálogo principal
   const extra = () => window.ESTADIOS_EXTRA || { est: {}, nomes: {} };
-  function estadioDe(venue, mandante) {
+  // catálogo das ligas e copas de fora (js/estadios-mundo.js, só baixado na página de um jogo delas): chave "m:"
+  const doMundo = () => window.ESTADIOS_MUNDO || { est: {}, nomes: {} };
+  function estadioDe(venue, mandante, mundo = false) {
     if (venue) {
-      const n = NOMES.find(([re]) => re.test(venue));
+      // os apelidos dos estádios brasileiros só valem em jogo do Brasil: "Allianz" é o Allianz Parque aqui e a Allianz
+      // Arena (Bayern), o Allianz Stadium (Juventus) e a Allianz Riviera (Nice) lá fora
+      const n = !mundo && NOMES.find(([re]) => re.test(venue));
       if (n) return n[1];
       const x = extra().nomes[venue];
-      return x && extra().est[x] ? `x:${x}` : null;   // estádio fora dos catálogos: sem tomada (não mostra outro)
+      if (x && extra().est[x]) return `x:${x}`;
+      const m = doMundo().nomes[venue];
+      return m && doMundo().est[m] ? `m:${m}` : null;   // estádio fora dos catálogos: sem tomada (não mostra outro)
     }
-    return CASA[mandante] || null;
+    return mundo ? null : CASA[mandante] || null;
   }
-  const ficha = (k) => (k && k.startsWith("x:") ? extra().est[k.slice(2)] : EST[k]);
+  const ficha = (k) => (k && k.startsWith("x:") ? extra().est[k.slice(2)] : k && k.startsWith("m:") ? doMundo().est[k.slice(2)] : EST[k]);
   const esc = (s) => (window.SEG ? window.SEG.esc(s) : String(s).replace(/[&<>"']/g, ""));
 
   // a faixa: foto, nuvens e o céu do início; por cima, as cores dos clubes e a sombra que deixa o placar legível
-  function html(venue, mandante) {
-    const k = estadioDe(venue, mandante), e = k && ficha(k);
+  function html(venue, mandante, mundo = false) {
+    const k = estadioDe(venue, mandante, mundo), e = k && ficha(k);
     if (!e) return "";
     const [fx, fy] = e.foco;
     return `<div class="mh-drone" data-drone="${esc(k)}" data-ar="${e.ar}" aria-hidden="true" style="--fx:${fx}%;--fy:${fy}%;--ar:${e.ar}">

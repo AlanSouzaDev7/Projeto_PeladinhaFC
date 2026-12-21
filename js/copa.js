@@ -263,7 +263,7 @@
     if (!j) return `<div class="card"><div class="empty" style="padding:40px">Jogo não encontrado nesta competição. <a href="#/copa/${id}/jogos" style="color:var(--ink)">Ver todos os jogos ›</a></div></div>`;
     const c = C[id], [e1, e2, e3] = corFaixa(id), fim = j.estado === "post", vivo = j.estado === "in", comecou = fim || vivo;
     const pc = j.casa.pen != null && j.fora.pen != null;
-    const drone = window.DRONE ? DRONE.html(j.local, j.local ? null : j.casa.clube) : "";
+    const drone = window.DRONE ? DRONE.html(j.local, j.local ? null : j.casa.clube, !!c.mundo) : "";
     const situacao = fim ? "Encerrado" : vivo ? `Ao vivo · ${esc(j.relogio || "")}` : "Não começou";
     // ida e volta: o confronto da chave que contém este jogo
     const conf = (D.chave || []).flatMap((f) => f.confrontos.map((x) => ({ ...x, fase: f.fase }))).find((x) => x.jogos?.map(String).includes(String(j.id)));
@@ -370,7 +370,7 @@
     if (id === "mundo" && window.MUNDO?.ids.length) return MUNDO.pagina();
     const c = C[id];
     if (!c) return `<div class="empty" style="padding:120px 0"><h1 class="display">Competição não encontrada</h1><p><a href="#/" style="color:var(--ink)">Voltar ao Brasileirão</a></p></div>`;
-    const abas = ABAS[c.tipo];
+    const abas = c.copa ? ABAS[c.tipo].filter(([k]) => k !== "titulos") : ABAS[c.tipo]; // copa de fora: sem o histórico de títulos
     if (aba !== "clube" && aba !== "jogo" && !(aba === "resumo" && c.tipo === "liga") && !abas.some(([k]) => k === aba)) aba = "geral";
     return `<div class="cp cp-${familia(id)}${c.tipo === "estadual" ? ` cp-est uf-${c.uf.toLowerCase()}` : ""}" data-copa="${id}" data-aba="${aba}" data-extra="${esc(extra || "")}" data-sub="${esc(sub || "")}">
       ${barra(id)}
@@ -567,11 +567,12 @@
   }
   function como(id, D) {
     const c = C[id];
-    if (c.mundo) return MUNDO.como(id, D).map((t) => `<li>${esc(t)}</li>`).join("");
+    if (c.mundo && !c.copa) return MUNDO.como(id, D).map((t) => `<li>${esc(t)}</li>`).join("");
     if (c.como) return c.como.map((t) => `<li>${esc(t)}</li>`).join("");
     // Copa do Brasil e estaduais: o formato sai dos próprios jogos da temporada
     return D.fases.map((f) => `<li><b>${esc(f.rotulo)}</b>: ${f.mata ? (f.idaVolta ? "mata-mata em ida e volta" : "mata-mata em jogo único") : "fase de pontos corridos"}${f.jogos ? ` · ${f.jogos} jogo${f.jogos > 1 ? "s" : ""}` : ""}</li>`).join("")
-      + (c.tipo === "mata" ? `<li>Empate no placar (ou no placar somado) vai para os pênaltis. Os grandes clubes entram nas fases seguintes, conforme o ranking e as vagas da Libertadores.</li>` : "");
+      + (c.copa ? `<li>Empate no placar (ou no placar somado) vai para a prorrogação ou direto aos pênaltis, conforme o regulamento de cada fase.</li>`
+        : c.tipo === "mata" ? `<li>Empate no placar (ou no placar somado) vai para os pênaltis. Os grandes clubes entram nas fases seguintes, conforme o ranking e as vagas da Libertadores.</li>` : "");
   }
 
   function geral(id, D) {
@@ -580,7 +581,7 @@
     const ult = D.jogos.filter((j) => j.estado === "post").slice(-8).reverse();
     const br = D.geral.filter((r) => r.clube && byId[r.clube]);
     const atual = D.chave.find((c) => c.fase === D.faseAtual) || D.chave[D.chave.length - 1];
-    const camp = D.campeao ? `<div class="card cp-camp"><div class="cp-camp-in">${escudo(D.campeao, 84)}<div><small>Campeão ${esc(D.temporada)}</small><b>${nomeT(D.campeao)}</b></div><button type="button" class="cp-taca" data-taca="${esc(D.id)}" data-nome="${esc(C[D.id]?.longo || D.nome)}" aria-label="Ver a taça em 3D" aria-haspopup="dialog">${emblema(D.id, 84)}</button></div></div>` : "";
+    const camp = D.campeao ? `<div class="card cp-camp"><div class="cp-camp-in">${escudo(D.campeao, 84)}<div><small>${D.rotuloCampeao || "Campeão"} ${esc(D.temporada)}</small><b>${nomeT(D.campeao)}</b></div><button type="button" class="cp-taca" data-taca="${esc(D.id)}" data-nome="${esc(C[D.id]?.longo || D.nome)}" aria-label="Ver a taça em 3D" aria-haspopup="dialog">${emblema(D.id, 84)}</button></div></div>` : "";
     return `<div class="grid-2 cp-grid">
       <div>
         ${camp}
@@ -629,7 +630,7 @@
       ${antes.map((c) => `<details class="card cp-antes"${c.fase === D.faseAtual ? " open" : ""}><summary class="card-h">${esc(c.fase)} <small>${c.confrontos.length} confrontos</small></summary><div class="cp-chave-g">${c.confrontos.map((x) => confronto(id, x)).join("")}</div></details>`).join("")}`;
   }
   function classificacao(id, D) {
-    const grupos = D.grupos.length ? `<div class="cp-grupos">${D.grupos.map((g) => `<div class="card cp-grupo"><div class="card-h">${esc(g.nome)}</div>${tabela(id, g.linhas, zonasDe(id), true)}</div>`).join("")}</div>${legendaDe(id)}` : "";
+    const grupos = D.grupos.length ? `<div class="cp-grupos">${D.grupos.map((g) => `<div class="card cp-grupo"><div class="card-h">${esc(g.nome)}</div>${tabela(id, g.linhas, D.zonas?.length ? zonaLiga(D) : zonasDe(id), true)}</div>`).join("")}</div>${D.zonas?.length ? legendaLiga(D) : legendaDe(id)}` : "";
     const lin = D.geral.filter((r) => r.j);
     return `${numeros(id, D)}${grupos}<div class="card"><div class="card-h">Classificação geral <small>todos os jogos da competição · 3 pontos por vitória</small></div>${tabela(id, lin, () => "")}
       <div class="source">Soma de todas as fases, para comparar a campanha de todos os clubes. Desempate: pontos, vitórias, saldo e gols pró. Fonte: ESPN${selo(D.validacao)}</div></div>`;
@@ -859,7 +860,7 @@
       for (const k of ESTADUAIS) carrega(k).then((D) => {
         const em = root.querySelector(`[data-est="${k}"]`);
         if (!em || !D) return;
-        em.innerHTML = D.campeao ? `Campeão: ${nomeT(D.campeao)}` : D.encerrado ? "Encerrado" : `Fase atual: ${esc(D.faseAtual || "—")}`;
+        em.innerHTML = D.campeao ? `${D.rotuloCampeao || "Campeão"}: ${nomeT(D.campeao)}` : D.encerrado ? "Encerrado" : `Fase atual: ${esc(D.faseAtual || "—")}`;
       });
       return;
     }
@@ -869,7 +870,7 @@
     const corpo = el.querySelector("[data-cp-corpo]");
     if (!D) { corpo.innerHTML = `<div class="card"><div class="empty" style="padding:40px">Dados da competição indisponíveis agora.</div></div>`; return; }
     const nClubes = D.participantes?.length || D.geral.length;
-    el.querySelector("[data-cp-fase]").innerHTML = `<span class="cp-fase-pill${D.encerrado ? " fim" : ""}">${D.encerrado ? (D.campeao ? `Campeão: ${nomeT(D.campeao)}` : "Encerrado") : `<i></i>${esc(C[id].tipo === "liga" && D.jogos.length ? rotulo(D, rodadaAtual(D)) : D.faseAtual || "")}`}</span><small>${D.jogos.length ? `${D.jogos.length} jogos · ` : ""}${nClubes} clubes</small>`;
+    el.querySelector("[data-cp-fase]").innerHTML = `<span class="cp-fase-pill${D.encerrado ? " fim" : ""}">${D.encerrado ? (D.campeao ? `${D.rotuloCampeao || "Campeão"}: ${nomeT(D.campeao)}` : "Encerrado") : `<i></i>${esc(C[id].tipo === "liga" && D.jogos.length ? rotulo(D, rodadaAtual(D)) : D.faseAtual || "")}`}</span><small>${D.jogos.length ? `${D.jogos.length} jogos · ` : ""}${nClubes} clubes</small>`;
     const linha = el.querySelector("[data-cp-linha]");
     if (linha) linha.innerHTML = linhaDoTempo(D);
     if (linha) centraliza(linha, linha.querySelector(".cp-f.atual") || [...linha.querySelectorAll(".cp-f.feita")].pop());

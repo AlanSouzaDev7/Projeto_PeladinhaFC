@@ -38,7 +38,7 @@
   const JOGO = ["chance", "torcida", "pressao", "pressao-card", "chutes", "chutes-card", "replay", "jogo-liga"];
   // com as ligas de fora ligadas, a página de clube também atende os clubes delas (js/clubes-ligas.js)
   const comLigas = (l) => (window.MUNDO?.ids.length ? [...l, "clube-liga", "clubes-ligas"] : l);
-  const precisa = (r) => (r.page === "clube" && r.tab === "mercado" ? comLigas(SO_JANELA) : r.page === "clube" ? comLigas(ROTAS.clube) : r.page === "copa" && r.tab === "jogo" ? [...JOGO, ...ROTAS.copa] : r.page === "copa" && r.id === "mundo" ? [] : ROTAS[r.page] || []);
+  const precisa = (r) => (r.page === "clube" && r.tab === "mercado" ? comLigas(SO_JANELA) : r.page === "clube" ? comLigas(ROTAS.clube) : r.page === "copa" && r.tab === "jogo" ? [...JOGO, ...ROTAS.copa, ...(window.MUNDO?.tem(r.id) ? ["estadios-mundo"] : [])] : r.page === "copa" && r.id === "mundo" ? [] : ROTAS[r.page] || []);
   const dadosDe = (r) => DADOS_DE[r.page] || [];
 
   const fontes = new Map([...document.querySelectorAll("script[data-mod]")].map((s) => [s.dataset.mod, s.getAttribute("src")]));
@@ -76,7 +76,7 @@
       const c = navigator.connection;
       if (c?.saveData || /2g|3g/.test(c?.effectiveType || "")) return;
       for (const [nome, src] of fontes) {
-        if (pedidos.has(nome) || /galeria|inglaterra|espanha|italia|alemanha|franca|portugal|arabia|eua|argentina|acesso-mundo/.test(nome)) continue; // liga de fora ainda desligada: não baixa
+        if (pedidos.has(nome) || /galeria|inglaterra|espanha|italia|alemanha|franca|portugal|arabia|eua|argentina|acesso-mundo|estadios-mundo/.test(nome)) continue; // liga de fora ainda desligada (e o catálogo grande de estádios de fora): não baixa
         const l = document.createElement("link");
         l.rel = "prefetch"; l.as = "script"; l.href = src;
         document.head.appendChild(l);

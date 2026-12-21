@@ -734,3 +734,8 @@
 .mt-topo { padding: 20px; display: flex; flex-wrap: wrap; gap: 14px 28px; align-items: center; justify-content: space-between; } .mt-topo h2 { margin: 0 0 4px; font: 900 clamp(20px, 2.6vw, 28px) / 1.1 var(--font-display); } .mt-topo p { margin: 0; color: var(--text-2); }
 .mt-chamada { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 16px 20px; margin-bottom: 18px; color: var(--text); text-decoration: none; } .mt-chamada span { display: grid; gap: 2px; } .mt-chamada small { color: var(--text-3); font-size: 13px; } .mt-chamada i { font-style: normal; font-size: 26px; color: var(--ink); }
 .mt-acoes { display: flex; flex-wrap: wrap; gap: 10px; } .mt-acoes .cp-dlg-b { text-decoration: none; }
+
+/* notícias do clube de fora (robôs de notícias): o fato confirmado em dois veículos vem no alto, com selo */
+.news .nc-fato a { border-left: 3px solid var(--accent); padding-left: 10px; }
+.news .nc-selo { display: inline-block; margin-bottom: 4px; padding: 2px 8px; border-radius: 999px; background: color-mix(in srgb, var(--accent) 18%, transparent); color: var(--text); font: 700 11.5px var(--font-label); letter-spacing: .02em; }
+.news .nc-rumor { font-style: normal; color: var(--text-3); border: 1px solid var(--line); border-radius: 6px; padding: 0 5px; font-size: 11px; }

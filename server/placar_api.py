@@ -828,6 +828,8 @@ import validacao_ge as VGE  # noqa: E402
 VGE.P = sys.modules[__name__]
 import escalacoes_comp as EC  # noqa: E402
 EC.P = sys.modules[__name__]
+import noticias_clubes as NCL  # noqa: E402
+NCL.P, NCL.LM, NCL.COMP = sys.modules[__name__], LM, COMP
 import tecnicos_api as TECN  # noqa: E402
 TECN.P = sys.modules[__name__]
 import escudos as ESC  # noqa: E402
@@ -872,8 +874,13 @@ def update_tecnicos():
 
 
 def update_ligas_mundo():
-    """Ligas de fora do Brasil (server/ligas_mundo.py): grava dados/ligas/ direto; uma liga que falhar não para as outras."""
+    """Ligas de fora do Brasil (server/ligas_mundo.py): grava dados/ligas/ direto; uma liga que falhar não para as outras.
+    Depois, os robôs de notícias de cada clube (server/noticias_clubes.py), em rodízio e com tempo máximo por rodada."""
     LM.atualizar()
+    try:
+        NCL.atualizar()
+    except Exception as ex:
+        log("falha nas notícias dos clubes", ex)
 
 
 def update_competicoes():

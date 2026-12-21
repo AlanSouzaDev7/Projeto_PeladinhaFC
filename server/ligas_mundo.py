@@ -424,6 +424,163 @@ def montar(lid):
 
 
 # ---------------------------------------------------------------------------
+# Copas e torneios de cada país e os continentais: mesmas peças das copas brasileiras (js/copa.js: grupos, chaveamento
+# com ida e volta e pênaltis, artilharia, ao vivo). Ficam fora de LIGAS de propósito: os clubes pequenos de uma copa
+# (os amadores da FA Cup) não viram clubes do site; aparecem nos jogos com o nome e o escudo da ESPN.
+# tipo: "mata" (só mata-mata), "copa" (grupos ou fase de liga e depois mata-mata). pais: o id de js/ligas.js.
+# Conferido na ESPN em 21/12/2026 (Taça da Liga de Portugal e as supercopas de Portugal e da Arábia: a ESPN não tem).
+# ---------------------------------------------------------------------------
+# fase de liga das copas da UEFA (desde 2024/25): 1º ao 8º direto às oitavas, 9º ao 24º no playoff, 25º ao 36º fora
+FASE_LIGA_UEFA = [[1, 8, "acesso", "Direto às oitavas"], [9, 24, "pre", "Playoff do mata-mata"], [25, 36, "queda", "Eliminados"]]
+COPAS = {
+    "fa-cup": {"lg": "eng.fa", "nome": "FA Cup", "pais": "inglaterra", "tipo": "mata", "busca": "FA Cup"},
+    "copa-da-liga-inglesa": {"lg": "eng.league_cup", "nome": "Copa da Liga Inglesa", "pais": "inglaterra", "tipo": "mata", "busca": "Copa da Liga Inglesa"},
+    "efl-trophy": {"lg": "eng.trophy", "nome": "EFL Trophy", "pais": "inglaterra", "tipo": "copa", "busca": "EFL Trophy"},
+    "community-shield": {"lg": "eng.charity", "nome": "Community Shield", "pais": "inglaterra", "tipo": "mata", "busca": "Community Shield"},
+    "copa-do-rei": {"lg": "esp.copa_del_rey", "nome": "Copa do Rei", "pais": "espanha", "tipo": "mata", "busca": "Copa do Rei"},
+    "supercopa-da-espanha": {"lg": "esp.super_cup", "nome": "Supercopa da Espanha", "pais": "espanha", "tipo": "mata", "busca": "Supercopa da Espanha"},
+    "copa-da-italia": {"lg": "ita.coppa_italia", "nome": "Copa da Itália", "pais": "italia", "tipo": "mata", "busca": "Copa da Itália"},
+    "supercopa-italiana": {"lg": "ita.super_cup", "nome": "Supercopa Italiana", "pais": "italia", "tipo": "mata", "busca": "Supercopa Italiana"},
+    "copa-da-alemanha": {"lg": "ger.dfb_pokal", "nome": "Copa da Alemanha", "pais": "alemanha", "tipo": "mata", "busca": "Copa da Alemanha"},
+    "supercopa-da-alemanha": {"lg": "ger.super_cup", "nome": "Supercopa da Alemanha", "pais": "alemanha", "tipo": "mata", "busca": "Supercopa da Alemanha"},
+    "playoff-bundesliga": {"lg": "ger.playoff.relegation", "nome": "Playoff da Bundesliga", "pais": "alemanha", "tipo": "mata", "busca": "playoff Bundesliga"},
+    "playoff-2-bundesliga": {"lg": "ger.2.promotion.relegation", "nome": "Playoff da 2. Bundesliga", "pais": "alemanha", "tipo": "mata", "busca": "playoff 2. Bundesliga"},
+    "copa-da-franca": {"lg": "fra.coupe_de_france", "nome": "Copa da França", "pais": "franca", "tipo": "mata", "busca": "Copa da França"},
+    "supercopa-da-franca": {"lg": "fra.super_cup", "nome": "Supercopa da França", "pais": "franca", "tipo": "mata", "busca": "Supercopa da França"},
+    "playoff-ligue-1": {"lg": "fra.1.promotion.relegation", "nome": "Playoff da Ligue 1", "pais": "franca", "tipo": "mata", "busca": "playoff Ligue 1"},
+    "taca-de-portugal": {"lg": "por.taca.portugal", "nome": "Taça de Portugal", "pais": "portugal", "tipo": "mata", "busca": "Taça de Portugal"},
+    "playoff-liga-portugal": {"lg": "por.1.promotion.relegation", "nome": "Playoff da Liga Portugal", "pais": "portugal", "tipo": "mata", "busca": "playoff Liga Portugal"},
+    "copa-do-rei-saudita": {"lg": "ksa.kings.cup", "nome": "Copa do Rei Saudita", "pais": "arabia-saudita", "tipo": "mata", "busca": "Copa do Rei Saudita"},
+    "us-open-cup": {"lg": "usa.open", "nome": "US Open Cup", "pais": "estados-unidos", "tipo": "mata", "busca": "US Open Cup"},
+    "leagues-cup": {"lg": "concacaf.leagues.cup", "nome": "Leagues Cup", "pais": "estados-unidos", "tipo": "copa", "busca": "Leagues Cup"},
+    "copa-argentina": {"lg": "arg.copa", "nome": "Copa Argentina", "pais": "argentina", "tipo": "mata", "busca": "Copa Argentina"},
+    "supercopa-argentina": {"lg": "arg.supercopa", "nome": "Supercopa Argentina", "pais": "argentina", "tipo": "mata", "busca": "Supercopa Argentina"},
+    "trofeu-dos-campeoes": {"lg": "arg.trofeo_de_la_campeones", "nome": "Troféu dos Campeões", "pais": "argentina", "tipo": "mata", "busca": "Trofeo de Campeones"},
+    "supercopa-internacional": {"lg": "arg.supercopa.internacional", "nome": "Supercopa Internacional", "pais": "argentina", "tipo": "mata", "busca": "Supercopa Internacional"},
+    "champions-league": {"zonas": FASE_LIGA_UEFA, "lg": "uefa.champions", "nome": "Champions League", "pais": "europa", "tipo": "copa", "busca": "Champions League"},
+    "europa-league": {"zonas": FASE_LIGA_UEFA, "lg": "uefa.europa", "nome": "Europa League", "pais": "europa", "tipo": "copa", "busca": "Europa League"},
+    "conference-league": {"zonas": FASE_LIGA_UEFA, "lg": "uefa.europa.conf", "nome": "Conference League", "pais": "europa", "tipo": "copa", "busca": "Conference League"},
+    "supercopa-da-uefa": {"lg": "uefa.super_cup", "nome": "Supercopa da UEFA", "pais": "europa", "tipo": "mata", "busca": "Supercopa da UEFA"},
+    "pre-champions": {"lg": "uefa.champions_qual", "nome": "Qualificatória da Champions", "pais": "europa", "tipo": "mata", "busca": "qualificatória Champions League"},
+    "pre-europa-league": {"lg": "uefa.europa_qual", "nome": "Qualificatória da Europa League", "pais": "europa", "tipo": "mata", "busca": "qualificatória Europa League"},
+    "pre-conference": {"lg": "uefa.europa.conf_qual", "nome": "Qualificatória da Conference", "pais": "europa", "tipo": "mata", "busca": "qualificatória Conference League"},
+    "concacaf-champions-cup": {"lg": "concacaf.champions", "nome": "Concacaf Champions Cup", "pais": "concacaf", "tipo": "mata", "busca": "Concacaf Champions Cup"},
+    "intercontinental-fifa": {"lg": "fifa.intercontinental_cup", "nome": "Copa Intercontinental", "pais": "fifa", "tipo": "mata", "busca": "Copa Intercontinental FIFA"},
+}
+
+
+# nomes das fases das copas (o slug da ESPN, sem o ano): as europeias e as copas nacionais usam rodadas numeradas
+ORDINAL = {"first": 1, "1st": 1, "second": 2, "2nd": 2, "third": 3, "3rd": 3, "fourth": 4, "4th": 4, "fifth": 5, "5th": 5, "sixth": 6, "6th": 6,
+           "seventh": 7, "7th": 7, "eighth": 8, "8th": 8, "ninth": 9, "9th": 9}
+COPA_FASE = {"league-phase": "Fase de liga", "group-stage": "Fase de grupos", "round-of-128": "64 avos de final", "round-of-64": "32 avos de final",
+             "round-of-32": "16 avos de final", "round-of-16": "Oitavas de final", "knockout-round-playoffs": "Playoff do mata-mata", "playoffs": "Playoff", "preliminary-round": "Fase preliminar", "qualifying-round": "Fase preliminar", "round-one": "1ª fase",
+             "playoff-round": "Playoff", "play-off-round": "Playoff", "quarterfinals": "Quartas de final", "semifinals": "Semifinal", "final": "Final",
+             "3rd-place-match": "Disputa do 3º lugar", "third-place": "Disputa do 3º lugar"}
+
+
+def fase_copa(slug):
+    s = re.sub(r"^\d{4}(-\d{2,4})?-", "", str(slug or "").lower())
+    if s in COPA_FASE:
+        return COPA_FASE[s]
+    m = re.match(r"^(\w+)-(round|qualifying-round|qualifying)$", s)
+    if m and m.group(1) in ORDINAL:
+        return f"{ORDINAL[m.group(1)]}ª {'fase preliminar' if 'qualifying' in m.group(2) else 'fase'}"
+    if re.search(r"super-?cop|supercup|super-cup|shield|trophy|trofeo|charity", s):  # supercopa de jogo único
+        return "Final"
+    return nome_fase(slug)
+
+
+def montar_copa(cid):
+    """Copa ou torneio: jogos do mês (coleta), fases tiradas dos próprios jogos, grupos e chaveamento como nas copas do Brasil."""
+    c = COPAS[cid]
+    jogos, cores, _ = coleta(cid, c["lg"])
+    jogos = [j for j in jogos if not any(re.match(r"^(TBD|TBA)( |$)", j[k]["nome"] or "") for k in ("casa", "fora"))]
+    if not jogos:
+        raise ValueError("copa sem jogos na temporada")
+    for j in jogos:
+        j["faseNome"] = fase_copa(j["fase"]) if j.get("fase") else "Final"
+        COMP.acerta_lances(j)
+        j.pop("lg", None)
+        if j.get("grupo"):
+            j["grupo"] = COMP.nome_grupo(j["grupo"])
+    # mata-mata pelos próprios jogos: numa fase eliminatória cada clube joga no máximo 2 vezes (ida e volta)
+    por_fase = {}
+    for j in jogos:
+        por_fase.setdefault(j["fase"], []).append(j)
+    for slug, js in por_fase.items():
+        cont = {}
+        for j in js:
+            for x in (j["casa"]["id"], j["fora"]["id"]):
+                cont[x] = cont.get(x, 0) + 1
+        mata = max(cont.values()) <= 2 and not re.search(r"group|league|regular|relegation-stage", slug or "")
+        for j in js:
+            j["mata"] = mata
+    vistos = {}
+    for j in jogos:
+        f = vistos.setdefault(j["faseNome"], {"rotulo": j["faseNome"], "ini": j["data"], "fim": j["data"], "detalhe": "", "jogos": 0, "mata": j["mata"]})
+        f["ini"], f["fim"], f["jogos"] = min(f["ini"], j["data"]), max(f["fim"], j["data"]), f["jogos"] + 1
+    fases = sorted(vistos.values(), key=lambda f: (f["ini"], f["fim"]))
+    for f in fases:
+        pares = {}
+        for j in jogos:
+            if j["faseNome"] == f["rotulo"]:
+                k = tuple(sorted((j["casa"]["id"], j["fora"]["id"])))
+                pares[k] = pares.get(k, 0) + 1
+        f["idaVolta"] = bool(pares) and f["mata"] and max(pares.values()) >= 2
+    grupos = []
+    if c["tipo"] == "copa" and any(not j["mata"] for j in jogos):
+        grupos = COMP.tabelas(c["lg"], [j for j in jogos if not j["mata"]])
+        for g in grupos:
+            g["nome"] = "Fase de liga" if any(j["fase"] and "league-phase" in j["fase"] for j in jogos) and len(grupos) == 1 else COMP.nome_grupo(g["nome"])
+    ch = COMP.chave(jogos, fases)
+    hoje = _hoje()
+    todos_post = all(j["estado"] == "post" for j in jogos)
+    final = next((x for x in reversed(ch) if x["fase"] == "Final" and x["confrontos"]), None) or (ch[-1] if ch and len(ch[-1]["confrontos"]) == 1 else None)
+    # encerrada: final decidida, ou nada mais marcado há mais de 45 dias (as qualificatórias não têm final). Sem isso a
+    # Conference League apareceria "encerrada" entre a fase de liga e o mata-mata, que a ESPN só publica com os sorteados.
+    decidida = bool(final) and bool(final["confrontos"][-1].get("vencedor")) and max(j["data"] for j in jogos if j["id"] in final["confrontos"][-1]["jogos"]) == jogos[-1]["data"]
+    encerrado = todos_post and (decidida or jogos[-1]["data"] < _hoje(-24 * 45))
+    campeao = None
+    if encerrado and final:
+        v = final["confrontos"][-1].get("vencedor")
+        campeao = next(({k: x.get(k) for k in ("id", "clube", "nome", "logo")} for x in (final["confrontos"][-1]["a"], final["confrontos"][-1]["b"]) if x["id"] == v), None)
+    ids = {x["id"] for j in jogos for x in (j["casa"], j["fora"])}
+    datas = [j["data"] for j in jogos]
+    a, b = datas[0][:4], datas[-1][:4]
+    atual = next((f["rotulo"] for f in fases if f["fim"] >= hoje), f"{fases[-1]['rotulo']} · próxima fase a definir" if todos_post else fases[-1]["rotulo"])
+    return {"id": cid, "nome": c["nome"], "tipo": c["tipo"], "copa": True, "mundo": True, "pais": c["pais"], "lg": c["lg"], "temporada": a if a == b else f"{a}/{b[2:]}",
+            "inicio": datas[0], "zonas": c.get("zonas") or [], "rotulos": {}, "cores": {k: v for k, v in cores.items() if k in ids},
+            "updated": time.strftime("%d/%m/%Y às %H:%M", time.gmtime(_agora() - 3 * 3600)), "lido": int(_agora()), "aoVivo": True, "fases": fases,
+            "faseAtual": "Encerrado" if encerrado else atual, "encerrado": encerrado, "campeao": campeao, **({"rotuloCampeao": "Vencedor"} if cid.startswith("playoff") else {}), "jogos": jogos, "grupos": grupos, "chave": ch,
+            "geral": COMP.classificar(jogos), "artilharia": COMP.artilharia(jogos), "noticias": COMP.noticias(c.get("busca") or c["nome"]),
+            "fonte": "ESPN (jogos, tabelas, gols e cartões) · Google Notícias (manchetes)"}
+
+
+def atualizar_copas(so=None):
+    n = 0
+    for cid in so or COPAS:
+        pub = publicado(cid)
+        if not so and not precisa(pub):
+            continue
+        try:
+            d = montar_copa(cid)
+            if fica_a_anterior(d, pub):
+                continue
+            if pub.get("inicio") == d["inicio"] and len(d["jogos"]) < 0.9 * len(pub.get("jogos") or []):
+                raise ValueError(f"{len(d['jogos'])} jogos, e o publicado tem {len(pub['jogos'])}: mantido o publicado")
+            if not d["noticias"]:
+                d["noticias"] = pub.get("noticias") or []
+            escudos(d)
+            nomes(d)
+            grava(cid, d)
+            n += 1
+        except Exception as ex:
+            P.log("copa", cid, ex)
+    P.log(f"copas do mundo: {n} atualizada(s)")
+    return n
+
+
+# ---------------------------------------------------------------------------
 # Escalações (súmula do último jogo) e elencos
 # ---------------------------------------------------------------------------
 def escalacoes(lid, d, anterior):
@@ -658,7 +815,8 @@ def _evento_cal(ev, tid, ids, comp_liga, lg_liga):
     L = ev.get("league") or {}
     lg = L.get("slug") or ""
     nome = L.get("abbreviation") or L.get("name") or ""
-    comp = comp_liga if lg == lg_liga else COMPS_PT.get(nome, P.clean_text(nome, 40))
+    copa = next((v["nome"] for v in COPAS.values() if v["lg"] == lg), None)  # copas do site: o mesmo nome da página delas
+    comp = comp_liga if lg == lg_liga else copa or COMPS_PT.get(nome, P.clean_text(nome, 40))
     sc = lambda x: COMP._num((x.get("score") or {}).get("value") if isinstance(x.get("score"), dict) else x.get("score"))
     t = ele.get("team") or {}
     e = {"id": str(ev.get("id")), "lg": lg, "date": data, "time": hora if c.get("timeValid", True) is not False else None, "comp": comp, "stage": "",
@@ -924,6 +1082,8 @@ def atualizar(so=None):
             except Exception as ex:
                 P.log("liga", lid, "dados do site", ex)
     P.log(f"ligas do mundo: {n} atualizada(s)")
+    if not so:
+        atualizar_copas()
     return n
 
 
@@ -931,4 +1091,8 @@ if __name__ == "__main__":  # python -X utf8 server/ligas_mundo.py premier-leagu
     import placar_api
     P = placar_api
     COMP.P = EC.P = placar_api
-    atualizar([x for x in sys.argv[1:] if x in LIGAS] or list(LIGAS))
+    pedidas = sys.argv[1:]
+    if any(x in COPAS for x in pedidas):
+        atualizar_copas([x for x in pedidas if x in COPAS])
+    if not pedidas or any(x in LIGAS for x in pedidas):
+        atualizar([x for x in pedidas if x in LIGAS] or list(LIGAS))

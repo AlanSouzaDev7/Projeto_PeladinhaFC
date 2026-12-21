@@ -114,4 +114,37 @@ L._reservados = lambda: set()
 _ids = L.ids_do_site()
 L.publicado, L._reservados = _pub, _res
 caso("ids: nome longo corta no fim de uma palavra", _ids.get("17830") == "colorado-springs-switchbacks")
+
+# 8) copas: nomes das fases e quando a copa está encerrada (sem internet: a coleta é trocada por uma lista fixa)
+caso("copas: fases em português", [L.fase_copa(x) for x in ("2026-27-round-of-32", "5th-round", "eighth-round", "league-phase", "2026-italian-supercoppa", "preliminary-round", "semifinals")]
+     == ["16 avos de final", "5ª fase", "8ª fase", "Fase de liga", "Final", "Fase preliminar", "Semifinal"])
+caso("copas: cada uma com país, tipo e código da ESPN", all(v["tipo"] in ("mata", "copa") and v["lg"] and v["pais"] for v in L.COPAS.values()))
+js_mundo = open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "js", "mundo.js"), encoding="utf-8").read()
+no_mundo = dict(re.findall(r'"([a-z0-9-]+)": \["[^"]+", "[a-z-]+", "(?:mata|copa)", "([a-z0-9._]+)"', js_mundo))
+caso("copas: as do robô são as do site, com o mesmo código da ESPN", no_mundo == {k: v["lg"] for k, v in L.COPAS.items()})
+
+
+def com_jogos(js):
+    L.coleta = lambda cid, lg: (js, {}, (js[0]["data"], js[-1]["data"]))
+    L.COMP.noticias = lambda *_: []
+    L.COMP.tabelas = lambda lg, jogos: []
+    return L.montar_copa("fa-cup")
+
+
+def mj(i, casa, fora, data, fase, gc, gf, estado="post"):
+    j = jogo(i, casa, fora, data, estado)
+    j.update({"fase": fase, "lances": [], "grupo": None})
+    j["casa"].update({"gols": gc, "pen": None, "venceu": gc > gf, "clube": None, "abrev": casa, "logo": None})
+    j["fora"].update({"gols": gf, "pen": None, "venceu": gf > gc, "clube": None, "abrev": fora, "logo": None})
+    return j
+
+
+_col, _not, _tab = L.coleta, L.COMP.noticias, L.COMP.tabelas
+L._hoje = lambda desloca_h=0: "2026-12-20" if not desloca_h else ("2027-01-04" if desloca_h > 0 else "2026-11-05")
+d = com_jogos([mj(1, "a", "b", "2026-12-01", "semifinals", 2, 0), mj(2, "c", "d", "2026-12-01", "semifinals", 1, 0), mj(3, "a", "c", "2026-12-14", "final", 1, 3)])
+caso("copa com final decidida: encerrada, campeão é quem venceu a final", d["encerrado"] and d["campeao"]["id"] == "c" and d["fases"][-1]["rotulo"] == "Final")
+d = com_jogos([mj(1, "a", "b", "2026-12-10", "league-phase", 1, 0), mj(2, "a", "c", "2026-12-14", "league-phase", 1, 1), mj(3, "b", "c", "2026-12-17", "league-phase", 0, 2),
+               mj(4, "c", "a", "2026-12-17", "league-phase", 0, 0)])
+caso("copa parada entre fases (mata-mata ainda sem sorteio): não aparece encerrada", not d["encerrado"] and "a definir" in d["faseAtual"])
+L.coleta, L.COMP.noticias, L.COMP.tabelas = _col, _not, _tab
 print(f"\n{ok} casos das ligas de fora passaram")

@@ -82,9 +82,12 @@ jobs:
       - name: API do mercado, das fotos e das escalações
         timeout-minutes: 5
         run: python -X utf8 tests/mercado_api.py
-      - name: Ligas de fora do Brasil (rodadas, vagas, fases e troca de temporada)
+      - name: Ligas e copas de fora do Brasil (rodadas, vagas, fases e troca de temporada)
         timeout-minutes: 2
         run: python -X utf8 tests/ligas_mundo_casos.py
+      - name: Robôs de notícias dos clubes (assunto, rumor, homônimos e fatos confirmados)
+        timeout-minutes: 2
+        run: python -X utf8 tests/noticias_clubes_casos.py
       - name: API das competições
         timeout-minutes: 3
         run: python -X utf8 tests/competicoes_api.py
