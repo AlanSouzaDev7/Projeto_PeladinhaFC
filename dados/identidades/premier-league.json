@@ -102,6 +102,230 @@
     ],
     "historia": "O galo com esporas vem do nome do clube, Hotspur, e Spurs quer dizer esporas. Amanhece no norte de Londres, o galo canta no alto do telhado e as penas brancas giram até formar o escudo."
    }
+  },
+  "bournemouth": {
+   "fundacao": "1899",
+   "fontes": {
+    "clube": "https://en.wikipedia.org/wiki/AFC_Bournemouth",
+    "recordes": "https://en.wikipedia.org/wiki/List_of_AFC_Bournemouth_records_and_statistics"
+   },
+   "cena": {
+    "tipo": "pomar na falésia",
+    "elementos": [
+     "cerejeiras",
+     "pôr do sol no mar",
+     "pétalas"
+    ],
+    "historia": "O apelido Cherries vem do pomar de cerejeiras que ficava ao lado do velho estádio Dean Court, na costa sul da Inglaterra. Na falésia ao pôr do sol, as pétalas voam sobre o mar, uma cereja cai do galho e voa até virar o escudo."
+   }
+  },
+  "aston-villa": {
+   "fundacao": "1874",
+   "fontes": {
+    "clube": "https://en.wikipedia.org/wiki/Aston_Villa_F.C.",
+    "recordes": "https://en.wikipedia.org/wiki/List_of_Aston_Villa_F.C._records_and_statistics"
+   },
+   "cena": {
+    "tipo": "taco de críquete",
+    "elementos": [
+     "capela de Villa Cross",
+     "wicket",
+     "bola de críquete"
+    ],
+    "historia": "O clube foi fundado em 1874 por jogadores de críquete da capela metodista de Villa Cross, em Birmingham, que queriam um esporte para o inverno. No gramado diante da capela, o taco rebate a bola, que sobe brilhando até o escudo."
+   }
+  },
+  "brentford": {
+   "fundacao": "1889",
+   "fontes": {
+    "clube": "https://en.wikipedia.org/wiki/Brentford_F.C.",
+    "recordes": "https://en.wikipedia.org/wiki/List_of_Brentford_F.C._records_and_statistics"
+   },
+   "cena": {
+    "tipo": "colmeia do Tâmisa",
+    "elementos": [
+     "colmeia de palha",
+     "enxame em espiral",
+     "margem do rio"
+    ],
+    "historia": "O apelido Bees nasceu de um grito de estudantes, 'Buck up Bees', e virou a marca do clube da beira do Tâmisa. A colmeia de palha acorda, o enxame sobe em espiral sobre o rio e uma abelha leva o escudo."
+   }
+  },
+  "brighton": {
+   "fundacao": "1901",
+   "fontes": {
+    "clube": "https://en.wikipedia.org/wiki/Brighton_&_Hove_Albion_F.C.",
+    "recordes": "https://en.wikipedia.org/wiki/List_of_Brighton_&_Hove_Albion_F.C._records_and_statistics"
+   },
+   "cena": {
+    "tipo": "gaivota sobre o píer",
+    "elementos": [
+     "píer iluminado",
+     "mar ao entardecer",
+     "gaivota"
+    ],
+    "historia": "O apelido Seagulls vem das gaivotas da costa de Brighton, cidade conhecida pelo píer à beira-mar. No fim de tarde, com as luzes do píer acesas, a gaivota cruza o mar e sobe até virar o escudo."
+   }
+  },
+  "coventry-city": {
+   "fundacao": "1883",
+   "fontes": {
+    "clube": "https://en.wikipedia.org/wiki/Coventry_City_F.C.",
+    "recordes": "https://en.wikipedia.org/wiki/List_of_Coventry_City_F.C._records_and_statistics"
+   },
+   "cena": {
+    "tipo": "três agulhas",
+    "elementos": [
+     "torres da cidade",
+     "céu azul",
+     "raio de sol"
+    ],
+    "historia": "Coventry é conhecida como a cidade das três agulhas, pelas torres de suas igrejas, e o clube é o Sky Blues, o azul-celeste. Sob as nuvens, a agulha mais alta acende e o raio de sol corre até o escudo."
+   }
+  },
+  "crystal-palace": {
+   "fundacao": "1905",
+   "fontes": {
+    "clube": "https://en.wikipedia.org/wiki/Crystal_Palace_F.C.",
+    "recordes": "https://en.wikipedia.org/wiki/List_of_Crystal_Palace_F.C._records_and_statistics"
+   },
+   "cena": {
+    "tipo": "palácio de vidro",
+    "elementos": [
+     "nave de ferro e vidro",
+     "fogos de artifício",
+     "noite"
+    ],
+    "historia": "O nome vem do Palácio de Cristal, o enorme prédio de ferro e vidro da Exposição de 1851, levado para o sul de Londres, onde o clube nasceu. A nave de vidro acende na noite, os fogos sobem e o último vira o escudo."
+   }
+  },
+  "everton": {
+   "fundacao": "1878",
+   "fontes": {
+    "clube": "https://en.wikipedia.org/wiki/Everton_F.C.",
+    "recordes": "https://en.wikipedia.org/wiki/List_of_Everton_F.C._records_and_statistics"
+   },
+   "cena": {
+    "tipo": "loja de caramelos",
+    "elementos": [
+     "vitrine acesa",
+     "caramelos embrulhados",
+     "neve fina"
+    ],
+    "historia": "O apelido Toffees vem das lojas de caramelos do bairro de Everton, em Liverpool, como a de Mother Noblett, perto do primeiro campo do clube. A vitrine da loja acende na noite fria e um caramelo voa até o escudo."
+   }
+  },
+  "fulham": {
+   "fundacao": "1879",
+   "fontes": {
+    "clube": "https://en.wikipedia.org/wiki/Fulham_F.C.",
+    "recordes": "https://en.wikipedia.org/wiki/List_of_Ipswich_Town_F.C._records_and_statistics"
+   },
+   "cena": {
+    "tipo": "chalé e regata",
+    "elementos": [
+     "chalé à beira do rio",
+     "barco de remo",
+     "gota d'água"
+    ],
+    "historia": "O estádio Craven Cottage leva o nome de um chalé de caça à beira do Tâmisa, e o apelido Cottagers vem daí; o trecho do rio é o das regatas de remo de Londres. O barco passa diante do chalé e o remo levanta a gota que vira o escudo."
+   }
+  },
+  "hull-city": {
+   "fundacao": "1904",
+   "fontes": {
+    "clube": "https://en.wikipedia.org/wiki/Hull_City_A.F.C.",
+    "recordes": "https://en.wikipedia.org/wiki/List_of_Hull_City_A.F.C._records_and_statistics"
+   },
+   "cena": {
+    "tipo": "traineiras e farol",
+    "elementos": [
+     "ponte pênsil do Humber",
+     "traineiras",
+     "luz do farol"
+    ],
+    "historia": "Hull é um porto de pesca histórico no estuário do Humber, cruzado por uma das maiores pontes pênseis do mundo; o clube é o Tigers, de âmbar e preto. As traineiras voltam ao anoitecer e a luz do farol corre até o escudo."
+   }
+  },
+  "ipswich-town": {
+   "fundacao": "1878",
+   "fontes": {
+    "clube": "https://en.wikipedia.org/wiki/Ipswich_Town_F.C.",
+    "recordes": "https://en.wikipedia.org/wiki/List_of_Ipswich_Town_F.C._records_and_statistics"
+   },
+   "cena": {
+    "tipo": "trator ao amanhecer",
+    "elementos": [
+     "campo arado",
+     "trator azul",
+     "sol nascente"
+    ],
+    "historia": "O apelido Tractor Boys vem do interior agrícola de Suffolk, em volta de Ipswich. O trator azul ara o campo ao amanhecer, o sol nasce atrás dos sulcos e sobe até virar o escudo."
+   }
+  },
+  "leeds": {
+   "fundacao": "1919",
+   "fontes": {
+    "clube": "https://en.wikipedia.org/wiki/Leeds_United_F.C.",
+    "recordes": "https://en.wikipedia.org/wiki/List_of_Leeds_United_F.C._records_and_statistics"
+   },
+   "cena": {
+    "tipo": "pavão",
+    "elementos": [
+     "cauda aberta",
+     "torres de luz",
+     "pena que se solta"
+    ],
+    "historia": "Um dos apelidos do Leeds United é Peacocks, de um pub chamado The Old Peacock ao lado de Elland Road, onde o clube joga. Diante das torres de luz do estádio, o pavão abre a cauda e uma pena se solta e voa até o escudo."
+   }
+  },
+  "newcastle": {
+   "fundacao": "1881",
+   "fontes": {
+    "clube": "https://en.wikipedia.org/wiki/Newcastle_United_F.C.",
+    "recordes": "https://en.wikipedia.org/wiki/List_of_Newcastle_United_F.C._records_and_statistics"
+   },
+   "cena": {
+    "tipo": "pegas sobre o Tyne",
+    "elementos": [
+     "ponte em arco do Tyne",
+     "bando de pegas",
+     "rio"
+    ],
+    "historia": "O apelido Magpies, as pegas, vem das listras preto e branco da camisa; o símbolo da cidade é a ponte em arco sobre o rio Tyne. O bando de pegas cruza a ponte e uma delas leva o escudo."
+   }
+  },
+  "nottingham-forest": {
+   "fundacao": "1865",
+   "fontes": {
+    "clube": "https://en.wikipedia.org/wiki/Nottingham_Forest_F.C.",
+    "recordes": "https://en.wikipedia.org/wiki/List_of_Nottingham_Forest_F.C._records_and_statistics"
+   },
+   "cena": {
+    "tipo": "flecha de Sherwood",
+    "elementos": [
+     "carvalhos de Sherwood",
+     "vaga-lumes",
+     "arco e flecha"
+    ],
+    "historia": "Nottingham é a terra da lenda de Robin Hood, o arqueiro da floresta de Sherwood, e o clube leva floresta no nome. Na mata à noite, o arco se curva e a flecha voa até o escudo."
+   }
+  },
+  "sunderland": {
+   "fundacao": "1879",
+   "fontes": {
+    "clube": "https://en.wikipedia.org/wiki/Sunderland_A.F.C.",
+    "recordes": "https://en.wikipedia.org/wiki/List_of_Sunderland_A.F.C._records_and_statistics"
+   },
+   "cena": {
+    "tipo": "estaleiro do Wear",
+    "elementos": [
+     "guindaste vermelho",
+     "casco no dique",
+     "fagulhas de solda"
+    ],
+    "historia": "Sunderland foi um dos maiores centros de construção naval do mundo, às margens do rio Wear; o clube é o Black Cats. No estaleiro à noite, o guindaste vermelho ergue a peça de aço em brasa, que vira o escudo."
+   }
   }
  }
 }

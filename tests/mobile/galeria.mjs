@@ -25,7 +25,7 @@ for (const [tela, vp, rm] of [["PC", { viewport: { width: 1366, height: 900 } },
     if (r.cores < 8 || !r.gol || r.larg || /undefined|NaN|null/.test(r.texto)) falhas.push(`${id}: ${r.cores} cores${r.gol ? "" : ", sem GOL!"}${r.larg ? ", vaza" : ""}`);
     if (process.env.FOTOS) await p.screenshot({ path: `${process.env.FOTOS}/gl-${tela}-${id}.png` });
   }
-  ok(!falhas.length, `${tela} · 6 clubes com cena, GOL! e ficha`, falhas.join(" | ")); ok(!erros.length, `${tela} · sem erros de JavaScript`, erros[0]); await ctx.close();
+  ok(!falhas.length, `${tela} · ${await p.evaluate(() => Object.keys(CLUBES_INGLATERRA).length)} clubes com cena, GOL! e ficha`, falhas.join(" | ")); ok(!erros.length, `${tela} · sem erros de JavaScript`, erros[0]); await ctx.close();
 }
 await b.close();
 console.log(`\n${res.filter(Boolean).length} de ${res.length} conferências passaram`);

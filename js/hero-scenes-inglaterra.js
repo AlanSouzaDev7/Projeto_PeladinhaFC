@@ -9,7 +9,7 @@
   const K = window.HERO_SCENES?.kit;
   if (!K?.pecas) return;
   const { clamp, lerp, span, ease, rand } = K;
-  const { sky, glow, starfield, stars, waves, shimmer, sun, bird, rooster, particles, raios, nevoa, toCrest, reg } = K.pecas;
+  const { sky, glow, starfield, stars, waves, shimmer, sun, bird, rooster, particles, raios, nevoa, toCrest, reg, ridge, drawRidge } = K.pecas;
   const TAU = Math.PI * 2, fim = (t, a = 4.6, b = 5.1) => 1 - span(t, a, b);
   const tam = (w, h) => Math.min(h / 330, w / 560); // a cena acompanha a faixa; só a chegada acompanha o escudo (L.cs)
   const bloco = (ctx, x, y, w, h, cor) => { ctx.fillStyle = cor; ctx.fillRect(x, y, w, h); };
@@ -274,6 +274,323 @@
         ctx.save(); ctx.globalAlpha = clamp(q * 5) * fim(t, 4.8, 5.8); ctx.translate(x, y); ctx.rotate(ang + Math.sin(t * 2 + p.p) * 0.6); ctx.scale(p.s * s, p.s * s);
         ctx.fillStyle = "#fff"; ctx.beginPath(); ctx.moveTo(-17, 0); ctx.quadraticCurveTo(-3, -8, 17, 0); ctx.quadraticCurveTo(-3, 8, -17, 0); ctx.fill(); ctx.strokeStyle = "#9aa6c8"; ctx.lineWidth = 1; ctx.beginPath(); ctx.moveTo(-21, 0); ctx.lineTo(13, 0); ctx.stroke(); ctx.restore();
       }
+    },
+  });
+
+  /* ======================================================================
+     Lote 2 da Premier League: 14 clubes. Cada cena nasce da história do clube ou da cidade
+     (fatos e fontes em dados/identidades/premier-league.json)
+     ====================================================================== */
+  // o personagem que viaja até o escudo, com rastro (usado por cenas diferentes, cada uma com o seu desenho)
+  function viagem(ctx, t, L, s, x0, y0, t0, t1, desenha, cor) {
+    const k = ease.inOut(span(t, t0, t1));
+    if (k <= 0) return;
+    ctx.globalAlpha = fim(t, t1 - 0.05, t1 + 0.4);
+    for (let i = 9; i > 0; i--) { const [x, y] = toCrest(clamp(k - i * 0.02), x0, y0, L, 0.6); ctx.fillStyle = cor.replace("A", 0.28 * (1 - i / 10)); ctx.beginPath(); ctx.arc(x, y, (8 - i * 0.5) * s * (1 + k), 0, TAU); ctx.fill(); }
+    const [x, y] = toCrest(k, x0, y0, L, 0.6);
+    desenha(x, y, s * (1 + k * 0.7), k);
+    ctx.globalAlpha = 1;
+  }
+
+  /* Bournemouth — o pomar de cerejeiras na falésia da costa sul; uma cereja cai e voa até o escudo */
+  function cereja(ctx, x, y, s) {
+    ctx.strokeStyle = "#3b2414"; ctx.lineWidth = 2 * s; ctx.beginPath(); ctx.moveTo(x, y - 9 * s); ctx.quadraticCurveTo(x + 4 * s, y - 20 * s, x + 10 * s, y - 22 * s); ctx.stroke();
+    const g = ctx.createRadialGradient(x - 3 * s, y - 3 * s, 1, x, y, 10 * s); g.addColorStop(0, "#ff7a6a"); g.addColorStop(1, "#8e0e12");
+    ctx.fillStyle = g; ctx.beginPath(); ctx.arc(x, y, 9 * s, 0, TAU); ctx.fill();
+  }
+  reg("bournemouth", {
+    T: 4.6, ring: "255,210,200", halo: "rgba(218,41,28,A)",
+    init: () => ({ pe: particles(311, 70) }),
+    draw({ t, ctx, w, h, L, m, d, fundo }) {
+      const s = tam(w, h);
+      fundo(() => {
+        sky(ctx, w, h, [[0, "#1d0b1f"], [0.45, "#7a2238"], [0.75, "#f08a4b"], [1, "#f6c37a"]]);
+        sun(ctx, w * 0.46 + m.x * -6, h * 0.64, 34 * s, "#ffe2a8", "rgba(255,170,90,A)");
+        ctx.fillStyle = "#2a1116"; ctx.beginPath(); ctx.moveTo(w + 10, h); ctx.lineTo(w + 10, h * 0.52); ctx.quadraticCurveTo(w * 0.75, h * 0.47, w * 0.58, h * 0.58); ctx.lineTo(w * 0.54, h); ctx.fill(); // a falésia
+        for (let i = 0; i < 5; i++) { const x = w * (0.96 - i * 0.08), y = h * (0.5 + i * 0.015); ctx.fillStyle = "#3b2414"; ctx.fillRect(x - 3 * s, y, 6 * s, 40 * s); ctx.fillStyle = i % 2 ? "#5d1a22" : "#7d2230"; ctx.beginPath(); ctx.arc(x, y, 30 * s, 0, TAU); ctx.fill(); }
+      });
+      waves(ctx, t, w, h, 0.78, 3, "#2a2a52", 0.7); shimmer(ctx, t, w, h, 0.79, 0.95, "rgba(255,200,140,A)", 50);
+      for (const p of d.pe) { const q = (t * 0.12 * p.v + p.y) % 1; ctx.fillStyle = `rgba(255,190,200,${0.55 * (1 - q)})`; ctx.save(); ctx.translate(w * 0.5 + p.x * w * 0.5 - q * 60, h * 0.4 + q * h * 0.5); ctx.rotate(t * p.v * 2); ctx.fillRect(-2, -1, 4, 2); ctx.restore(); }
+      const queda = ease.out(span(t, 0.6, 1.6)), x0 = w * 0.72, y0 = h * 0.5 + queda * 40 * s;
+      if (t < 1.7) cereja(ctx, x0, y0, s * 1.2);
+      viagem(ctx, t, L, s, x0, y0, 1.6, 4.5, (x, y, z) => cereja(ctx, x, y, z * 1.2), "rgba(255,90,80,A)");
+    },
+  });
+
+  /* Aston Villa — o críquete que virou futebol (1874): o taco rebate a bola, que voa até o escudo */
+  reg("aston-villa", {
+    T: 4.6, ring: "220,235,255", halo: "rgba(149,191,229,A)",
+    init: () => ({ st: starfield(321, 70, 0.4) }),
+    draw({ t, ctx, w, h, L, m, d, fundo }) {
+      const s = tam(w, h);
+      fundo(() => {
+        sky(ctx, w, h, [[0, "#0d0712"], [0.6, "#3a0d22"], [1, "#670e36"]]); stars(ctx, d.st, t, w, h, 0.4, m.x * -4);
+        ctx.fillStyle = "#1c5a2e"; ctx.fillRect(0, h * 0.7, w, h * 0.3); // o gramado
+        ctx.fillStyle = "#c9b98a"; ctx.fillRect(w * 0.48, h * 0.72, w * 0.32, h * 0.1); // a faixa de críquete
+        const cap = (x) => { ctx.fillStyle = "#1a0710"; ctx.fillRect(x, h * 0.42, 70 * s, h * 0.28); ctx.beginPath(); ctx.moveTo(x - 6, h * 0.42); ctx.lineTo(x + 35 * s, h * 0.3); ctx.lineTo(x + 76 * s, h * 0.42); ctx.fill(); ctx.fillStyle = "rgba(255,210,140,.45)"; ctx.beginPath(); ctx.arc(x + 35 * s, h * 0.5, 9 * s, Math.PI, 0); ctx.fillRect(x + 26 * s, h * 0.5, 18 * s, 16 * s); ctx.fill(); };
+        cap(w * 0.86); // a capela de Villa Cross
+      });
+      const sx = w * 0.6, sy = h * 0.76;
+      for (const dx of [-8, 0, 8]) { ctx.fillStyle = "#e8dcc0"; ctx.fillRect(sx + dx * s, sy - 30 * s, 3 * s, 30 * s); } // o wicket
+      const golpe = ease.out(span(t, 0.9, 1.35)), ang = -1.9 + golpe * 2.2;
+      ctx.save(); ctx.translate(sx + 34 * s, sy - 34 * s); ctx.rotate(ang); ctx.fillStyle = "#d9b57a"; ctx.fillRect(-4 * s, 0, 8 * s, 44 * s); ctx.fillStyle = "#3a2a1a"; ctx.fillRect(-2.5 * s, -14 * s, 5 * s, 14 * s); ctx.restore();
+      const chega = span(t, 0.2, 1.1), bx = lerp(w * 1.02, sx + 40 * s, chega), by = lerp(h * 0.55, sy - 30 * s, chega) - Math.sin(chega * Math.PI) * 30 * s;
+      if (t < 1.3) { ctx.fillStyle = "#b3122e"; ctx.beginPath(); ctx.arc(bx, by, 6 * s, 0, TAU); ctx.fill(); }
+      if (golpe > 0.9) glow(ctx, sx + 40 * s, sy - 30 * s, 60 * s, "rgba(254,229,5,A)", 1 - span(t, 1.35, 2));
+      viagem(ctx, t, L, s, sx + 40 * s, sy - 30 * s, 1.35, 4.5, (x, y, z) => { ctx.fillStyle = "#b3122e"; ctx.beginPath(); ctx.arc(x, y, 7 * z, 0, TAU); ctx.fill(); ctx.strokeStyle = "#fff"; ctx.lineWidth = 1.4; ctx.beginPath(); ctx.arc(x, y, 7 * z, -0.6, 0.6); ctx.stroke(); }, "rgba(149,191,229,A)");
+    },
+  });
+
+  /* Brentford — a colmeia à beira do Tâmisa; as abelhas (Bees) saem em espiral e uma delas leva o escudo */
+  function abelha(ctx, x, y, s, t) {
+    ctx.fillStyle = "rgba(255,255,255,.75)"; const b = Math.sin(t * 60) * 3 * s; ctx.beginPath(); ctx.ellipse(x - 2 * s, y - 5 * s - b, 5 * s, 3 * s, -0.4, 0, TAU); ctx.ellipse(x + 3 * s, y - 5 * s - b, 5 * s, 3 * s, 0.4, 0, TAU); ctx.fill();
+    ctx.fillStyle = "#ffcf2e"; ctx.beginPath(); ctx.ellipse(x, y, 7 * s, 5 * s, 0, 0, TAU); ctx.fill(); ctx.fillStyle = "#111"; ctx.fillRect(x - 2 * s, y - 5 * s, 2 * s, 10 * s); ctx.fillRect(x + 2.5 * s, y - 4.6 * s, 2 * s, 9 * s);
+  }
+  reg("brentford", {
+    T: 4.6, ring: "255,236,200", halo: "rgba(227,6,19,A)",
+    init: () => ({ ab: particles(331, 14) }),
+    draw({ t, ctx, w, h, L, m, d, fundo }) {
+      const s = tam(w, h), hx = w * 0.68, hy = h * 0.62;
+      fundo(() => {
+        sky(ctx, w, h, [[0, "#1c1410"], [0.55, "#5a2a12"], [1, "#c8661c"]]);
+        drawRidge(ctx, ridge(337, 0.66, 0.08, 10), w, h, "#2a160c", m.x * -6); // a margem do Tâmisa
+        ctx.fillStyle = "#3a1d0c"; ctx.fillRect(hx - 4 * s, hy, 8 * s, h * 0.2);
+        for (let i = 0; i < 4; i++) { ctx.fillStyle = i % 2 ? "#d9a23a" : "#c48a28"; ctx.beginPath(); ctx.ellipse(hx, hy - i * 15 * s, (34 - i * 5) * s, 9 * s, 0, 0, TAU); ctx.fill(); } // a colmeia de palha
+        ctx.fillStyle = "#1a0d06"; ctx.beginPath(); ctx.arc(hx, hy - 2 * s, 5 * s, 0, TAU); ctx.fill();
+      });
+      waves(ctx, t, w, h, 0.84, 2.4, "#261810", 0.6); shimmer(ctx, t, w, h, 0.85, 0.96, "rgba(255,190,90,A)", 40);
+      for (const [i, p] of d.ab.entries()) { const q = span(t, 0.2 + i * 0.05, 3.4), a = q * 8 + p.p, r = (20 + q * 120 * p.v) * s; if (q > 0 && q < 1) abelha(ctx, hx + Math.cos(a) * r, hy - 20 * s + Math.sin(a) * r * 0.5 - q * 40 * s, s * 0.7, t + i); }
+      viagem(ctx, t, L, s, hx, hy - 30 * s, 1.5, 4.5, (x, y, z) => abelha(ctx, x, y, z, t), "rgba(255,207,46,A)");
+    },
+  });
+
+  /* Brighton — o píer de Brighton no fim de tarde; a gaivota mergulha e sobe até o escudo */
+  reg("brighton", {
+    T: 4.6, ring: "255,255,255", halo: "rgba(0,87,184,A)",
+    init: () => ({}),
+    draw({ t, ctx, w, h, L, m, fundo }) {
+      const s = tam(w, h);
+      fundo(() => {
+        sky(ctx, w, h, [[0, "#0b2a55"], [0.6, "#4f86c6"], [1, "#ffd7a0"]]);
+        const py = h * 0.66; ctx.fillStyle = "#13233f"; ctx.fillRect(w * 0.45, py, w * 0.6, 10 * s); // o píer
+        for (let x = w * 0.46; x < w; x += 18 * s) ctx.fillRect(x, py, 3 * s, h * 0.2);
+        for (let i = 0; i < 3; i++) { const x = w * (0.55 + i * 0.13); ctx.beginPath(); ctx.moveTo(x - 14 * s, py); ctx.lineTo(x, py - 26 * s); ctx.lineTo(x + 14 * s, py); ctx.fill(); ctx.fillStyle = "rgba(255,220,120,.7)"; ctx.fillRect(x - 2 * s, py - 12 * s, 4 * s, 4 * s); ctx.fillStyle = "#13233f"; }
+      });
+      waves(ctx, t, w, h, 0.74, 3, "#1d4a86", 0.8); shimmer(ctx, t, w, h, 0.75, 0.95, "rgba(255,240,200,A)", 60);
+      const voa = span(t, 0.2, 1.8), gx = lerp(w * 0.5, w * 0.72, voa), gy = h * 0.4 + Math.sin(voa * Math.PI) * 60 * s;
+      if (t < 1.9) bird(ctx, gx, gy, s * 1.3, t * 6, "#ffffff");
+      viagem(ctx, t, L, s, gx, gy, 1.8, 4.5, (x, y, z, k) => bird(ctx, x, y, z * 1.3, t * 7, "#ffffff", -0.3 * (1 - k)), "rgba(255,255,255,A)");
+    },
+  });
+
+  /* Coventry City — as três torres da cidade sob o céu azul; um raio de sol sai da agulha mais alta até o escudo */
+  reg("coventry-city", {
+    T: 4.6, ring: "220,245,255", halo: "rgba(89,203,232,A)",
+    init: () => ({ nu: particles(341, 8) }),
+    draw({ t, ctx, w, h, L, m, d, fundo }) {
+      const s = tam(w, h), torres = [[0.6, 0.2], [0.72, 0.12], [0.84, 0.22]];
+      fundo(() => {
+        sky(ctx, w, h, [[0, "#2a8ec4"], [0.6, "#59cbe8"], [1, "#d7f3fb"]]);
+        ctx.fillStyle = "#1b3d66"; ctx.fillRect(0, h * 0.74, w, h * 0.26);
+        for (const [x, topo] of torres) { const cx = w * x + m.x * -4; ctx.beginPath(); ctx.moveTo(cx - 14 * s, h * 0.76); ctx.lineTo(cx - 10 * s, h * 0.45); ctx.lineTo(cx, h * topo); ctx.lineTo(cx + 10 * s, h * 0.45); ctx.lineTo(cx + 14 * s, h * 0.76); ctx.fill(); }
+      });
+      for (const n of d.nu) { const x = ((n.x * w + t * 14 * n.v) % (w + 120)) - 60; ctx.fillStyle = "rgba(255,255,255,.55)"; ctx.beginPath(); ctx.ellipse(x, h * (0.1 + n.y * 0.25), 40 * s * n.s, 12 * s, 0, 0, TAU); ctx.fill(); }
+      const tx = w * 0.72, ty = h * 0.12, brilho = span(t, 0.5, 1.5);
+      glow(ctx, tx, ty, 120 * s * brilho, "rgba(255,250,210,A)", brilho);
+      viagem(ctx, t, L, s, tx, ty, 1.5, 4.5, (x, y, z) => { glow(ctx, x, y, 30 * z, "rgba(255,250,210,A)", 0.9); ctx.fillStyle = "#fff"; ctx.beginPath(); ctx.arc(x, y, 6 * z, 0, TAU); ctx.fill(); }, "rgba(255,250,210,A)");
+    },
+  });
+
+  /* Crystal Palace — o palácio de vidro de 1851 acende; os fogos sobem e o último vira o escudo */
+  reg("crystal-palace", {
+    T: 4.6, ring: "230,236,255", halo: "rgba(196,18,46,A)",
+    init: () => ({ st: starfield(351, 90, 0.5), fg: particles(353, 40) }),
+    draw({ t, ctx, w, h, L, m, d, fundo }) {
+      const s = tam(w, h) * 0.8, px = w * 0.7, py = h * 0.72;
+      fundo(() => {
+        sky(ctx, w, h, [[0, "#04081c"], [0.7, "#13285a"], [1, "#1b458f"]]); stars(ctx, d.st, t, w, h, 0.6, m.x * -4);
+        ctx.fillStyle = "#0a1330"; ctx.fillRect(0, py, w, h - py);
+      });
+      const acende = span(t, 0.2, 1.4);
+      ctx.strokeStyle = `rgba(200,220,255,${0.4 + 0.5 * acende})`; ctx.lineWidth = 2;
+      ctx.fillStyle = `rgba(160,200,255,${0.12 + 0.25 * acende})`;
+      ctx.beginPath(); ctx.moveTo(px - 160 * s, py); ctx.lineTo(px - 160 * s, py - 40 * s); ctx.quadraticCurveTo(px, py - 140 * s, px + 160 * s, py - 40 * s); ctx.lineTo(px + 160 * s, py); ctx.closePath(); ctx.fill(); ctx.stroke(); // a nave de vidro
+      for (let i = -7; i <= 7; i++) { ctx.beginPath(); ctx.moveTo(px + i * 21 * s, py); ctx.lineTo(px + i * 21 * s, py - (40 + (1 - (i / 7) ** 2) * 66) * s); ctx.stroke(); }
+      glow(ctx, px, py - 50 * s, 200 * s, "rgba(160,200,255,A)", 0.35 * acende);
+      for (const p of d.fg) { const q = span(t, 1 + p.y * 1.2, 2.2 + p.y * 1.2); if (q <= 0 || q >= 1) continue; const cx = w * (0.5 + p.x * 0.45), cy = h * (0.15 + p.v * 0.2), r = q * 50 * s; ctx.fillStyle = `rgba(${p.s > 1 ? "196,18,46" : "255,220,140"},${1 - q})`; for (let i = 0; i < 10; i++) { const a = (i / 10) * TAU; ctx.fillRect(cx + Math.cos(a) * r, cy + Math.sin(a) * r, 2.4, 2.4); } }
+      viagem(ctx, t, L, s, px, py - 110 * s, 1.6, 4.5, (x, y, z) => { glow(ctx, x, y, 34 * z, "rgba(255,90,90,A)", 0.9); ctx.fillStyle = "#ffe2b0"; ctx.beginPath(); ctx.arc(x, y, 5 * z, 0, TAU); ctx.fill(); }, "rgba(255,120,110,A)");
+    },
+  });
+
+  /* Everton — a loja de caramelos de Everton Village: a vitrine acende e um caramelo voa até o escudo */
+  function caramelo(ctx, x, y, s, r) {
+    ctx.save(); ctx.translate(x, y); ctx.rotate(r); ctx.fillStyle = "#f5c518";
+    ctx.beginPath(); ctx.moveTo(-10 * s, 0); ctx.lineTo(-18 * s, -7 * s); ctx.lineTo(-18 * s, 7 * s); ctx.closePath(); ctx.moveTo(10 * s, 0); ctx.lineTo(18 * s, -7 * s); ctx.lineTo(18 * s, 7 * s); ctx.closePath(); ctx.fill();
+    ctx.fillStyle = "#8a4b14"; ctx.beginPath(); ctx.ellipse(0, 0, 11 * s, 8 * s, 0, 0, TAU); ctx.fill(); ctx.fillStyle = "rgba(255,230,180,.6)"; ctx.fillRect(-6 * s, -4 * s, 7 * s, 2 * s); ctx.restore();
+  }
+  reg("everton", {
+    T: 4.6, ring: "255,240,200", halo: "rgba(0,51,153,A)",
+    init: () => ({ ne: particles(361, 60) }),
+    draw({ t, ctx, w, h, L, m, d, fundo }) {
+      const s = tam(w, h), lx = w * 0.72, ly = h * 0.42;
+      fundo(() => {
+        sky(ctx, w, h, [[0, "#050b24"], [0.7, "#0b1f5c"], [1, "#16337a"]]);
+        ctx.fillStyle = "#2a1a12"; ctx.fillRect(lx - 90 * s, ly - 40 * s, 180 * s, h); // a fachada de tijolo
+        ctx.fillStyle = "#3d2618"; ctx.beginPath(); ctx.moveTo(lx - 100 * s, ly - 40 * s); ctx.lineTo(lx, ly - 90 * s); ctx.lineTo(lx + 100 * s, ly - 40 * s); ctx.fill();
+        ctx.fillStyle = "#0b1f5c"; ctx.fillRect(lx - 70 * s, ly - 30 * s, 140 * s, 18 * s); ctx.fillStyle = "#f5c518"; ctx.font = `700 ${11 * s}px sans-serif`; ctx.textAlign = "center"; ctx.fillText("TOFFEE SHOP", lx, ly - 17 * s);
+      });
+      const luz = span(t, 0.2, 1.2);
+      ctx.fillStyle = `rgba(255,200,110,${0.2 + 0.6 * luz})`; ctx.fillRect(lx - 70 * s, ly, 140 * s, 70 * s); // a vitrine
+      for (let i = 0; i < 6; i++) caramelo(ctx, lx - 50 * s + i * 20 * s, ly + 50 * s, s * 0.7, i);
+      for (const p of d.ne) { const q = (t * 0.05 * p.v + p.y) % 1; ctx.fillStyle = `rgba(255,255,255,${0.6 * (1 - q)})`; ctx.fillRect(p.x * w + Math.sin(t + p.p) * 8, q * h, 2, 2); } // neve fina
+      viagem(ctx, t, L, s, lx, ly + 40 * s, 1.4, 4.5, (x, y, z, k) => caramelo(ctx, x, y, z, k * 9), "rgba(245,197,24,A)");
+    },
+  });
+
+  /* Fulham — o chalé à beira do Tâmisa; o barco de remo passa e o remo levanta a gota que vira o escudo */
+  reg("fulham", {
+    T: 4.6, ring: "255,255,255", halo: "rgba(204,0,0,A)",
+    init: () => ({}),
+    draw({ t, ctx, w, h, L, m, fundo }) {
+      const s = tam(w, h);
+      fundo(() => {
+        sky(ctx, w, h, [[0, "#cfd8e6"], [0.6, "#eef1f6"], [1, "#a9b5c8"]]);
+        const cx = w * 0.72 + m.x * -5, cy = h * 0.62; ctx.fillStyle = "#f4efe6"; ctx.fillRect(cx - 50 * s, cy - 40 * s, 100 * s, 40 * s); // o chalé
+        ctx.fillStyle = "#2b2b2b"; ctx.beginPath(); ctx.moveTo(cx - 60 * s, cy - 40 * s); ctx.lineTo(cx, cy - 80 * s); ctx.lineTo(cx + 60 * s, cy - 40 * s); ctx.fill();
+        ctx.fillStyle = "#cc0000"; ctx.fillRect(cx - 8 * s, cy - 22 * s, 16 * s, 22 * s); for (const dx of [-32, 22]) { ctx.fillStyle = "#3a4c66"; ctx.fillRect(cx + dx * s, cy - 32 * s, 12 * s, 12 * s); }
+        drawRidge(ctx, ridge(371, 0.64, 0.05, 14), w, h, "#5c6b52", 0);
+      });
+      waves(ctx, t, w, h, 0.7, 2.4, "#6f7f99", 0.6); shimmer(ctx, t, w, h, 0.71, 0.95, "rgba(255,255,255,A)", 60);
+      const bx = lerp(w * 0.3, w * 0.58, ease.out(span(t, 0, 1.6))), by = h * 0.78, rem = Math.sin(t * 6);
+      ctx.fillStyle = "#111"; ctx.beginPath(); ctx.moveTo(bx - 70 * s, by); ctx.lineTo(bx + 70 * s, by); ctx.lineTo(bx + 60 * s, by + 6 * s); ctx.lineTo(bx - 60 * s, by + 6 * s); ctx.fill(); // o barco
+      ctx.strokeStyle = "#111"; ctx.lineWidth = 2; for (let i = -2; i <= 2; i++) { ctx.beginPath(); ctx.moveTo(bx + i * 24 * s, by); ctx.lineTo(bx + i * 24 * s - 24 * s * rem, by + 16 * s); ctx.stroke(); ctx.fillStyle = "#fff"; ctx.beginPath(); ctx.arc(bx + i * 24 * s, by - 8 * s, 4 * s, 0, TAU); ctx.fill(); }
+      viagem(ctx, t, L, s, bx + 40 * s, by + 10 * s, 1.6, 4.5, (x, y, z) => { ctx.fillStyle = "#cfe3ff"; ctx.beginPath(); ctx.moveTo(x, y - 10 * z); ctx.quadraticCurveTo(x + 8 * z, y, x, y + 6 * z); ctx.quadraticCurveTo(x - 8 * z, y, x, y - 10 * z); ctx.fill(); }, "rgba(204,0,0,A)");
+    },
+  });
+
+  /* Hull City — as traineiras voltam pelo Humber ao anoitecer; a luz do farol corre até o escudo */
+  reg("hull-city", {
+    T: 4.6, ring: "255,220,160", halo: "rgba(245,161,45,A)",
+    init: () => ({ st: starfield(381, 60, 0.4) }),
+    draw({ t, ctx, w, h, L, m, d, fundo }) {
+      const s = tam(w, h);
+      fundo(() => {
+        sky(ctx, w, h, [[0, "#0c0904"], [0.6, "#4a2c08"], [1, "#f5a12d"]]); stars(ctx, d.st, t, w, h, 0.4, 0);
+        const by = h * 0.58; ctx.strokeStyle = "#1a1208"; ctx.lineWidth = 3; ctx.beginPath(); ctx.moveTo(-10, by); ctx.quadraticCurveTo(w * 0.5, by + 30 * s, w + 10, by); ctx.stroke(); // a ponte pênsil do Humber
+        for (const x of [0.22, 0.78]) { ctx.fillStyle = "#1a1208"; ctx.fillRect(w * x - 4 * s, by - 70 * s, 8 * s, 100 * s); ctx.beginPath(); ctx.moveTo(w * x, by - 70 * s); ctx.quadraticCurveTo(w * 0.5, by + 10 * s, w * (1 - x), by - 70 * s); ctx.stroke(); }
+      });
+      waves(ctx, t, w, h, 0.72, 3, "#2a1a08", 0.7); shimmer(ctx, t, w, h, 0.73, 0.95, "rgba(255,180,80,A)", 50);
+      for (let i = 0; i < 2; i++) { const x = lerp(w * (1.1 + i * 0.2), w * (0.55 + i * 0.18), ease.out(span(t, 0, 2.4))), y = h * (0.76 + i * 0.06); ctx.fillStyle = "#0e0a05"; ctx.beginPath(); ctx.moveTo(x - 40 * s, y); ctx.lineTo(x + 34 * s, y); ctx.lineTo(x + 44 * s, y - 12 * s); ctx.lineTo(x - 46 * s, y - 10 * s); ctx.fill(); ctx.fillRect(x - 10 * s, y - 34 * s, 14 * s, 24 * s); ctx.fillRect(x + 12 * s, y - 50 * s, 2.4 * s, 40 * s); ctx.fillStyle = "#ffcf6a"; ctx.fillRect(x - 6 * s, y - 28 * s, 6 * s, 5 * s); }
+      const fx = w * 0.9, fy = h * 0.52; ctx.fillStyle = "#e8e0cf"; ctx.fillRect(fx - 6 * s, fy, 12 * s, 50 * s); glow(ctx, fx, fy, 80 * s, "rgba(255,210,120,A)", 0.4 + 0.4 * Math.abs(Math.sin(t * 2)));
+      viagem(ctx, t, L, s, fx, fy, 1.6, 4.5, (x, y, z) => { glow(ctx, x, y, 36 * z, "rgba(255,190,80,A)", 0.9); ctx.fillStyle = "#fff3d6"; ctx.beginPath(); ctx.arc(x, y, 5 * z, 0, TAU); ctx.fill(); }, "rgba(255,190,80,A)");
+    },
+  });
+
+  /* Ipswich Town — o trator ara o campo de Suffolk ao amanhecer; o sol nasce e sobe até o escudo */
+  reg("ipswich-town", {
+    T: 4.6, ring: "255,240,210", halo: "rgba(0,68,169,A)",
+    init: () => ({}),
+    draw({ t, ctx, w, h, L, m, fundo }) {
+      const s = tam(w, h);
+      fundo(() => {
+        sky(ctx, w, h, [[0, "#0b1d4a"], [0.55, "#5a6fb0"], [1, "#ffb36b"]]);
+        for (let i = 0; i < 8; i++) { ctx.fillStyle = i % 2 ? "#3c2a16" : "#4c361c"; ctx.beginPath(); ctx.moveTo(0, h * (0.66 + i * 0.045)); ctx.quadraticCurveTo(w * 0.5, h * (0.62 + i * 0.05), w, h * (0.66 + i * 0.045)); ctx.lineTo(w, h); ctx.lineTo(0, h); ctx.fill(); } // os sulcos
+      });
+      const nasce = ease.out(span(t, 0, 1.6)), sx = w * 0.84, sy = lerp(h * 0.72, h * 0.5, nasce);
+      if (t < 1.7) sun(ctx, sx, sy, 30 * s, "#ffd28a", "rgba(255,180,90,A)");
+      const tx = lerp(w * 0.4, w * 0.64, ease.inOut(span(t, 0, 2.2))), ty = h * 0.7, roda = t * 6;
+      ctx.fillStyle = "#0044a9"; ctx.fillRect(tx - 30 * s, ty - 26 * s, 50 * s, 18 * s); ctx.fillRect(tx - 6 * s, ty - 46 * s, 24 * s, 22 * s); ctx.fillStyle = "#bfe0ff"; ctx.fillRect(tx - 2 * s, ty - 42 * s, 16 * s, 12 * s); ctx.fillStyle = "#222"; ctx.fillRect(tx - 26 * s, ty - 40 * s, 4 * s, 14 * s); // o trator
+      for (const [x, r] of [[tx - 20 * s, 16 * s], [tx + 16 * s, 10 * s]]) { ctx.fillStyle = "#151515"; ctx.beginPath(); ctx.arc(x, ty - 6 * s, r, 0, TAU); ctx.fill(); ctx.strokeStyle = "#de2c37"; ctx.lineWidth = 2; ctx.beginPath(); for (let i = 0; i < 4; i++) { const a = roda + (i * Math.PI) / 2; ctx.moveTo(x, ty - 6 * s); ctx.lineTo(x + Math.cos(a) * r * 0.7, ty - 6 * s + Math.sin(a) * r * 0.7); } ctx.stroke(); }
+      viagem(ctx, t, L, s, sx, sy, 1.6, 4.5, (x, y, z) => sun(ctx, x, y, 12 * z, "#ffd28a", "rgba(255,180,90,A)"), "rgba(255,200,120,A)");
+    },
+  });
+
+  /* Leeds United — o pavão abre a cauda diante de Elland Road; uma pena se solta e voa até o escudo */
+  function pena(ctx, x, y, s, r) {
+    ctx.save(); ctx.translate(x, y); ctx.rotate(r); ctx.strokeStyle = "#ffcd00"; ctx.lineWidth = 1.6 * s; ctx.beginPath(); ctx.moveTo(0, 20 * s); ctx.lineTo(0, -16 * s); ctx.stroke();
+    ctx.fillStyle = "#1d8a6a"; ctx.beginPath(); ctx.ellipse(0, -14 * s, 8 * s, 11 * s, 0, 0, TAU); ctx.fill(); ctx.fillStyle = "#ffcd00"; ctx.beginPath(); ctx.ellipse(0, -14 * s, 5 * s, 7 * s, 0, 0, TAU); ctx.fill(); ctx.fillStyle = "#1d428a"; ctx.beginPath(); ctx.arc(0, -14 * s, 3 * s, 0, TAU); ctx.fill(); ctx.restore();
+  }
+  reg("leeds", {
+    T: 4.6, ring: "255,240,180", halo: "rgba(29,66,138,A)",
+    init: () => ({}),
+    draw({ t, ctx, w, h, L, m, fundo }) {
+      const s = tam(w, h), px = w * 0.64, py = h * 0.74;
+      fundo(() => {
+        sky(ctx, w, h, [[0, "#06102a"], [0.6, "#1d428a"], [1, "#6f8fd0"]]);
+        ctx.fillStyle = "#0a1636"; ctx.fillRect(w * 0.8, h * 0.5, w * 0.3, h * 0.5); for (let x = w * 0.82; x < w; x += 22 * s) { ctx.fillStyle = "#ffffff"; ctx.fillRect(x, h * 0.44, 3 * s, 14 * s); } // as torres de luz do estádio
+        ctx.fillStyle = "#0f2a12"; ctx.fillRect(0, py, w, h - py);
+      });
+      const abre = ease.out(span(t, 0.2, 1.4));
+      for (let i = 0; i < 13; i++) { const a = -Math.PI / 2 + (i - 6) * 0.2 * abre; pena(ctx, px + Math.cos(a) * 70 * s * abre, py - 30 * s + Math.sin(a) * 70 * s * abre, s * (0.7 + abre * 0.3), a + Math.PI / 2); }
+      ctx.fillStyle = "#1d428a"; ctx.beginPath(); ctx.ellipse(px, py - 20 * s, 12 * s, 18 * s, 0, 0, TAU); ctx.fill(); ctx.beginPath(); ctx.moveTo(px - 3 * s, py - 34 * s); ctx.quadraticCurveTo(px + 2 * s, py - 60 * s, px + 8 * s, py - 58 * s); ctx.lineTo(px + 4 * s, py - 34 * s); ctx.fill(); // o corpo e o pescoço
+      viagem(ctx, t, L, s, px + 40 * s, py - 90 * s, 1.5, 4.5, (x, y, z, k) => pena(ctx, x, y, z, k * 6), "rgba(255,205,0,A)");
+    },
+  });
+
+  /* Newcastle United — as pegas (Magpies) voam sobre a ponte do Tyne; uma delas leva o escudo */
+  function pega(ctx, x, y, s, bate) {
+    ctx.save(); ctx.translate(x, y); ctx.scale(s, s);
+    ctx.fillStyle = "#111"; const a = Math.sin(bate) * 10; ctx.beginPath(); ctx.moveTo(-4, 0); ctx.quadraticCurveTo(-14, -6 - a, -24, -2 - a); ctx.quadraticCurveTo(-12, 2, -4, 4); ctx.moveTo(4, 0); ctx.quadraticCurveTo(14, -6 - a, 24, -2 - a); ctx.quadraticCurveTo(12, 2, 4, 4); ctx.fill();
+    ctx.beginPath(); ctx.ellipse(0, 1, 7, 4.4, 0, 0, TAU); ctx.fill(); ctx.fillStyle = "#fff"; ctx.beginPath(); ctx.ellipse(1, 2, 4, 2.4, 0, 0, TAU); ctx.fill(); ctx.fillStyle = "#111"; ctx.beginPath(); ctx.moveTo(-6, 1); ctx.lineTo(-18, 4); ctx.lineTo(-6, 4); ctx.fill(); ctx.restore();
+  }
+  reg("newcastle", {
+    T: 4.6, ring: "220,240,255", halo: "rgba(65,182,230,A)",
+    init: () => ({ pg: particles(391, 5) }),
+    draw({ t, ctx, w, h, L, m, d, fundo }) {
+      const s = tam(w, h);
+      fundo(() => {
+        sky(ctx, w, h, [[0, "#0d0d10"], [0.6, "#2c3a4a"], [1, "#8fb7d4"]]);
+        const by = h * 0.62; ctx.strokeStyle = "#0a0a0c"; ctx.lineWidth = 6 * s; ctx.beginPath(); ctx.moveTo(w * 0.08, by); ctx.quadraticCurveTo(w * 0.45, h * 0.08, w * 0.82, by); ctx.stroke(); // o arco verde da ponte do Tyne
+        ctx.lineWidth = 4 * s; ctx.beginPath(); ctx.moveTo(-10, by); ctx.lineTo(w + 10, by); ctx.stroke(); ctx.lineWidth = 1.4;
+        for (let i = 1; i < 14; i++) { const x = lerp(w * 0.08, w * 0.82, i / 14), y = by - Math.sin((i / 14) * Math.PI) * (by - h * 0.32); ctx.beginPath(); ctx.moveTo(x, by); ctx.lineTo(x, y); ctx.stroke(); }
+        for (const x of [0.06, 0.84]) { ctx.fillStyle = "#1a1a1e"; ctx.fillRect(w * x - 10 * s, by - 40 * s, 22 * s, h); }
+      });
+      waves(ctx, t, w, h, 0.78, 2.6, "#1c2632", 0.6); shimmer(ctx, t, w, h, 0.79, 0.95, "rgba(180,220,255,A)", 40);
+      for (const [i, p] of d.pg.entries()) { const q = span(t, i * 0.15, 3.6); if (q > 0 && q < 1) pega(ctx, lerp(-40, w + 40, q), h * (0.22 + p.y * 0.2) + Math.sin(q * 8 + i) * 10, s * 1.1, t * 9 + i); }
+      viagem(ctx, t, L, s, w * 0.66, h * 0.24, 1.5, 4.5, (x, y, z) => pega(ctx, x, y, z * 1.2, t * 10), "rgba(65,182,230,A)");
+    },
+  });
+
+  /* Nottingham Forest — a floresta de Sherwood à noite; o arco se curva e a flecha voa até o escudo */
+  reg("nottingham-forest", {
+    T: 4.6, ring: "255,220,210", halo: "rgba(221,0,0,A)",
+    init: () => ({ va: particles(401, 50) }),
+    draw({ t, ctx, w, h, L, m, d, fundo }) {
+      const s = tam(w, h);
+      fundo(() => {
+        sky(ctx, w, h, [[0, "#04100a"], [0.7, "#123a22"], [1, "#2a5a30"]]);
+        for (let c = 0; c < 3; c++) for (let i = 0; i < 9; i++) { const x = (i / 8) * w + (c * 37) % 60 + m.x * -(2 + c * 3), base = h * (0.8 + c * 0.06), alt = (90 + ((i * 53 + c * 31) % 60)) * s; ctx.fillStyle = ["#0b2416", "#081c11", "#04110a"][c]; ctx.fillRect(x - 4 * s, base - alt * 0.4, 8 * s, alt * 0.4 + 20); ctx.beginPath(); ctx.arc(x, base - alt * 0.55, alt * 0.35, 0, TAU); ctx.fill(); } // carvalhos em três planos
+      });
+      for (const p of d.va) { const q = (t * 0.2 * p.v + p.y) % 1; ctx.fillStyle = `rgba(200,255,150,${0.6 * Math.abs(Math.sin(t * 3 + p.p))})`; ctx.fillRect(p.x * w, h * (0.3 + q * 0.5), 2, 2); } // vaga-lumes
+      const ax = w * 0.64, ay = h * 0.62, tensao = ease.inOut(span(t, 0.3, 1.4)) * (1 - span(t, 1.45, 1.55));
+      ctx.strokeStyle = "#7a4a22"; ctx.lineWidth = 4 * s; ctx.beginPath(); ctx.moveTo(ax, ay - 60 * s); ctx.quadraticCurveTo(ax + 40 * s, ay, ax, ay + 60 * s); ctx.stroke(); // o arco
+      ctx.strokeStyle = "#e8e0d0"; ctx.lineWidth = 1.2; ctx.beginPath(); ctx.moveTo(ax, ay - 60 * s); ctx.lineTo(ax - tensao * 30 * s, ay); ctx.lineTo(ax, ay + 60 * s); ctx.stroke();
+      const flecha = (x, y, z) => { ctx.strokeStyle = "#e8d5b0"; ctx.lineWidth = 2.4 * z; ctx.beginPath(); ctx.moveTo(x - 30 * z, y); ctx.lineTo(x + 18 * z, y); ctx.stroke(); ctx.fillStyle = "#dd0000"; ctx.beginPath(); ctx.moveTo(x + 24 * z, y); ctx.lineTo(x + 14 * z, y - 5 * z); ctx.lineTo(x + 14 * z, y + 5 * z); ctx.fill(); ctx.fillStyle = "#fff"; ctx.fillRect(x - 32 * z, y - 4 * z, 6 * z, 8 * z); };
+      if (t < 1.5) flecha(ax + 10 * s - tensao * 30 * s, ay, s);
+      viagem(ctx, t, L, s, ax + 20 * s, ay, 1.5, 4.5, (x, y, z) => flecha(x, y, z), "rgba(221,0,0,A)");
+    },
+  });
+
+  /* Sunderland — os estaleiros do rio Wear à noite; o guindaste ergue a peça de aço em brasa que vira o escudo */
+  reg("sunderland", {
+    T: 4.6, ring: "255,220,210", halo: "rgba(235,23,43,A)",
+    init: () => ({ fa: particles(411, 60) }),
+    draw({ t, ctx, w, h, L, m, d, fundo }) {
+      const s = tam(w, h), gx = w * 0.5, gy = h * 0.72;
+      fundo(() => {
+        sky(ctx, w, h, [[0, "#0b0607"], [0.6, "#3a0c10"], [1, "#7a1a1c"]]);
+        ctx.fillStyle = "#140a0a"; ctx.beginPath(); ctx.moveTo(w * 0.5, h * 0.72); ctx.lineTo(w * 0.95, h * 0.72); ctx.lineTo(w * 0.92, h * 0.6); ctx.lineTo(w * 0.56, h * 0.62); ctx.fill(); // o casco no dique
+        for (const x of [0.62, 0.78]) { ctx.strokeStyle = "#1a0d0d"; ctx.lineWidth = 3; ctx.beginPath(); ctx.moveTo(w * x, h * 0.72); ctx.lineTo(w * x, h * 0.3); ctx.lineTo(w * x + 70 * s, h * 0.34); ctx.stroke(); }
+      });
+      waves(ctx, t, w, h, 0.78, 2.4, "#1a0a0c", 0.5); shimmer(ctx, t, w, h, 0.79, 0.95, "rgba(255,120,90,A)", 40);
+      const sobe = ease.inOut(span(t, 0.2, 1.5)), braco = -0.25 + sobe * 0.15;
+      ctx.strokeStyle = "#eb172b"; ctx.lineWidth = 5 * s; ctx.beginPath(); ctx.moveTo(gx, gy); ctx.lineTo(gx, gy - 130 * s); ctx.stroke(); // o guindaste vermelho
+      const px = gx + Math.cos(braco) * 120 * s, py = gy - 130 * s + Math.sin(braco) * 120 * s; ctx.beginPath(); ctx.moveTo(gx - 30 * s, gy - 130 * s); ctx.lineTo(px, py); ctx.stroke();
+      const cy = lerp(gy - 10 * s, py + 30 * s, sobe); ctx.strokeStyle = "#ddd"; ctx.lineWidth = 1.2; ctx.beginPath(); ctx.moveTo(px, py); ctx.lineTo(px, cy); ctx.stroke();
+      const peca = (x, y, z) => { glow(ctx, x, y, 30 * z, "rgba(255,120,60,A)", 0.8); ctx.fillStyle = "#ff8a4a"; ctx.fillRect(x - 12 * z, y - 5 * z, 24 * z, 10 * z); };
+      if (t < 1.6) peca(px, cy + 6 * s, s);
+      for (const p of d.fa) { const q = (t * 0.6 * p.v + p.y) % 1; ctx.fillStyle = `rgba(255,${150 + p.s * 50},80,${0.7 * (1 - q)})`; ctx.fillRect(w * 0.7 + (p.x - 0.5) * 120 * s, h * 0.62 - q * 90 * s, 2, 2); } // fagulhas da solda
+      viagem(ctx, t, L, s, px, cy + 6 * s, 1.6, 4.5, (x, y, z) => peca(x, y, z), "rgba(255,120,60,A)");
     },
   });
 })();

@@ -23,6 +23,62 @@
   "tottenham": {
    "situacao": "aprovado",
    "em": "2026-12-20"
+  },
+  "bournemouth": {
+   "situacao": "pendente",
+   "em": "2026-12-20"
+  },
+  "aston-villa": {
+   "situacao": "pendente",
+   "em": "2026-12-20"
+  },
+  "brentford": {
+   "situacao": "pendente",
+   "em": "2026-12-20"
+  },
+  "brighton": {
+   "situacao": "pendente",
+   "em": "2026-12-20"
+  },
+  "coventry-city": {
+   "situacao": "pendente",
+   "em": "2026-12-20"
+  },
+  "crystal-palace": {
+   "situacao": "pendente",
+   "em": "2026-12-20"
+  },
+  "everton": {
+   "situacao": "pendente",
+   "em": "2026-12-20"
+  },
+  "fulham": {
+   "situacao": "pendente",
+   "em": "2026-12-20"
+  },
+  "hull-city": {
+   "situacao": "pendente",
+   "em": "2026-12-20"
+  },
+  "ipswich-town": {
+   "situacao": "pendente",
+   "em": "2026-12-20"
+  },
+  "leeds": {
+   "situacao": "pendente",
+   "em": "2026-12-20"
+  },
+  "newcastle": {
+   "situacao": "pendente",
+   "em": "2026-12-20"
+  },
+  "nottingham-forest": {
+   "situacao": "pendente",
+   "em": "2026-12-20"
+  },
+  "sunderland": {
+   "situacao": "pendente",
+   "em": "2026-12-20"
   }
  }
 }
