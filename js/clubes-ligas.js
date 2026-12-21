@@ -18,7 +18,7 @@
   let indice = null;
   const ligas = {};
   // ligas com identidade feita à mão: os arquivos do país vêm junto (só os clubes aprovados aparecem fora da prévia)
-  const MAO = { "premier-league": ["clubes-inglaterra", "hero-scenes-inglaterra"], laliga: ["clubes-espanha", "hero-scenes-espanha"], "serie-a-italia": ["clubes-italia", "hero-scenes-italia"] };
+  const MAO = { "premier-league": ["clubes-inglaterra", "hero-scenes-inglaterra"], laliga: ["clubes-espanha", "hero-scenes-espanha"], "serie-a-italia": ["clubes-italia", "hero-scenes-italia"], "bundesliga": ["clubes-alemanha", "hero-scenes-alemanha"], "ligue-1": ["clubes-franca", "hero-scenes-franca"], "liga-portugal": ["clubes-portugal", "hero-scenes-portugal"] };
   const pede = (n) => window.DADOS.carrega(n).catch(() => null);
   const carregaIndice = () => (indice ||= pede("ligas/clubes").then((d) => { if (!d?.liga) indice = null; return d; }));
 

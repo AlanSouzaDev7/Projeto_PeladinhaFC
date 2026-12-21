@@ -1,0 +1,279 @@
+{
+ "liga": "liga-portugal",
+ "conferido": "2026-12-21",
+ "clubes": {
+  "porto": {
+   "fundacao": "1893",
+   "fontes": {
+    "clube": "https://en.wikipedia.org/wiki/FC_Porto",
+    "recordes": "https://en.wikipedia.org/wiki/List_of_FC_Porto_records_and_statistics"
+   },
+   "cena": {
+    "tipo": "dragão sobre o Douro",
+    "elementos": [
+     "ponte Dom Luís I",
+     "casario da Ribeira",
+     "dragão"
+    ],
+    "historia": "O Porto é o Dragão, e o estádio é o Estádio do Dragão. Ao pôr do sol, diante da Ribeira e da ponte de ferro sobre o Douro, o dragão sobe do rio, solta fogo e voa até o escudo."
+   }
+  },
+  "benfica": {
+   "fundacao": "1904",
+   "fontes": {
+    "clube": "https://en.wikipedia.org/wiki/S.L._Benfica",
+    "recordes": "https://en.wikipedia.org/wiki/List_of_S.L._Benfica_records_and_statistics"
+   },
+   "cena": {
+    "tipo": "águia sobre a Luz",
+    "elementos": [
+     "Estádio da Luz",
+     "refletores",
+     "águia em círculos"
+    ],
+    "historia": "Antes dos jogos no Estádio da Luz, a águia Vitória voa em círculos sobre o relvado e pousa no braço do tratador. Aqui, ela circula sob os refletores e pousa no escudo."
+   }
+  },
+  "sporting": {
+   "fundacao": "1906",
+   "fontes": {
+    "clube": "https://en.wikipedia.org/wiki/Sporting_CP",
+    "recordes": "https://en.wikipedia.org/wiki/List_of_Sporting_CP_records_and_statistics"
+   },
+   "cena": {
+    "tipo": "leão sobre Lisboa",
+    "elementos": [
+     "leão rugindo",
+     "casario de Lisboa",
+     "rio Tejo"
+    ],
+    "historia": "O Sporting é o Leão de Alvalade. Diante do casario de Lisboa e do Tejo ao pôr do sol, o leão ruge e salta até o escudo."
+   }
+  },
+  "santa-clara": {
+   "fundacao": "1921",
+   "fontes": {
+    "clube": "https://en.wikipedia.org/wiki/C.D._Santa_Clara"
+   },
+   "cena": {
+    "tipo": "lagoas das Sete Cidades",
+    "elementos": [
+     "lagoa azul e lagoa verde",
+     "cratera",
+     "hortênsias"
+    ],
+    "historia": "O Santa Clara é dos Açores, na ilha de São Miguel, onde a lagoa das Sete Cidades tem uma parte azul e outra verde dentro da cratera de um vulcão. As hortênsias azuis florescem e uma vai até o escudo."
+   }
+  },
+  "gil-vicente": {
+   "fundacao": "1924",
+   "fontes": {
+    "clube": "https://en.wikipedia.org/wiki/Gil_Vicente_F.C."
+   },
+   "cena": {
+    "tipo": "galo de Barcelos",
+    "elementos": [
+     "galo colorido",
+     "feira",
+     "bancas"
+    ],
+    "historia": "O galo de Barcelos, pintado à mão em cores vivas, é um dos símbolos de Portugal e nasceu de uma lenda da cidade. Na feira de Barcelos, o galo canta e voa até o escudo."
+   }
+  },
+  "arouca": {
+   "fundacao": "1951",
+   "fontes": {
+    "clube": "https://en.wikipedia.org/wiki/F.C._Arouca"
+   },
+   "cena": {
+    "tipo": "ponte suspensa",
+    "elementos": [
+     "ponte 516 Arouca",
+     "vale do rio Paiva",
+     "caminhante"
+    ],
+    "historia": "A ponte 516 Arouca, uma das maiores pontes suspensas para pedestres do mundo, atravessa o vale do rio Paiva. Uma pessoa caminha até o meio da ponte e acena, e a luz vai até o escudo."
+   }
+  },
+  "braga": {
+   "fundacao": "1921",
+   "fontes": {
+    "clube": "https://en.wikipedia.org/wiki/S.C._Braga"
+   },
+   "cena": {
+    "tipo": "escadaria do Bom Jesus",
+    "elementos": [
+     "escadaria em zigue-zague",
+     "igreja no alto",
+     "colina"
+    ],
+    "historia": "O santuário do Bom Jesus do Monte, em Braga, tem uma escadaria barroca em zigue-zague que sobe a colina até a igreja. Uma luz sobe degrau por degrau e, lá do alto, vai até o escudo."
+   }
+  },
+  "academico-de-viseu": {
+   "fundacao": "1914",
+   "fontes": {
+    "clube": "https://en.wikipedia.org/wiki/Académico_de_Viseu_F.C."
+   },
+   "cena": {
+    "tipo": "estátua de Viriato",
+    "elementos": [
+     "guerreiro lusitano",
+     "lança",
+     "Sé de Viseu"
+    ],
+    "historia": "Viseu guarda a memória de Viriato, o guerreiro lusitano que enfrentou Roma, com uma estátua na cidade. Diante da Sé, Viriato ergue a lança e a ponta dela brilha até o escudo."
+   }
+  },
+  "alverca": {
+   "fundacao": "1939",
+   "fontes": {
+    "clube": "https://en.wikipedia.org/wiki/F.C._Alverca"
+   },
+   "cena": {
+    "tipo": "campino na lezíria",
+    "elementos": [
+     "campino a cavalo",
+     "gado",
+     "rio Tejo"
+    ],
+    "historia": "Alverca fica no Ribatejo, a terra dos campinos, os vaqueiros de barrete verde que conduzem o gado na lezíria do Tejo. O campino passa a cavalo e atira o barrete, que voa até o escudo."
+   }
+  },
+  "famalicao": {
+   "fundacao": "1931",
+   "fontes": {
+    "clube": "https://en.wikipedia.org/wiki/F.C._Famalicão"
+   },
+   "cena": {
+    "tipo": "fábrica têxtil",
+    "elementos": [
+     "carretel de linha",
+     "teares",
+     "telhado em serra"
+    ],
+    "historia": "Vila Nova de Famalicão cresceu com as fábricas têxteis do vale do Ave. O tear trabalha, o fio desenrola do carretel e a ponta dele vai até o escudo."
+   }
+  },
+  "nacional-da-madeira": {
+   "fundacao": "1910",
+   "fontes": {
+    "clube": "https://en.wikipedia.org/wiki/C.D._Nacional"
+   },
+   "cena": {
+    "tipo": "carro de cesto do Monte",
+    "elementos": [
+     "rua íngreme",
+     "carro de vime",
+     "encosta verde"
+    ],
+    "historia": "No Funchal, os carros de cesto descem as ruas íngremes do Monte, feitos de vime e guiados pelos carreiros. O carro desce a encosta e voa até o escudo alvinegro."
+   }
+  },
+  "moreirense": {
+   "fundacao": "1938",
+   "fontes": {
+    "clube": "https://en.wikipedia.org/wiki/Moreirense_F.C."
+   },
+   "cena": {
+    "tipo": "sino da igreja",
+    "elementos": [
+     "torre branca",
+     "sino",
+     "amanhecer"
+    ],
+    "historia": "Moreira de Cónegos é uma vila do Minho, e o clube é conhecido como os Cónegos. Ao amanhecer, o sino da torre da igreja toca, as ondas do som se espalham e a última vai até o escudo."
+   }
+  },
+  "estrela-da-amadora": {
+   "fundacao": "1932",
+   "fontes": {
+    "clube": "https://en.wikipedia.org/wiki/C.F._Estrela_da_Amadora"
+   },
+   "cena": {
+    "tipo": "estrela cadente",
+    "elementos": [
+     "céu estrelado",
+     "prédios da Amadora",
+     "estrela"
+    ],
+    "historia": "O Estrela da Amadora leva a estrela no nome e no escudo. Uma estrela cadente atravessa o céu sobre os prédios da Amadora e pousa no escudo tricolor."
+   }
+  },
+  "vitoria-de-guimaraes": {
+   "fundacao": "1922",
+   "fontes": {
+    "clube": "https://en.wikipedia.org/wiki/Vitória_S.C."
+   },
+   "cena": {
+    "tipo": "castelo de Guimarães",
+    "elementos": [
+     "castelo",
+     "muralhas",
+     "espada"
+    ],
+    "historia": "Guimarães é o berço de Portugal, onde nasceu o primeiro rei, D. Afonso Henriques, e onde está o castelo da fundação. A espada do rei sobe da muralha e vai até o escudo."
+   }
+  },
+  "rio-ave": {
+   "fundacao": "1939",
+   "fontes": {
+    "clube": "https://en.wikipedia.org/wiki/Rio_Ave_F.C."
+   },
+   "cena": {
+    "tipo": "nau quinhentista",
+    "elementos": [
+     "nau",
+     "foz do rio Ave",
+     "casario"
+    ],
+    "historia": "Vila do Conde construía naus para as viagens dos Descobrimentos, e uma réplica da nau quinhentista fica na beira do rio. A nau sai pela foz do rio Ave e navega até o escudo."
+   }
+  },
+  "casa-pia": {
+   "fundacao": "1920",
+   "fontes": {
+    "clube": "https://en.wikipedia.org/wiki/Casa_Pia_A.C."
+   },
+   "cena": {
+    "tipo": "Torre de Belém",
+    "elementos": [
+     "torre à beira do Tejo",
+     "ameias",
+     "pôr do sol"
+    ],
+    "historia": "O Casa Pia nasceu dos alunos da Casa Pia de Lisboa, instituição que fica em Belém, perto da Torre de Belém. A torre acende à beira do Tejo e sua luz vai até o escudo."
+   }
+  },
+  "maritimo": {
+   "fundacao": "1910",
+   "fontes": {
+    "clube": "https://en.wikipedia.org/wiki/C.S._Marítimo"
+   },
+   "cena": {
+    "tipo": "estrelícia no Funchal",
+    "elementos": [
+     "anfiteatro iluminado",
+     "baía",
+     "flor-ave-do-paraíso"
+    ],
+    "historia": "À noite, as casas do Funchal acendem em anfiteatro sobre a baía. A estrelícia, a flor-ave-do-paraíso que é símbolo da Madeira, se abre e voa até o escudo verde-rubro."
+   }
+  },
+  "estoril": {
+   "fundacao": "1939",
+   "fontes": {
+    "clube": "https://en.wikipedia.org/wiki/G.D._Estoril_Praia"
+   },
+   "cena": {
+    "tipo": "guarda-sol na praia",
+    "elementos": [
+     "praia",
+     "casario da linha de Cascais",
+     "guarda-sol"
+    ],
+    "historia": "O Estoril Praia é da costa do Estoril, de praias e sol junto a Lisboa. Os guarda-sóis amarelos e azuis enfeitam a areia, e um deles voa com a brisa até o escudo."
+   }
+  }
+ }
+}

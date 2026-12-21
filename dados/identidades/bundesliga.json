@@ -1,0 +1,281 @@
+{
+ "liga": "bundesliga",
+ "conferido": "2026-12-21",
+ "clubes": {
+  "bayer-leverkusen": {
+   "fundacao": "1904",
+   "fontes": {
+    "clube": "https://en.wikipedia.org/wiki/Bayer_04_Leverkusen"
+   },
+   "cena": {
+    "tipo": "faísca da fábrica",
+    "elementos": [
+     "chaminés",
+     "rio Reno",
+     "raio"
+    ],
+    "historia": "O Leverkusen nasceu em 1904 como clube dos operários da fábrica química da cidade, e por isso é a Werkself, o time da fábrica. À noite, as chaminés brilham sobre o Reno e uma faísca salta até o escudo."
+   }
+  },
+  "freiburg": {
+   "fundacao": "1904",
+   "fontes": {
+    "clube": "https://en.wikipedia.org/wiki/SC_Freiburg",
+    "recordes": "https://en.wikipedia.org/wiki/SC_Freiburg"
+   },
+   "cena": {
+    "tipo": "relógio cuco",
+    "elementos": [
+     "casinha de madeira",
+     "pinheiros da Floresta Negra",
+     "cuco"
+    ],
+    "historia": "Friburgo é a porta da Floresta Negra, a terra dos relógios cuco. A portinha da casinha de madeira se abre, o cuco sai cantando e voa por cima dos pinheiros até o escudo."
+   }
+  },
+  "borussia-dortmund": {
+   "fundacao": "1909",
+   "fontes": {
+    "clube": "https://en.wikipedia.org/wiki/Borussia_Dortmund"
+   },
+   "cena": {
+    "tipo": "Muralha Amarela",
+    "elementos": [
+     "arquibancada sul",
+     "bandeiras amarelas e pretas",
+     "cachecol"
+    ],
+    "historia": "A arquibancada sul do estádio de Dortmund, a Muralha Amarela, é a maior arquibancada em pé da Europa. A muralha inteira acena em amarelo e preto e um cachecol sobe até o escudo."
+   }
+  },
+  "bayern-de-munique": {
+   "fundacao": "1900",
+   "fontes": {
+    "clube": "https://en.wikipedia.org/wiki/FC_Bayern_Munich"
+   },
+   "cena": {
+    "tipo": "cúpulas da Frauenkirche",
+    "elementos": [
+     "duas torres com cúpula verde",
+     "Alpes nevados",
+     "amanhecer"
+    ],
+    "historia": "As duas torres com cúpulas em forma de cebola da Frauenkirche são o símbolo de Munique, com os Alpes ao fundo. O sino toca ao amanhecer e a luz da torre vai até o escudo."
+   }
+  },
+  "rb-leipzig": {
+   "fundacao": "2009",
+   "fontes": {
+    "clube": "https://en.wikipedia.org/wiki/RB_Leipzig"
+   },
+   "cena": {
+    "tipo": "monumento refletido",
+    "elementos": [
+     "Monumento da Batalha das Nações",
+     "espelho d'água",
+     "noite"
+    ],
+    "historia": "O Monumento da Batalha das Nações, um dos maiores da Europa, se reflete no espelho d'água à sua frente. A chama do alto acende, desce pelo reflexo e vai até o escudo."
+   }
+  },
+  "augsburg": {
+   "fundacao": "1907",
+   "fontes": {
+    "clube": "https://en.wikipedia.org/wiki/FC_Augsburg"
+   },
+   "cena": {
+    "tipo": "pinha de Augsburgo",
+    "elementos": [
+     "Perlachturm",
+     "prefeitura renascentista",
+     "pinha dourada"
+    ],
+    "historia": "A pinha é o símbolo de Augsburgo desde os tempos romanos e aparece nas fontes e no brasão da cidade. Diante da Perlachturm e da prefeitura, a pinha dourada brilha e voa até o escudo."
+   }
+  },
+  "elversberg": {
+   "fundacao": "1907",
+   "fontes": {
+    "clube": "https://en.wikipedia.org/wiki/SV_Elversberg"
+   },
+   "cena": {
+    "tipo": "tília do Kaiser",
+    "elementos": [
+     "tília frondosa",
+     "colinas do Sarre",
+     "folhas ao vento"
+    ],
+    "historia": "O estádio do Elversberg se chama Arena an der Kaiserlinde, a arena da tília do Kaiser. As folhas da velha tília caem com o vento, e uma delas voa até o escudo."
+   }
+  },
+  "eintracht-frankfurt": {
+   "fundacao": "1899",
+   "fontes": {
+    "clube": "https://en.wikipedia.org/wiki/Eintracht_Frankfurt",
+    "recordes": "https://en.wikipedia.org/wiki/List_of_Eintracht_Frankfurt_records_and_statistics"
+   },
+   "cena": {
+    "tipo": "águia sobre os arranha-céus",
+    "elementos": [
+     "águia",
+     "arranha-céus",
+     "rio Meno"
+    ],
+    "historia": "O Eintracht é a Águia, e uma águia de verdade voa no estádio em dia de jogo. Ao pôr do sol, ela sobrevoa os arranha-céus de Frankfurt e o rio Meno e pousa no escudo."
+   }
+  },
+  "hoffenheim": {
+   "fundacao": "1899",
+   "fontes": {
+    "clube": "https://en.wikipedia.org/wiki/TSG_1899_Hoffenheim"
+   },
+   "cena": {
+    "tipo": "vilarejo nas vinhas",
+    "elementos": [
+     "colinas do Kraichgau",
+     "fileiras de vinha",
+     "igreja do vilarejo"
+    ],
+    "historia": "O Hoffenheim saiu de um vilarejo de poucos milhares de moradores, nas colinas do Kraichgau, até a Bundesliga. O sol nasce atrás da igreja, sobre as vinhas, e sua luz vai até o escudo."
+   }
+  },
+  "werder-bremen": {
+   "fundacao": "1899",
+   "fontes": {
+    "clube": "https://en.wikipedia.org/wiki/SV_Werder_Bremen"
+   },
+   "cena": {
+    "tipo": "Músicos de Bremen",
+    "elementos": [
+     "burro, cachorro, gato e galo",
+     "prefeitura com empenas",
+     "praça"
+    ],
+    "historia": "Os Músicos de Bremen, do conto dos irmãos Grimm, são a estátua mais famosa da cidade: um burro, um cachorro, um gato e um galo, um em cima do outro. Eles sobem na praça, o galo canta e voa até o escudo."
+   }
+  },
+  "colonia": {
+   "fundacao": "1948",
+   "fontes": {
+    "clube": "https://en.wikipedia.org/wiki/1._FC_Köln",
+    "recordes": "https://en.wikipedia.org/wiki/List_of_1._FC_K%C3%B6ln_records_and_statistics"
+   },
+   "cena": {
+    "tipo": "bode e catedral",
+    "elementos": [
+     "bode Hennes",
+     "torres da catedral",
+     "rio Reno"
+    ],
+    "historia": "O mascote do Colônia é o bode Hennes, um bode de verdade que vai aos jogos. À noite, diante das torres da catedral e do Reno, o bode salta pelos telhados até o escudo."
+   }
+  },
+  "mainz": {
+   "fundacao": "1905",
+   "fontes": {
+    "clube": "https://en.wikipedia.org/wiki/1._FSV_Mainz_05"
+   },
+   "cena": {
+    "tipo": "carnaval de Mainz",
+    "elementos": [
+     "confete",
+     "catedral",
+     "chapéu de bobo"
+    ],
+    "historia": "Mainz é uma das capitais do carnaval alemão, e o clube é conhecido como o time do carnaval. O confete cai diante da catedral e o chapéu de bobo nas cores da festa voa até o escudo."
+   }
+  },
+  "stuttgart": {
+   "fundacao": "1893",
+   "fontes": {
+    "clube": "https://en.wikipedia.org/wiki/VfB_Stuttgart"
+   },
+   "cena": {
+    "tipo": "cavalo nas vinhas",
+    "elementos": [
+     "cavalo galopando",
+     "torre de TV",
+     "vinhas do vale"
+    ],
+    "historia": "O nome Stuttgart vem de Stutengarten, o jardim das éguas, e o cavalo está no brasão da cidade. O cavalo galopa morro acima pelas vinhas, com a torre de TV ao fundo, até o escudo."
+   }
+  },
+  "hamburgo": {
+   "fundacao": "1887",
+   "fontes": {
+    "clube": "https://en.wikipedia.org/wiki/Hamburger_SV"
+   },
+   "cena": {
+    "tipo": "porto de Hamburgo",
+    "elementos": [
+     "guindastes",
+     "Elbphilharmonie",
+     "navio"
+    ],
+    "historia": "Hamburgo é o maior porto da Alemanha, com guindastes e a sala de concertos de telhado em onda. Um navio chega pelo rio Elba, apita, e a luz do mastro vai até o escudo do clube mais antigo da Bundesliga."
+   }
+  },
+  "paderborn": {
+   "fundacao": "1907",
+   "fontes": {
+    "clube": "https://en.wikipedia.org/wiki/SC_Paderborn_07"
+   },
+   "cena": {
+    "tipo": "janela das três lebres",
+    "elementos": [
+     "três lebres",
+     "claustro da catedral",
+     "vitral"
+    ],
+    "historia": "No claustro da catedral de Paderborn há uma janela famosa com três lebres que correm em roda e dividem só três orelhas. As lebres giram, a janela acende e seu centro voa até o escudo."
+   }
+  },
+  "schalke-04": {
+   "fundacao": "1904",
+   "fontes": {
+    "clube": "https://en.wikipedia.org/wiki/FC_Schalke_04",
+    "recordes": "https://en.wikipedia.org/wiki/List_of_FC_Schalke_04_records_and_statistics"
+   },
+   "cena": {
+    "tipo": "torre da mina",
+    "elementos": [
+     "torre de extração",
+     "roda girando",
+     "lanterna do mineiro"
+    ],
+    "historia": "O Schalke nasceu entre os mineiros de carvão do Ruhr, e seus jogadores são os Knappen, os mineiros. A roda da torre gira, a lanterna sobe do poço e vai até o escudo, com o cumprimento Glück auf."
+   }
+  },
+  "union-berlin": {
+   "fundacao": "1966",
+   "fontes": {
+    "clube": "https://en.wikipedia.org/wiki/1._FC_Union_Berlin"
+   },
+   "cena": {
+    "tipo": "velas de Natal",
+    "elementos": [
+     "estádio na floresta",
+     "velas acesas",
+     "pinheiros"
+    ],
+    "historia": "Os torcedores do Union ajudaram a reformar o próprio estádio, na floresta, e todo Natal se reúnem nele para cantar com velas acesas. As velas acendem uma a uma e uma chama vai até o escudo."
+   }
+  },
+  "borussia-monchengladbach": {
+   "fundacao": "1900",
+   "fontes": {
+    "clube": "https://en.wikipedia.org/wiki/Borussia_Mönchengladbach",
+    "recordes": "https://en.wikipedia.org/wiki/Borussia_M%C3%B6nchengladbach"
+   },
+   "cena": {
+    "tipo": "potrinho no campo",
+    "elementos": [
+     "potro correndo",
+     "abadia",
+     "campo verde"
+    ],
+    "historia": "O time jovem e veloz dos anos 1970 ganhou o apelido de Fohlen, os potrinhos. O potro corre pelo campo verde diante da abadia de Mönchengladbach e salta até o escudo."
+   }
+  }
+ }
+}

@@ -1,0 +1,279 @@
+{
+ "liga": "ligue-1",
+ "conferido": "2026-12-21",
+ "clubes": {
+  "psg": {
+   "fundacao": "1970",
+   "fontes": {
+    "clube": "https://en.wikipedia.org/wiki/Paris_Saint-Germain_FC",
+    "recordes": "https://en.wikipedia.org/wiki/List_of_Paris_Saint-Germain_FC_records_and_statistics"
+   },
+   "cena": {
+    "tipo": "Torre Eiffel cintilando",
+    "elementos": [
+     "Torre Eiffel",
+     "luzes piscando",
+     "noite de Paris"
+    ],
+    "historia": "Toda noite, a Torre Eiffel cintila com milhares de luzes por alguns minutos. A torre começa a piscar sobre Paris e a luz do farol do topo vai até o escudo do PSG."
+   }
+  },
+  "olympique-de-marselha": {
+   "fundacao": "1899",
+   "fontes": {
+    "clube": "https://en.wikipedia.org/wiki/Olympique_de_Marseille"
+   },
+   "cena": {
+    "tipo": "a Boa Mãe sobre o porto",
+    "elementos": [
+     "basílica Notre-Dame de la Garde",
+     "Vieux-Port",
+     "estátua dourada"
+    ],
+    "historia": "No alto da colina, a basílica Notre-Dame de la Garde, a Boa Mãe, protege Marselha e os marinheiros do Vieux-Port. A estátua dourada brilha ao sol e sua luz vai até o escudo."
+   }
+  },
+  "paris-fc": {
+   "fundacao": "1969",
+   "fontes": {
+    "clube": "https://en.wikipedia.org/wiki/Paris_FC"
+   },
+   "cena": {
+    "tipo": "barco no Sena",
+    "elementos": [
+     "ponte em arcos",
+     "lampiões",
+     "barco de passeio"
+    ],
+    "historia": "O Paris FC é o outro clube da capital. Um barco de passeio desce o Sena à noite, sob as pontes e os lampiões, e a luz da proa leva o escudo."
+   }
+  },
+  "lyon": {
+   "fundacao": "1950",
+   "fontes": {
+    "clube": "https://en.wikipedia.org/wiki/Olympique_Lyonnais",
+    "recordes": "https://en.wikipedia.org/wiki/Olympique_Lyonnais"
+   },
+   "cena": {
+    "tipo": "Festa das Luzes",
+    "elementos": [
+     "basílica de Fourvière colorida",
+     "velas nas janelas",
+     "colina"
+    ],
+    "historia": "Todo dezembro, Lyon faz a Festa das Luzes: os moradores acendem velas nas janelas e a basílica de Fourvière troca de cor no alto da colina. A luz da basílica vai até o escudo."
+   }
+  },
+  "monaco": {
+   "fundacao": "1924",
+   "fontes": {
+    "clube": "https://en.wikipedia.org/wiki/AS_Monaco_FC"
+   },
+   "cena": {
+    "tipo": "coroa sobre o porto",
+    "elementos": [
+     "iates",
+     "palácio na rocha",
+     "coroa dourada"
+    ],
+    "historia": "Mônaco é um principado à beira do Mediterrâneo, com o porto cheio de iates e o palácio do príncipe no alto da rocha. A coroa sobe do palácio e vai até o escudo."
+   }
+  },
+  "rennes": {
+   "fundacao": "1901",
+   "fontes": {
+    "clube": "https://en.wikipedia.org/wiki/Stade_Rennais_FC"
+   },
+   "cena": {
+    "tipo": "bandeira bretã",
+    "elementos": [
+     "casas de enxaimel",
+     "bandeira listrada",
+     "arminho"
+    ],
+    "historia": "Rennes é a capital da Bretanha, com casas antigas de madeira e a bandeira bretã de listras e arminhos. A bandeira tremula sobre as casas e o arminho dela vai até o escudo."
+   }
+  },
+  "lille": {
+   "fundacao": "1944",
+   "fontes": {
+    "clube": "https://en.wikipedia.org/wiki/Lille_OSC"
+   },
+   "cena": {
+    "tipo": "dogue na Grand Place",
+    "elementos": [
+     "cão de guarda",
+     "fachadas flamengas",
+     "praça"
+    ],
+    "historia": "Os jogadores do Lille são os Dogues, os cães de guarda. O dogue atravessa a Grand Place, diante das fachadas flamengas, e salta até o escudo."
+   }
+  },
+  "lorient": {
+   "fundacao": "1926",
+   "fontes": {
+    "clube": "https://en.wikipedia.org/wiki/FC_Lorient"
+   },
+   "cena": {
+    "tipo": "barco de pesca",
+    "elementos": [
+     "pesqueiro",
+     "rede",
+     "merlu"
+    ],
+    "historia": "Lorient é um dos maiores portos de pesca da França, e os jogadores do clube são os Merlus, o peixe que os barcos trazem. A rede sobe ao amanhecer e um merlu salta até o escudo."
+   }
+  },
+  "brest": {
+   "fundacao": "1903",
+   "fontes": {
+    "clube": "https://en.wikipedia.org/wiki/Stade_Brestois_29"
+   },
+   "cena": {
+    "tipo": "chapéu de marinheiro",
+    "elementos": [
+     "ponte levadiça",
+     "rio Penfeld",
+     "pompom vermelho"
+    ],
+    "historia": "Brest é a cidade da Marinha francesa, cujos marinheiros usam o chapéu com pompom vermelho. Perto da ponte levadiça de Recouvrance, o chapéu voa pelos ares até o escudo."
+   }
+  },
+  "lens": {
+   "fundacao": "1906",
+   "fontes": {
+    "clube": "https://en.wikipedia.org/wiki/RC_Lens"
+   },
+   "cena": {
+    "tipo": "terris ao pôr do sol",
+    "elementos": [
+     "duas montanhas de rejeito",
+     "sol vermelho e amarelo",
+     "campo"
+    ],
+    "historia": "Os terris, montanhas pretas formadas pelas antigas minas de carvão, marcam a paisagem de Lens. O sol desce entre os dois terris nas cores sangue e ouro e vira o escudo."
+   }
+  },
+  "nice": {
+   "fundacao": "1904",
+   "fontes": {
+    "clube": "https://en.wikipedia.org/wiki/OGC_Nice"
+   },
+   "cena": {
+    "tipo": "cadeiras azuis da orla",
+    "elementos": [
+     "Promenade des Anglais",
+     "palmeiras",
+     "Baía dos Anjos"
+    ],
+    "historia": "As cadeiras azuis da Promenade des Anglais, de frente para a Baía dos Anjos, são o símbolo de Nice. O vento do mar levanta uma das cadeiras, que voa até o escudo."
+   }
+  },
+  "toulouse": {
+   "fundacao": "1970",
+   "fontes": {
+    "clube": "https://en.wikipedia.org/wiki/Toulouse_FC"
+   },
+   "cena": {
+    "tipo": "foguete da Cidade Rosa",
+    "elementos": [
+     "telhados de tijolo",
+     "foguete",
+     "céu estrelado"
+    ],
+    "historia": "Toulouse, a Cidade Rosa dos tijolos, é a capital da aeronáutica e do espaço na Europa, com a Cité de l'espace. O foguete decola sobre os telhados e sobe até o escudo violeta."
+   }
+  },
+  "le-mans": {
+   "fundacao": "1985",
+   "fontes": {
+    "clube": "https://en.wikipedia.org/wiki/Le_Mans_FC"
+   },
+   "cena": {
+    "tipo": "faróis das 24 Horas",
+    "elementos": [
+     "pista à noite",
+     "rastros de faróis",
+     "carro na frente"
+    ],
+    "historia": "Le Mans é a cidade das 24 Horas, a corrida que atravessa a noite. Os faróis riscam a pista no escuro e a luz do carro que lidera vai até o escudo."
+   }
+  },
+  "troyes": {
+   "fundacao": "1986",
+   "fontes": {
+    "clube": "https://en.wikipedia.org/wiki/ES_Troyes_AC"
+   },
+   "cena": {
+    "tipo": "Ruelle des Chats",
+    "elementos": [
+     "casas de enxaimel",
+     "ruela estreita",
+     "gato"
+    ],
+    "historia": "Em Troyes, a Ruelle des Chats é tão estreita que os gatos pulam de um telhado ao outro. O gato atravessa a ruela pelos telhados e salta até o escudo."
+   }
+  },
+  "estrasburgo": {
+   "fundacao": "1906",
+   "fontes": {
+    "clube": "https://en.wikipedia.org/wiki/RC_Strasbourg_Alsace",
+    "recordes": "https://en.wikipedia.org/wiki/RC_Strasbourg_Alsace"
+   },
+   "cena": {
+    "tipo": "cegonha da Alsácia",
+    "elementos": [
+     "catedral de uma torre",
+     "ninho",
+     "cegonha"
+    ],
+    "historia": "A cegonha é o símbolo da Alsácia e faz ninho nos telhados de Estrasburgo, perto da catedral de uma torre só. A cegonha levanta voo do ninho e vai até o escudo."
+   }
+  },
+  "auxerre": {
+   "fundacao": "1905",
+   "fontes": {
+    "clube": "https://en.wikipedia.org/wiki/AJ_Auxerre"
+   },
+   "cena": {
+    "tipo": "barcaça no Yonne",
+    "elementos": [
+     "catedral refletida",
+     "rio Yonne",
+     "barcaça"
+    ],
+    "historia": "A catedral de Saint-Étienne se reflete no rio Yonne, que corta Auxerre. Uma barcaça desce o rio ao entardecer e a luz da cabine vai até o escudo."
+   }
+  },
+  "angers": {
+   "fundacao": "1919",
+   "fontes": {
+    "clube": "https://en.wikipedia.org/wiki/Angers_SCO"
+   },
+   "cena": {
+    "tipo": "torres listradas",
+    "elementos": [
+     "castelo de Angers",
+     "listras de xisto e calcário",
+     "bandeira"
+    ],
+    "historia": "O castelo de Angers tem 17 torres listradas de pedra escura e clara, como a camisa do clube. A bandeira do alto se solta com o vento e vai até o escudo."
+   }
+  },
+  "le-havre": {
+   "fundacao": "1884",
+   "fontes": {
+    "clube": "https://en.wikipedia.org/wiki/Le_Havre_AC"
+   },
+   "cena": {
+    "tipo": "torre-lanterna de concreto",
+    "elementos": [
+     "igreja de Saint-Joseph",
+     "prédios de concreto",
+     "porto"
+    ],
+    "historia": "Le Havre foi reconstruída em concreto pelo arquiteto Auguste Perret, e a torre-lanterna da igreja de Saint-Joseph é o seu farol. A torre acende andar por andar e a luz vai até o escudo do clube mais antigo da França."
+   }
+  }
+ }
+}

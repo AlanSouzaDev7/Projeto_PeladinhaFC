@@ -7,7 +7,8 @@
       até 2 do Wikimedia Commons ("<cidade> skyline"), só deitadas, com 1.600 px ou mais e licença livre (CC0, domínio
       público, CC BY, CC BY-SA). Autor, licença e página ficam guardados para o crédito.
    Saída para o dono decidir: docs/privado/imagens/cidades-ligas.html e .json (fora do Git).
-   Uso: node scripts/cidades-ligas.mjs [liga ...]   (padrão: as primeiras divisões)
+   Uso: node scripts/cidades-ligas.mjs [liga ...] [--refaz id,id]   (padrão: as primeiras divisões)
+   Cidade errada no Wikidata (CT, livro, outra cidade): CIDADE_FIXA dá a cidade certa, conferida à mão.
    ========================================================================== */
 import fs from "node:fs";
 import path from "node:path";
@@ -21,7 +22,38 @@ const PAIS = { "premier-league": "Q145", laliga: "Q29", "serie-a-italia": "Q38",
 const OUTRO_PAIS = { "Q142": ["Q235"], "Q30": ["Q16"] }; // Monaco joga a Ligue 1; clubes do Canadá jogam a MLS
 // --galeria: só monta a página com o que já foi achado (não procura nada)
 const SO_GALERIA = process.argv.includes("--galeria");
-const LIGAS = SO_GALERIA ? [] : process.argv.slice(2).length ? process.argv.slice(2) : ["premier-league", "laliga", "serie-a-italia", "bundesliga", "ligue-1", "liga-portugal", "saudi-pro-league", "mls", "liga-argentina"];
+const REFAZ = process.argv.includes("--refaz") ? process.argv[process.argv.indexOf("--refaz") + 1].split(",") : [];
+const ARGS = process.argv.slice(2).filter((a, i, l) => !a.startsWith("--") && l[i - 1] !== "--refaz");
+// id ESPN -> cidade certa (nome em inglês, para achar no Wikidata), conferida em 21/12/2026
+export const CIDADE_FIXA = {
+  "112": "Rome",
+  "166": "Lille",
+  "167": "Lyon",
+  "3751": "Elche",
+  "169": "Rennes",
+  "176": "Marseille",
+  "18": "Buenos Aires",
+  "11989": "Santiago del Estero",
+  "17702": "Buenos Aires",
+  "7767": "Tigre Partido",
+  "21964": "Ar Rass",
+  "22028": "Ar Rass",
+  "93": "Bilbao",
+  "362": "Birmingham",
+  "393": "Nottingham",
+  "2925": "Cagliari",
+  "273": "Lorient",
+  "10060": "Buenos Aires",
+  "4": "Córdoba, Argentina",
+  "7764": "Vicente López Partido",
+  "10158": "Junín, Buenos Aires",
+  "19685": "Río Cuarto",
+  "21833": "Abha",
+  "131746": "Diriyah",
+  "21446": "Harmah",
+  "18459": "Buraidah",
+};
+const LIGAS = SO_GALERIA ? [] : ARGS.length ? ARGS : ["premier-league", "laliga", "serie-a-italia", "bundesliga", "ligue-1", "liga-portugal", "saudi-pro-league", "mls", "liga-argentina"];
 const LIC_OK = /^(cc0|public domain|pd|cc by(-sa)? \d|cc by(-sa)?$|cc-by(-sa)?-\d)/i, LIC_NAO = /nc|nd|fair use|non-free/i;
 const espera = (ms) => new Promise((r) => setTimeout(r, ms));
 async function pede(url) {
@@ -62,15 +94,22 @@ async function foto(arquivo, origem) {
   return { origem, arquivo, larg: ii.width, alt: ii.height, mini: ii.thumburl, pagina: ii.descriptionurl, licenca: lic, autor: tira(m.Artist?.value) || "autor no Commons",
     livre: LIC_OK.test(lic) && !LIC_NAO.test(lic), deitada: ii.width >= 1.25 * ii.height, grande: ii.width >= 1600 };
 }
-async function doCommons(cidade, pais) {
-  const r = await pede(`${CM}action=query&list=search&srnamespace=6&srlimit=12&srsearch=${encodeURIComponent(`${cidade} skyline filetype:bitmap`)}`);
+async function achaCidade(nome) {
+  const r = await pede(`${WD}action=wbsearchentities&type=item&language=en&limit=1&search=${encodeURIComponent(nome)}`);
+  return r.search?.[0]?.id || null;
+}
+async function doCommons(cidade, pais, mais = false) {
   const out = [];
+  for (const q of mais ? ["skyline", "panorama", "aerial view", "city centre"] : ["skyline"]) {
+  const r = await pede(`${CM}action=query&list=search&srnamespace=6&srlimit=12&srsearch=${encodeURIComponent(`${cidade} ${q} filetype:bitmap`)}`);
   for (const s of r.query?.search || []) {
-    if (out.length >= 2) break;
+    if (out.length >= (mais ? 4 : 2)) break;
+    if (out.some((f) => f.arquivo === s.title.replace(/^File:/, ""))) continue;
     const nome = s.title.replace(/^File:/, "");
     if (!nome.toLowerCase().includes(cidade.toLowerCase().split(/[ ,]/)[0])) continue; // a cidade tem de estar no nome do arquivo
     const f = await foto(nome, "Commons: busca");
     if (f?.livre && f.deitada && f.grande) out.push(f);
+  }
   }
   return out;
 }
@@ -80,26 +119,29 @@ const porCidade = {};
 for (const liga of LIGAS) {
   const D = JSON.parse(fs.readFileSync(path.join(RAIZ, "dados", "ligas", `${liga}.json`), "utf8"));
   for (const t of D.geral) {
-    if (res[t.id]?.fotos?.length) { console.log("já feito", t.nome); continue; }
+    if (res[t.id] && !REFAZ.includes(String(t.id))) { console.log("já feito", t.nome); continue; }
     const o = { id: t.id, liga, nome: t.nome, logo: t.logo, clubeWd: null, cidade: null, cidadeWd: null, fotos: [], aviso: null };
     try {
       o.clubeWd = await achaClube(t.nome, PAIS[liga]);
-      if (!o.clubeWd) throw new Error("clube não achado no Wikidata");
-      const C = (await ent([o.clubeWd]))[o.clubeWd];
+      const fixa = CIDADE_FIXA[t.id];
+      if (!o.clubeWd && !fixa) throw new Error("clube não achado no Wikidata");
+      const C = o.clubeWd ? (await ent([o.clubeWd]))[o.clubeWd] : null;
       o.clubeNome = rot(C);
-      let cid = val(C, "P159")[0]?.id;
-      if (!cid) { const est = val(C, "P115")[0]?.id; if (est) cid = val((await ent([est]))[est], "P131")[0]?.id; o.aviso = "cidade pelo estádio (o clube não tem sede no Wikidata)"; }
+      let cid = fixa ? await achaCidade(fixa) : val(C, "P159")[0]?.id;
+      if (fixa) o.cidadeFixa = fixa;
+      if (!cid && C) { const est = val(C, "P115")[0]?.id; if (est) cid = val((await ent([est]))[est], "P131")[0]?.id; o.aviso = "cidade pelo estádio (o clube não tem sede no Wikidata)"; }
       if (!cid) throw new Error("sem cidade no Wikidata");
       o.cidadeWd = cid;
-      if (!porCidade[cid]) {
+      const chave = cid + (fixa ? ":mais" : "");
+      if (!porCidade[chave]) {
         const E = (await ent([cid]))[cid], fotos = [];
         for (const [p, nomeP] of [["P18", "Wikidata: imagem da cidade"], ["P948", "Wikivoyage: faixa panorâmica"]]) for (const a of val(E, p).slice(0, 1)) { const f = await foto(a, nomeP); if (f?.livre) fotos.push(f); }
         const en = E?.labels?.en?.value || rot(E);
-        porCidade[cid] = { nome: rot(E), fotos: [...fotos, ...(await doCommons(en, PAIS[liga]))] };
+        porCidade[chave] = { nome: rot(E), fotos: [...fotos, ...(await doCommons(en, PAIS[liga], !!fixa))] };
         await espera(600);
       }
-      o.cidade = porCidade[cid].nome;
-      o.fotos = porCidade[cid].fotos;
+      o.cidade = porCidade[chave].nome;
+      o.fotos = porCidade[chave].fotos;
     } catch (e) { o.aviso = String(e.message || e); }
     res[t.id] = o;
     console.log(`${liga} · ${t.nome} → ${o.cidade || "?"} (${o.fotos.length} fotos)${o.aviso ? ` · ${o.aviso}` : ""}`);
@@ -110,7 +152,8 @@ for (const liga of LIGAS) {
 
 /* ---------- galeria para o dono ---------- */
 const e = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => `&#${c.charCodeAt(0)};`);
-const NOME = { "premier-league": "Premier League", laliga: "LaLiga", "serie-a-italia": "Serie A (Itália)", bundesliga: "Bundesliga", "ligue-1": "Ligue 1", "liga-portugal": "Liga Portugal", "saudi-pro-league": "Saudi Pro League", mls: "MLS", "liga-argentina": "Liga Profesional (Argentina)" };
+const NOME = { "premier-league": "Premier League", laliga: "LaLiga", "serie-a-italia": "Serie A (Itália)", bundesliga: "Bundesliga", "ligue-1": "Ligue 1", "liga-portugal": "Liga Portugal", "saudi-pro-league": "Saudi Pro League", mls: "MLS", "liga-argentina": "Liga Profesional (Argentina)",
+  championship: "Championship", "laliga-2": "LaLiga 2", "serie-b-italia": "Serie B (Itália)", "bundesliga-2": "2. Bundesliga", "ligue-2": "Ligue 2", "usl-championship": "USL Championship", "primera-nacional": "Primera Nacional (Argentina)" };
 const blocos = Object.keys(NOME).map((l) => [l, Object.values(res).filter((o) => o.liga === l)]).filter(([, l]) => l.length);
 const ficha = (o) => `<section class="c"><header><img src="${e(o.logo)}" width="40" height="40" alt=""><div><b>${e(o.nome)}</b><small>${e(o.cidade || "cidade não achada")}${o.clubeWd ? ` · <a href="https://www.wikidata.org/wiki/${e(o.clubeWd)}">clube no Wikidata</a>` : ""}${o.cidadeWd ? ` · <a href="https://www.wikidata.org/wiki/${e(o.cidadeWd)}">cidade</a>` : ""}${o.aviso ? ` · <em>${e(o.aviso)}</em>` : ""}</small></div></header>
   <div class="f">${o.fotos.map((f, i) => `<figure><img loading="lazy" src="${e(f.mini)}" alt=""><figcaption><b>${i + 1}. ${e(f.origem)}</b> · ${f.larg}×${f.alt}${f.deitada ? "" : " · <em>em pé</em>"}${f.grande ? "" : " · <em>pequena</em>"}<br>${e(f.autor)} · ${e(f.licenca)} · <a href="${e(f.pagina)}">página</a></figcaption></figure>`).join("") || "<p>Nenhuma foto livre encontrada: o clube fica com a cena desenhada.</p>"}</div></section>`;

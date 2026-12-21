@@ -224,5 +224,173 @@
   "parma": {
    "situacao": "pendente"
   }
+ },
+ "bundesliga": {
+  "bayer-leverkusen": {
+   "situacao": "pendente"
+  },
+  "freiburg": {
+   "situacao": "pendente"
+  },
+  "borussia-dortmund": {
+   "situacao": "pendente"
+  },
+  "bayern-de-munique": {
+   "situacao": "pendente"
+  },
+  "rb-leipzig": {
+   "situacao": "pendente"
+  },
+  "augsburg": {
+   "situacao": "pendente"
+  },
+  "elversberg": {
+   "situacao": "pendente"
+  },
+  "eintracht-frankfurt": {
+   "situacao": "pendente"
+  },
+  "hoffenheim": {
+   "situacao": "pendente"
+  },
+  "werder-bremen": {
+   "situacao": "pendente"
+  },
+  "colonia": {
+   "situacao": "pendente"
+  },
+  "mainz": {
+   "situacao": "pendente"
+  },
+  "stuttgart": {
+   "situacao": "pendente"
+  },
+  "hamburgo": {
+   "situacao": "pendente"
+  },
+  "paderborn": {
+   "situacao": "pendente"
+  },
+  "schalke-04": {
+   "situacao": "pendente"
+  },
+  "union-berlin": {
+   "situacao": "pendente"
+  },
+  "borussia-monchengladbach": {
+   "situacao": "pendente"
+  }
+ },
+ "ligue-1": {
+  "psg": {
+   "situacao": "pendente"
+  },
+  "olympique-de-marselha": {
+   "situacao": "pendente"
+  },
+  "paris-fc": {
+   "situacao": "pendente"
+  },
+  "lyon": {
+   "situacao": "pendente"
+  },
+  "monaco": {
+   "situacao": "pendente"
+  },
+  "rennes": {
+   "situacao": "pendente"
+  },
+  "lille": {
+   "situacao": "pendente"
+  },
+  "lorient": {
+   "situacao": "pendente"
+  },
+  "brest": {
+   "situacao": "pendente"
+  },
+  "lens": {
+   "situacao": "pendente"
+  },
+  "nice": {
+   "situacao": "pendente"
+  },
+  "toulouse": {
+   "situacao": "pendente"
+  },
+  "le-mans": {
+   "situacao": "pendente"
+  },
+  "troyes": {
+   "situacao": "pendente"
+  },
+  "estrasburgo": {
+   "situacao": "pendente"
+  },
+  "auxerre": {
+   "situacao": "pendente"
+  },
+  "angers": {
+   "situacao": "pendente"
+  },
+  "le-havre": {
+   "situacao": "pendente"
+  }
+ },
+ "liga-portugal": {
+  "porto": {
+   "situacao": "pendente"
+  },
+  "benfica": {
+   "situacao": "pendente"
+  },
+  "sporting": {
+   "situacao": "pendente"
+  },
+  "santa-clara": {
+   "situacao": "pendente"
+  },
+  "gil-vicente": {
+   "situacao": "pendente"
+  },
+  "arouca": {
+   "situacao": "pendente"
+  },
+  "braga": {
+   "situacao": "pendente"
+  },
+  "academico-de-viseu": {
+   "situacao": "pendente"
+  },
+  "alverca": {
+   "situacao": "pendente"
+  },
+  "famalicao": {
+   "situacao": "pendente"
+  },
+  "nacional-da-madeira": {
+   "situacao": "pendente"
+  },
+  "moreirense": {
+   "situacao": "pendente"
+  },
+  "estrela-da-amadora": {
+   "situacao": "pendente"
+  },
+  "vitoria-de-guimaraes": {
+   "situacao": "pendente"
+  },
+  "rio-ave": {
+   "situacao": "pendente"
+  },
+  "casa-pia": {
+   "situacao": "pendente"
+  },
+  "maritimo": {
+   "situacao": "pendente"
+  },
+  "estoril": {
+   "situacao": "pendente"
+  }
  }
 }
