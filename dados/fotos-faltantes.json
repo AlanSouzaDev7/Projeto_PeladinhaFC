@@ -1,5 +1,5 @@
 {
- "atualizado": "2026-12-22T00:09:06-0300",
+ "atualizado": "2026-12-22T00:24:40-0300",
  "total": 1178,
  "comFoto": 1099,
  "achadasNestaRodada": 0,
@@ -11,7 +11,7 @@
    "nasc": "2004-12-27",
    "min": 2676,
    "emprestadoA": null,
-   "buscas": 1,
+   "buscas": 2,
    "resultado": "sem-ficha"
   },
   {
@@ -21,7 +21,7 @@
    "nasc": "2006-07-14",
    "min": 342,
    "emprestadoA": null,
-   "buscas": 1,
+   "buscas": 2,
    "resultado": "sem-foto"
   },
   {
