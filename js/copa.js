@@ -95,7 +95,7 @@
     const series = c?.mundo ? MUNDO.divisoes(id) : f === "brasileirao" ? `<nav class="cpx-series" aria-label="Séries do Brasileirão">${["A", "B", "C", "D"].map((x) => `<a href="${SERIE_HREF[x]}" class="${x === serie ? "on" : ""}"${x === serie ? ' aria-current="page"' : ""}>Série ${x}</a>`).join("")}</nav>` : "";
     return `<section class="cpx-faixa cpx-${c?.mundo ? "mundo" : f === "brasileirao" ? `bra serie-${serie.toLowerCase()}` : f}${c?.uf ? ` uf-${c.uf.toLowerCase()}` : ""}" style="--e1:${e1};--e2:${e2};--e3:${e3}" data-cpx-faixa="${id}">
       <div class="cpx-campo" aria-hidden="true"><i></i><i></i><i></i></div>
-      ${c?.mundo ? `<span class="cpx-emb">${emblema(id, 84)}</span>` : `<button type="button" class="cpx-emb" data-taca="${C[id] || id === "estaduais" ? id : "brasileirao"}" data-nome="${esc(c?.longo || (id === "estaduais" ? "Estaduais" : "Brasileirão Série A"))}" aria-label="Ver a taça em 3D" aria-haspopup="dialog">${emblema(id, 84)}<span class="taca-3d" aria-hidden="true">3D</span></button>`}
+      ${c?.mundo && !window.TACAS?.tem(id) ? `<span class="cpx-emb">${emblema(id, 84)}</span>` : c?.mundo ? `<button type="button" class="cpx-emb" data-taca="${esc(id)}" data-nome="${esc(c.longo)}" aria-label="Ver a taça em 3D" aria-haspopup="dialog">${emblema(id, 84)}<span class="taca-3d" aria-hidden="true">3D</span></button>` : `<button type="button" class="cpx-emb" data-taca="${C[id] || id === "estaduais" ? id : "brasileirao"}" data-nome="${esc(c?.longo || (id === "estaduais" ? "Estaduais" : "Brasileirão Série A"))}" aria-label="Ver a taça em 3D" aria-haspopup="dialog">${emblema(id, 84)}<span class="taca-3d" aria-hidden="true">3D</span></button>`}
       <div class="cpx-txt"><small data-cp-eyebrow>${esc(sub)}</small><h1>${esc(nome)}</h1>${opts.lema !== false && c?.lema ? `<p class="cp-lema">${esc(c.lema)}</p>` : ""}${c?.mundo ? MUNDO.botaoInicial(id) : ""}</div>
       <div class="cpx-lado"><div class="cp-topo-fase" data-cp-fase>${opts.fase || ""}</div>${series}</div>
     </section>`;
@@ -646,7 +646,10 @@
     const rosto = (a) => {
       const cor = a.clube && byId[a.clube] ? display(byId[a.clube]) : "var(--surface-3)", ini = String(a.nome || "").split(" ").filter(Boolean).slice(0, 2).map((p) => p[0]).join("");
       const urls = a.atleta ? GFX.fotosJogador(a.clube, String(a.atleta)) : [];
-      return `<span class="art-rosto" style="--club:${cor};color:#fff"><b>${esc(ini)}</b>${GFX.imgReserva(urls, "")}<i>${escudo({ clube: a.clube, nome: a.timeNome, logo: a.logo }, 18)}</i></span>`;
+      const esc2 = escudo({ clube: a.clube, nome: a.timeNome, logo: a.logo }, 18);
+      // sem as cores do clube (os de fora), o fundo é o escudo grande; a foto, quando a fonte tem, fica por cima
+      return a.clube && byId[a.clube] ? `<span class="art-rosto" style="--club:${cor};color:#fff"><b>${esc(ini)}</b>${GFX.imgReserva(urls, "")}<i>${esc2}</i></span>`
+        : `<span class="art-rosto art-esc"><b>${escudo({ clube: a.clube, nome: a.timeNome, logo: a.logo }, 26)}</b>${GFX.imgReserva(urls, "")}</span>`;
     };
     const selo = (a) => (a.clube && byId[a.clube] ? `--club:${display(byId[a.clube])};--club-on:${onColor(display(byId[a.clube]))}` : "--club:var(--accent);--club-on:#fff");
     return `<ul class="squad-list cp-art art-lista">${L.map((a, i) => `<li><span class="n">${i + 1}</span>${rosto(a)}<div class="art-nm"><b>${esc(a.nome)}</b><small>${esc(a.clube && byId[a.clube] ? byId[a.clube].name : a.timeNome || "")}${a.jogos ? ` · ${a.jogos} jogo${a.jogos > 1 ? "s" : ""} com gol` : ""}${a.pen ? ` · ${a.pen} de pênalti` : ""}</small></div><b class="goals art-g" style="${selo(a)}" title="${a.gols} gols">${a.gols}</b></li>`).join("")}</ul>${botaoArte(id)}`;

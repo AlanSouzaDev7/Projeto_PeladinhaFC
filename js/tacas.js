@@ -10,7 +10,12 @@
    ========================================================================== */
 (() => {
   const IDS = ["brasileirao", "serie-b", "serie-c", "serie-d", "libertadores", "sul-americana", "copa-do-brasil", "paulistao", "carioca", "mineiro", "gauchao", "estaduais"];
-  const QUADROS = 24, de = (id) => (IDS.includes(id) ? id : "brasileirao");
+  // as copas de fora (scripts/tacas-3d/modelos.js); a qualificatória usa a taça da competição a que leva
+  const FORA = ["champions-league", "europa-league", "conference-league", "supercopa-da-uefa", "premier-league", "fa-cup", "copa-da-liga-inglesa", "community-shield", "copa-do-rei", "serie-a-italia", "copa-da-italia", "bundesliga", "copa-da-alemanha", "supercopa-da-alemanha", "ligue-1", "liga-argentina", "us-open-cup", "copa-da-franca", "taca-de-portugal"];
+  IDS.push(...FORA);
+  const ALIAS = { "pre-champions": "champions-league", "pre-europa-league": "europa-league", "pre-conference": "conference-league" };
+  const tem = (id) => IDS.includes(ALIAS[id] || id);
+  const QUADROS = 24, de = (id) => (IDS.includes(ALIAS[id] || id) ? ALIAS[id] || id : "brasileirao");
   const parado = () => matchMedia("(prefers-reduced-motion: reduce)").matches || new URLSearchParams(location.search).has("estatico");
   const img = (id, tam = 44, estilo = "") => `<img class="cp-emb taca" src="assets/tacas/${de(id)}${tam <= 40 ? "-p" : ""}.webp" width="${tam}" height="${tam}" alt="" decoding="${tam <= 40 ? "async" : "sync"}" draggable="false"${estilo ? ` style="${estilo}"` : ""}>`;
 
@@ -63,7 +68,7 @@
      3D (ou sem rede), a imagem continua e gira a cada toque. */
   let janela, visor, vez = 0, baixando;
   const baixa = () => (baixando ||= new Promise((ok, erro) => {
-    const s = document.createElement("script"); s.src = "js/taca-viva.js?v=7151b32c";
+    const s = document.createElement("script"); s.src = "js/taca-viva.js?v=01050058";
     s.onload = () => ok(window.TACA_VIVA); s.onerror = () => { baixando = null; s.remove(); erro(new Error("3D não baixou")); };
     document.head.appendChild(s);
   }));
@@ -105,5 +110,5 @@
     const b = e.target instanceof Element && e.target.closest("button[data-taca]");
     if (b) mostra(de(b.dataset.taca), b.dataset.nome || "Taça");
   });
-  window.TACAS = { img, gira, prepara, ids: IDS };
+  window.TACAS = { img, gira, prepara, tem, ids: IDS };
 })();

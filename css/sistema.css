@@ -292,3 +292,6 @@ body { font-optical-sizing: auto; font-kerning: normal; }
 @media (max-width: 1100px) { .nav-clubes { grid-template-columns: 1fr 1.2fr; } .mm-col:nth-child(3) { grid-column: 1 / -1; border-left: 0; margin-top: 12px; padding-top: 12px; border-top: 1px solid var(--line-soft); } .mm-col:nth-child(3) ul { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 .cp-j2 .cp-j-l { text-align: left; }
 .tp-espera { min-height: 58px; border-top: 0; border-radius: 12px; background: var(--surface-2); margin-bottom: 4px; }
+.art-rosto.art-esc { background: var(--surface-2); box-shadow: inset 0 0 0 1px var(--line-soft); }
+.art-rosto.art-esc > b :is(img, svg) { width: 26px; height: 26px; }
+.source .cp-selo { max-width: 100%; white-space: normal; }

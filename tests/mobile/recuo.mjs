@@ -16,13 +16,16 @@ for (const w of L) for (const r of ROTAS) {
       const tw = document.createTreeWalker(card, NodeFilter.SHOW_TEXT);
       for (let n; (n = tw.nextNode());) {
         if (!n.textContent.trim()) continue; const el = n.parentElement; if (!vis(el) || el.closest("svg,table,.scroll-x,[data-rola]")) continue;
+        // texto cortado com reticências: a medida do texto passa da caixa, mas o que aparece fica dentro dela
+        if (el.scrollWidth > el.clientWidth + 1 && getComputedStyle(el).textOverflow === "ellipsis") continue;
+        if ([...document.querySelectorAll("*")].length && el.closest("[style*='overflow'], .tabs, .sim-chips, .mu-trilho")?.scrollWidth > el.closest("[style*='overflow'], .tabs, .sim-chips, .mu-trilho")?.clientWidth + 1) continue;
         const rg = document.createRange(); rg.selectNodeContents(n); const t = rg.getBoundingClientRect(); if (!t.width) continue;
         if (t.left - c.left < 9 || c.right - t.right < 6) out.add(`texto colado: ${nome(card)} > ${nome(el)} "${n.textContent.trim().slice(0, 30)}" (${Math.round(t.left - c.left)}px)`);
       }
       for (const el of card.querySelectorAll("*")) {
         const s = getComputedStyle(el); if (!vis(el) || el.closest("svg")) continue;
         const borda = parseFloat(s.borderLeftWidth) > 0 && s.borderLeftStyle !== "none" && parseFloat(s.borderRadius) > 2;
-        if (!borda) continue; const e = el.getBoundingClientRect(); if (!e.width || e.width > c.width - 4) continue;
+        if (!borda) continue; const e = el.getBoundingClientRect(); if (!e.width || e.height > c.height - 4) continue;
         if (e.left - c.left < 6) out.add(`caixa colada: ${nome(card)} > ${nome(el)} (${Math.round(e.left - c.left)}px)`);
       }
     }

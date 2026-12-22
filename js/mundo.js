@@ -134,7 +134,8 @@
       + `<defs><radialGradient id="${k}g" cx=".3" cy=".25" r=".9"><stop offset="0" stop-color="#fff" stop-opacity=".22"/><stop offset="1" stop-color="${b}" stop-opacity=".55"/></radialGradient><clipPath id="${k}"><circle cx="36.5" cy="37.5" r="8"/></clipPath></defs>`
       + `${forma}<g clip-path="url(#${k})"><g transform="translate(28.5 29.5) scale(.3333)">${BAND[c.pais] || BAND.mundo}</g></g><circle cx="36.5" cy="37.5" r="8" fill="none" stroke="#fff" stroke-width="1.4"/><circle cx="24" cy="24" r="23" fill="none" stroke="rgb(255 255 255 / .35)"/></svg>`;
   }
-  const emblema = (id, n) => (C[id]?.copa ? emblemaCopa(id, n) : bandeira(C[id]?.pais || id, n));
+  // com a taça modelada (js/tacas.js), a competição aparece pela taça dela; sem, pelo desenho da copa ou pela bandeira
+  const emblema = (id, n) => (C[id] && window.TACAS?.tem(id) ? TACAS.img(id, n) : C[id]?.copa ? emblemaCopa(id, n) : bandeira(C[id]?.pais || id, n));
 
   /* ---------- trilho de países: no mesmo lugar em todo campeonato ---------- */
   function trilho(ativo) {

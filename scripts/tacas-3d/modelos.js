@@ -258,6 +258,180 @@ const T = {
     e.scale.setScalar(0.8); e.position.set(-2.9, 0, -1.9); d.scale.setScalar(0.8); d.position.set(2.9, 0, -1.9); c.position.z = 1.1; g.add(e, d, c);
     return g;
   },
+  /* ---------- as taças de fora (22/12/2026), a partir de fotos das peças reais; nomes de patrocinador ficam de fora ---------- */
+  // Champions League: o vaso de prata alto com as duas alças enormes ("orelhonas") e o pé redondo em degraus
+  "champions-league"() {
+    const g = G(
+      torno([[0, 0], [1.62, 0], [1.64, 0.1], [1.6, 0.3], [1.34, 0.4], [1.3, 0.55], [1.0, 0.7], [0.66, 1.0], [0.46, 1.45], [0.38, 1.9]], M.prata),
+      anel(0.42, 0.09, 1.95, M.prata),
+      torno([[0.38, 2.0], [0.46, 2.4], [0.72, 3.1], [1.02, 4.0], [1.3, 5.1], [1.52, 6.3], [1.68, 7.5], [1.76, 8.6], [1.78, 9.35], [1.84, 9.5]], M.prata),
+      anel(1.82, 0.05, 9.5, M.prata));
+    espelha(g, () => fita([[1.74, 9.1], [2.3, 9.55], [3.15, 9.38], [3.66, 8.5], [3.64, 7.0], [3.18, 5.5], [2.36, 4.3], [1.06, 3.75]], 0.2, 0.17, M.prata));
+    return g;
+  },
+  // Premier League: copa de prata com leões nas alças, faixa e coroa de ouro no alto, sobre a base de malaquita
+  "premier-league"() {
+    const malaquita = new THREE.MeshPhysicalMaterial({ color: "#0f6b4a", roughness: 0.22, clearcoat: 1, clearcoatRoughness: 0.08 });
+    const g = G(disco(1.95, 1.95, 0.18, 0, M.prata), disco(1.75, 1.8, 2.0, 0.18, malaquita, 128), disco(1.95, 1.95, 0.16, 2.18, M.prata),
+      torno([[0, 2.34], [1.5, 2.34], [1.2, 2.6], [0.7, 2.9], [0.42, 3.4], [0.4, 3.8]], M.prata), anel(0.48, 0.1, 3.8, M.prata),
+      torno([[0.4, 3.85], [0.9, 4.1], [1.45, 4.7], [1.72, 5.5], [1.7, 6.3], [1.45, 6.9], [1.2, 7.25], [1.3, 7.45]], M.prata), anel(1.73, 0.08, 5.5, M.ouro),
+      torno([[1.3, 7.45], [1.22, 7.6], [0.9, 7.9], [0.55, 8.1]], M.prata), torno([[0.55, 8.05], [0.64, 8.1], [0.64, 8.55], [0.56, 8.6]], M.ouro, { liso: false }));
+    for (let i = 0; i < 8; i++) { const t = (i / 8) * Math.PI * 2; g.add(em(malha(new THREE.ConeGeometry(0.11, 0.42, 12), M.ouro), Math.sin(t) * 0.6, 8.8, Math.cos(t) * 0.6)); }
+    for (let i = 0; i < 4; i++) { const t = (i / 4) * Math.PI * 2 + Math.PI / 4; g.add(tubo([[Math.sin(t) * 0.62, 8.55, Math.cos(t) * 0.62], [Math.sin(t) * 0.38, 9.15, Math.cos(t) * 0.38], [0, 9.32, 0]], 0.05, M.ouro)); }
+    g.add(em(malha(new THREE.SphereGeometry(0.17, 24, 16), M.ouro), 0, 9.45, 0));
+    espelha(g, () => { const h = new THREE.Group(); h.add(tubo([[1.5, 6.85, 0], [2.15, 7.0, 0], [2.48, 6.35, 0], [2.32, 5.55, 0], [1.74, 5.15, 0]], 0.17, M.prata)); h.add(em(malha(new THREE.SphereGeometry(0.3, 24, 18), M.prata), 2.2, 7.12, 0), em(malha(new THREE.SphereGeometry(0.19, 20, 14), M.prata), 2.48, 6.95, 0.04)); return h; });
+    return g;
+  },
+  // Serie A (Coppa Campioni d'Italia): o funil de ouro canelado sobre a haste de anéis e a base com a placa
+  "serie-a-italia"() {
+    const g = G(disco(1.35, 1.35, 0.25, 0, M.azul), disco(1.25, 1.25, 1.3, 0.25, M.ouro), disco(0.95, 1.1, 0.25, 1.55, M.ouro),
+      torno([[0.55, 1.8], [0.5, 2.4], [0.64, 2.55], [0.5, 2.7], [0.42, 3.3], [0.62, 3.5], [0.48, 3.7], [0.42, 4.4]], M.ouro));
+    g.add(sup((u, v) => { const t = u * Math.PI * 2, y = 4.4 + v * 5.4, r = 0.42 + (2.75 - 0.42) * v ** 1.35, f = 1 - 0.03 * Math.abs(Math.cos(t * 12)); return [Math.sin(t) * r * f, y, Math.cos(t) * r * f]; }, M.ouroFosco, 240, 60), anel(2.75, 0.06, 9.8, M.ouro));
+    const placa = malha(new THREE.BoxGeometry(1.3, 0.5, 0.06), M.preto); g.add(em(placa, 0, 0.92, 1.26));
+    return g;
+  },
+  // Bundesliga (Meisterschale): o prato de prata em pé, com os anéis dos campeões, o anel de ouro e as cinco turmalinas
+  bundesliga() {
+    const prato = new THREE.Group();
+    prato.add(torno([[0, 0.34], [0.85, 0.34], [0.95, 0.42], [1.3, 0.4], [1.42, 0.3], [2.45, 0.22], [2.55, 0.3], [2.65, 0.22], [3.6, 0.16], [3.7, 0.26], [4.15, 0.1], [4.25, 0]], M.prata, { liso: false, lados: 160 }));
+    prato.add(anel(1.38, 0.13, 0.36, M.ouro), anel(0.9, 0.06, 0.4, M.ouro));
+    for (const r of [1.8, 2.05, 2.3, 2.85, 3.1, 3.35]) prato.add(anel(r, 0.018, 0.25 - (r - 1.8) * 0.03, M.prataFosca));
+    const turm = new THREE.MeshPhysicalMaterial({ color: "#0e7a3c", roughness: 0.08, transmission: 0.2, clearcoat: 1, metalness: 0 });
+    for (let i = 0; i < 5; i++) { const t = (i / 5) * Math.PI * 2 + Math.PI / 2, gem = malha(new THREE.SphereGeometry(0.3, 32, 20), turm); gem.scale.y = 0.55; gem.position.set(Math.cos(t) * 2.0, 0.3, Math.sin(t) * 2.0); prato.add(gem, em(anel(0.32, 0.05, 0, M.ouro), Math.cos(t) * 2.0, 0.27, Math.sin(t) * 2.0)); }
+    prato.rotation.x = Math.PI / 2; prato.position.y = 4.4;
+    const g = G(prato, disco(1.5, 1.7, 0.3, 0, M.preto));
+    return g;
+  },
+  // Copa da Alemanha (DFB-Pokal): a taça alta de ouro com a faixa de turmalinas verdes e o pé canelado
+  "copa-da-alemanha"() {
+    const g = new THREE.Group(), p = [];
+    for (let i = 0; i <= 14; i++) { const y = (i / 14) * 1.7; p.push([1.42 - y * 0.3 + (i % 2 ? -0.05 : 0.05), y]); }
+    g.add(torno([[0, 0], ...p, [0.9, 1.8], [0.62, 2.0], [0.78, 2.3], [0.5, 2.7], [0.82, 2.85]], M.ouro, { liso: false }));
+    g.add(torno([[0.82, 2.85], [1.12, 3.4], [1.34, 4.2], [1.4, 5.2], [1.42, 7.0], [1.46, 8.8], [1.5, 9.6], [1.55, 9.7]], M.ouro), anel(1.42, 0.08, 4.25, M.ouroFosco), anel(1.45, 0.08, 7.7, M.ouroFosco), anel(1.52, 0.07, 9.6, M.ouro));
+    const turm = new THREE.MeshPhysicalMaterial({ color: "#0e7a3c", roughness: 0.08, clearcoat: 1 });
+    for (let i = 0; i < 14; i++) { const t = (i / 14) * Math.PI * 2, gem = malha(new THREE.SphereGeometry(0.17, 20, 14), turm); gem.position.set(Math.sin(t) * 1.44, 6.1, Math.cos(t) * 1.44); g.add(gem); }
+    for (let i = 0; i < 20; i++) { const t = (i / 20) * Math.PI * 2, gem = malha(new THREE.SphereGeometry(0.08, 14, 10), turm); gem.position.set(Math.sin(t) * 1.49, 8.6, Math.cos(t) * 1.49); g.add(gem); }
+    const grande = malha(new THREE.SphereGeometry(0.42, 32, 20), turm); grande.scale.z = 0.5; g.add(em(grande, 0, 6.1, 1.5), em(anel(0.46, 0.07, 0, M.ouro), 0, 6.1, 1.48));
+    g.children.at(-1).rotation.x = 0;
+    return g;
+  },
+  // Copa da Liga Inglesa: a copa de prata de três alças trabalhadas, boca larga, sobre a base em degraus
+  "copa-da-liga-inglesa"() {
+    const g = G(torno([[0, 0], [1.7, 0], [1.7, 0.6], [1.5, 0.7], [1.5, 1.3], [1.2, 1.42], [0.62, 1.62], [0.45, 2.2]], M.prata, { liso: false }),
+      torno([[0.45, 2.2], [0.9, 2.5], [1.6, 3.2], [2.0, 4.2], [2.12, 5.4], [2.06, 6.5], [2.24, 7.2], [2.32, 7.32]], M.prata), anel(2.08, 0.06, 5.4, M.prata));
+    for (let k = 0; k < 3; k++) { const h = new THREE.Group(); h.add(fita([[2.14, 7.0], [2.85, 7.25], [3.12, 6.5], [2.78, 5.5], [2.12, 4.95]], 0.24, 0.14, M.prata)); h.rotation.y = (k / 3) * Math.PI * 2 + Math.PI / 2; g.add(h); }
+    return g;
+  },
+  // Community Shield: o escudo de prata de doze lados, com rebites na borda e o disco no centro
+  "community-shield"() {
+    const n = 12, R = 4.0, pts = []; for (let i = 0; i < n; i++) { const a = (i / n) * Math.PI * 2 + Math.PI / n; pts.push(V2(Math.cos(a) * R, Math.sin(a) * R)); }
+    const placa = malha(new THREE.ExtrudeGeometry(new THREE.Shape(pts), { depth: 0.22, bevelEnabled: true, bevelSize: 0.12, bevelThickness: 0.1, bevelSegments: 4 }), M.prata);
+    const meio = []; for (let i = 0; i < n; i++) { const a = (i / n) * Math.PI * 2 + Math.PI / n; meio.push(V2(Math.cos(a) * 2.9, Math.sin(a) * 2.9)); }
+    const g = new THREE.Group(), e = new THREE.Group();
+    e.add(placa, em(malha(new THREE.ExtrudeGeometry(new THREE.Shape(meio), { depth: 0.12, bevelEnabled: true, bevelSize: 0.05, bevelThickness: 0.05 }), M.prataFosca), 0, 0, 0.26));
+    const med = torno([[0, 0.34], [0.7, 0.32], [1.0, 0.26], [1.16, 0.16], [1.22, 0.04], [1.24, 0]], M.prata, { liso: false }); med.rotation.x = Math.PI / 2; med.position.z = 0.36; e.add(med, em(anel(1.24, 0.05, 0, M.prata), 0, 0, 0.38)); e.children.at(-1).rotation.x = 0;
+    for (let i = 0; i < n; i++) { const a = (i / n) * Math.PI * 2; e.add(em(malha(new THREE.SphereGeometry(0.15, 16, 12), M.prata), Math.cos(a) * 3.45, Math.sin(a) * 3.45, 0.36)); }
+    for (let i = 0; i < 8; i++) { const a = (i / 8) * Math.PI * 2; e.add(em(malha(new THREE.SphereGeometry(0.1, 14, 10), M.prata), Math.cos(a) * 2.2, Math.sin(a) * 2.2, 0.42)); }
+    e.position.y = 4.35; g.add(e, disco(1.2, 1.4, 0.3, 0, M.preto));
+    return g;
+  },
+  // Copa do Rei: o bojo de prata em tulipa com as alças retas que sobem acima da boca, sobre a base preta em degraus
+  "copa-do-rei"() {
+    const g = G(torno([[0, 0], [2.1, 0], [2.1, 0.5], [1.85, 0.6], [1.85, 1.4], [1.45, 1.55], [1.45, 2.3], [1.2, 2.4], [0, 2.4]], M.preto, { liso: false }),
+      torno([[1.1, 2.4], [1.0, 2.6], [0.5, 3.0], [0.32, 3.6]], M.prata), em(malha(new THREE.SphereGeometry(0.4, 40, 24), M.prata), 0, 3.9, 0),
+      torno([[0.3, 4.15], [0.36, 4.6], [0.9, 4.8], [1.55, 5.4], [1.85, 6.4], [1.95, 7.6], [2.0, 8.6], [2.06, 8.7]], M.prata));
+    espelha(g, () => fita([[1.82, 6.2], [2.45, 6.25], [2.62, 6.6], [2.62, 9.0], [2.5, 9.28], [2.08, 9.3], [2.02, 8.7]], 0.3, 0.1, M.prata));
+    g.add(em(malha(new THREE.CylinderGeometry(0.42, 0.42, 0.08, 40).rotateX(Math.PI / 2), M.ouro), 0, 7.2, 1.98));
+    return g;
+  },
+  // Copa da Itália: a tulipa alta de ouro com a faixa tricolor, haste em degraus e base larga
+  "copa-da-italia"() {
+    const g = G(torno([[0, 0], [1.5, 0], [1.5, 0.45], [1.3, 0.55], [1.25, 1.0], [0.9, 1.15], [0.6, 1.5], [0.5, 2.2], [0.68, 2.35], [0.46, 2.55], [0.4, 3.4]], M.ouro, { liso: false }),
+      torno([[0.4, 3.4], [0.7, 3.7], [1.2, 4.3], [1.5, 5.5], [1.72, 7.0], [1.95, 8.6], [2.1, 9.6], [2.15, 9.7]], M.ouro));
+    const tri = [["#0c8f45", 3.96, 0.93], ["#f4f4f4", 4.08, 1.03], ["#c1272d", 4.2, 1.13]];
+    for (const [cor, y, r] of tri) g.add(malha(new THREE.CylinderGeometry(r + 0.06, r, 0.12, 96, 1, true), new THREE.MeshPhysicalMaterial({ color: cor, roughness: 0.3, clearcoat: 1, side: THREE.DoubleSide })).translateY(y));
+    return g;
+  },
+  // Conference League: o vaso de prata de hastes verticais, fino na cintura e aberto em cima, sobre o pé redondo
+  "conference-league"() {
+    const r = tabela([[0.5, 1.25], [1.6, 0.95], [3.2, 0.6], [4.4, 0.58], [6.0, 0.9], [7.8, 1.5], [9.8, 2.05]]);
+    const g = G(disco(1.45, 1.5, 0.35, 0, M.prata), disco(1.3, 1.4, 0.18, 0.35, M.prataFosca));
+    g.add(sup((u, v) => { const t = u * Math.PI * 2, y = 0.5 + v * 9.3, R = r(y) * (1 - 0.06 * Math.abs(Math.sin(t * 14))); return [Math.sin(t) * R, y, Math.cos(t) * R]; }, M.prata, 336, 90), anel(2.05, 0.05, 9.8, M.prata));
+    return g;
+  },
+  // Supercopa da UEFA: a peça de prata esguia, com o pé aberto, a haste fina e a boca em tulipa
+  "supercopa-da-uefa"() {
+    return G(torno([[0, 0], [1.4, 0], [1.42, 0.12], [1.2, 0.5], [0.8, 1.4], [0.5, 2.6], [0.36, 3.8], [0.34, 4.6], [0.5, 5.4], [0.95, 6.5], [1.4, 7.8], [1.68, 9.0], [1.74, 9.8], [1.8, 9.9]], M.prata), anel(1.77, 0.05, 9.88, M.prata), anel(0.37, 0.07, 4.2, M.prata));
+  },
+  // Supercopa da Alemanha: a coluna de prata torcida em espiral, que se abre para cima
+  "supercopa-da-alemanha"() {
+    const g = G(disco(1.3, 1.4, 0.4, 0, M.preto), disco(1.0, 1.1, 0.2, 0.4, M.prata));
+    g.add(sup((u, v) => { const t = u * Math.PI * 2, y = 0.6 + v * 9.2, R = (0.55 + 1.05 * v ** 1.6) * (1 + 0.07 * Math.cos(4 * t + v * 15)); return [Math.sin(t) * R, y, Math.cos(t) * R]; }, M.prata, 288, 120));
+    return g;
+  },
+  // Liga Profesional (Argentina): as duas hastes de prata que saem da base e erguem a bola no alto
+  "liga-argentina"() {
+    const g = G(torno([[0, 0], [1.5, 0], [1.5, 1.2], [1.3, 1.3], [1.1, 1.5], [0, 1.5]], M.prata, { liso: false, lados: 4 }));
+    g.children[0].rotation.y = Math.PI / 4;
+    espelha(g, () => fita([[0.3, 1.45], [0.75, 2.8], [1.25, 4.6], [1.5, 6.3], [1.42, 7.5], [1.0, 8.1]], 0.5, (t) => 0.07 + 0.12 * Math.sin(Math.PI * t), M.prata));
+    g.add(torno([[0.18, 1.5], [0.16, 4.5], [0.3, 6.8], [0.5, 7.6]], M.prataFosca), em(bola(1.05, M.prata, M.prataFosca), 0, 8.4, 0));
+    return g;
+  },
+  // US Open Cup: a copa clássica de duas alças, com tampa e pináculo, sobre a base redonda
+  "us-open-cup"() {
+    const g = G(torno([[0, 0], [1.55, 0], [1.55, 0.55], [1.3, 0.65], [1.25, 1.1], [0.8, 1.3], [0.42, 1.9], [0.38, 2.6]], M.prata, { liso: false }),
+      torno([[0.38, 2.6], [0.8, 2.9], [1.45, 3.6], [1.8, 4.8], [1.8, 6.0], [1.5, 6.9], [1.62, 7.1]], M.prata),
+      torno([[1.6, 7.1], [1.45, 7.3], [1.0, 7.9], [0.4, 8.25], [0.22, 8.6], [0.34, 8.95], [0.18, 9.4], [0.05, 9.55]], M.prata));
+    espelha(g, () => fita([[1.6, 6.8], [2.4, 7.1], [2.75, 6.4], [2.5, 5.3], [1.82, 4.6]], 0.25, 0.12, M.prata));
+    return g;
+  },
+  // Europa League: o vaso alto de prata trabalhado, estreito embaixo e aberto em cima em seis pétalas, sobre o pé redondo
+  "europa-league"() {
+    const r = tabela([[1.6, 0.5], [3.0, 0.72], [4.6, 1.02], [6.2, 1.38], [7.8, 1.8], [9.4, 2.2]]);
+    const g = G(torno([[0, 0], [1.45, 0], [1.48, 0.12], [1.4, 0.55], [1.1, 0.7], [1.05, 1.1], [0.7, 1.3], [0.5, 1.62]], M.prata, { liso: false }), anel(1.42, 0.07, 0.6, M.ouro));
+    g.add(sup((u, v) => {
+      const t = u * Math.PI * 2, y0 = 1.6 + v * 7.8, p = Math.max(0, Math.cos(6 * t)), y = y0 + v ** 6 * 0.55 * p, R = r(y0) * (1 + 0.05 * v * Math.cos(6 * t)) * (1 - 0.018 * Math.abs(Math.sin(t * 30)) * (1 - v));
+      return [Math.sin(t) * R, y, Math.cos(t) * R];
+    }, M.prata, 360, 100));
+    g.add(anel(0.62, 0.08, 2.4, M.prata), anel(0.86, 0.06, 3.9, M.prataFosca));
+    return g;
+  },
+  // Ligue 1 (Hexagoal): o hexágono facetado de prata em volta da bola, sobre o pedestal quadrado
+  "ligue-1"() {
+    const hexa = (r) => { const p = []; for (let i = 0; i < 6; i++) { const a = (i / 6) * Math.PI * 2 + Math.PI / 6; p.push(V2(Math.cos(a) * r, Math.sin(a) * r)); } return p; };
+    const forma = new THREE.Shape(hexa(3.3)); forma.holes.push(new THREE.Path(hexa(1.75).reverse()));
+    const aro = malha(new THREE.ExtrudeGeometry(forma, { depth: 1.0, bevelEnabled: true, bevelSize: 0.45, bevelThickness: 0.5, bevelSegments: 1 }), metal("#e7eaee", 0.06));
+    aro.position.set(0, 6.0, -0.5);
+    const g = G(aro, em(malha(new THREE.SphereGeometry(1.38, 96, 64), M.prata), 0, 6.0, 0));
+    g.add(em(malha(new THREE.BoxGeometry(1.7, 2.2, 1.7), M.vidro), 0, 1.1, 0), em(malha(new THREE.BoxGeometry(1.9, 0.12, 1.9), M.prata), 0, 2.26, 0), em(malha(new THREE.CylinderGeometry(0.32, 0.4, 0.5, 32), M.prata), 0, 2.55, 0));
+    return g;
+  },
+  // FA Cup: a copa de prata trabalhada, com as duas alças altas, a tampa em degraus e o pináculo
+  "fa-cup"() {
+    const g = G(torno([[0, 0], [1.5, 0], [1.52, 0.1], [1.42, 0.45], [1.1, 0.6], [0.9, 1.0], [0.55, 1.3], [0.42, 1.8]], M.prata, { liso: false }), anel(0.46, 0.09, 1.85, M.prata),
+      torno([[0.42, 1.9], [0.9, 2.15], [1.45, 2.75], [1.62, 3.6], [1.45, 4.3], [1.3, 4.6], [1.42, 5.6], [1.62, 6.5], [1.78, 6.9]], M.prata), anel(1.58, 0.1, 3.6, M.prataFosca), anel(1.32, 0.07, 4.6, M.prata),
+      torno([[1.74, 6.9], [1.55, 7.05], [1.4, 7.4], [0.95, 7.6], [0.82, 7.95], [0.5, 8.1], [0.38, 8.5], [0.55, 8.7], [0.3, 9.1], [0.16, 9.6], [0.06, 9.8]], M.prata));
+    espelha(g, () => fita([[1.7, 6.6], [2.4, 7.25], [2.75, 6.9], [2.55, 6.1], [2.05, 5.2], [1.45, 4.7]], 0.22, (t) => 0.08 + 0.06 * Math.sin(Math.PI * t), M.prata));
+    return g;
+  },
+  // Copa da França: a copa de prata alongada, com placa na frente, duas alças altas e a tampa com pináculo
+  "copa-da-franca"() {
+    const g = G(torno([[0, 0], [1.45, 0], [1.47, 0.1], [1.35, 0.45], [1.05, 0.6], [0.95, 0.95], [0.55, 1.25], [0.36, 1.9]], M.prata, { liso: false }), em(malha(new THREE.SphereGeometry(0.4, 40, 24), M.prata), 0, 2.15, 0),
+      torno([[0.34, 2.4], [0.8, 2.7], [1.3, 3.4], [1.55, 4.6], [1.58, 5.8], [1.42, 6.6], [1.32, 6.9], [1.42, 7.05]], M.prata), anel(1.56, 0.06, 4.6, M.prataFosca),
+      torno([[1.4, 7.05], [1.25, 7.25], [0.9, 7.6], [0.5, 7.85], [0.32, 8.2], [0.46, 8.4], [0.24, 8.7], [0.3, 9.1], [0.12, 9.6], [0.03, 9.75]], M.prata));
+    espelha(g, () => fita([[1.36, 6.8], [1.95, 7.3], [2.25, 6.9], [2.1, 5.9], [1.62, 5.0]], 0.2, (t) => 0.06 + 0.05 * Math.sin(Math.PI * t), M.prata));
+    const placa = malha(new THREE.BoxGeometry(1.0, 0.62, 0.05), metal("#b9bec5", 0.3)); g.add(em(placa, 0, 4.25, 1.53));
+    return g;
+  },
+  // Taça de Portugal: a copa esguia de prata, de haste longa trabalhada, alças finas e tampa, sobre a base de madeira
+  "taca-de-portugal"() {
+    const g = G(disco(1.25, 1.4, 1.1, 0, M.madeira), disco(1.05, 1.15, 0.2, 1.1, M.prata),
+      torno([[0.95, 1.3], [0.7, 1.55], [0.32, 2.0], [0.22, 3.2], [0.36, 3.45], [0.2, 3.7], [0.18, 4.6], [0.34, 4.85], [0.2, 5.1], [0.22, 5.6]], M.prata),
+      torno([[0.22, 5.6], [0.6, 5.85], [1.05, 6.4], [1.2, 7.1], [1.08, 7.7], [1.18, 7.85]], M.prata),
+      torno([[1.16, 7.85], [1.0, 8.05], [0.6, 8.3], [0.26, 8.55], [0.36, 8.8], [0.18, 9.2], [0.06, 9.6]], M.prata));
+    espelha(g, () => fita([[1.12, 7.6], [1.75, 8.15], [1.95, 7.7], [1.7, 6.85], [1.16, 6.5]], 0.16, 0.06, M.prata));
+    return g;
+  },
 };
 export const IDS = Object.keys(T).filter((k) => k !== "coluna");
 export const constroi = (id) => T[id]();
