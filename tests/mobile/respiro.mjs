@@ -16,7 +16,9 @@ const INICIO = ["#/", "#/tabela", "#/clubes", "#/simulador", "#/bolao", "#/bora-
   "#/copa/libertadores", "#/copa/copa-do-brasil", "#/copa/serie-b", "#/copa/serie-c", "#/copa/serie-d", "#/copa/paulistao",
   "#/copa/premier-league", "#/copa/laliga", "#/copa/serie-a-italia", "#/copa/bundesliga", "#/copa/ligue-1", "#/copa/liga-portugal",
   "#/copa/saudi-pro-league", "#/copa/mls", "#/copa/liga-argentina", "#/copa/champions-league", "#/copa/fa-cup",
-  "#/tabela/campeonato/premier-league", "#/tabela/campeonato/libertadores", "#/tabela/campeonato/copa-do-brasil", "#/tabela/campeonato/serie-b"];
+  "#/tabela/campeonato/premier-league", "#/tabela/campeonato/libertadores", "#/tabela/campeonato/copa-do-brasil", "#/tabela/campeonato/serie-b",
+  "#/clube/bayern-de-munique", "#/clube/arsenal", "#/jogador/253989-manchester-city", "#/tecnico/mikel-arteta", "#/tecnico/artur-jorge",
+  "#/tecnico/frank-lampard/comparar/artur-jorge", "#/bora-pro-jogo/flamengo/palmeiras"];
 // de cada tipo de página, quantas no máximo (o resto é igual por dentro)
 const TIPOS = [[/^#\/clube\/[^/]+$/, 14], [/^#\/clube\/[^/]+\/[^/]+$/, 30], [/^#\/copa\/[^/]+\/clube\//, 24], [/^#\/copa\/[^/]+\/jogo\//, 16],
   [/^#\/partida\//, 8], [/^#\/copa\/[^/]+\/(classificacao|jogos|rankings|clubes|chave|simulador|bora)/, 40], [/^#\/copa\/[^/]+$/, 40], [/^#\/rodada\//, 3], [/^#\/jogador\//, 6], [/^#\/tabela\/campeonato\//, 30]];

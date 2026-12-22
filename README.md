@@ -330,6 +330,23 @@ Uma **barra de competições** no topo do Brasileirão e de cada competição le
 - **Histórico**: as últimas buscas abertas aparecem ao clicar no campo, com o botão "Limpar". Fica só neste aparelho (`localStorage`, até 10).
 - **Em alta**: os clubes e jogadores mais buscados nas últimas 24 h por todo mundo (só contagens por clube/jogador, nada de quem buscou). Para não pesar com muita gente: cada aparelho conta cada item no máximo uma vez a cada 6 h, num envio pequeno e assíncrono (`sendBeacon`); a lista fica guardada 5 min. Funciona com a API (`POST /api/busca`, a única rota que aceita escrita, com corpo de até 200 bytes e limite por endereço; `GET /api/em-alta`) ou com o Worker da Cloudflare (Workers KV, binding `BUSCAS`, opcional; cada instância grava no máximo uma vez por minuto). Sem nenhum dos dois, a lista vira **"Em destaque agora"**: jogos de hoje, artilheiros e o líder.
 
+## Todas as ligas na busca, perfis de jogador e de técnico (dezembro/2026)
+
+- **Busca com abas** (Tudo, Clubes, Jogadores, Técnicos): os clubes de todas as ligas ligadas, os ~11 mil jogadores dos elencos e os técnicos. O índice (`dados/busca.json`, ~190 KB comprimido) é montado a cada publicação por `scripts/indice-busca.mjs` e só é baixado quando a pessoa abre a busca.
+- **Perfil de jogador de fora** (`#/jogador/<código>-<clube>`): ficha, temporada por competição, últimos jogos, próximo jogo e notícias da ESPN, consultados na hora e guardados 30 min no aparelho; selos de conferência (clube do elenco e ano de nascimento do Wikidata).
+- **Perfil de técnico** (`#/tecnico/<nome>`): ficha, tempo no cargo, números desde a chegada (Brasil: todas as competições; fora: a liga), carreira de técnico e de jogador, e comparação com qualquer outro técnico (`#/tecnico/<a>/comparar/<b>`). Quando dois veículos conferidos noticiam assunto de técnico que cita o próprio técnico, a página avisa com a manchete.
+- **Robô de pessoas** (`scripts/pessoas-wikidata.mjs`, semanal em `.github/workflows/pessoas.yml`): técnico atual de cada clube de fora com a carreira, e fotos de licença livre (Wikimedia Commons) dos jogadores, aceitas só quando clube, nome e idade conferem com o elenco da ESPN. Um arquivo pequeno por clube (`dados/pessoas/<clube>.json`) e a lista leve `dados/tecnicos-mundo.json`.
+- **Ídolo eterno dos clubes de fora** (`scripts/idolos-wikidata.mjs`): o maior artilheiro da história do clube registrado no Wikidata, com travas contra erro de cadastro (sem goleiros, jogos entre 1 e 1000, até 1,6 gol por jogo) e conferido no artigo do clube na Wikipédia. Sem conferência, o cartão não aparece.
+- **Estatísticas do elenco dos clubes de fora**: jogos seguidos e reservas mais usados (súmulas da liga) e **departamento médico** (`server/dm_mundo.py`, a cada rodada do robô de dados, em rodízio): manchetes de lesão na língua do país que citam um jogador do elenco; "confirmado" só com dois veículos conferidos de grupos diferentes, senão "rumor · 1 fonte"; sai do DM quando volta a jogar.
+- **Pergunte ao técnico com técnicos do mundo**: o clube do coração pode ser de qualquer liga ligada; a personalidade do time sai dos números das súmulas desde a chegada do técnico (estilo, esquema preferido, rodízio, espaço aos jovens), com um toque da língua dele na saudação. Continua sendo o assistente do Entre Linhas, em terceira pessoa.
+- **Bandeiras oficiais** (flag-icons, licença MIT, em `assets/bandeiras/`).
+
+## Bora pro jogo: descreva a jogada
+
+- Em qualquer confronto, o torcedor escreve a jogada ("ataque do Flamengo com Samuel Lino e Arrascaeta pelas beiradas, Pedro infiltrando entre os zagueiros e um volante chutando de fora da área; se der errado, o contra-ataque") e o campinho mostra o time fazendo, segundo a segundo, com a bola e a narração (`js/jogadas.js`, regras em português, sem IA paga).
+- Contra-ataque: procura o corredor com menos gente na hora da perda e o adversário ataca por ali. Botões "E se der errado?", "De novo" e câmera lenta.
+- **Banco de jogadas** (`worker/jogadas.mjs`, migração `014-jogadas.sql`): guarda só o plano em códigos (nunca o texto), com a chave = resumo do pedido; quem pedir igual recebe pronto, com cache de borda de 1 dia. Até o Worker ser publicado com a migração, a jogada fica só no aparelho (funciona igual).
+
 ## Calendário: API e fontes
 
 - **API** (`server/placar_api.py`): `GET /api/calendario?club=<id>[&mes=AAAA-MM]` devolve a temporada do clube (ou um mês) com competição, fase, data e hora de Brasília, adversário, mando, local, placar e pênaltis. `GET /api/jogo?event=<id da ESPN>&lg=<liga>` devolve as estatísticas rápidas de um jogo, guardadas por 1 min com bola rolando e 6 h depois do fim.
