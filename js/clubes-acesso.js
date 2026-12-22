@@ -63,6 +63,9 @@
   }
 
   window.CLUBES_EXTRA = CLUBES;
+  // os clubes da Série B da temporada ganham página própria (#/clube/<id>), como os que sobem: campanha da Série B,
+  // jogos, elenco e a Janela. Ficam marcados com serie "B" para não entrarem nas listas da Série A.
+  if (window.PD?.byId) for (const c of Object.values(CLUBES)) if (c.serie === "B" && !window.PD.byId[c.id]) window.PD.byId[c.id] = c;
   window.CLUBES_ACESSO = Object.freeze({ deTime, norm, CAIRAM_DA_A, CAIRAM_DA_B, temporada: 2027,
     sobemParaA: ["novorizontino", "juventude", "fortaleza", "vila-nova"], sobemParaB: ["maringa", "ferroviaria", "santa-cruz", "inter-limeira"] });
 })();

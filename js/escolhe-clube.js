@@ -21,7 +21,7 @@
     for (const c of Object.values(byId)) {
       if (c.liga) continue; // clubes das ligas de fora entram pela própria liga
       if (so && !so(c.id, c)) continue;
-      out.push({ id: c.id, nome: c.name, sub: `${c.city} · ${c.uf}`, grupo: "Série A", escudo: G.crest(c, 30), busca: [c.name, c.abbr, c.city, c.nick].join(" ") });
+      out.push({ id: c.id, nome: c.name, sub: `${c.city} · ${c.uf}`, grupo: c.serie === "B" ? "Série B" : "Série A", escudo: G.crest(c, 30), busca: [c.name, c.abbr, c.city, c.nick].join(" ") });
       visto.add(c.id);
     }
     for (const c of Object.values(window.CLUBES_EXTRA || {})) {

@@ -217,7 +217,12 @@
   const nomeT = (t) => (t.clube && byId[t.clube] ? byId[t.clube].abbr : esc(t.nome));
   // liga de fora: o clube abre na página completa de clube do site (#/clube/<id>, js/clubes-ligas.js)
   const siteId = (id, t) => (mundo(id) ? window.LIGAS_DADOS?.clubes?.ids?.[t.id] : null);
-  const linkT = (id, t) => (siteId(id, t) ? `#/clube/${siteId(id, t)}` : `#/copa/${id}/clube/${encodeURIComponent(t.id)}`);
+  // clube brasileiro com página própria (Série A, os que sobem e a Série B da temporada), achado pelo id da ESPN
+  let porEspnBR = null;
+  const clubeBR = (t) => { porEspnBR = porEspnBR || new Map(Object.values(byId).filter((c) => !c.liga && c.espn).map((c) => [String(c.espn), c.id])); return t.clube && byId[t.clube] ? t.clube : porEspnBR.get(String(t.id)); };
+  // linkCopa: a página do clube dentro da competição (as abas dela montam os endereços a partir deste)
+  const linkCopa = (id, t) => (siteId(id, t) ? `#/clube/${siteId(id, t)}` : `#/copa/${id}/clube/${encodeURIComponent(t.id)}`);
+  const linkT = (id, t) => (!mundo(id) && !siteId(id, t) && clubeBR(t) ? `#/clube/${clubeBR(t)}` : linkCopa(id, t));
   const WD = ["dom", "seg", "ter", "qua", "qui", "sex", "sáb"];
   const MES = ["jan", "fev", "mar", "abr", "mai", "jun", "jul", "ago", "set", "out", "nov", "dez"];
   const dataLonga = (iso) => `${WD[new Date(`${iso}T12:00:00-03:00`).getDay()]}, ${iso.slice(8, 10)} ${MES[+iso.slice(5, 7) - 1]}`;
@@ -737,7 +742,7 @@
     const L = [...(D.participantes?.length ? D.participantes.map((p) => D.geral.find((r) => r.nome === p.nome) || p) : D.geral)].sort((a, b) => nomeT(a).localeCompare(nomeT(b), "pt-BR"));
     return `<div class="card"><div class="card-h">Clubes participantes <small>${L.length}</small></div><ul class="cp-clubes">${L.map((r) => { const s = situacao(D, r.id); return `<li><a href="${linkT(id, r)}">${escudo(r, 40)}<b>${nomeT(r)}</b><small class="cp-sit ${s.cls}">${esc(s.txt)}</small></a></li>`; }).join("")}</ul></div>`;
   }
-  const H = { escudo: (...a) => escudo(...a), nomeT: (t) => nomeT(t), linkT: (...a) => linkT(...a), linhaJogo: (...a) => linhaJogo(...a), listaPorData: (...a) => listaPorData(...a), tabela: (...a) => tabela(...a), zonaLiga: (D) => zonaLiga(D), legendaLiga: (D) => legendaLiga(D), fonteDe: (D) => fonteDe(D), dm: (d) => dm(d) };
+  const H = { escudo: (...a) => escudo(...a), nomeT: (t) => nomeT(t), linkT: (...a) => linkCopa(...a), linhaJogo: (...a) => linhaJogo(...a), listaPorData: (...a) => listaPorData(...a), tabela: (...a) => tabela(...a), zonaLiga: (D) => zonaLiga(D), legendaLiga: (D) => legendaLiga(D), fonteDe: (D) => fonteDe(D), dm: (d) => dm(d) };
   function clube(id, D, tid, sub) {
     const r = D.geral.find((x) => x.id === tid) || (D.participantes || []).find((x) => x.id === tid);
     if (!r) return `<div class="card"><div class="empty" style="padding:40px">Clube não encontrado nesta competição.</div></div>`;

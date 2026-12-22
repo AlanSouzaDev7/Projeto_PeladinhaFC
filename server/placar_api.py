@@ -848,6 +848,8 @@ import escalacoes_jogos as EJ  # noqa: E402
 import carreiras as CAR  # noqa: E402
 import fotos as FOTO  # noqa: E402
 MERC.P = FE.P = FIN.P = ESCL.P = FOTO.P = DJ.P = EJ.P = CAR.P = sys.modules[__name__]
+import janela_serie_b as JSB  # noqa: E402
+JSB.P, JSB.MERC = sys.modules[__name__], MERC
 import carreiras_ogol as CAR_OGOL  # noqa: E402
 import verifica_jogadores as VER  # noqa: E402
 import valores_tm as VAL  # noqa: E402
@@ -889,6 +891,10 @@ def update_ligas_mundo():
         CONFL.atualizar()
     except Exception as ex:
         log("falha na conferência das ligas", ex)
+    try:  # Janela dos clubes da Série B (uma vez por dia; server/janela_serie_b.py)
+        JSB.atualizar()
+    except Exception as ex:
+        log("falha na janela da Série B", ex)
     try:  # robôs de manutenção: consertam o que é seguro consertar (server/manutencao.py)
         MANUT.atualizar()
     except Exception as ex:

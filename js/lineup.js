@@ -523,9 +523,10 @@
      escalação (Séries B, C e D, Copa do Brasil, estaduais, Libertadores e Sul-Americana) */
   const COMP_NOME = { "serie-b": "Série B", "serie-c": "Série C", "serie-d": "Série D", "copa-do-brasil": "Copa do Brasil", libertadores: "Libertadores", "sul-americana": "Sul-Americana", paulistao: "Paulistão", carioca: "Carioca", mineiro: "Mineiro", gauchao: "Gauchão" };
   function itensBora() {
-    const L = window.ESCOLHE_CLUBE.itensSite({ so: (cid) => !!byId[cid] });
+    // Série A com o elenco completo; os da Série B entram pelo time do último jogo (súmula), como as outras competições
+    const L = window.ESCOLHE_CLUBE.itensSite({ so: (cid) => !!byId[cid] && byId[cid].serie !== "B" });
     for (const [k, t] of Object.entries(window.ESCALACOES_COMP?.times || {})) {
-      if (t.clube && byId[t.clube]) continue; // clube da Série A: já entra com o elenco completo
+      if (t.clube && byId[t.clube] && byId[t.clube].serie !== "B") continue; // clube da Série A: já entra com o elenco completo
       const c = clubeDe(`e${k}`);
       if (!c) continue;
       L.push({ id: c.id, nome: c.name, sub: `último jogo: ${t.data.split("-").reverse().slice(0, 2).join("/")} x ${t.vs}`, grupo: COMP_NOME[t.comp] || window.MUNDO?.C[t.comp]?.nome || t.comp, escudo: crest(c, 30), busca: `${c.name} ${c.abbr} ${c.city} ${t.nome}` });
