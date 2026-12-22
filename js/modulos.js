@@ -12,7 +12,7 @@
 (() => {
   "use strict";
   // ordem importa: cada arquivo usa os que vêm antes dele
-  const CENAS = ["scenes", "hero-scenes", "hero-scenes-clubes", "goal-bug", "clubes-acesso-gol", "hero-scenes-acesso", "identidades", "clubes-mundo"];
+  const CENAS = ["scenes", "hero-scenes", "hero-scenes-clubes", "goal-bug", "identidade-cena", "clubes-acesso-gol", "hero-scenes-acesso", "identidades", "clubes-mundo"];
   const ELENCO = ["heatmap", "nota", "jogador", "campo", "escolhe-clube", "lineup"];
   const DRONE = ["estadios", "drone"], CARTAO = ["chance", "compartilhar", "arte-artilharia"];
   const ROTAS = {

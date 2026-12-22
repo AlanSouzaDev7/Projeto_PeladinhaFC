@@ -1283,11 +1283,22 @@
           <div class="hero-gb">${GOALBUG.html(c, SCENES.motto(id), { atraso: HERO_SCENES.has(id) ? HERO_SCENES.crestTime(id) - 0.75 : 0 })}</div>
         </div>
       </section>
-      <div class="club-tabs"><div class="tabs" data-tabs>
-        <span class="tab-ink"></span>
+      ${(() => {
+        // a identidade do clube em todas as abas: faixa no padrão da camisa, o mascote num selo e, ao fundo, a marca-d'água
+        const I = window.GOALBUG?.identidade?.(id, c), ok = (x) => /^#[0-9a-f]{3,8}$/i.test(String(x || ""));
+        const cs = (I?.cores || []).filter(ok).slice(0, 3);
+        while (cs.length < 3) cs.push(ok(c.colors?.[cs.length]) ? c.colors[cs.length] : display(c));
+        const passo = I?.tipo === "listras-v" ? 16 : I?.tipo === "diagonal" ? 12 : 34, ang = I?.tipo === "diagonal" ? 125 : 90;
+        const faixa = `repeating-linear-gradient(${ang}deg, ${cs[0]} 0 ${passo}px, ${cs[1]} ${passo}px ${passo * 2}px, ${cs[2]} ${passo * 2}px ${passo * 3}px)`;
+        const svg = I?.sym ? `<svg xmlns="http://www.w3.org/2000/svg" viewBox="-28 -28 56 56">${I.sym}</svg>` : "";
+        const marca = svg ? `url('data:image/svg+xml;charset=utf-8,${encodeURIComponent(svg).replace(/'/g, "%27")}')` : "none";
+        const base = ok(I?.pal?.[2]) ? I.pal[2] : display(c);
+        return `<div class="club-tabs club-tabs--id" style="--faixa:${faixa};--selo:${base};--marca:${marca}"><div class="tabs" data-tabs>
+        ${svg ? `<span class="ct-selo" aria-hidden="true">${svg}</span>` : ""}<span class="tab-ink"></span>
         ${tabs.map(([k, l]) => `<a class="tab ${k === tab ? "on" : ""}" href="#/clube/${id}/${k}">${l}</a>`).join("")}
       </div></div>
-      <div data-tab-body>${body}</div>
+      <div data-tab-body class="club-body--id" style="--marca:${marca};--selo:${base}">${body}</div>`;
+      })()}
     </div>`;
   }
 

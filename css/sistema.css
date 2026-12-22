@@ -404,3 +404,50 @@ img.flag { object-fit: cover; }
   background: color-mix(in srgb, #f5c518 14%, transparent); border: 1px solid color-mix(in srgb, #f5c518 40%, transparent); color: var(--text); max-width: 62ch; }
 .pf-aviso svg { display: inline-block; vertical-align: -2px; margin-right: 6px; color: #f5c518; }
 .pf-aviso a { color: inherit; text-underline-offset: 2px; }
+
+/* ---------- brilho passando e estrelinhas no escudo do placar (pacote de referências de abertura, dez/2026) ---------- */
+.gb-brilho { position: absolute; inset: 0; border-radius: 0.5em; overflow: hidden; pointer-events: none; z-index: 3; }
+.gb-brilho::before { content: ""; position: absolute; top: -30%; bottom: -30%; left: 0; width: 26%;
+  background: linear-gradient(100deg, rgb(255 255 255 / 0) 0%, rgb(255 255 255 / 0.55) 50%, rgb(255 255 255 / 0) 100%);
+  transform: translateX(-130%) skewX(-18deg); mix-blend-mode: soft-light; }
+.gb.play .gb-brilho::before { animation: gbBrilho 6.4s linear both; }
+@keyframes gbBrilho {
+  0%, 18% { transform: translateX(-130%) skewX(-18deg); }
+  29% { transform: translateX(430%) skewX(-18deg); }
+  29.1%, 95% { transform: translateX(-130%) skewX(-18deg); }
+  100% { transform: translateX(430%) skewX(-18deg); }
+}
+.gb-estrela { position: absolute; right: 0.15em; top: 0.25em; width: 1.25em; height: 1.25em; pointer-events: none; opacity: 0;
+  background: #fff; clip-path: polygon(50% 0, 60% 40%, 100% 50%, 60% 60%, 50% 100%, 40% 60%, 0 50%, 40% 40%);
+  filter: drop-shadow(0 0 0.25em rgb(255 255 255 / 0.9)); }
+.gb-estrela.e2 { right: auto; left: 0.35em; top: auto; bottom: 0.55em; width: 0.8em; height: 0.8em; }
+.gb.play .gb-estrela { animation: gbEstrela 6.4s linear both; }
+.gb.play .gb-estrela.e2 { animation-name: gbEstrela2; }
+@keyframes gbEstrela {
+  0%, 19% { opacity: 0; transform: scale(0) rotate(0); }
+  22% { opacity: 1; transform: scale(1.15) rotate(45deg); }
+  27%, 95% { opacity: 0; transform: scale(0) rotate(90deg); }
+  97.5% { opacity: 1; transform: scale(1) rotate(135deg); }
+  100% { opacity: 0; transform: scale(0) rotate(180deg); }
+}
+@keyframes gbEstrela2 {
+  0%, 21.5% { opacity: 0; transform: scale(0) rotate(0); }
+  24.5% { opacity: 1; transform: scale(1.1) rotate(-45deg); }
+  30%, 100% { opacity: 0; transform: scale(0) rotate(-90deg); }
+}
+@media (prefers-reduced-motion: reduce) { .gb-brilho, .gb-estrela { display: none; } }
+
+/* ---------- a identidade do clube em todas as abas: faixa no padrão da camisa, selo do mascote e marca-d'água ---------- */
+.club-tabs--id { border-bottom: 0; }
+.club-tabs--id::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 3px; background: var(--faixa); opacity: 0.9;
+  background-size: 600px 3px; animation: ctFaixa 24s linear infinite; }
+@keyframes ctFaixa { to { background-position: 600px 0; } }
+.club-tabs--id .tabs { position: relative; }
+.ct-selo { flex: none; align-self: center; display: grid; place-items: center; width: 30px; height: 30px; margin-right: 6px; border-radius: 50%;
+  background: var(--selo); box-shadow: 0 0 0 2px color-mix(in srgb, var(--selo) 35%, transparent), 0 4px 10px rgb(0 0 0 / 0.25); }
+.ct-selo svg { width: 24px; height: 24px; }
+.club-body--id { position: relative; isolation: isolate; }
+.club-body--id::before { content: ""; position: absolute; z-index: -1; top: -12px; right: -2%; width: min(44vw, 520px); aspect-ratio: 1; pointer-events: none;
+  background: var(--selo); opacity: 0.06; -webkit-mask: var(--marca) center / contain no-repeat; mask: var(--marca) center / contain no-repeat; }
+@media (max-width: 700px) { .ct-selo { width: 26px; height: 26px; } .ct-selo svg { width: 20px; height: 20px; } .club-body--id::before { width: 70vw; opacity: 0.05; } }
+@media (prefers-reduced-motion: reduce) { .club-tabs--id::after { animation: none; } }

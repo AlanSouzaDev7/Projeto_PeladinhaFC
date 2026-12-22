@@ -234,7 +234,8 @@
           <g class="gb-word" fill="${ink}"><text class="gb-g" x="73" y="61" text-anchor="end">G</text><g class="gb-sym" transform="translate(104 37) scale(1.2)"><g class="gb-sym-in">${sym}</g></g><text class="gb-l" x="135" y="61">L!</text></g>
         </svg></div>
         <div class="gb-team"><div class="gb-team-in"><span>${club.short}</span></div></div>
-        <div class="gb-crest">${src ? `<img src="${src}" alt="" decoding="async"/>` : (window.GFX?.svgCrest ? GFX.svgCrest(club, 96) : "")}</div>
+        <div class="gb-crest">${src ? `<img src="${src}" alt="" decoding="async"/>` : (window.GFX?.svgCrest ? GFX.svgCrest(club, 96) : "")}<i class="gb-estrela" aria-hidden="true"></i><i class="gb-estrela e2" aria-hidden="true"></i></div>
+        <div class="gb-brilho" aria-hidden="true"></div>
         <div class="gb-wipe-box"><div class="gb-wipe"></div></div>
         ${confete([band, base, ink, bink])}
       </div>
@@ -337,5 +338,18 @@
     if (feito) FEITO[id] = feito;
   }
   const pecas = { star, vstripes, hstripes, diag, waves };
-  window.GOALBUG = { html, mount, bar, alerta, reinicia, registra, pecas, has: (id) => !!SYM[id] };
+  /* identidade de um clube para as outras animações (js/identidade-cena.js, abas da página do clube): as cores da faixa,
+     o símbolo do mascote e o tipo de padrão da arte do GOL! (listras verticais ou horizontais, diagonais, ondas) */
+  function identidade(id, club = {}) {
+    const pal = PAL[id] || [club.colors?.[0] || "#333", "#fff", club.colors?.[0] || "#333", "#fff"];
+    const fonte = DECO[id] ? String(DECO[id]) : "";
+    const tipo = /hstripes\(/.test(fonte) ? "listras-h" : /vstripes\(/.test(fonte) ? "listras-v" : /diag\(/.test(fonte) ? "diagonal" : /waves\(/.test(fonte) ? "ondas" : "aneis";
+    const hexs = (txt) => [...new Set((String(txt || "").match(/#[0-9a-f]{6}\b|#[0-9a-f]{3}\b/gi) || []).map((c) => c.toLowerCase()))];
+    // as cores da listra são só as da chamada da listra (o resto da arte pode ter o remo, a âncora, a estrela...)
+    const arr = /(?:hstripes|vstripes|diag)\(\s*\[([^\]]*)\]/.exec(fonte);
+    const listras = arr ? hexs(arr[1]) : tipo === "ondas" ? hexs(fonte) : [];
+    const cores = listras.length >= 2 ? listras.slice(0, 5) : hexs([pal[2], pal[0], pal[3]].join(" "));
+    return { pal, sym: SYM[id] || null, tipo, cores, listras };
+  }
+  window.GOALBUG = { html, mount, bar, alerta, reinicia, registra, pecas, identidade, has: (id) => !!SYM[id] };
 })();

@@ -93,6 +93,8 @@
       this.mouse.x = lerp(this.mouse.x, this.mouse.tx, 0.05);
       this.mouse.y = lerp(this.mouse.y, this.mouse.ty, 0.05);
       this.scene.frame(t, ctx);
+      // por cima de toda cena: abertura, apelido, mascote e padrão do clube (js/identidade-cena.js)
+      if (window.HERO_SCENES.camadaIdentidade) { try { window.HERO_SCENES.camadaIdentidade(ctx, t, this); } catch { /* a cena segue sem a camada */ } }
     }
     loop() {
       clearTimeout(this.idle);
