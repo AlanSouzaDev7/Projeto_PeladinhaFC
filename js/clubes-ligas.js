@@ -69,7 +69,9 @@
     const mao = MAO[lid] || [];
     await Promise.all([window.MODULOS?.carrega(["identidades-mundo", ...mao]).catch(() => null), window.DADOS.carrega("club-form").catch(() => null), window.DADOS.carrega("squads").catch(() => null)]);
     // manchetes do clube (robôs de notícias, server/noticias_clubes.py): pequenas, vêm junto; sem elas vale a da liga
-    await Promise.all([carregaLiga(lid), window.DADOS.carrega(`ligas/noticias-${lid}`).catch(() => null)]);
+    // estatísticas do elenco (súmulas do clube), departamento médico (server/dm_mundo.py) e ídolo: arquivos pequenos, juntos
+    const talvez = (nome) => window.DADOS.carrega(nome).catch(() => null);
+    await Promise.all([carregaLiga(lid), talvez(`ligas/noticias-${lid}`), talvez(`ligas/dm-${lid}`), talvez(`ligas/idolos-${lid}`), talvez(`escalacoes-jogos/${id}`)]);
     return byId[id] || null;
   }
   // a tabela da liga do clube no formato da Série A (state.standings): o grupo dele, quando a liga tem conferências ou zonas

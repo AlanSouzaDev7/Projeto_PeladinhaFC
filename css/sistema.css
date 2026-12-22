@@ -394,3 +394,7 @@ img.flag { object-fit: cover; }
 .jd-bola { position: absolute; z-index: 4; width: clamp(10px, 1.3vw, 14px); aspect-ratio: 1; border-radius: 50%; transform: translate(-50%, -50%); pointer-events: none;
   background: radial-gradient(circle at 35% 30%, #fff 0 45%, #d9d9d9 70%, #9a9a9a); box-shadow: 0 2px 6px rgb(0 0 0 / 0.55); }
 .jd-gol { position: absolute; z-index: 6; transform: translate(-50%, -120%); padding: 4px 10px; border-radius: 999px; background: #fff; color: #111; font: 900 14px var(--font); letter-spacing: 0.04em; pointer-events: none; box-shadow: 0 6px 16px rgb(0 0 0 / 0.4); }
+
+/* ídolo eterno dos clubes de fora: gols e jogos do maior artilheiro (js/app.js, idoloFora) */
+.idol-num { margin: 6px 0 0; font-weight: 800; font-variant-numeric: tabular-nums; text-shadow: 0 1px 3px rgb(0 0 0 / 0.6); }
+.idol-credit a { color: inherit; text-decoration: underline; text-underline-offset: 2px; }

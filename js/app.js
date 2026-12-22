@@ -220,8 +220,8 @@
      Sai sozinho quando entra em campo, é relacionado ou uma manchete diz que foi liberado. */
   const DM_ST = { "fora da temporada": "bad", "longo prazo": "bad", lesionado: "bad", "em transição": "mid", "dúvida": "warn" };
   const dmSrc = (x, fmt) => `<a class="ps-src" href="${SEG.esc(SEG.url(x.link))}" target="_blank" rel="noopener noreferrer" title="${SEG.esc(x.manchete)}">${x.setorista ? `<em class="dm-set">setorista · ${SEG.esc(x.setorista)}</em> ` : ""}${SEG.esc(x.fonte)} · ${fmt(x.data)} · ${SEG.esc(x.manchete)}</a>`;
-  function dmBlock(id, full, n, num, fmt, empty, d, src) {
-    const c = window.DM?.clubs?.[id];
+  function dmBlock(id, full, n, num, fmt, empty, d, src, deFora = null) {
+    const c = deFora || window.DM?.clubs?.[id]; // deFora: clube de outra liga (server/dm_mundo.py), no mesmo formato
     if (!c) { // sem o monitor: as lesões das manchetes (versão antiga)
       return ["dm", "Departamento médico", "lesões noticiadas pela imprensa", d.lesionados.length
         ? d.lesionados.slice(0, n).map((p) => `<li>${num(p.id)}<b>${SEG.esc(p.name)}</b><span class="ps-tag ${p.confirmado ? "ok" : "warn"}">${p.confirmado ? `${p.fontes.length} fonte${p.fontes.length > 1 ? "s" : ""}` : "1 fonte"}</span>${full ? p.noticias.map(src).join("") : src(p.noticias[0])}</li>`).join("")
@@ -909,6 +909,58 @@
     if (!l.length) return "";
     return `<div class="card reveal"><div class="card-h">Artilheiros do ${SEG.esc(c.abbr)} <small>${SEG.esc(COPA.C[c.liga]?.nome || "")}</small></div><ul class="squad-list">${l.map((a, i) => `<li><span class="n">${i + 1}º</span><div style="flex:1;min-width:0"><b>${SEG.esc(a.nome)}</b>${a.pen ? `<small class="sl-sub">${a.pen} de pênalti</small>` : ""}</div><b class="goals">${a.gols}</b></li>`).join("")}</ul></div>`;
   }
+  /* estatísticas do elenco do clube de fora, como as do Brasileirão: jogos seguidos e reservas mais usados (súmulas da
+     liga, dados/escalacoes-jogos) e o departamento médico (server/dm_mundo.py: manchetes de lesão na imprensa do país,
+     confirmadas só com dois veículos conferidos). Minutos de quem entra: do minuto da troca até os 90. */
+  function elencoFora(id, lid) {
+    const D = window.LIGAS_DADOS?.[lid], J = window.ESCALACOES_JOGOS?.[id];
+    if (!D || !J) return "";
+    const datas = Object.fromEntries((D.jogos || []).filter((j) => j.estado === "post").map((j) => [String(j.id), j.data]));
+    const jogos = Object.entries(J).filter(([jid]) => datas[jid]).sort((a, b) => datas[a[0]].localeCompare(datas[b[0]]));
+    if (jogos.length < 2) return "";
+    const uso = {}, novo = () => ({ t: 0, b: 0, min: 0, em: new Set(), nome: "" });
+    for (const [jid, e] of jogos) {
+      for (const [, pid, nome] of e.xi || []) { const u = (uso[pid] ||= novo()); u.t++; u.em.add(jid); u.nome = nome; }
+      for (const [pid, nome, m] of e.entraram || []) { const u = (uso[pid] ||= novo()); u.b++; u.min += Math.max(1, 90 - (+m || 0)); u.em.add(jid); u.nome = nome; }
+    }
+    const seq = Object.entries(uso).map(([pid, u]) => {
+      let n = 0, tit = 0;
+      for (let i = jogos.length - 1; i >= 0 && u.em.has(jogos[i][0]); i--) { n++; if ((jogos[i][1].xi || []).some((x) => x[1] === pid)) tit++; }
+      return { pid, n, tit, nome: u.nome };
+    }).filter((x) => x.n >= 2).sort((a, b) => b.n - a.n || b.tit - a.tit).slice(0, 5);
+    const res = Object.entries(uso).filter(([, u]) => u.b > 0).sort((a, b) => b[1].min - a[1].min).slice(0, 5);
+    const nums = Object.fromEntries((window.SQUADS?.[id] || []).map((p) => [p[4], p[0]]));
+    const fmt = (iso) => (iso ? iso.split("-").reverse().slice(0, 2).join("/") : "");
+    const num = (pid) => `<span class="ps-n">${nums[pid] ?? "–"}</span>`;
+    const empty = (t) => `<li class="ps-empty">${t}</li>`;
+    const nomeJ = (pid, nome) => `<a href="#/jogador/${SEG.esc(pid)}-${SEG.esc(id)}">${SEG.esc(nome)}</a>`;
+    const dm = window.LIGAS_DADOS?.[`dm-${lid}`]?.clubes?.[id] || { ativos: [], historico: [], setoristas: [] };
+    const max = res[0]?.[1].min || 1;
+    const blocks = [
+      ["seq", "Jogos seguidos", "partidas em sequência, sem desfalcar", seq.length
+        ? seq.map((p) => `<li>${num(p.pid)}<b>${nomeJ(p.pid, p.nome)}</b><span class="ps-sub">${p.tit} como titular</span><span class="ps-v">${p.n}</span></li>`).join("")
+        : empty("Ninguém com 2 ou mais jogos seguidos.")],
+      dmBlock(id, false, 5, num, fmt, empty, { lesionados: [] }, null, dm),
+      ["res", "Reservas mais usados", "minutos de quem mais entra saindo do banco", res.length
+        ? res.map(([pid, u]) => `<li>${num(pid)}<b>${nomeJ(pid, u.nome)}</b><span class="ps-sub">${u.b} vez${u.b > 1 ? "es" : ""} do banco · ${u.t} como titular</span><span class="ps-v">${u.min}'</span><span class="ps-bar"><i data-w="${((u.min / max) * 100).toFixed(1)}"></i></span></li>`).join("")
+        : empty("Sem reservas com minutos.")],
+    ];
+    const grid = `<div class="pstats">${blocks.map(([k, t, sub, li]) => `<section class="ps-b ps-${k}"><h4>${t}<small>${sub}</small></h4><ul>${li}</ul></section>`).join("")}</div>`;
+    const liga = COPA.C[lid]?.nome || "liga";
+    return `<div class="card reveal"><div class="card-h">Estatísticas do elenco <small>${jogos.length} jogos da ${SEG.esc(liga)}</small></div>${grid}
+      <div class="source">Súmulas: ESPN (${jogos.length} jogos da ${SEG.esc(liga)}) · departamento médico: manchetes de lesão na imprensa do país, confirmadas só quando dois veículos conferidos, de grupos diferentes, dão a notícia${window.LIGAS_DADOS?.[`dm-${lid}`]?.atualizado ? ` · atualizado em ${SEG.esc(window.LIGAS_DADOS[`dm-${lid}`].atualizado)}` : ""}.</div></div>`;
+  }
+  /* ídolo eterno do clube de fora (scripts/idolos-wikidata.mjs): o maior artilheiro da história registrado no Wikidata,
+     conferido no artigo do clube na Wikipédia. Sem conferência, não aparece. */
+  function idoloFora(id, lid) {
+    const x = window.LIGAS_DADOS?.[`idolos-${lid}`]?.clubes?.[id];
+    if (!x) return "";
+    const e = SEG.esc, anos = x.de ? `${x.de}–${x.ate && x.ate !== x.de ? x.ate : x.ate ? "" : "hoje"}` : "";
+    return `<div class="card idol reveal${x.foto ? " has-photo" : ""}">${x.foto ? `<img class="idol-photo" src="${e(SEG.url(x.foto.url))}" alt="" loading="lazy" referrerpolicy="no-referrer" data-sem-foto />` : ""}
+      <div class="eyebrow" style="color:inherit;opacity:.92;text-shadow:0 1px 3px rgb(0 0 0 / .5)">Ídolo eterno</div><h4>${e(x.nome)}</h4>
+      <p class="idol-num">${x.gols} gols em ${x.jogos} jogos${anos ? ` · ${anos}` : ""}</p>
+      <small class="idol-credit">Maior artilheiro da história do clube (<a href="${e(SEG.url(x.wikidata))}" target="_blank" rel="noopener noreferrer">Wikidata</a>, conferido na Wikipédia)${x.foto ? ` · Foto: ${e(x.foto.autor)}, ${e(x.foto.licenca)}` : ""}</small></div>`;
+  }
   /* manchetes do próprio clube, lidas pelos robôs de notícias (server/noticias_clubes.py): veículo, quando, o assunto e
      se é rumor. Fato que dois veículos confiáveis diferentes deram aparece no alto, com quantos confirmaram. */
   const QUANDO = (ts) => { const h = Math.max(0, (Date.now() / 1000 - ts) / 3600); return h < 1 ? "agora há pouco" : h < 24 ? `há ${Math.floor(h)} h` : `há ${Math.floor(h / 24)} d`; };
@@ -1150,7 +1202,7 @@
             </div>
             ${m ? `<div class="card reveal"><div class="card-h">Jogo da ${ROUND}ª rodada <small>${SEG.esc(estadio(m.venue))}</small></div>
               <a class="card-b feature" href="#/partida/${m.id}" style="display:block;${matchVars(m)}">${scoreline(m, false)}<div style="margin-top:12px">${compareHTML(m, 4)}</div></a></div>` : ""}
-            <div data-pstats="${id}|">${playerStatsHTML(id)}</div>
+            ${lid ? elencoFora(id, lid) : `<div data-pstats="${id}|">${playerStatsHTML(id)}</div>`}
           </div>
           <div>
             <div class="card reveal">
@@ -1176,7 +1228,7 @@
             </div>
             <div class="card reveal" data-proximo="${id}"${proximoHTML(id) ? "" : " hidden"}>${proximoHTML(id)}</div>
             ${lid ? artilheirosLiga(id) : scorersCard(5, id)}
-            ${c.idol ? `<div class="card idol reveal${c.idolPhoto ? " has-photo" : ""}">${c.idolPhoto ? `<img class="idol-photo" src="${c.idolPhoto}" alt="" loading="lazy" referrerpolicy="no-referrer" data-sem-foto />` : ""}<div class="eyebrow" style="color:inherit;opacity:.92;text-shadow:0 1px 3px rgb(0 0 0 / .5)">Ídolo eterno</div><h4>${c.idol}</h4>${c.idolPhoto ? `<small class="idol-credit">Foto: Wikimedia Commons</small>` : ""}</div>` : ""}
+            ${lid ? idoloFora(id, lid) : ""}${c.idol ? `<div class="card idol reveal${c.idolPhoto ? " has-photo" : ""}">${c.idolPhoto ? `<img class="idol-photo" src="${c.idolPhoto}" alt="" loading="lazy" referrerpolicy="no-referrer" data-sem-foto />` : ""}<div class="eyebrow" style="color:inherit;opacity:.92;text-shadow:0 1px 3px rgb(0 0 0 / .5)">Ídolo eterno</div><h4>${c.idol}</h4>${c.idolPhoto ? `<small class="idol-credit">Foto: Wikimedia Commons</small>` : ""}</div>` : ""}
             ${lid ? noticiasClube(id, lid) : ""}${!lid && LIVE.hasNews() ? `<div class="card news" data-news="${id}"><div class="card-h">Últimas notícias <small>Google Notícias</small></div><ul><li class="mam-empty">Buscando notícias…</li></ul></div>` : ""}
             <div class="card reveal">
               <div class="card-h">Ficha do clube</div>

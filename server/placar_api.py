@@ -831,6 +831,8 @@ import escalacoes_comp as EC  # noqa: E402
 EC.P = sys.modules[__name__]
 import noticias_clubes as NCL  # noqa: E402
 NCL.P, NCL.LM, NCL.COMP = sys.modules[__name__], LM, COMP
+import dm_mundo as DMM  # noqa: E402
+DMM.P, DMM.LM, DMM.COMP, DMM.NC = sys.modules[__name__], LM, COMP, NCL
 import conferencia_ligas as CONFL  # noqa: E402
 CONFL.P, CONFL.LM = sys.modules[__name__], LM
 import manutencao as MANUT  # noqa: E402
@@ -888,6 +890,10 @@ def update_ligas_mundo():
         NCL.atualizar()
     except Exception as ex:
         log("falha nas notícias dos clubes", ex)
+    try:  # departamento médico dos clubes de fora: manchetes de lesão conferidas em dois veículos (server/dm_mundo.py)
+        DMM.atualizar()
+    except Exception as ex:
+        log("falha no departamento médico das ligas de fora", ex)
     try:  # a tabela de cada liga conferida com uma segunda fonte (TheSportsDB), em rodízio
         CONFL.atualizar()
     except Exception as ex:
