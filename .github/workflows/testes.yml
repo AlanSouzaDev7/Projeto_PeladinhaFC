@@ -89,6 +89,9 @@ jobs:
       - name: Robôs de notícias dos clubes (assunto, rumor, homônimos e fatos confirmados)
         timeout-minutes: 2
         run: python -X utf8 tests/noticias_clubes_casos.py
+      - name: Departamento médico dos clubes de fora (citação do elenco, confirmação em dois veículos, volta ao time)
+        timeout-minutes: 2
+        run: python -X utf8 tests/dm_mundo_casos.py
       - name: Robôs de manutenção (defeitos plantados são achados e consertados)
         timeout-minutes: 2
         run: python -X utf8 tests/manutencao_casos.py
@@ -188,6 +191,9 @@ jobs:
         run: node tests/bolao-rodada.mjs
       - name: Voz da torcida e status do sistema
         run: node tests/torcida.mjs && node tests/mercado-torcida.mjs
+      - name: Jogadas descritas no Bora pro jogo (o pedido do dono e o banco de jogadas) e ídolos dos clubes de fora
+        timeout-minutes: 2
+        run: node tests/jogadas.mjs && node tests/idolos.mjs
       - name: Crescimento (resumo automático e páginas para buscadores)
         run: node tests/crescimento.mjs
       - name: Painel do dono e visitas anônimas
