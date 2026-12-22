@@ -70,7 +70,7 @@
   function cria() {
     const d = document.createElement("dialog");
     d.className = "taca-janela"; d.setAttribute("aria-labelledby", "taca-nome");
-    d.innerHTML = `<button type="button" class="taca-fecha" aria-label="Fechar">✕</button><h2 id="taca-nome"></h2>
+    d.innerHTML = `<button type="button" class="taca-fecha" aria-label="Fechar">${window.GFX?.icone ? GFX.icone("fechar", 18) : "✕"}</button><h2 id="taca-nome"></h2>
       <div class="taca-palco"><div class="taca-foto"></div><canvas tabindex="0" role="img"></canvas></div><p aria-live="polite"></p>`;
     document.body.appendChild(d);
     d.addEventListener("click", (e) => { if (e.target === d || e.target.closest(".taca-fecha")) d.close(); });

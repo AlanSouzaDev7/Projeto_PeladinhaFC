@@ -1155,7 +1155,7 @@
         if (e.target.closest("[data-tc-pdf]")) baixaPdf();
         if (e.target.closest("[data-tc-mic]")) alternaMic();
         const som = e.target.closest("[data-tc-som]");
-        if (som) { const liga = !vozLigada(); try { localStorage.setItem(VOZ, liga ? "1" : "0"); } catch { /* sem armazenamento */ } som.setAttribute("aria-pressed", liga); som.textContent = liga ? "🔊" : "🔈"; som.setAttribute("aria-label", `${liga ? "Desligar" : "Ligar"} a resposta em voz alta`); if (!liga) speechSynthesis.cancel(); }
+        if (som) { const liga = !vozLigada(); try { localStorage.setItem(VOZ, liga ? "1" : "0"); } catch { /* sem armazenamento */ } som.setAttribute("aria-pressed", liga); som.innerHTML = GFX.icone(liga ? "som" : "mudo", 18); som.setAttribute("aria-label", `${liga ? "Desligar" : "Ligar"} a resposta em voz alta`); if (!liga) speechSynthesis.cancel(); }
       });
       painel.addEventListener("submit", (e) => { e.preventDefault(); const i = painel.querySelector(".tc-campo"); const v = i.value.trim(); if (v && !pensando) { i.value = ""; ajustaCampo(i); pergunta(v); } });
       painel.addEventListener("keydown", (e) => {
@@ -1167,12 +1167,12 @@
     }
     painel.style.setProperty("--c1", window.GFX.display(c));
     painel.innerHTML = `<header class="tc-topo">${rosto(id, 44)}<div><b>${esc(T?.nome || `Assistente do ${c.name}`)}</b><small>${T?.nome ? `Técnico do ${esc(c.name)}${T.status === "saida-anunciada" ? " · saída anunciada" : ""} · ` : ""}assistente do Entre Linhas</small></div>
-        ${podeFalar ? `<button type="button" class="tc-som" data-tc-som aria-pressed="${vozLigada()}" aria-label="${vozLigada() ? "Desligar" : "Ligar"} a resposta em voz alta" title="Resposta em voz alta quando você pergunta pelo microfone">${vozLigada() ? "🔊" : "🔈"}</button>` : ""}
+        ${podeFalar ? `<button type="button" class="tc-som" data-tc-som aria-pressed="${vozLigada()}" aria-label="${vozLigada() ? "Desligar" : "Ligar"} a resposta em voz alta" title="Resposta em voz alta quando você pergunta pelo microfone">${GFX.icone(vozLigada() ? "som" : "mudo", 18)}</button>` : ""}
         <button type="button" class="tc-nova" data-tc-nova aria-label="Nova conversa (apaga esta conversa)" title="Nova conversa"><svg viewBox="0 0 24 24" width="19" height="19" aria-hidden="true"><path d="M4 12a8 8 0 1 0 2.4-5.7M4 4v5h5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
         <button type="button" class="tc-x" data-tc-fecha aria-label="Fechar">×</button></header>
       <ol class="tc-conversa" aria-live="polite"></ol>
       <div class="tc-sug"></div>
-      <form class="tc-form"><textarea class="tc-campo" rows="1" maxlength="300" autocomplete="off" enterkeyhint="send" placeholder="${Reconhece ? "Fale ou escreva" : "Pergunte"} sobre o ${esc(c.name)}…" aria-label="Sua pergunta"></textarea>${Reconhece ? `<button type="button" class="tc-mic" data-tc-mic aria-pressed="false" aria-label="Perguntar falando (microfone)" title="Perguntar falando"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3" fill="currentColor"/><path d="M6 11a6 6 0 0 0 12 0M12 17v4M9 21h6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>` : ""}<button type="submit" aria-label="Enviar">➤</button></form>
+      <form class="tc-form"><textarea class="tc-campo" rows="1" maxlength="300" autocomplete="off" enterkeyhint="send" placeholder="${Reconhece ? "Fale ou escreva" : "Pergunte"} sobre o ${esc(c.name)}…" aria-label="Sua pergunta"></textarea>${Reconhece ? `<button type="button" class="tc-mic" data-tc-mic aria-pressed="false" aria-label="Perguntar falando (microfone)" title="Perguntar falando"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3" fill="currentColor"/><path d="M6 11a6 6 0 0 0 12 0M12 17v4M9 21h6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>` : ""}<button type="submit" aria-label="Enviar">${GFX.icone("enviar", 18)}</button></form>
       <p class="tc-nota">Respostas com os dados do site, por regras; não é o técnico de verdade. ${T?.foto ? (T.foto.fonte === "Transfermarkt" ? "Foto: Transfermarkt. " : `Foto: ${esc(T.foto.autor)} · ${esc(T.foto.licenca)} · Commons. `) : ""}<button type="button" class="tc-link" data-tc-troca>Trocar clube do coração</button></p>`;
     painel.hidden = false;
     botao?.setAttribute("aria-expanded", "true");

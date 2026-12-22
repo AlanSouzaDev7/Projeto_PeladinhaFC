@@ -292,7 +292,7 @@
     const lado2 = (t, cls) => `<a href="${linkT(id, t)}" class="side ${cls}">${escudo(t, 96)}<span>${nomeT(t)}</span></a>`;
     const placar = comecou ? `${j.casa.gols ?? 0} - ${j.fora.gols ?? 0}` : "vs";
     // lances: gols e cartões, do lado de quem fez
-    const ico = { gol: "⚽", amarelo: '<i class="card-ico" style="background:#f5c518"></i>', vermelho: '<i class="card-ico" style="background:#e5322d"></i>' };
+    const ico = { gol: GFX.icone("bola", 16), amarelo: '<i class="card-ico" style="background:#f5c518"></i>', vermelho: '<i class="card-ico" style="background:#e5322d"></i>' };
     const lances = (j.lances || []).filter((l) => ico[l.t]).map((l, i) => {
       const casa = l.time === j.casa.id, txt = `${ico[l.t]}<span>${esc(l.nome || "")}${l.contra ? " (contra)" : l.disputa ? " (disputa de pênaltis)" : l.pen ? " (pênalti)" : ""}</span>`;
       return `<li style="--i:${i}"><div class="ev home">${casa ? txt : ""}</div><div class="min">${esc(l.min || "")}</div><div class="ev">${casa ? "" : txt}</div></li>`;
@@ -480,7 +480,7 @@
         <button type="button" data-cp-fase="${rods[i - 1] ?? ""}" ${i > 0 ? "" : "disabled"} aria-label="Rodada anterior">‹</button>
         <div><b>${esc(rotulo(D, r))}</b><small>${esc(C[id].longo)} ${temporada(D)}${n.ft ? ` · <a href="#/copa/${id}/resumo/${r}">Resumo da rodada</a>` : ""}</small></div>
         <button type="button" data-cp-fase="${rods[i + 1] ?? ""}" ${i < rods.length - 1 ? "" : "disabled"} aria-label="Próxima rodada">›</button></div>
-      <div class="tabs" data-tabs><span class="tab-ink"></span>${tab("all", "Todos")}${tab("ft", "Encerrados", "Fim", n.ft)}${tab("ns", "A disputar", "A jogar", n.ns)}${tab("fav", "★ Favoritos")}</div>
+      <div class="tabs" data-tabs><span class="tab-ink"></span>${tab("all", "Todos")}${tab("ft", "Encerrados", "Fim", n.ft)}${tab("ns", "A disputar", "A jogar", n.ns)}${tab("fav", `${GFX.icone("estrela", 13)} Favoritos`)}</div>
       <div class="league-h">${emblema(id, 20)}<span>${esc(pais)}: ${esc(C[id].nome)} <small>· ${esc(rotulo(D, r))}</small></span><a href="#/copa/${id}/classificacao">Tabela ›</a></div>
       <div class="cp-lista-rodada">${h || `<div class="empty">Nenhuma partida neste filtro.</div>`}</div>
       <div class="source">Horários de Brasília · jogos, resultados e tabela: ${fonteDe(D)}</div></div>`;
@@ -522,7 +522,7 @@
     const item = (rot, v) => `<li><b>${rot}</b> ${v}</li>`;
     const dest = [goleada && saldo(goleada) >= 2 ? item("Maior goleada:", placar(goleada)) : "", maisGols && maisGols.casa.gols + maisGols.fora.gols >= 4 ? item("Jogo com mais gols:", placar(maisGols)) : "",
       ...viradas.map(([j, v]) => item(`Virada do ${nomeT(v)}:`, placar(j)))].filter(Boolean);
-    const linhaMov = ([x, d, p]) => `<li>${escudo(x, 22)} <b>${nomeT(x)}</b> <small>${d > 0 ? "▲" : "▼"} ${Math.abs(d)} · agora ${p}º</small></li>`;
+    const linhaMov = ([x, d, p]) => `<li>${escudo(x, 22)} <b>${nomeT(x)}</b> <small>${GFX.icone(d > 0 ? "sobe" : "desce", 12)} ${Math.abs(d)} · agora ${p}º</small></li>`;
     return `<div class="card"><div class="round-nav">
         <button type="button" data-cp-resumo="${rods[i - 1] ?? ""}" ${i > 0 ? "" : "disabled"} aria-label="Rodada anterior">‹</button>
         <div><b>Resumo · ${esc(rotulo(D, r))}</b><small>${esc(C[id].longo)} ${temporada(D)} · <a href="#/copa/${id}/jogos">ver os jogos</a></small></div>

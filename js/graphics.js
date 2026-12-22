@@ -190,5 +190,27 @@
     const [a, ...r] = urls, s = (u) => window.SEG.esc(window.SEG.url(u));
     return `<img src="${s(a)}"${r.length ? ` data-alt="${r.map(s).join("|")}"` : ""} data-some alt="${window.SEG.esc(alt)}" loading="lazy" decoding="async" referrerpolicy="no-referrer">`;
   }
-  window.GFX = { crest, crestOutro, iniCrest, fotoImg, svgCrest, jersey, kitBg, kitRects, onColor, lum, shade, display, flagBR, fotosJogador, imgReserva };
+  /* ícones do site: um traço só (2 px, pontas redondas, grade de 24), no lugar dos emojis, que mudam de desenho em cada
+     aparelho. GFX.icone(nome, tamanho) devolve o SVG; a cor vem do texto em volta (currentColor), menos os cartões. */
+  const IC = {
+    bola: '<circle cx="12" cy="12" r="9"/><path d="M12 7.5l3.6 2.6-1.4 4.2H9.8L8.4 10.1z" fill="currentColor" stroke="none"/><path d="M12 3v4.5M20.5 9.5l-4.9.6M17.5 19.4l-3.3-5.1M6.5 19.4l3.3-5.1M3.5 9.5l4.9.6"/>',
+    amarelo: '<rect x="7" y="3.5" width="10" height="17" rx="2" fill="#f5c518" stroke="none"/>',
+    vermelho: '<rect x="7" y="3.5" width="10" height="17" rx="2" fill="#e5322d" stroke="none"/>',
+    troca: '<path d="M7 4v13M7 17l-3-3M7 17l3-3M17 20V7M17 7l-3 3M17 7l3 3"/>',
+    relogio: '<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
+    grafico: '<path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/>',
+    estrela: '<path d="m12 3 2.8 5.8 6.2.9-4.5 4.4 1 6.2L12 17.4 6.5 20.3l1-6.2L3 9.7l6.2-.9z" fill="currentColor"/>',
+    "estrela-vazia": '<path d="m12 3 2.8 5.8 6.2.9-4.5 4.4 1 6.2L12 17.4 6.5 20.3l1-6.2L3 9.7l6.2-.9z"/>',
+    sobe: '<path d="M6 15l6-6 6 6"/>',
+    desce: '<path d="M6 9l6 6 6-6"/>',
+    fechar: '<path d="M6 6l12 12M18 6L6 18"/>',
+    certo: '<path d="M5 12.5l4.5 4.5L19 7.5"/>',
+    som: '<path d="M4 9.5h4l5-4v13l-5-4H4z"/><path d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/>',
+    mudo: '<path d="M4 9.5h4l5-4v13l-5-4H4z"/><path d="M17 9.5l5 5M22 9.5l-5 5"/>',
+    enviar: '<path d="M4 12h15M13 6l6 6-6 6"/>',
+    pausa: '<path d="M9 5v14M15 5v14"/>',
+    tocar: '<path d="M7 4.5v15l12-7.5z" fill="currentColor"/>',
+  };
+  const icone = (nome, n = 16, rotulo = "") => `<svg class="ic ic-${nome}" width="${n}" height="${n}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"${rotulo ? ` role="img" aria-label="${rotulo}"` : ' aria-hidden="true"'}>${IC[nome] || ""}</svg>`;
+  window.GFX = { crest, crestOutro, iniCrest, fotoImg, svgCrest, jersey, kitBg, kitRects, onColor, lum, shade, display, flagBR, fotosJogador, imgReserva, icone };
 })();

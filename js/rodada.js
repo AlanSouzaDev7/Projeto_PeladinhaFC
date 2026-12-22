@@ -150,7 +150,7 @@
       <div>
         <section class="card"><div class="card-h">Destaques</div><div class="card-b">${itens.length ? `<ul class="rd-dest">${itens.join("")}</ul>` : `<p class="st-txt">Os destaques aparecem com os jogos encerrados.</p>`}</div></section>
         ${D.subiu?.length || D.desceu?.length ? `<section class="card"><div class="card-h">Sobe e desce na tabela</div><div class="card-b rd-mov">
-          <div><h3 class="pn-h">Subiram</h3><ul>${mov(D.subiu || [], "▲")}</ul></div><div><h3 class="pn-h">Desceram</h3><ul>${mov(D.desceu || [], "▼")}</ul></div></div></section>` : ""}
+          <div><h3 class="pn-h">Subiram</h3><ul>${mov(D.subiu || [], GFX.icone("sobe", 12))}</ul></div><div><h3 class="pn-h">Desceram</h3><ul>${mov(D.desceu || [], GFX.icone("desce", 12))}</ul></div></div></section>` : ""}
         <section class="card"><div class="card-h">Craques da torcida e xG <small>votação e chances de cada jogo</small></div><div class="card-b"><ul class="rd-dest" data-rd-craques><li class="st-txt">Carregando…</li></ul></div></section>
         ${window.COMPARTILHAR ? `<div class="cp-wrap">${COMPARTILHAR.botao("rodada", String(rd))}</div>` : ""}
       </div></div>`;

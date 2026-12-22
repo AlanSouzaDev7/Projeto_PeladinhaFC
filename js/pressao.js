@@ -53,7 +53,7 @@
       const h = Math.abs(p.v) * (meio - 8), y = p.v >= 0 ? meio - h : meio;
       return `<rect x="${((p.min - 1) * w + w * 0.1).toFixed(1)}" y="${y.toFixed(1)}" width="${(w * 0.8).toFixed(1)}" height="${h.toFixed(1)}" rx="1" fill="${p.v >= 0 ? corCasa : corFora}"><title>${p.min}': ${p.v >= 0 ? esc(nomeCasa) : esc(nomeFora)} ${Math.round(Math.abs(p.v) * 100)}%</title></rect>`;
     }).join("");
-    const gols = r.gols.map((g) => `<text x="${(g.min * w).toFixed(1)}" y="${g.lado > 0 ? 12 : A - 3}" text-anchor="middle" font-size="11">⚽</text>`).join("");
+    const gols = r.gols.map((g) => `<text x="${(g.min * w).toFixed(1)}" y="${g.lado > 0 ? 12 : A - 3}" text-anchor="middle" font-size="9" font-weight="700" fill="currentColor">G</text>`).join("");
     const intervalo = r.intervalo ? `<line x1="${(r.intervalo * w).toFixed(1)}" x2="${(r.intervalo * w).toFixed(1)}" y1="4" y2="${A - 4}" stroke="currentColor" stroke-opacity=".25" stroke-dasharray="3 3"/>` : "";
     return `<svg viewBox="0 0 ${L} ${A}" preserveAspectRatio="none" role="img" aria-label="Pressão no jogo: acima ${esc(nomeCasa)}, abaixo ${esc(nomeFora)}">
       <line x1="0" x2="${L}" y1="${meio}" y2="${meio}" stroke="currentColor" stroke-opacity=".3"/>${intervalo}${barras}${gols}</svg>`;

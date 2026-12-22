@@ -192,7 +192,7 @@
         const c = clubeDe(r.id), nx = byId[nextOf(r.id)];
         const hd = (v) => `<td class="hide-sm">${v}</td>`;
         return `<tr class="${r.id === highlight ? "me" : ""}" style="--i:${i}">
-          <td><span class="pos ${Z ? Z.zona(r.pos) : posClass(r.pos)}"${Z && /cond/.test(Z.zona(r.pos)) ? ` title="${SEG.esc(Z.nome(r.pos))}"` : ""}>${r.pos}</span>${r.mov ? `<span class="mov ${r.mov > 0 ? "up" : "down"}" title="${r.mov > 0 ? "Subiu" : "Caiu"} ${Math.abs(r.mov)} ${Math.abs(r.mov) > 1 ? "posições" : "posição"} com os jogos de agora">${r.mov > 0 ? "▲" : "▼"}${Math.abs(r.mov)}</span>` : ""}</td>
+          <td><span class="pos ${Z ? Z.zona(r.pos) : posClass(r.pos)}"${Z && /cond/.test(Z.zona(r.pos)) ? ` title="${SEG.esc(Z.nome(r.pos))}"` : ""}>${r.pos}</span>${r.mov ? `<span class="mov ${r.mov > 0 ? "up" : "down"}" title="${r.mov > 0 ? "Subiu" : "Caiu"} ${Math.abs(r.mov)} ${Math.abs(r.mov) > 1 ? "posições" : "posição"} com os jogos de agora">${GFX.icone(r.mov > 0 ? "sobe" : "desce", 11)}${Math.abs(r.mov)}</span>` : ""}</td>
           <td class="club"><a href="${byId[c.id] ? `#/clube/${c.id}` : `#/copa/serie-b/clube/${c.espn}`}">${crest(c, compact ? 28 : 30)}${compact ? `<span>${c.abbr}</span>` : `<span class="nm-l">${c.name}</span><span class="nm-s">${c.abbr}</span>`}${r.vivo ? vivoChip(r.vivo, compact) : ""}${condAberta.has(r.id) ? `<span class="vaga-chip" title="${SEG.esc(`O ${condAberta.get(r.id).nome} ${condAberta.get(r.id).motivo}.`)}">CdB</span>` : ""}${Z?.campeao === r.id ? `<span class="vaga-chip campeao" title="Campeão brasileiro de ${Z.regras.temporada}: ninguém mais alcança os seus pontos">Campeão</span>` : ""}</a></td>
           <td class="pts">${r.p}</td><td>${r.j}</td>
           ${compact ? "" : [r.w, r.d, r.l, r.gf, r.ga].map(hd).join("")}
@@ -692,7 +692,7 @@
         const t = h + a || 1, ph = h + a ? Math.round((h / t) * 100) : 50;
         return `<li><span class="cd-v">${h}${u}</span><span class="cd-r">${rot}<span class="cd-bar${h + a ? "" : " zero"}" style="--ph:${ph}%;--ch:${cor("home")};--ca:${cor("away")}"><i></i><i></i></span></span><span class="cd-v">${a}${u}</span></li>`;
       }).join("");
-      corpo.innerHTML = `${s.gols.length || s.vermelhos.length ? `<div class="cd-gols"><ul>${gols("home")}${verm("home")}</ul><span class="cd-bola" aria-hidden="true">⚽</span><ul class="dir">${gols("away")}${verm("away")}</ul></div>` : `<p class="cd-nada">${s.state === "in" ? "Ainda sem gols." : "Jogo sem gols."}</p>`}
+      corpo.innerHTML = `${s.gols.length || s.vermelhos.length ? `<div class="cd-gols"><ul>${gols("home")}${verm("home")}</ul><span class="cd-bola" aria-hidden="true">${GFX.icone("bola", 18)}</span><ul class="dir">${gols("away")}${verm("away")}</ul></div>` : `<p class="cd-nada">${s.state === "in" ? "Ainda sem gols." : "Jogo sem gols."}</p>`}
         ${barras ? `<ul class="cd-stats">${barras}</ul>` : `<p class="cd-nada">A ESPN ainda não publicou as estatísticas deste jogo.</p>`}
         <div class="cd-info">${s.arbitro ? `<span>Árbitro: <b>${SEG.esc(s.arbitro)}</b></span>` : ""}${s.publico ? `<span>Público: <b>${(+s.publico).toLocaleString("pt-BR")}</b></span>` : ""}${s.cidade ? `<span>${SEG.esc(s.cidade)}</span>` : ""}<span>fonte: ESPN</span></div>`;
     });
@@ -791,7 +791,7 @@
       ["Jogos", `${p.jogos} <small>(${p.titular} como titular)</small>`], ["Minutos", p.min.toLocaleString("pt-BR")],
       ["Gols por jogo", (p.gols / p.jogos).toFixed(2).replace(".", ",")], ["Minutos por gol", p.gols ? Math.round(p.min / p.gols) : "—"],
       ["Assistências", p.assist], ["Finalizações", `${p.chutes} <small>(${p.noAlvo} no alvo)</small>`], ["Gols de pênalti", p.pen],
-      ["Cartões", `${p.amarelos} 🟨 · ${p.vermelhos} 🟥`], ["Último gol", dataBR(p.ultimoGol)],
+      ["Cartões", `${p.amarelos} ${GFX.icone("amarelo", 14)} · ${p.vermelhos} ${GFX.icone("vermelho", 14)}`], ["Último gol", dataBR(p.ultimoGol)],
     ];
     const maxAdv = p.adversarios[0]?.[1] || 1;
     return `<div class="sc-h" style="--sc:${cor}">
@@ -995,7 +995,7 @@
       <aside class="left sticky">
         <div class="card">
           <div class="card-h">Favoritos <small>${favClubs.length}</small></div>
-          <div class="side-list">${favClubs.length ? favClubs.map((c) => `<a href="#/clube/${c.id}" style="--club:${display(c)}">${crest(c, 30)}${c.abbr}<span class="count">${rowOf(c.id).pos ? `${rowOf(c.id).pos}º` : ""}</span></a>`).join("") : `<p class="empty" style="padding:16px">Toque na ★ de uma partida para favoritar.</p>`}</div>
+          <div class="side-list">${favClubs.length ? favClubs.map((c) => `<a href="#/clube/${c.id}" style="--club:${display(c)}">${crest(c, 30)}${c.abbr}<span class="count">${rowOf(c.id).pos ? `${rowOf(c.id).pos}º` : ""}</span></a>`).join("") : `<p class="empty" style="padding:16px">Toque na estrela de uma partida para favoritar.</p>`}</div>
         </div>
         <div class="card">
           <div class="card-h">Competições</div>
@@ -1011,10 +1011,10 @@
           </div>
         </div>
         ${MUNDO.ids.length ? `<div class="card"><div class="card-h">Pelo mundo <small><a href="#/copa/mundo" style="color:var(--ink)">jogos de hoje ›</a></small></div>
-          <div class="side-list">${MUNDO.ids.map((l) => `<a href="#/copa/${l}">${COPA.emblema(l, 22)}${SEG.esc(COPA.C[l].nome)}</a>`).join("")}</div></div>` : ""}
+          ${window.LIGAS ? LIGAS.menu({ grupos: gruposLigas("side-").filter((g) => g.id !== "side-brasil"), padrao: [], chave: "placar:inicio-ligas", compacto: true }) : `<div class="side-list">${MUNDO.ids.map((l) => `<a href="#/copa/${l}">${COPA.emblema(l, 22)}${SEG.esc(COPA.C[l].nome)}</a>`).join("")}</div>`}</div>` : ""}
         <div class="card">
           <div class="card-h">Clubes</div>
-          <div class="side-list">${CLUBS.map((c) => `<a href="#/clube/${c.id}" style="--club:${display(c)}">${crest(c, 30)}${c.abbr}</a>`).join("")}</div>
+          <div class="side-escudos">${CLUBS.map((c) => `<a href="#/clube/${c.id}" style="--club:${display(c)}" title="${SEG.esc(c.name)}">${crest(c, 32)}<span>${c.short || c.abbr}</span></a>`).join("")}</div>
         </div>
       </aside>
 
@@ -1766,7 +1766,7 @@
           <span><b>86</b>SVG</span><span><b>93</b>A11Y</span>
         </div>
       </div>
-      <div>
+      <div class="autor-topo">
         <div class="eyebrow">O autor</div>
         <h1 class="display">Alan Evangelista<br/>de Souza Martins</h1>
         <p style="color:var(--text-2);font-size:16px;max-width:640px">O Entre Linhas mostra o futebol brasileiro como a arquibancada acompanha: o placar primeiro, a tabela logo depois e os números de cada jogador e de cada clube da Série A, com a cara de cada time. Feito por Alan Evangelista de Souza Martins.</p>
@@ -1824,7 +1824,7 @@
     const codigo = [["Interface (JS)", 3200, "var(--accent)"], ["Cenas e GOL! (JS)", 1570, "#e0182a"], ["Estilos (CSS)", 2370, "#13a37a"], ["Servidor (Python)", 1500, "#f0a020"]];
     const cTot = codigo.reduce((a, c) => a + c[1], 0);
     return `<section class="docs" aria-labelledby="docs-h">
-      <div class="docs-head"><div class="eyebrow">Por dentro do Entre Linhas</div><h2 id="docs-h" class="docs-title">Como o site funciona</h2>
+      <div class="docs-head"><h2 id="docs-h" class="docs-title">Como o site funciona</h2>
         <p>Um resumo do que foi construído, de onde vêm os dados e com que frequência eles chegam à tela.</p></div>
       <div class="docs-kpis">${kpis.map(([n, t, s], i) => `<div class="dk" style="--i:${i}"><b data-count="${n}">${n}</b><span>${t}</span><small>${s}</small></div>`).join("")}</div>
 
@@ -2227,6 +2227,8 @@
     if (state.route.page === "jogador") JOGADOR.mount(view);
     window.GALERIA?.mount(view); // galeria de aprovação (só na prévia)
     window.LIGAS?.monta(view); // menu por liga da página Clubes
+    // fila de rodadas do simulador (rola de lado): a rodada escolhida aparece no meio, sem mexer na rolagem da página
+    { const f = view.querySelector(".sim-chips"), on = f?.querySelector(".chip.on"); if (f && on) f.scrollLeft = on.offsetLeft - (f.clientWidth - on.offsetWidth) / 2; }
     COPA.mount(view); // página de competição; nas outras, só centraliza a barra de competições
     // o resto monta em etapas, devolvendo a CPU ao navegador entre um e outro: a entrada da página (cortina, escudos,
     // troca de série, abertura) continua fluida mesmo em celular fraco. Se a pessoa trocar de página no meio, para.

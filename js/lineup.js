@@ -453,7 +453,7 @@
           <button class="chip" data-phase="def">Sem a bola</button>
           <button class="chip" data-phase="a">${A.abbr} ataca</button>
           <button class="chip" data-phase="b">${B.abbr} ataca</button>
-          <button class="chip" data-phase-play>▶ Simular</button>
+          <button class="chip" data-phase-play>${window.GFX.icone("tocar", 12)} Simular</button>
           <button class="chip" data-board-reset hidden>↺ Restaurar posições</button>
           <span class="board-tip">Arraste os jogadores para mudar a posição e ver o mapa de calor</span>
         </div>
@@ -508,7 +508,7 @@
         if (bp.timer) return stopSim();
         const seq = ["def", "a", "def", "b"]; let k = 0;
         bp.timer = setInterval(() => { bp.phase = seq[k++ % seq.length]; layoutBoard(board, a, b); }, 2200);
-        e.target.closest("[data-phase-play]").textContent = "❚❚ Pausar";
+        e.target.closest("[data-phase-play]").innerHTML = `${window.GFX.icone("pausa", 12)} Pausar`;
       }
     }
     const bf = e.target.closest("[data-bp-form]");
@@ -517,7 +517,7 @@
   });
   function stopSim() {
     clearInterval(bp.timer); bp.timer = null;
-    document.querySelectorAll("[data-phase-play]").forEach((x) => (x.textContent = "▶ Simular"));
+    document.querySelectorAll("[data-phase-play]").forEach((x) => { x.innerHTML = `${window.GFX.icone("tocar", 12)} Simular`; });
   }
   /* escolher o clube: o seletor do site (js/escolhe-clube.js) com a Série A e os clubes das outras competições que têm
      escalação (Séries B, C e D, Copa do Brasil, estaduais, Libertadores e Sul-Americana) */

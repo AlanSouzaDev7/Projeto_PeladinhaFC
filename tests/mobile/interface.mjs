@@ -1,5 +1,5 @@
 /* © 2026 Alan Evangelista de Souza Martins (AlanSouzaDev7). Todos os direitos reservados. Autor: Alan Evangelista de Souza Martins. */
-/* Padrões de interface (docs/padroes-interface.md, plano 8.3) nas páginas principais, em 6 tamanhos de tela e 2 temas:
+/* Padrões de interface (docs/padroes-interface.md, plano 8.3) nas páginas principais, em 10 larguras (320 a 1920 px) e 2 temas:
      1. nada sai da tela de lado (sem rolagem horizontal);
      2. todo botão visível fica dentro da largura da tela (os que estão em faixas que rolam de lado não contam);
      3. botão com pelo menos 24 × 24 px (WCAG 2.2, 2.5.8); no celular, os botões principais com 44 px de altura (aviso);
@@ -10,15 +10,19 @@
 import { chromium } from "playwright";
 
 const BASE = process.env.BASE || "http://127.0.0.1:8775";
-const TAMANHOS = [["celular pequeno", 360, 640], ["iPhone", 390, 844], ["celular grande", 430, 932], ["tablet", 768, 1024], ["notebook", 1366, 768], ["desktop", 1920, 1080]];
-const ROTAS = ["#/", "#/tabela", "#/clubes", "#/clube/cruzeiro", "#/copa/premier-league", "#/copa/fa-cup/chave", "#/copa/mundo", "#/bora-pro-jogo", "#/simulador", "#/bolao", "#/widgets", "#/sobre", "#/status"];
+const TAMANHOS = [["celular mínimo", 320, 640], ["celular pequeno", 360, 640], ["iPhone SE", 375, 667], ["iPhone", 390, 844], ["celular grande", 430, 932], ["tablet", 768, 1024],
+  ["tablet deitado", 1024, 768], ["notebook", 1280, 800], ["notebook grande", 1440, 900], ["desktop", 1920, 1080]];
+// no GitHub (CI): 6 larguras no tema escuro e 2 no claro
+const AMOSTRA = { dark: [320, 375, 768, 1024, 1440, 1920], light: [390, 1280] };
+const ROTAS = ["#/", "#/tabela", "#/clubes", "#/clube/cruzeiro", "#/clube/criciuma/mercado", "#/copa/premier-league", "#/copa/fa-cup/chave", "#/copa/mundo", "#/bora-pro-jogo", "#/simulador", "#/bolao",
+  "#/widgets", "#/sobre", "#/status", "#/privacidade", "#/creditos", "#/autor", "#/pergunte"];
 const amostra = process.env.CI && !process.env.TUDO;
 const res = [], avisos = [];
 const ok = (c, n, x = "") => { res.push(!!c); if (!c || !amostra) console.log(`${c ? "ok    " : "FALHOU"} · ${n}${x ? ` (${x})` : ""}`); };
 
 const b = await chromium.launch({ channel: "chrome" }).catch(() => chromium.launch());
 const combinacoes = [];
-for (const [nome, w, h] of TAMANHOS) for (const tema of ["dark", "light"]) if (!amostra || tema === "dark" || ["iPhone", "notebook"].includes(nome)) combinacoes.push([nome, w, h, tema]);
+for (const [nome, w, h] of TAMANHOS) for (const tema of ["dark", "light"]) if (!amostra || AMOSTRA[tema].includes(w)) combinacoes.push([nome, w, h, tema]);
 
 for (const [nome, w, h, tema] of combinacoes) {
   const movel = w < 768;
@@ -36,7 +40,7 @@ for (const [nome, w, h, tema] of combinacoes) {
       const botoes = [...document.querySelectorAll("button, [role=button], .tab, .chip")].filter((el) => visivel(el) && !el.closest("[hidden], [aria-hidden=true], .sr-only, .ticker, .mu-trilho, .cp-bar") && !(el.closest("details:not([open])") && !el.closest("summary")));
       const fora = [], pequenos = [], baixos = [], cobertos = [];
       const nomeDe = (el) => (el.getAttribute("aria-label") || el.textContent || el.className || el.tagName).trim().replace(/\s+/g, " ").slice(0, 40);
-      const cab = document.querySelector(".header")?.getBoundingClientRect().bottom || 0, rodape = movel ? (document.querySelector(".bottom-nav")?.getBoundingClientRect().top || H) : H;
+      const cab = document.querySelector(".header")?.getBoundingClientRect().bottom || 0, bn = document.querySelector(".bottom-nav"), rodape = bn && getComputedStyle(bn).display !== "none" ? bn.getBoundingClientRect().top : H; // a barra de baixo aparece até o tablet
       for (const el of botoes) {
         const q = el.getBoundingClientRect();
         if (!roladores(el) && (q.left < -1 || q.right > W + 1)) fora.push(nomeDe(el));

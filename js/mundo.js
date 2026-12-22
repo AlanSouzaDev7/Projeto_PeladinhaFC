@@ -157,7 +157,7 @@
   /* ---------- campeonato de entrada ---------- */
   const CHAVE = "placar:liga-inicial";
   const inicial = () => { try { const v = localStorage.getItem(CHAVE); return tem(v) ? v : null; } catch { return null; } };
-  const botaoInicial = (id) => { const on = inicial() === id; return `<button type="button" class="mu-ini" data-mu-inicial="${id}" aria-pressed="${on}" title="Quando você abrir o site, ele já começa neste campeonato">${on ? "★ O site abre aqui" : "☆ Abrir o site aqui"}</button>`; };
+  const botaoInicial = (id) => { const on = inicial() === id; return `<button type="button" class="mu-ini" data-mu-inicial="${id}" aria-pressed="${on}" title="Quando você abrir o site, ele já começa neste campeonato">${on ? `${GFX.icone("estrela", 13)} O site abre aqui` : `${GFX.icone("estrela-vazia", 13)} Abrir o site aqui`}</button>`; };
   document.addEventListener("click", (e) => {
     const b = e.target instanceof Element && e.target.closest("[data-mu-inicial]");
     if (!b) return;

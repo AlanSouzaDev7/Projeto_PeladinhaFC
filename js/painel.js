@@ -179,7 +179,7 @@
       ${n(chk.total) ? `${lista(tipos, (x) => NOME_CHK[x.chave] || x.chave)}
         <div class="adm-tab-rola"><table class="adm-tab"><thead><tr><th>Onde</th><th>O que não faz sentido</th></tr></thead><tbody>
         ${avisos.map((a) => `<tr><td>${esc(nomeClube(a.clube))}${a.nome ? ` · ${esc(a.nome)}` : ""}</td><td>${esc(a.motivo)}</td></tr>`).join("")}</tbody></table></div>
-        ${n(chk.total) > avisos.length ? `<p class="st-txt">Mostrando ${avisos.length} de ${fmt(chk.total)} avisos.</p>` : ""}` : `<p class="st-txt">Nenhum número estranho nos dados. ✔</p>`}
+        ${n(chk.total) > avisos.length ? `<p class="st-txt">Mostrando ${avisos.length} de ${fmt(chk.total)} avisos.</p>` : ""}` : `<p class="st-txt">Nenhum número estranho nos dados.</p>`}
     </div></section>`;
   }
 

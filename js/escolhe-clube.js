@@ -75,7 +75,7 @@
         if (i.grupo !== g) { if (g !== null) html += "</div>"; g = i.grupo; html += `<div class="ec-grupo"><h4>${esc(g)}</h4>`; }
         const off = desativado && desativado(i.id);
         html += `<button type="button" role="option" class="ec-item${i.id === atual ? " atual" : ""}" data-ec-id="${esc(i.id)}" data-n="${n}" aria-selected="${i.id === atual}"${off ? " disabled" : ""}>
-          <span class="ec-esc">${i.escudo || ""}</span><span class="ec-nome"><b>${esc(i.nome)}</b>${i.sub ? `<small>${esc(i.sub)}</small>` : ""}</span>${i.id === atual ? `<span class="ec-ok" aria-hidden="true">✓</span>` : ""}</button>`;
+          <span class="ec-esc">${i.escudo || ""}</span><span class="ec-nome"><b>${esc(i.nome)}</b>${i.sub ? `<small>${esc(i.sub)}</small>` : ""}</span>${i.id === atual ? `<span class="ec-ok" aria-hidden="true">${window.GFX.icone("certo", 16)}</span>` : ""}</button>`;
       });
       lista.innerHTML = html + "</div>";
       foco = -1;

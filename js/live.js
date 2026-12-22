@@ -534,7 +534,8 @@
   window.addEventListener("placar:volta", () => { if (acorda) acorda(); });
 
   /* ---------------- Minuto a minuto ---------------- */
-  const ICO = { goal: "⚽", "yellow-card": "🟨", "red-card": "🟥", substitution: "🔁", status: "⏱", panorama: "📊" };
+  const ic = (n) => (window.GFX?.icone ? GFX.icone(n, 16) : "•");
+  const ICO = { get goal() { return ic("bola"); }, get "yellow-card"() { return ic("amarelo"); }, get "red-card"() { return ic("vermelho"); }, get substitution() { return ic("troca"); }, get status() { return ic("relogio"); }, get panorama() { return ic("grafico"); } };
   const streams = new Set();
 
   function lineHTML(l) {

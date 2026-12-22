@@ -67,7 +67,7 @@
     const ordem = { G: 0, D: 1, M: 2, F: 3 }, gp = (p) => { const x = String(p.position?.abbreviation || "M").toUpperCase(); return x[0] === "G" ? "G" : /^(CD|CB|LB|RB|D|SW|LWB|RWB)/.test(x) ? "D" : /^(F|CF|ST|LW|RW|S)/.test(x) && x !== "SUB" ? "F" : "M"; };
     const troca = {};
     for (const k of d.keyEvents || []) if (k.type?.type === "substitution" && k.participants?.length > 1) { const [e, s] = k.participants.map((p) => String(p.athlete?.id)), min = k.clock?.displayValue || ""; troca[e] = ["entrou", min]; troca[s] = ["saiu", min]; }
-    const linha = (p) => { const t = troca[String(p.athlete?.id)]; return `<li><span class="n">${esc(p.jersey || "–")}</span><b>${esc(p.athlete?.displayName || "")}</b>${t ? `<small class="jl-${t[0]}"><span aria-hidden="true">${t[0] === "saiu" ? "▼" : "▲"}</span> <span class="sr-only">${t[0]} aos </span>${esc(t[1])}</small>` : ""}</li>`; };
+    const linha = (p) => { const t = troca[String(p.athlete?.id)]; return `<li><span class="n">${esc(p.jersey || "–")}</span><b>${esc(p.athlete?.displayName || "")}</b>${t ? `<small class="jl-${t[0]}"><span aria-hidden="true">${GFX.icone(t[0] === "saiu" ? "desce" : "sobe", 12)}</span> <span class="sr-only">${t[0]} aos </span>${esc(t[1])}</small>` : ""}</li>`; };
     const bloco = (r, nome) => `<div><h3>${esc(nome)} <small>${esc(r.formation || "")}</small></h3><ul class="squad-list">${onze(r).sort((x, y) => ordem[gp(x)] - ordem[gp(y)]).map(linha).join("")}</ul>
         <details><summary>Banco</summary><ul class="squad-list">${r.roster.filter((p) => !p.starter).map(linha).join("")}</ul></details></div>`;
     const abertos = [...corpo.querySelectorAll("details")].map((x) => x.open);

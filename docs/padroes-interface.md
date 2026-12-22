@@ -1,7 +1,7 @@
 # Padrões de interface do Entre Linhas
 
 Regras para qualquer tela nova ou alterada (plano, Fase 7). O teste `tests/mobile/interface.mjs` confere as regras de
-layout e de clique em 13 páginas, 6 tamanhos de tela e 2 temas; ele roda no GitHub a cada envio.
+layout e de clique em 18 páginas, 10 larguras de tela (320 a 1920 px) e 2 temas; ele roda no GitHub a cada envio.
 
 ## Referências
 
@@ -21,11 +21,41 @@ layout e de clique em 13 páginas, 6 tamanhos de tela e 2 temas; ele roda no Git
 | iPhone | 390 × 844 |
 | Celular grande | 430 × 932 |
 | Tablet | 768 × 1024 |
-| Notebook | 1366 × 768 |
+| Celular mínimo | 320 × 640 |
+| iPhone SE | 375 × 667 |
+| Tablet deitado | 1024 × 768 |
+| Notebook | 1280 × 800 |
+| Notebook grande | 1440 × 900 |
 | Desktop | 1920 × 1080 |
 
 Cada um nos temas escuro e claro (`prefers-color-scheme`), com "reduzir movimento" ligado (as animações não atrapalham a
 medição).
+
+## Sistema de design (css/sistema.css)
+
+Um arquivo só, carregado depois das folhas de cada área e antes dos modos identidade e app, guarda os tokens e a forma
+de todos os controles. Uma correção de botão, campo ou foco se faz ali, nunca em uma tela isolada.
+
+| Token | Valores | Uso |
+|---|---|---|
+| `--s-1` … `--s-16` | 4, 8, 12, 16, 24, 32, 48, 64 px | espaços e margens |
+| `--r-ctl` / `--r-pill` / `--r-card` | 12 px / pílula / 14 px | botão (Manual de Identidade, seção 08) / filtros, abas e etiquetas / cartões |
+| `--ctl-sm` / `--ctl` / `--ctl-lg` / `--toque` | 32 / 40 / 48 / 44 px | altura dos controles; 44 px em todo controle no toque |
+| `--fs-legenda` / `--fs-aux` / `--fs-ctl` / `--fs-corpo` | 12 / 13,5 / 14,5 / 15 px | legenda, texto auxiliar, controles, corpo |
+| `--anel` | `--ink` do tema | foco de teclado em todo controle |
+
+Famílias de botão: **principal** (cheio: `.bl-btn`, `.jt-btn`, `.pg-enviar`...), **secundário** (contorno: `.emp-b`,
+`.cp-bora-bt`...), **filtro/aba** (`.chip`, `.tab`, pílula) e **ícone sozinho** (`.icon-btn`, botões de fechar: quadrado
+de 40/44 px com 12 px de canto). Estados iguais para todos: passar o mouse (cor), apertar (afunda 1 px), foco (anel),
+desativado (50% de opacidade, cursor proibido) e carregando (`aria-busy="true"`: pulsa devagar; parado com "reduzir
+movimento").
+
+Ícones: `GFX.icone(nome, tamanho)` (js/graphics.js), traço de 2 px numa grade de 24, na cor do texto. Nada de emoji como
+ícone (o desenho do emoji muda em cada aparelho). Nomes: bola, amarelo, vermelho, troca, relogio, grafico, estrela,
+estrela-vazia, sobe, desce, fechar, certo, som, mudo, enviar, pausa, tocar.
+
+Títulos: o título vem primeiro; o contexto (competição, rodada, apelido do clube, posição do jogador) fica logo abaixo
+dele, nunca como sobretítulo em maiúsculas acima.
 
 ## Regras
 
