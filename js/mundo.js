@@ -120,9 +120,13 @@
     mundo: '<circle cx="24" cy="24" r="24" fill="#12233f"/><path d="M2 24h44M24 2c-16 14-16 30 0 44M24 2c16 14 16 30 0 44M6 12c10 6 26 6 36 0M6 36c10-6 26-6 36 0" fill="none" stroke="#8fd0ff" stroke-width="2.4"/>',
   };
   let nb = 0;
+  /* bandeiras oficiais (assets/bandeiras, do pacote flag-icons, licença MIT): o desenho real de cada país, recortado em
+     círculo; sem arquivo (o "Ao vivo", o mundo), fica o desenho do site */
+  const ARQ_BAND = { brasil: "svg", inglaterra: "svg", espanha: "webp", italia: "svg", alemanha: "svg", franca: "svg", portugal: "svg", "arabia-saudita": "svg", "estados-unidos": "svg", argentina: "svg", europa: "svg" };
+  const desenhoBand = (pais) => (ARQ_BAND[pais] ? `<image href="assets/bandeiras/${pais}.${ARQ_BAND[pais]}" width="48" height="48" preserveAspectRatio="xMidYMid slice"/>` : BAND[pais] || BAND.mundo);
   function bandeira(pais, n = 24) {
     const k = `bd${++nb}`;
-    return `<svg class="cp-emb mu-bd" width="${n}" height="${n}" viewBox="0 0 48 48" aria-hidden="true"><clipPath id="${k}"><circle cx="24" cy="24" r="23.5"/></clipPath><g clip-path="url(#${k})">${BAND[pais] || BAND.mundo}</g><circle cx="24" cy="24" r="23" fill="none" stroke="currentColor" stroke-opacity=".28" stroke-width="2"/></svg>`;
+    return `<svg class="cp-emb mu-bd" width="${n}" height="${n}" viewBox="0 0 48 48" aria-hidden="true"><clipPath id="${k}"><circle cx="24" cy="24" r="23.5"/></clipPath><g clip-path="url(#${k})">${desenhoBand(pais)}</g><circle cx="24" cy="24" r="23" fill="none" stroke="currentColor" stroke-opacity=".28" stroke-width="2"/></svg>`;
   }
   /* copa: uma taça desenhada pelo site nas cores da competição, com a bandeira do país (ou da Europa) no pé. Supercopa
      de jogo único leva um escudo em vez da taça; playoff, duas setas (sobe e desce). Nenhum logotipo oficial. */
@@ -133,7 +137,7 @@
       : `<path d="M16 10h16l-1 9c-.6 5.3-3.4 8.6-7 8.6s-6.4-3.3-7-8.6z" fill="${e}"/><path d="M16 12.5c-4 0-5.6 2-5.2 4.6.4 3 3.4 4.6 6.6 4.8M32 12.5c4 0 5.6 2 5.2 4.6-.4 3-3.4 4.6-6.6 4.8" fill="none" stroke="${e}" stroke-width="2.2"/><path d="M22 27.5h4v4.5h-4zM18 32h12l1.5 4h-15z" fill="${e}"/>`;
     return `<svg class="cp-emb mu-bd mu-copa" width="${n}" height="${n}" viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="23.5" fill="${a}"/><circle cx="24" cy="24" r="23.5" fill="url(#${k}g)"/>`
       + `<defs><radialGradient id="${k}g" cx=".3" cy=".25" r=".9"><stop offset="0" stop-color="#fff" stop-opacity=".22"/><stop offset="1" stop-color="${b}" stop-opacity=".55"/></radialGradient><clipPath id="${k}"><circle cx="36.5" cy="37.5" r="8"/></clipPath></defs>`
-      + `${forma}<g clip-path="url(#${k})"><g transform="translate(28.5 29.5) scale(.3333)">${BAND[c.pais] || BAND.mundo}</g></g><circle cx="36.5" cy="37.5" r="8" fill="none" stroke="#fff" stroke-width="1.4"/><circle cx="24" cy="24" r="23" fill="none" stroke="rgb(255 255 255 / .35)"/></svg>`;
+      + `${forma}<g clip-path="url(#${k})"><g transform="translate(28.5 29.5) scale(.3333)">${desenhoBand(c.pais)}</g></g><circle cx="36.5" cy="37.5" r="8" fill="none" stroke="#fff" stroke-width="1.4"/><circle cx="24" cy="24" r="23" fill="none" stroke="rgb(255 255 255 / .35)"/></svg>`;
   }
   // com a taça modelada (js/tacas.js), a competição aparece pela taça dela; sem, pelo desenho da copa ou pela bandeira
   const emblema = (id, n) => (C[id] && window.TACAS?.tem(id) ? TACAS.img(id, n) : C[id]?.copa ? emblemaCopa(id, n) : bandeira(C[id]?.pais || id, n));

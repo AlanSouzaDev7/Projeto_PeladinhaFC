@@ -152,7 +152,8 @@
   }
 
   /* ---------- bandeira do Brasil (simplificada) ---------- */
-  const flagBR = `<svg class="flag" viewBox="0 0 20 14"><rect width="20" height="14" fill="#009c3b"/><path d="M10 1.5 18.5 7 10 12.5 1.5 7z" fill="#ffdf00"/><circle cx="10" cy="7" r="3.1" fill="#002776"/></svg>`;
+  // bandeira do Brasil oficial (assets/bandeiras, flag-icons, licença MIT), no lugar do desenho simplificado
+  const flagBR = `<img class="flag" src="assets/bandeiras/brasil-4x3.svg" width="20" height="14" alt="" decoding="async">`;
 
   /* ---------- foto de jogador num círculo, com o rosto no centro ----------
      foto.rosto = [x, y, lado_x, lado_y]: o quadrado em volta do rosto (frações da imagem, achado pelo robô com a OpenCV).

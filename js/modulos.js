@@ -20,7 +20,8 @@
     clubes: CENAS,
     clube: [...CENAS, ...ELENCO, "mercado-torcida", "taticas", "historico", "alertas", "agenda", "previsao", ...CARTAO],
     partida: [...ELENCO, "taticas", "confronto", ...CARTAO, "previsao", "bolao", "torcida", "pressao", "pressao-card", "chutes", "chutes-card", "replay", ...DRONE],
-    jogador: [...ELENCO, ...CARTAO],
+    jogador: [...ELENCO, "perfis", ...CARTAO],
+    tecnico: ["perfis"],
     copa: [...CENAS, "heatmap", "escolhe-clube", "confronto", "clube-liga", "mercado-torcida", ...CARTAO, ...DRONE],
     "bora-pro-jogo": [...CENAS, ...ELENCO, ...CARTAO],
     tabela: CARTAO,
@@ -32,7 +33,7 @@
   };
   const JANELA = ["emprestimo", "mercado", "assistente-reforcos", "mercado-torcida"];
   // dados grandes (js/dados.js: do banco, com a cópia do site de reserva) que a página usa já no primeiro desenho
-  const DADOS_DE = { tabela: ["player-stats"], clube: ["squads", "player-stats"], partida: ["squads"], jogador: ["squads"], "bora-pro-jogo": ["squads"] };
+  const DADOS_DE = { tabela: ["player-stats"], clube: ["squads", "player-stats"], partida: ["squads"], jogador: ["squads"], "bora-pro-jogo": ["squads"], tecnico: ["tecnicos", "live-data"] };
   // Janela aberta direto: só o topo do clube e ela; o código das outras abas vem quando a pessoa troca de aba
   const SO_JANELA = [...CENAS.filter((n) => n !== "identidades" && n !== "clubes-mundo"), "heatmap", "campo", ...JANELA]; // mercado.js lê o CAMPO ao carregar
   // página do jogo das outras competições: as mesmas peças da partida da Série A

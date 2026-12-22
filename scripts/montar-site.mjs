@@ -15,6 +15,7 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { geraPaginas, clubesDoSite } from "./paginas-busca.mjs";
 import { gravaEmprestimos } from "./emprestimos-dados.mjs";
+import { indiceBusca } from "./indice-busca.mjs";
 
 const RAIZ = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const SAIDA = path.resolve(RAIZ, process.argv[2] || "_site");
@@ -50,6 +51,8 @@ fs.writeFileSync(path.join(SAIDA, "widget", "clubes.json"), JSON.stringify(Objec
 
 // mesa de empréstimos da API (worker/emprestimo.mjs): valores, salários e os últimos 10 jogos de cada jogador
 gravaEmprestimos(RAIZ, path.join(SAIDA, "dados", "mercado", "emprestimos"));
+// índice da busca: clubes, jogadores e técnicos de todas as ligas (refeito a cada montagem, com os dados do robô)
+fs.writeFileSync(path.join(SAIDA, "dados", "busca.json"), JSON.stringify(indiceBusca(RAIZ)));
 
 // política de conteúdo também no cabeçalho (vale antes do HTML ser lido e permite frame-ancestors, que a <meta> não
 // aceita): a mesma do index.html, para nunca divergirem

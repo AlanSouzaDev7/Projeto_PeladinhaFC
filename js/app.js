@@ -1899,7 +1899,8 @@
       r.page === "tabela" ? (r.id === "campeonato" ? (r.tab && r.tab !== "serie-a" && r.tab !== "brasileirao" ? COPA.tabela(r.tab) : pageTable()) : r.id ? pageRanking(r.id) : pageTable()) :
       r.page === "bora-pro-jogo" ? LINEUP.pageBora(r.id, r.tab) :
       r.page === "simulador" ? pageSim(r.id) :
-      r.page === "jogador" ? JOGADOR.page(r.id, r.tab, r.extra) :
+      r.page === "jogador" ? (window.PERFIS?.eFora(r.id) && !JOGADOR.get(r.id) ? PERFIS.paginaJogador(r.id, r.tab, r.extra) : JOGADOR.page(r.id, r.tab, r.extra)) :
+      r.page === "tecnico" && window.PERFIS ? PERFIS.paginaTecnico(r.id, r.tab, r.extra) :
       r.page === "copa" ? COPA.page(r.id, r.tab, r.extra, r.sub) :
       r.page === "bolao" && window.BOLAO ? BOLAO.page(r.id, r.tab) :
       r.page === "status" && window.STATUS ? STATUS.pageStatus() :
@@ -2244,6 +2245,7 @@
     escudosEntram(view);
     if (state.route.page === "simulador") simBind(view);
     if (state.route.page === "jogador") JOGADOR.mount(view);
+    if (state.route.page === "jogador" || state.route.page === "tecnico") window.PERFIS?.mount(view);
     window.GALERIA?.mount(view); // galeria de aprovação (só na prévia)
     window.LIGAS?.monta(view); // menu por liga da página Clubes
     // fila de rodadas do simulador (rola de lado): a rodada escolhida aparece no meio, sem mexer na rolagem da página
@@ -2567,14 +2569,48 @@
   let sel = 0;
   const norm = (s) => s.normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase();
   const HIST = "busca-hist";
-  const histLer = () => (store.get(HIST, []) || []).filter((x) => x && (x.t === "c" ? byId[x.id] : x.t === "j" && window.JOGADOR?.get(x.id)));
+  const histLer = () => (store.get(HIST, []) || []).filter((x) => x && (x.t === "c" ? byId[x.id] : x.t === "j" ? window.JOGADOR?.get(x.id) : ["cf", "jf", "t"].includes(x.t)));
   const itemClube = (c, i, extra = "") => `<a href="#/clube/${c.id}" data-busca="c|${c.id}" class="${i === 0 ? "sel" : ""}" role="option">${crest(c, 32)}<b>${c.name}</b><small>${extra || c.stadium}</small></a>`;
   const itemJog = (p, i, extra = "") => {
     const c = byId[p.cid];
     const foto = window.GFX.imgReserva(window.GFX.fotosJogador(p.cid, String(p.key).split("-")[0]));
     return `<a href="#/jogador/${p.key}" data-busca="j|${p.key}" class="${i === 0 ? "sel" : ""}" role="option"><span class="sr-num${foto ? " tem-foto" : ""}" style="background:${display(c)};color:${onColor(display(c))}">${p.num ?? "–"}${foto}</span><b>${SEG.esc(p.nome)}</b><small>${extra || `${crest(c, 18)} ${c.abbr} · ${JOGADOR.POS[p.pos] || "jogador"}`}</small></a>`;
   };
-  const item = (x, i, extra) => (x.t === "c" ? itemClube(byId[x.id], i, extra) : itemJog(JOGADOR.get(x.id), i, extra));
+  /* índice de todas as ligas (dados/busca.json, refeito a cada publicação): clubes de fora, jogadores de todos os
+     elencos e técnicos; chega no primeiro toque na busca */
+  let BXp = null, BX = null, filtro = "tudo";
+  const carregaBX = () => (BXp ||= (window.DADOS ? DADOS.carrega("busca") : Promise.resolve(null)).then((d) => {
+    if (!d?.c) return null;
+    BX = { ...d, cm: new Map(d.c.map((x) => [x[0], x])), tm: new Map(d.t.map((x) => [slugT(x[1]), x])) };
+    return BX;
+  }).catch(() => { BXp = null; return null; }));
+  const slugT = (s) => norm(String(s || "")).replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+  const ligaNome = (l) => window.MUNDO?.C?.[l]?.nome || window.COPA?.C?.[l]?.nome || String(l || "").replace(/-/g, " ").replace(/\b\w/g, (x) => x.toUpperCase());
+  const clubeNome = (id) => byId[id]?.name || BX?.cm.get(id)?.[1] || id;
+  const POSN = { G: "Goleiro", D: "Defensor", M: "Meio-campista", F: "Atacante" };
+  const escFora = (tid) => `<img class="crest" src="https://a.espncdn.com/i/teamlogos/soccer/500/${encodeURIComponent(tid)}.png" width="32" height="32" alt="" loading="lazy" decoding="async">`;
+  const ini = (n) => String(n).split(/\s+/).filter(Boolean).slice(0, 2).map((x) => x[0]).join("").toUpperCase();
+  const itemClubeFora = (c, i) => `<a href="#/clube/${c[0]}" data-busca="cf|${c[0]}" class="${i === 0 ? "sel" : ""}" role="option">${escFora(c[3])}<b>${SEG.esc(c[1])}</b><small>${SEG.esc(ligaNome(c[2]))}</small></a>`;
+  const itemJogFora = (p, i) => `<a href="#/jogador/${p[0]}-${p[2]}" data-busca="jf|${p[0]}-${p[2]}" class="${i === 0 ? "sel" : ""}" role="option"><span class="sr-num sr-fora">${p[4] ?? "–"}</span><b>${SEG.esc(p[1])}</b><small>${POSN[p[3]] || "Jogador"} · ${SEG.esc(clubeNome(p[2]))}</small></a>`;
+  const itemTec = (t, i) => `<a href="#/tecnico/${slugT(t[1])}" data-busca="t|${slugT(t[1])}" class="${i === 0 ? "sel" : ""}" role="option"><span class="sr-num sr-tec" aria-hidden="true">${SEG.esc(ini(t[1]))}</span><b>${SEG.esc(t[1])}</b><small>Técnico · ${SEG.esc(clubeNome(t[0]))}</small></a>`;
+  // começo do nome (2 pontos) ou de uma palavra dele (1 ponto); 0 = não serve
+  const nota = (nm, q) => { const n = norm(nm); return n.startsWith(q) ? 2 : q.length >= 3 && n.split(/[\s-]+/).some((w) => w.startsWith(q)) ? 1 : 0; };
+  function achaFora(q, lim, brIds) {
+    if (!BX) return { c: [], j: [], t: [] };
+    const ord = (xs) => xs.sort((a, b) => b[0] - a[0] || a[1][1].localeCompare(b[1][1], "pt-BR")).slice(0, lim).map((x) => x[1]);
+    const c = [], j = [], t = [];
+    for (const x of BX.c) { const n = !brIds.has(x[0]) && nota(x[1], q); if (n) c.push([n, x]); }
+    for (const x of BX.j) { const n = nota(x[1], q); if (n) j.push([n, x]); if (j.length > 300) break; }
+    for (const x of BX.t) { const n = nota(x[1], q); if (n) t.push([n, x]); }
+    return { c: ord(c), j: ord(j), t: ord(t) };
+  }
+  const filtros = () => `<div class="sr-filtros" role="tablist" aria-label="Filtrar a busca">${[["tudo", "Tudo"], ["clubes", "Clubes"], ["jogadores", "Jogadores"], ["tecnicos", "Técnicos"]]
+    .map(([k, r]) => `<button type="button" role="tab" class="chip${filtro === k ? " on" : ""}" aria-selected="${filtro === k}" data-sr-filtro="${k}">${r}</button>`).join("")}</div>`;
+  const item = (x, i, extra) => (x.t === "c" ? itemClube(byId[x.id], i, extra)
+    : x.t === "cf" ? (BX?.cm.get(x.id) ? itemClubeFora(BX.cm.get(x.id), i) : "")
+      : x.t === "jf" ? (() => { const [aid, ...r] = x.id.split("-"), cid = r.join("-"), p = BX?.j.find((y) => y[0] === aid && y[2] === cid); return p ? itemJogFora(p, i) : ""; })()
+        : x.t === "t" ? (BX?.tm.get(x.id) ? itemTec(BX.tm.get(x.id), i) : "")
+          : itemJog(JOGADOR.get(x.id), i, extra));
   function mostrar(html) { results.innerHTML = html; results.classList.toggle("open", !!html); sel = 0; }
   // em alta: API > Worker > destaque calculado aqui (sem servidor)
   let alta = null;
@@ -2616,26 +2652,38 @@
     contaBusca(t, id);
   }
   async function painelVazio() {
+    if (filtro !== "tudo") { await carregaBX(); return input.dispatchEvent(new Event("input")); }
     const h = histLer();
     const recentes = h.length ? `<div class="sr-sec"><span>Buscas recentes</span><button type="button" class="sr-limpa" data-busca-limpa>Limpar</button></div>${h.slice(0, 5).map((x, i) => item(x, i)).join("")}` : "";
-    mostrar(recentes + `<div class="sr-sec"><span>Em alta</span></div><div class="sr-load">Carregando…</div>`);
+    mostrar(filtros() + recentes + `<div class="sr-sec"><span>Em alta</span></div><div class="sr-load">Carregando…</div>`);
     const a = await emAlta();
     if (document.activeElement !== input || input.value.trim()) return;
     const titulo = a.fonte === "buscas" ? "Em alta <small>mais buscados nas últimas 24 h</small>" : "Em destaque agora <small>jogos de hoje e artilheiros</small>";
-    mostrar(recentes + `<div class="sr-sec"><span>${titulo}</span></div>${a.itens.map((x, i) => item(x, h.length ? 99 : i)).join("") || `<div class="empty" style="padding:12px">Nada por aqui ainda.</div>`}`);
+    mostrar(filtros() + recentes + `<div class="sr-sec"><span>${titulo}</span></div>${a.itens.map((x, i) => item(x, h.length ? 99 : i)).join("") || `<div class="empty" style="padding:12px">Nada por aqui ainda.</div>`}`);
   }
   input.addEventListener("input", () => {
     const q = norm(input.value.trim());
-    if (!q) return painelVazio();
-    // clubes: só os que começam com o que foi digitado (nome ou forma curta), em ordem alfabética
-    const clubes = window.PD.TODOS.filter((c) => [c.name, c.abbr].some((n) => norm(n).startsWith(q))).sort((x, y) => x.name.localeCompare(y.name, "pt-BR")).slice(0, 6);
-    const jogs = window.JOGADOR?.busca(q, clubes.length ? 5 : 8) || [];
-    const html = (clubes.length ? `<div class="sr-sec"><span>Clubes</span></div>${clubes.map((c, i) => itemClube(c, i)).join("")}` : "") +
-      (jogs.length ? `<div class="sr-sec"><span>Jogadores</span></div>${jogs.map((p, i) => itemJog(p, clubes.length ? 99 : i)).join("")}` : "");
+    if (!BX) carregaBX().then((d) => { if (d && document.activeElement === input) input.dispatchEvent(new Event("input")); });
+    if (!window.JOGADOR) pedeElencos(); // digitou antes de tocar no campo (colar, teclado): os elencos do Brasil também vêm
+    // aba Técnicos sem texto: todos os técnicos, em ordem alfabética
+    if (!q && filtro === "tecnicos") return mostrar(filtros() + (BX ? `<div class="sr-sec"><span>Técnicos <small>${BX.t.length}</small></span></div>${[...BX.t].sort((a, b) => a[1].localeCompare(b[1], "pt-BR")).map((t, i) => itemTec(t, i)).join("")}` : `<div class="sr-load">Carregando…</div>`));
+    if (!q) return filtro === "tudo" ? painelVazio() : mostrar(filtros() + `<div class="empty" style="padding:12px">Digite um nome.</div>`);
+    const quer = (k) => filtro === "tudo" || filtro === k, lim = filtro === "tudo" ? 5 : 14;
+    // clubes: os do Brasil (cadastro do site) e os de todas as ligas de fora (índice)
+    const clubes = quer("clubes") ? window.PD.TODOS.filter((c) => [c.name, c.abbr].some((n) => norm(n).startsWith(q))).sort((x, y) => x.name.localeCompare(y.name, "pt-BR")).slice(0, lim) : [];
+    const fora = achaFora(q, lim, new Set(window.PD.TODOS.map((c) => c.id)));
+    const cf = quer("clubes") ? fora.c.slice(0, Math.max(0, lim - clubes.length)) : [];
+    const jogs = quer("jogadores") ? window.JOGADOR?.busca(q, lim) || [] : [];
+    const jf = quer("jogadores") ? fora.j.filter((x) => !jogs.some((p) => String(p.key).startsWith(`${x[0]}-`))).slice(0, Math.max(0, lim - jogs.length)) : [];
+    const tec = quer("tecnicos") ? fora.t.slice(0, lim) : [];
+    let k = 0; const pos = () => k++;
+    const html = (clubes.length + cf.length ? `<div class="sr-sec"><span>Clubes</span></div>${clubes.map((c) => itemClube(c, pos())).join("")}${cf.map((c) => itemClubeFora(c, pos())).join("")}` : "")
+      + (jogs.length + jf.length ? `<div class="sr-sec"><span>Jogadores</span></div>${jogs.map((p) => itemJog(p, pos())).join("")}${jf.map((p) => itemJogFora(p, pos())).join("")}` : "")
+      + (tec.length ? `<div class="sr-sec"><span>Técnicos</span></div>${tec.map((t) => itemTec(t, pos())).join("")}` : "");
     // parece pergunta ("quem", "quando", "?"...): oferece o Pergunte ao Entre Linhas no topo
     const pergunta = window.PERGUNTE && (/\?\s*$/.test(input.value) || /^(quem|quando|qual|quais|como|onde|quantos|quantas|o que|em que|chance|proximo|ultimo)\b/.test(q));
     const pg = pergunta ? `<a href="#/pergunte?q=${encodeURIComponent(input.value.trim().slice(0, 200))}" class="sel sr-pergunte" role="option"><span class="sr-pg-ic" aria-hidden="true">?</span><b>Perguntar ao Entre Linhas</b><small>${SEG.esc(input.value.trim().slice(0, 60))}</small></a>` : "";
-    mostrar(pg + html || `<div class="empty" style="padding:16px">Nenhum clube ou jogador encontrado. <a href="#/pergunte">Fazer uma pergunta ›</a></div>`);
+    mostrar(filtros() + (pg + html || `<div class="empty" style="padding:16px">${BX ? "Nada encontrado" : "Procurando em todas as ligas…"}. <a href="#/pergunte">Fazer uma pergunta ›</a></div>`));
   });
   // as fotos dos jogadores (dados/fotos.json) chegam ao abrir a busca; quando chegam, a lista aberta é redesenhada com elas
   let fotosPedidas = false;
@@ -2651,7 +2699,7 @@
     elencosPedidos = true;
     MODULOS.busca().then(() => { if (input.value.trim()) input.dispatchEvent(new Event("input")); else if (results.classList.contains("open")) painelVazio(); }, () => { elencosPedidos = false; });
   };
-  input.addEventListener("focus", () => { pedeElencos(); pedeFotos(); if (!input.value.trim()) painelVazio(); });
+  input.addEventListener("focus", () => { pedeElencos(); pedeFotos(); carregaBX(); if (!input.value.trim()) painelVazio(); });
   input.addEventListener("keydown", (e) => {
     const items = $$("a", results);
     if (e.key === "Escape") return close();
@@ -2666,13 +2714,15 @@
   });
   const close = () => { results.classList.remove("open"); input.value = ""; input.blur(); };
   results.addEventListener("click", (e) => {
+    const fb = e.target.closest("[data-sr-filtro]");
+    if (fb) { e.preventDefault(); filtro = fb.dataset.srFiltro; input.focus(); input.dispatchEvent(new Event("input")); return; }
     if (e.target.closest("[data-busca-limpa]")) { e.preventDefault(); store.set(HIST, []); input.focus(); painelVazio(); return; }
     const a = e.target.closest("a[data-busca]");
     if (a) registrar(a);
     setTimeout(close);
   });
   // o botão "Limpar" não pode tirar o foco do campo antes do clique
-  results.addEventListener("mousedown", (e) => { if (e.target.closest("[data-busca-limpa]")) e.preventDefault(); });
+  results.addEventListener("mousedown", (e) => { if (e.target.closest("[data-busca-limpa], [data-sr-filtro]")) e.preventDefault(); });
   document.addEventListener("click", (e) => { if (!e.target.closest(".search")) results.classList.remove("open"); });
   document.addEventListener("keydown", (e) => {
     if (e.key === "/" && document.activeElement !== input) { e.preventDefault(); input.focus(); }

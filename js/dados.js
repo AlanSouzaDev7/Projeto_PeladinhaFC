@@ -34,6 +34,9 @@
     "jogadores/*": "JOGADORES_CLUBE",
     "competicoes/*": "COMPETICOES",
     "ligas/*": "LIGAS_DADOS", // ligas de fora: <id>, escalacoes-<id> e elencos-<id> (server/ligas_mundo.py)
+    busca: "BUSCA_INDICE", // índice da busca de todas as ligas (scripts/indice-busca.mjs, a cada publicação)
+    "tecnicos-mundo": "TECNICOS_MUNDO", // técnicos dos clubes de fora (scripts/pessoas-wikidata.mjs)
+    "pessoas/*": "PESSOAS", // jogadores com foto conferida e o técnico de cada clube de fora
     "mercado/*": "MERCADO",
     "escalacoes-jogos/*": "ESCALACOES_JOGOS",
     "carreiras/*": "CARREIRAS",
