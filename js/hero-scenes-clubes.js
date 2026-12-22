@@ -1005,12 +1005,16 @@
       const data = spec.init ? spec.init(st) : {};
       data.foto = carregaFoto(st.club.id);
       // clube das ligas de fora: o personagem ganha a camada de mescla com a cidade (os do Brasil seguem como estão)
-      const deFora = !!st.club?.liga && !/^serie-[a-d]$/.test(st.club.liga), F = FOTOS[st.club.id];
-      const mx = deFora && F && !leve() ? mescla(F.sombra || "#000") : null;
+      const deFora = !!st.club?.liga && !/^serie-[a-d]$/.test(st.club.liga), semEfeito = !deFora || leve();
+      let mx = null; // criada quando a foto da cidade existe (pode ser registrada depois de a cena começar)
       return {
         resize() { data.cache = null; data.prep = null; },
         frame(t, ctx) {
           const L = layout(st), m = st.mouse;
+          // na primeira visita a cena pode começar antes de a foto da cidade ser registrada (clubes de fora: js/clubes-mundo.js);
+          // enquanto não houver foto, pergunta de novo a cada quadro (é só uma consulta) — antes ficava sem foto até recarregar
+          if (!data.foto) data.foto = carregaFoto(st.club.id);
+          if (!mx && !semEfeito && FOTOS[st.club.id]) mx = mescla(FOTOS[st.club.id].sombra || "#000");
           ctx.clearRect(0, 0, L.w, L.h);
           // fundo da cena: o vídeo da cidade (por baixo do canvas) ou a foto; o desenhado é a reserva e some quando eles entram
           const vq = videoQuadro(st, data, t, L.w, L.h, m);
