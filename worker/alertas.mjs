@@ -19,7 +19,10 @@
 export const CLUBE_POR_ESPN = { 3458: "athletico-pr", 7632: "atletico-mg", 9967: "bahia", 6086: "botafogo", 6079: "bragantino", 9318: "chapecoense",
   874: "corinthians", 3456: "coritiba", 2022: "cruzeiro", 819: "flamengo", 3445: "fluminense", 6273: "gremio", 1936: "internacional", 9169: "mirassol",
   2029: "palmeiras", 4936: "remo", 2674: "santos", 2026: "sao-paulo", 3454: "vasco", 3457: "vitoria",
-  6272: "fortaleza", 6270: "juventude", 18127: "novorizontino", 9973: "vila-nova" }; // os que sobem para a Série A de 2027
+  6272: "fortaleza", 6270: "juventude", 18127: "novorizontino", 9973: "vila-nova", // os que sobem para a Série A de 2027
+  // Série B de 2027 com página própria e Janela (server/janela_serie_b.py)
+  9971: "criciuma", 10357: "atletico-go", 9970: "crb", 3395: "goias", 7635: "sport", 18187: "operario-pr", 11268: "sao-bernardo", 10281: "botafogo-sp",
+  20851: "athletic", 17313: "cuiaba", 7633: "nautico", 9969: "ceara", 17715: "maringa", 4929: "santa-cruz", 17326: "ferroviaria" };
 // clubes das ligas de fora (worker/clubes-ligas.mjs): alertas e agenda também para eles
 import { CLUBES_LIGAS } from "./clubes-ligas.mjs";
 export const CLUBE_DE_FORA = Object.fromEntries(Object.entries(CLUBES_LIGAS).map(([e, [s]]) => [e, s]));
