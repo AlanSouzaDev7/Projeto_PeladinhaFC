@@ -1604,7 +1604,14 @@
     },
   });
 
+  // céu e cidade desenhados fora do fundo (nuvens, fileiras de prédios, fábricas): são a reserva enquanto a foto não chega
+  // e somem na mesma medida em que a foto real da cidade entra (por cima dela pareciam recortes colados)
+  function reserva(ctx, d, desenho) {
+    const a = 1 - (d?.fotoEnt ?? 0);
+    if (a <= 0.01) return;
+    ctx.save(); ctx.globalAlpha *= a; desenho(); ctx.restore();
+  }
   // as peças desta linguagem visual, para as cenas dos clubes da Série B e dos que sobem (js/hero-scenes-acesso.js)
-  HERO_SCENES.kit.pecas = { sky, glow, starfield, stars, ridge, drawRidge, waves, shimmer, sun, bird, rooster, particles, raios, flare, nevoa,
+  HERO_SCENES.kit.pecas = { reserva, sky, glow, starfield, stars, ridge, drawRidge, waves, shimmer, sun, bird, rooster, particles, raios, flare, nevoa,
     vinheta, crestReveal, veil, toCrest, scene, reg, bull, araucaria, lionHead, caravel };
 })();

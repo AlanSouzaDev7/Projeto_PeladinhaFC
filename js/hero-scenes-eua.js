@@ -10,7 +10,7 @@
   const K = window.HERO_SCENES?.kit;
   if (!K?.pecas) return;
   const { clamp, lerp, span, ease, rand } = K;
-  const { sky, glow, starfield, stars, waves, shimmer, sun, bird, particles, toCrest, ridge, drawRidge } = K.pecas;
+  const { sky, glow, starfield, stars, waves, shimmer, sun, bird, particles, toCrest, ridge, drawRidge , reserva} = K.pecas;
   const mostra = (id) => window.IDENTIDADES_MAO?.eua?.mostra(id) ?? true;
   const reg = (id, cena) => { if (mostra(id)) K.pecas.reg(id, cena); };
   const TAU = Math.PI * 2;
@@ -155,10 +155,10 @@
   reg("san-jose-earthquakes", {
     T: 4.6, ring: "220,230,255", halo: "rgba(13,76,146,A)",
     init: () => ({}),
-    draw({ t, ctx, w, h, L, m, fundo }) {
+    draw({ t, ctx, w, h, L, m, d, fundo }) {
       const s = tam(w, h), treme = Math.sin(t * 40) * 3 * s * span(t, 0.3, 0.6) * (1 - span(t, 1.2, 1.6));
       fundo(() => { sky(ctx, w, h, TARDE); drawRidge(ctx, ridge(1561, 0.6, 0.12, 7), w, h, "#6a5a4a", m.x * -2); });
-      ctx.save(); ctx.translate(treme, 0); skyline(ctx, w, h, h * 0.9, 1563, "#1a2030", "rgba(180,220,255,.6)", 0.22, 0); ctx.restore();
+      reserva(ctx, d, () => { ctx.save(); ctx.translate(treme, 0); skyline(ctx, w, h, h * 0.9, 1563, "#1a2030", "rgba(180,220,255,.6)", 0.22, 0); ctx.restore(); }); // prédios desenhados: reserva da foto
       const y0 = h * 0.4, k = span(t, 0, 1.4); ctx.strokeStyle = "#fff"; ctx.lineWidth = 2.4 * s; ctx.beginPath(); let px = 0, py = 0;
       for (let i = 0; i <= 60 * k; i++) { const x = w * 0.42 + i * 5 * s, amp = Math.exp(-((i - 30) ** 2) / 120) * 50 * s, y = y0 + Math.sin(i * 1.7) * amp; i ? ctx.lineTo(x, y) : ctx.moveTo(x, y); px = x; py = y; } ctx.stroke();
       viagem(ctx, t, L, s, px, py, 1.4, 4.5, (x, y, z) => luz(ctx, x, y, z, "rgba(13,76,146,A)"), "rgba(13,76,146,A)");

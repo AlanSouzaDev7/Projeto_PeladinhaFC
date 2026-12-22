@@ -10,7 +10,7 @@
   const K = window.HERO_SCENES?.kit;
   if (!K?.pecas) return;
   const { clamp, lerp, span, ease, rand } = K;
-  const { sky, glow, starfield, stars, waves, shimmer, sun, bird, particles, toCrest, ridge, drawRidge } = K.pecas;
+  const { sky, glow, starfield, stars, waves, shimmer, sun, bird, particles, toCrest, ridge, drawRidge , reserva} = K.pecas;
   const mostra = (id) => window.IDENTIDADES_MAO?.italia?.mostra(id) ?? true;
   const reg = (id, cena) => { if (mostra(id)) K.pecas.reg(id, cena); };
   const TAU = Math.PI * 2, fim = (t, a = 4.6, b = 5.1) => 1 - span(t, a, b);
@@ -64,8 +64,10 @@
       const s = tam(w, h), dx = w * 0.66, base = h * 0.86;
       fundo(() => { sky(ctx, w, h, [[0, "#0a0102"], [0.5, "#3a0709"], [1, "#a8281c"]]); glow(ctx, w * 0.2, h * 0.24, 40 * tam(w, h), "rgba(255,230,200,A)", 0.7); ctx.fillStyle = "#f4ead8"; ctx.beginPath(); ctx.arc(w * 0.2, h * 0.24, 14 * tam(w, h), 0, TAU); ctx.fill(); });
       const acende = span(t, 0.2, 1.6);
+      reserva(ctx, d, () => { // a fachada desenhada é a reserva: com a foto, as brasas sobem do Duomo de verdade
       ctx.fillStyle = "#1a0405"; ctx.fillRect(dx - 110 * s, base - 90 * s, 220 * s, 90 * s); // a fachada do Duomo
       for (let i = -6; i <= 6; i++) { const x = dx + i * 18 * s, alt = (60 + (6 - Math.abs(i)) * 12) * s; ctx.fillStyle = "#1a0405"; ctx.beginPath(); ctx.moveTo(x - 4 * s, base - 90 * s); ctx.lineTo(x, base - 90 * s - alt); ctx.lineTo(x + 4 * s, base - 90 * s); ctx.fill(); glow(ctx, x, base - 90 * s - alt, 12 * s, "rgba(251,9,11,A)", acende * (0.5 + 0.5 * Math.sin(t * 6 + i))); }
+      });
       for (const p of d.ch) { const q = ((t * 0.4 * p.v + p.y) % 1 + 1) % 1; ctx.fillStyle = `rgba(255,${80 + p.s * 60},40,${0.6 * (1 - q) * acende})`; ctx.fillRect(dx + (p.x - 0.5) * 220 * s, base - 90 * s - q * h * 0.5, 2, 2); }
       viagem(ctx, t, L, s, dx, base - 252 * s, 1.6, 4.5, (x, y, z) => luz(ctx, x, y, z, "rgba(251,9,11,A)"), "rgba(251,9,11,A)");
     },

@@ -10,7 +10,7 @@
   const K = window.HERO_SCENES?.kit;
   if (!K?.pecas) return;
   const { clamp, lerp, span, ease, rand } = K;
-  const { sky, glow, starfield, stars, waves, shimmer, sun, bird, rooster, particles, raios, nevoa, toCrest, ridge, drawRidge } = K.pecas;
+  const { sky, glow, starfield, stars, waves, shimmer, sun, bird, rooster, particles, raios, nevoa, toCrest, ridge, drawRidge, reserva } = K.pecas;
   // cena de clube ainda não aprovado pelo dono só aparece na prévia (js/clubes-inglaterra.js, CLUBES_INGLATERRA_MOSTRA)
   const reg = (id, cena) => { if (window.CLUBES_INGLATERRA_MOSTRA?.(id) ?? true) K.pecas.reg(id, cena); };
   const TAU = Math.PI * 2, fim = (t, a = 4.6, b = 5.1) => 1 - span(t, a, b);
@@ -138,6 +138,7 @@
       ctx.fillStyle = "rgba(60,120,175,.28)"; for (const [a, b, r] of [[-0.3, 0.15, 0.2], [0.28, -0.28, 0.15], [0.12, 0.42, 0.12], [-0.45, -0.3, 0.1]]) { ctx.beginPath(); ctx.arc(lx + a * lr, ly + b * lr, r * lr, 0, TAU); ctx.fill(); }
       ctx.globalAlpha = 1;
       // cidade das fiações: telhados em serra e chaminés apagadas; no canal, uma barcaça
+      reserva(ctx, d, () => { // a cidade desenhada e a barcaça: reserva enquanto a foto de Manchester não chega
       const bx = m.x * -10; ctx.fillStyle = "#070d1f";
       for (let x = -20; x < w + 40; x += 46 * s) { ctx.beginPath(); ctx.moveTo(x + bx, h * 0.72); ctx.lineTo(x + bx, h * 0.6); ctx.lineTo(x + bx + 47 * s, h * 0.65); ctx.lineTo(x + bx + 47 * s, h * 0.72); ctx.fill(); }
       for (const f of [0.08, 0.3, 0.62, 0.9]) { bloco(ctx, f * w + bx, h * 0.4, 13 * s, h * 0.3, "#070d1f"); bloco(ctx, f * w + bx - 2 * s, h * 0.4, 17 * s, 5 * s, "#0d1630"); }
@@ -145,6 +146,7 @@
       const px = ((t * 16 * s + w * 0.4) % (w + 200)) - 100, py = h * 0.755;
       ctx.fillStyle = "#1c2c5b"; ctx.beginPath(); ctx.moveTo(px - 58 * s, py); ctx.lineTo(px + 64 * s, py); ctx.lineTo(px + 50 * s, py + 16 * s); ctx.lineTo(px - 50 * s, py + 16 * s); ctx.fill();
       bloco(ctx, px - 40 * s, py - 18 * s, 44 * s, 18 * s, "#6cabdd"); ctx.fillStyle = "#fff6cf"; for (const q of [0, 1, 2]) ctx.fillRect(px + (-34 + q * 13) * s, py - 13 * s, 7 * s, 6 * s);
+      });
       const chuva = 1 - span(t, 1, 2.6);
       if (chuva > 0) { ctx.strokeStyle = `rgba(170,205,240,${0.4 * chuva})`; ctx.lineWidth = 1.1; ctx.beginPath(); for (const p of d.ch) { const y = ((p.y + t * (1.1 + p.v)) % 1) * h, x = p.x * w; ctx.moveTo(x, y); ctx.lineTo(x - 2, y + 15); } ctx.stroke(); }
       for (const b of d.ab) {
@@ -262,11 +264,11 @@
         stars(ctx, d.st, t, w, h, 0.8 * (1 - dia)); sun(ctx, w * 0.54, h * lerp(0.85, 0.36, dia), 58 * s, "#fffbe8", "rgba(255,225,180,A)");
       });
       raios(ctx, w * 0.54, h * 0.36, w, h, "rgba(255,240,210,A)", 0.16 * dia, t, 11); nevoa(ctx, t, w, h, 0.7, "rgba(235,238,250,A)", 0.5 * (1 - dia * 0.6));
-      const c = mix([8, 12, 34], [22, 32, 76]); // casas geminadas com chaminés
-      for (let i = -1; i < w / (96 * s) + 1; i++) {
+      const c = mix([8, 12, 34], [22, 32, 76]); // casas geminadas com chaminés (reserva: somem quando a foto de Londres entra)
+      reserva(ctx, d, () => { for (let i = -1; i < w / (96 * s) + 1; i++) {
         const x = i * 96 * s + m.x * -12, y = h * 0.74; bloco(ctx, x, y, 97 * s, h, c); ctx.beginPath(); ctx.moveTo(x, y); ctx.lineTo(x + 48 * s, y - 40 * s); ctx.lineTo(x + 96 * s, y); ctx.fill(); bloco(ctx, x + 70 * s, y - 46 * s, 13 * s, 34 * s, c);
         janelas(ctx, x, y + 4, 96 * s, 50 * s, 90 + i, `rgba(255,214,140,${0.6 * (1 - dia * 0.7)})`, 22);
-      }
+      } });
       const gx = w * 0.54, gy = h * 0.5; // a empena mais alta, com o galo
       ctx.fillStyle = c; ctx.beginPath(); ctx.moveTo(gx - 120 * s, h); ctx.lineTo(gx - 120 * s, gy + 92 * s); ctx.lineTo(gx, gy + 34 * s); ctx.lineTo(gx + 120 * s, gy + 92 * s); ctx.lineTo(gx + 120 * s, h); ctx.fill(); ctx.fillRect(gx - 2 * s, gy + 4 * s, 4 * s, 34 * s);
       const canta = span(t, 1.3, 2.7); rooster(ctx, gx, gy - 28 * s, 1.15 * s, Math.sin(canta * Math.PI), t, "#0c1434", "rgba(255,226,180,.95)");
@@ -397,7 +399,7 @@
         ctx.fillStyle = "#1b3d66"; ctx.fillRect(0, h * 0.74, w, h * 0.26);
         for (const [x, topo] of torres) { const cx = w * x + m.x * -4; ctx.beginPath(); ctx.moveTo(cx - 14 * s, h * 0.76); ctx.lineTo(cx - 10 * s, h * 0.45); ctx.lineTo(cx, h * topo); ctx.lineTo(cx + 10 * s, h * 0.45); ctx.lineTo(cx + 14 * s, h * 0.76); ctx.fill(); }
       });
-      for (const n of d.nu) { const x = ((n.x * w + t * 14 * n.v) % (w + 120)) - 60; ctx.fillStyle = "rgba(255,255,255,.55)"; ctx.beginPath(); ctx.ellipse(x, h * (0.1 + n.y * 0.25), 40 * s * n.s, 12 * s, 0, 0, TAU); ctx.fill(); }
+      reserva(ctx, d, () => { for (const n of d.nu) { const x = ((n.x * w + t * 14 * n.v) % (w + 120)) - 60; ctx.fillStyle = "rgba(255,255,255,.55)"; ctx.beginPath(); ctx.ellipse(x, h * (0.1 + n.y * 0.25), 40 * s * n.s, 12 * s, 0, 0, TAU); ctx.fill(); } });
       const tx = w * 0.72, ty = h * 0.12, brilho = span(t, 0.5, 1.5);
       glow(ctx, tx, ty, 120 * s * brilho, "rgba(255,250,210,A)", brilho);
       viagem(ctx, t, L, s, tx, ty, 1.5, 4.5, (x, y, z) => { glow(ctx, x, y, 30 * z, "rgba(255,250,210,A)", 0.9); ctx.fillStyle = "#fff"; ctx.beginPath(); ctx.arc(x, y, 6 * z, 0, TAU); ctx.fill(); }, "rgba(255,250,210,A)");

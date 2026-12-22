@@ -11,7 +11,7 @@
   const K = window.HERO_SCENES?.kit;
   if (!K?.pecas) return;
   const { clamp, lerp, span, ease, rand } = K;
-  const { sky, glow, starfield, stars, waves, shimmer, sun, bird, particles, toCrest, ridge, drawRidge } = K.pecas;
+  const { sky, glow, starfield, stars, waves, shimmer, sun, bird, particles, toCrest, ridge, drawRidge, reserva } = K.pecas;
   const mostra = (id) => window.IDENTIDADES_MAO?.espanha?.mostra(id) ?? true;
   const reg = (id, cena) => { if (mostra(id)) K.pecas.reg(id, cena); };
   const TAU = Math.PI * 2, fim = (t, a = 4.6, b = 5.1) => 1 - span(t, a, b);
@@ -304,7 +304,7 @@
         ctx.fillStyle = "#8a7a52"; ctx.fillRect(0, h * 0.84, w, h); ctx.fillStyle = "#5a5040"; ctx.fillRect(w * 0.45, h * 0.86, w * 0.55, 6 * s); // a pista
         ctx.fillStyle = "#3a3a42"; ctx.beginPath(); ctx.moveTo(w * 0.84, h * 0.84); ctx.lineTo(w * 0.84, h * 0.7); ctx.quadraticCurveTo(w * 0.92, h * 0.6, w * 1.0, h * 0.7); ctx.lineTo(w, h * 0.84); ctx.fill(); // o hangar
       });
-      for (const n of d.nu) { const x = ((n.x * w - t * 20 * n.v) % (w + 120) + w + 120) % (w + 120) - 60; ctx.fillStyle = "rgba(255,255,255,.7)"; ctx.beginPath(); ctx.ellipse(x, h * (0.1 + n.y * 0.3), 46 * s * n.s, 12 * s, 0, 0, TAU); ctx.fill(); }
+      reserva(ctx, d, () => { for (const n of d.nu) { const x = ((n.x * w - t * 20 * n.v) % (w + 120) + w + 120) % (w + 120) - 60; ctx.fillStyle = "rgba(255,255,255,.7)"; ctx.beginPath(); ctx.ellipse(x, h * (0.1 + n.y * 0.3), 46 * s * n.s, 12 * s, 0, 0, TAU); ctx.fill(); } });
       const k = ease.in ? ease.in(span(t, 0.2, 1.6)) : span(t, 0.2, 1.6), px = lerp(w * 0.5, w * 0.72, k), py = lerp(h * 0.84, h * 0.6, k * k);
       if (t < 1.7) biplano(ctx, px, py, s * 1.3, t * 30);
       viagem(ctx, t, L, s, px, py, 1.6, 4.5, (x, y, z) => biplano(ctx, x, y, z * 1.2, t * 30), "rgba(0,89,153,A)");
