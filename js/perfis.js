@@ -255,7 +255,8 @@
     const k = (v, l, s = "") => `<div class="jg-k"><b>${v}</b><small>${l}</small>${s ? `<em>${s}</em>` : ""}</div>`;
     el.querySelector("[data-tc-kpis]").innerHTML = (n.j ? k(n.j, "jogos no clube", tempo(t.desde)) + k(`${aprov(n)}%`, "aproveitamento", `${n.v}V ${n.e}E ${n.d}D`) + k(`${n.gp}-${n.gc}`, "gols pró e contra", n.j ? `${(n.gp / n.j).toFixed(2).replace(".", ",")} por jogo` : "") : k(tempo(t.desde) || "–", "no cargo"));
     if (el.dataset.aba === "comparar" && el.dataset.extra) { corpo.innerHTML = await comparaTecnicos(t, lista.get(el.dataset.extra), ix, n); return; }
-    const car = t.carreira || (await pessoasDe(t.clube))?.tecnico?.carreira || {};
+    // a carreira dos técnicos de fora vem do arquivo do clube (dados/pessoas/<clube>.json); clube do Brasil não tem esse arquivo
+    const car = t.carreira || (ligaDe(ix, t.clube) ? (await pessoasDe(t.clube))?.tecnico?.carreira : null) || {};
     if (!el.isConnected) return;
     const linha = ([cl, a, b]) => `<li><b>${esc(cl)}</b><span>${a || "?"}${b ? `–${b}` : a ? "–hoje" : ""}</span></li>`;
     corpo.innerHTML = `<div class="grid-2"><div>

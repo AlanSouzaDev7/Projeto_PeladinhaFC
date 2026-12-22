@@ -112,6 +112,7 @@
     if (d.alvo === "CLUB_FORM" || (Array.isArray(d.alvo) && d.alvo.includes("SQUADS"))) window.CLUBES_LIGAS?.injeta();
     return valor;
   };
+  const SO_JSON = /^(busca|tecnicos-mundo|pessoas\/.+|ligas\/(dm|idolos|noticias)-.+)$/;
   // arquivo antigo (js/<nome>.js): só do próprio site, nunca de outro endereço
   const scriptLocal = (nome, fresco) =>
     new Promise((res) => {
@@ -196,6 +197,9 @@
       const v = (await guardado(nome)) ?? (await embutido(nome));
       return v != null ? publica(d, v) : (le(d) ?? null);
     }
+    // arquivos que nasceram em JSON (busca, pessoas, departamento médico e ídolos das ligas de fora) nunca tiveram versão
+    // js/<nome>.js: sem o JSON, o dado simplesmente não existe ainda (antes, um pedido a mais e erro no console)
+    if (SO_JSON.test(nome)) return le(d) ?? null;
     const antes = le(d);
     await scriptLocal(nome, fresco);
     const v = le(d);
