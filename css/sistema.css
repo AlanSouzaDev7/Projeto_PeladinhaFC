@@ -398,3 +398,9 @@ img.flag { object-fit: cover; }
 /* ídolo eterno dos clubes de fora: gols e jogos do maior artilheiro (js/app.js, idoloFora) */
 .idol-num { margin: 6px 0 0; font-weight: 800; font-variant-numeric: tabular-nums; text-shadow: 0 1px 3px rgb(0 0 0 / 0.6); }
 .idol-credit a { color: inherit; text-decoration: underline; text-underline-offset: 2px; }
+
+/* aviso de troca de técnico noticiada por dois veículos (js/perfis.js, avisoDeTroca) */
+.pf-aviso { display: block; margin: 10px 0 0; padding: 10px 12px; border-radius: 12px; font-size: 13px; line-height: 1.45;
+  background: color-mix(in srgb, #f5c518 14%, transparent); border: 1px solid color-mix(in srgb, #f5c518 40%, transparent); color: var(--text); max-width: 62ch; }
+.pf-aviso svg { display: inline-block; vertical-align: -2px; margin-right: 6px; color: #f5c518; }
+.pf-aviso a { color: inherit; text-underline-offset: 2px; }

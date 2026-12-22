@@ -190,15 +190,16 @@
   async function numerosNoClube(ix, t) {
     const out = { j: 0, v: 0, e: 0, d: 0, gp: 0, gc: 0, fonte: "" };
     if (window.PD?.byId?.[t.clube] && !ligaDe(ix, t.clube)) {
-      // jogos do Brasileirão: LIVE_DATA.fixtures, por rodada ([mandante, visitante, gols, gols, data, ...])
-      const ms = Object.values(window.LIVE_DATA?.fixtures || {}).flat();
-      for (const m of ms) {
-        const [home, away, hs, as, data] = m;
-        if ((home !== t.clube && away !== t.clube) || hs == null || (t.desde && data && String(data) < t.desde)) continue;
-        const pr = home === t.clube ? +hs : +as, co = home === t.clube ? +as : +hs;
-        out.j++; out.gp += pr; out.gc += co; pr > co ? out.v++ : pr === co ? out.e++ : out.d++;
+      // clube do Brasil: o calendário completo do clube (dados/club-form.json: Brasileirão, copas e estaduais, ESPN)
+      const CF = window.CLUB_FORM || (await window.DADOS.carrega("club-form").catch(() => null));
+      const comps = new Set();
+      for (const m of CF?.clubs?.[t.clube]?.all || []) {
+        if (m.state !== "post" || m.gf == null || m.ga == null || (t.desde && m.date && m.date < t.desde)) continue;
+        out.j++; out.gp += +m.gf; out.gc += +m.ga; m.gf > m.ga ? out.v++ : m.gf === m.ga ? out.e++ : out.d++;
+        if (m.comp) comps.add(m.comp);
       }
-      out.fonte = "Brasileirão (ESPN)";
+      out.fonte = `todas as competições (ESPN)${comps.size ? `: ${[...comps].slice(0, 4).join(", ")}${comps.size > 4 ? "…" : ""}` : ""}`;
+      out.todas = true;
       return out;
     }
     const lg = ligaDe(ix, t.clube), tid = tidDe(ix, t.clube);
@@ -217,13 +218,29 @@
   }
   const aprov = (n) => (n.j ? Math.round(((n.v * 3 + n.e) / (n.j * 3)) * 100) : null);
   const tempo = (desde) => { if (!desde) return ""; const d = (Date.now() - new Date(`${desde}T12:00:00Z`)) / 864e5; return d > 400 ? `${(d / 365).toFixed(1).replace(".", ",")} anos no cargo` : `${Math.round(d)} dias no cargo`; };
+  /* conferência do técnico com a imprensa: o robô de notícias de cada clube de fora (server/noticias_clubes.py) marca
+     como fato quando DOIS veículos conferidos, de grupos diferentes, dão a mesma notícia de técnico em até 72 h. Fato
+     de técnico nos últimos 14 dias aparece aqui: a página não troca o técnico sozinha (o Wikidata confere na rodada
+     seguinte), mas avisa o torcedor com as manchetes. */
+  async function avisoDeTroca(el, ix, t) {
+    const lg = ligaDe(ix, t.clube);
+    if (!lg) return;
+    const N = await window.DADOS.carrega(`ligas/noticias-${lg}`).catch(() => null);
+    // só manchete que cita o próprio técnico: "Ipswich demite Gary O'Neil… goleada para o Brighton" não vale para o técnico do Brighton
+    const limpo = (x) => ` ${String(x || "").normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase().replace(/[^a-z0-9]+/g, " ")} `;
+    const sob = limpo(t.nome).trim().split(" ").filter((w) => w.length >= 3).pop();
+    const f = sob && (N?.clubes?.[t.clube]?.fatos || []).find((x) => x.tipo === "tecnico" && Date.now() / 1000 - x.ts < 14 * 86400 && limpo(x.titulo).includes(` ${sob} `));
+    if (!f || !el.isConnected) return;
+    const quando = new Date(f.ts * 1000).toLocaleDateString("pt-BR", { day: "2-digit", month: "2-digit" });
+    el.querySelector("[data-tc-selos]")?.insertAdjacentHTML("afterend", `<p class="pf-aviso" role="status">${GFX.icone("alerta", 14)} Em ${quando}, ${f.fontes} veículos conferidos noticiaram assunto de técnico no clube (${esc((f.veiculos || []).slice(0, 3).join(", "))}): <a href="${esc(window.SEG.url(f.link))}" target="_blank" rel="noopener noreferrer">${esc(f.titulo)}</a>. Se houve troca, esta página muda quando a fonte confirmar.</p>`);
+  }
   async function montaTecnico(el) {
     const { lista, ix } = await tecnicos();
     if (!el.isConnected) return;
     const t = lista.get(el.dataset.tecnico), corpo = el.querySelector("[data-tc-corpo]");
     if (!t) { el.querySelector("[data-tc-nome]").textContent = "Técnico não encontrado"; corpo.innerHTML = `<div class="card"><div class="empty" style="padding:40px">Ele pode ter deixado o clube. Procure pelo nome na busca, na aba Técnicos.</div></div>`; return; }
     document.title = `${t.nome}, técnico — Entre Linhas`;
-    const foto = t.foto?.url || (typeof t.foto === "string" ? t.foto : null);
+    const foto = t.foto?.url || t.foto?.src || (typeof t.foto === "string" ? t.foto : null); // fora: url (Commons); Brasil: src (js/tecnicos.js)
     el.querySelector("[data-tc-av]").innerHTML = foto ? `<span class="jg-av" style="width:132px;height:132px"><img class="foto-p" src="${esc(foto)}" alt="Foto de ${esc(t.nome)}" decoding="async" referrerpolicy="no-referrer"></span>` : `<span class="jg-av sem" style="width:132px;height:132px;background:var(--surface-3);color:var(--text)"><b style="font-size:44px">${esc(ini(t.nome))}</b></span>`;
     el.querySelector("[data-tc-nome]").textContent = t.nome;
     const idade = t.nascido ? new Date().getFullYear() - t.nascido : null;
@@ -232,6 +249,7 @@
     el.querySelector("[data-tc-clube]").innerHTML = `<a class="jg-clube" href="#/clube/${esc(t.clube)}">${crestBR}<span>${esc(nomeClube(ix, t.clube))}</span></a>`;
     el.querySelector("[data-tc-selos]").innerHTML = [t.fonte ? `<span class="pf-selo ok">${GFX.icone("certo", 12)} fonte: <a href="${esc(window.SEG.url(t.fonte))}" target="_blank" rel="noopener">${/wikidata/.test(t.fonte) ? "Wikidata" : /wikipedia/.test(t.fonte) ? "Wikipédia" : "site oficial"}</a>${t.lido ? ` · lido em ${dm(t.lido)}` : ""}</span>` : "",
       t.foto?.autor ? `<span class="pf-cred">Foto: ${esc(t.foto.autor)} · ${esc(t.foto.licenca)}</span>` : ""].join("");
+    avisoDeTroca(el, ix, t); // a imprensa noticiou troca no comando? (robôs de notícias, dois veículos conferidos)
     const n = await numerosNoClube(ix, t);
     if (!el.isConnected) return;
     const k = (v, l, s = "") => `<div class="jg-k"><b>${v}</b><small>${l}</small>${s ? `<em>${s}</em>` : ""}</div>`;
@@ -241,7 +259,7 @@
     if (!el.isConnected) return;
     const linha = ([cl, a, b]) => `<li><b>${esc(cl)}</b><span>${a || "?"}${b ? `–${b}` : a ? "–hoje" : ""}</span></li>`;
     corpo.innerHTML = `<div class="grid-2"><div>
-        <div class="card"><div class="card-h">No ${esc(nomeClube(ix, t.clube))} <small>${n.fonte ? `desde ${t.desde ? dm(t.desde) : "o começo da temporada"} · ${esc(n.fonte)}` : ""}</small></div><div class="card-b">${n.j ? `<div class="pf-barra"><i class="v" style="flex:${n.v}"></i><i class="e" style="flex:${n.e}"></i><i class="d" style="flex:${n.d}"></i></div><p>${n.v} vitórias, ${n.e} empates e ${n.d} derrotas em ${n.j} jogos da liga desde a chegada; ${n.gp} gols marcados e ${n.gc} sofridos.</p>` : `<p>Ainda sem jogos da liga no site desde a chegada.</p>`}</div></div>
+        <div class="card"><div class="card-h">No ${esc(nomeClube(ix, t.clube))} <small>${n.fonte ? `desde ${t.desde ? dm(t.desde) : "o começo da temporada"} · ${esc(n.fonte)}` : ""}</small></div><div class="card-b">${n.j ? `<div class="pf-barra"><i class="v" style="flex:${n.v}"></i><i class="e" style="flex:${n.e}"></i><i class="d" style="flex:${n.d}"></i></div><p>${n.v} vitórias, ${n.e} empates e ${n.d} derrotas em ${n.j} jogos ${n.todas ? "no clube" : "da liga"} desde a chegada; ${n.gp} gols marcados e ${n.gc} sofridos.</p>` : `<p>Ainda sem jogos da liga no site desde a chegada.</p>`}</div></div>
         ${(car.tecnico || []).length ? `<div class="card"><div class="card-h">Carreira de técnico <small>Wikidata</small></div><ul class="pf-car">${car.tecnico.map(linha).join("")}</ul></div>` : ""}
         ${(car.jogador || []).length ? `<div class="card"><div class="card-h">Carreira de jogador <small>Wikidata</small></div><ul class="pf-car">${car.jogador.map(linha).join("")}</ul></div>` : ""}
       </div><div>

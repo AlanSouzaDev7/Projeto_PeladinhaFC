@@ -180,12 +180,14 @@
     if (resto.length) im.dataset.alt = resto.join("|"); else delete im.dataset.alt;
     im.src = prox;
   }, true);
-  /* fotos de um jogador da Série A, na ordem: a guardada pelo monitor (dados/fotos.json, nunca a da Wikipédia) e a da
-     ESPN pelo número dele. A que não abre passa para a próxima; nenhuma abrindo, fica o que está por baixo. */
+  /* fotos de um jogador, na ordem: a guardada pelo monitor (dados/fotos.json, nunca a da Wikipédia), a de licença livre
+     conferida dos clubes de fora (Commons) e a da ESPN pelo número dele. A que não abre passa para a próxima; nenhuma abrindo, fica o que está por baixo. */
   function fotosJogador(cid, aid) {
     let guardada = null;
     try { if (window.MERCADO_UI?.fotosLigadas?.() !== false) { const f = window.FOTOS?.[cid]?.[aid]; if (f?.u && f.f !== "Wikimedia") guardada = f.u; } } catch { /* sem fotos */ }
-    return [guardada, /^\d+$/.test(String(aid)) ? `https://a.espncdn.com/i/headshots/soccer/players/full/${aid}.png` : null].filter(Boolean);
+    // clube de fora: a foto de licença livre do Commons, aceita só com clube, nome e idade conferidos (dados/pessoas/<clube>.json)
+    const livre = window.PESSOAS?.[cid]?.jogadores?.[`${aid}-${cid}`]?.foto?.url || null;
+    return [guardada, livre, /^\d+$/.test(String(aid)) ? `https://a.espncdn.com/i/headshots/soccer/players/full/${aid}.png` : null].filter(Boolean);
   }
   function imgReserva(urls, alt = "") {
     if (!urls.length) return "";
@@ -206,6 +208,7 @@
     sobe: '<path d="M6 15l6-6 6 6"/>',
     desce: '<path d="M6 9l6 6 6-6"/>',
     fechar: '<path d="M6 6l12 12M18 6L6 18"/>',
+    alerta: '<path d="M12 4 2.8 19.5h18.4z"/><path d="M12 10v4.2"/><path d="M12 17.1v.2"/>',
     certo: '<path d="M5 12.5l4.5 4.5L19 7.5"/>',
     som: '<path d="M4 9.5h4l5-4v13l-5-4H4z"/><path d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/>',
     mudo: '<path d="M4 9.5h4l5-4v13l-5-4H4z"/><path d="M17 9.5l5 5M22 9.5l-5 5"/>',
