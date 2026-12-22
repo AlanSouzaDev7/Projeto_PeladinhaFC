@@ -215,7 +215,7 @@ select:not([multiple]):not([size]):hover { border-color: color-mix(in srgb, var(
 .bp-leitura > .card { margin: 0; }
 @media (max-width: 700px) { .bp-xis-g { grid-template-columns: minmax(0, 1fr); } .bp-leitura { grid-template-columns: minmax(0, 1fr); } }
 /* cartões vizinhos dentro de uma grade: o espaço vem da grade, não da margem (a 2ª coluna descia 16 px) */
-:is(.grid-2, .grid-3, .bp-leitura) > .card + .card { margin-top: 0; }
+:is(.grid-2, .grid-3, .bp-leitura, .sim-grid, .wg-grade, .mu-grade) > .card + .card { margin-top: 0; }
 
 /* ---------- tipografia: Archivo em tudo (css/fontes.css) ---------- */
 /* os rótulos que eram de fonte mono perdem o espaçamento de máquina de escrever */

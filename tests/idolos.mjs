@@ -3,7 +3,7 @@
 /* Ídolo eterno dos clubes de fora (scripts/idolos-wikidata.mjs): as travas contra erro de cadastro e a conferência na
    Wikipédia. Sem internet. Uso: node tests/idolos.mjs */
 import assert from "node:assert/strict";
-import { escolhe } from "../scripts/idolos-wikidata.mjs";
+import { escolhe, pelaWikipedia } from "../scripts/idolos-wikidata.mjs";
 
 let ok = 0;
 const t = (nome, fn) => { fn(); ok++; console.log("✓", nome); };
@@ -44,5 +44,11 @@ t("frase de recorde batido não confirma (Samitier 'até' Messi)", () => {
 });
 t("menos de 50 gols não vira 'o maior da história'", () => {
   assert.equal(escolhe([c("Nicolas Pépé", 35, 74)], "Nicolas Pépé, all-time top scorer? Not really."), null);
+});
+t("segunda via: a Wikipédia aponta o artilheiro que o Wikidata não tem os gols (Messi)", () => {
+  const todos = [{ qid: "Q1", nome: "Josep Samitier" }, { qid: "Q2", nome: "Lionel Messi" }, { qid: "Q3", nome: "César Rodríguez" }];
+  assert.equal(pelaWikipedia(todos, "Josep Samitier was an early star. Lionel Messi is the club's all-time top scorer with 672 goals.")?.nome, "Lionel Messi");
+  assert.equal(pelaWikipedia(todos, "Messi surpassed César Rodríguez to become the all-time top scorer."), null, "recorde batido");
+  assert.equal(pelaWikipedia([{ qid: "Q9", nome: "Pelé" }], "Pelé is the all-time top scorer."), null, "nome de uma palavra só");
 });
 console.log(`\n${ok} testes passaram`);
