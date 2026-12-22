@@ -7,7 +7,7 @@
    Travas contra erro de cadastro (o Wikidata tem: um goleiro com 120 gols, um volante com 318 gols sem jogos):
      - goleiro não entra;
      - precisa ter o número de jogos, entre 1 e 1000, e no máximo 1,8 gol por jogo;
-     - 30 gols ou mais;
+     - 50 gols ou mais;
      - o sobrenome precisa aparecer no artigo do clube na Wikipédia (inglês ou a língua do país): segunda fonte.
    Sem candidato que passe em tudo, o clube fica sem ídolo (o cartão não aparece). Foto: Wikimedia Commons, só licença livre.
    Uso: node scripts/idolos-wikidata.mjs   (LIMITE_MIN=20 por padrão; os ídolos mudam raramente: uma vez por mês basta)
@@ -45,24 +45,27 @@ const sparql = (q) => pede(`https://query.wikidata.org/sparql?format=json&query=
 // n tarefas ao mesmo tempo (o Wikidata aceita poucas consultas simultâneas por endereço; a Wikipédia, algumas)
 async function emParalelo(itens, n, fn) { const fila = [...itens]; await Promise.all(Array.from({ length: n }, async () => { while (fila.length) await fn(fila.shift()); })); }
 
-/* ---------- regra: o primeiro candidato que passa em todas as travas ----------
-   A Wikipédia precisa dizer que ele é o artilheiro: o sobrenome na mesma frase de "maior artilheiro", "top scorer",
-   "máximo goleador", "miglior marcatore", "Rekordtorschütze", "meilleur buteur"... (o Wikidata às vezes não tem os gols
-   do verdadeiro artilheiro: sem essa frase, um jogador menor apareceria como "o maior"). */
-const ARTILHEIRO = new RegExp(["top ?(goal)?scorer", "record goalscorer", "leading (goal)?scorer", "all time (top |leading )?(goal)?scorer", "most goals", "highest goalscorer",
-  "maximo goleador", "maximo artillero", "goleador historico", "maximo anotador", "miglior marcatore", "capocannoniere", "record di (reti|gol)", "rekordtorschutze",
-  "erfolgreichster torschutze", "meisten tore", "meilleur buteur", "buteur historique", "record de buts", "maior artilheiro", "melhor marcador", "artilheiro historico"].join("|"), "g");
+/* ---------- regra: só o PRIMEIRO candidato (o de mais gols, depois das travas) pode ser o ídolo ----------
+   Se o primeiro não se confirma, o clube fica sem ídolo: descer para o segundo fazia de um jogador menor "o maior"
+   quando o Wikidata não tem os gols do verdadeiro artilheiro (Messi no Barcelona, Palermo no Boca, Agüero no City).
+   Confirmação na Wikipédia: o sobrenome na MESMA FRASE de uma expressão de artilheiro DE TODOS OS TEMPOS ("all-time
+   top scorer", "record goalscorer", "máximo goleador histórico", "miglior marcatore della storia",
+   "Rekordtorschütze", "meilleur buteur de l'histoire", "maior artilheiro da história"); recorde de uma temporada
+   ("most goals in a season") não vale, nem frase de recorde batido ("superou", "até 2012", "broke"). */
+const ARTILHEIRO = new RegExp(["all ?time (top |leading |record )?(goal ?)?scorer", "record (goal ?)?scorer", "(top|leading|highest) (goal ?)?scorer (of all time|in (the )?(club s )?history|in the history of)",
+  "most goals in (the )?(club s )?history", "maximo goleador (historico|de (la|su) historia|de todos los tiempos)", "goleador historico", "maximo artillero (historico|de (la|su) historia)",
+  "miglior marcatore (di sempre|della storia|di tutti i tempi)", "(cannoniere|capocannoniere) (della storia|di sempre|di tutti i tempi)", "rekordtorschutze",
+  "erfolgreichste[rn]? torschutze[n]? (der vereinsgeschichte|aller zeiten)", "meilleur buteur (de l histoire|historique|de tous les temps)", "buteur historique",
+  "maior artilheiro (da historia|de sempre|historico|de todos os tempos)", "artilheiro historico", "melhor marcador (de sempre|da historia)"].join("|"));
+const MUDOU = /\b(until|till|hasta|bis|jusqu\w*|fino a|ate (que|ser)|surpass\w*|overtak\w*|overtook|superad\w*|superand\w*|supero|broke|broken|bateu|batid\w*|depass\w*|ubertroffen|uberholt|sorpass\w*|second|segundo|secondo|zweit\w*|deuxieme)\b/;
 export function escolhe(candidatos, textoWiki) {
-  // a mesma FRASE: "Fulano foi uma estrela. Beltrano é o maior artilheiro" não faz do Fulano o artilheiro
-  const frases = String(textoWiki || "").split(/(?<=[.!?;])\s+|\n+/).map((f) => ` ${norm(f)} `).filter((f) => { ARTILHEIRO.lastIndex = 0; return ARTILHEIRO.test(f); });
-  const trecho = ` ${frases.join(" | ")} `;
-  for (const c of [...candidatos].sort((a, b) => b.gols - a.gols)) {
-    if (c.goleiro || c.gols < 30 || !c.jogos || c.jogos < 1 || c.jogos > 1000 || c.gols > c.jogos * 1.8) continue; // 1,8: Peyroteo fez 331 em 197 pelo Sporting (1,68), de verdade
-    const sobrenome = norm(c.nome).split(" ").filter((w) => w.length >= 3).pop();
-    if (!sobrenome || !trecho.includes(` ${sobrenome} `)) continue;
-    return c;
-  }
-  return null;
+  const frases = String(textoWiki || "").split(/(?<=[.!?;])\s+|\n+/).map((f) => ` ${norm(f)} `).filter((f) => ARTILHEIRO.test(f) && !MUDOU.test(f));
+  const ok = [...candidatos].filter((c) => !c.goleiro && c.gols >= 50 && c.jogos >= 1 && c.jogos <= 1000 && c.gols <= c.jogos * 1.8) // 1,8: Peyroteo fez 331 em 197 pelo Sporting (1,68), de verdade
+    .sort((a, b) => b.gols - a.gols);
+  const c = ok[0];
+  if (!c) return null;
+  const sobrenome = norm(c.nome).split(" ").filter((w) => w.length >= 3).pop();
+  return sobrenome && frases.some((f) => f.includes(` ${sobrenome} `)) ? c : null;
 }
 
 /* um arquivo pequeno por liga (dados/ligas/idolos-<liga>.json): a página do clube só baixa o da liga dele */

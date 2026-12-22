@@ -32,4 +32,17 @@ t("sobrenome em outra frase não conta", () => {
   const wiki = "Henry played here for eight years. The top scorer list is long.";
   assert.equal(escolhe([c("Thierry Henry", 228, 377)], wiki), null);
 });
+t("Boca: o primeiro não se confirma e o robô não desce para um nome menor (Riquelme, 38 gols)", () => {
+  const wiki = "Martín Palermo es el máximo goleador histórico del club, junto a ídolos como Riquelme.";
+  assert.equal(escolhe([c("Roberto Cherro", 213, 292), c("Juan Román Riquelme", 38, 151)], wiki), null);
+});
+t("recorde de uma temporada não é 'maior da história' (Haaland no City)", () => {
+  assert.equal(escolhe([c("Erling Haaland", 118, 138)], "Haaland broke the record for most goals in a Premier League season."), null);
+});
+t("frase de recorde batido não confirma (Samitier 'até' Messi)", () => {
+  assert.equal(escolhe([c("Josep Samitier", 333, 454)], "Samitier fue el máximo goleador histórico del club hasta que lo superó César."), null);
+});
+t("menos de 50 gols não vira 'o maior da história'", () => {
+  assert.equal(escolhe([c("Nicolas Pépé", 35, 74)], "Nicolas Pépé, all-time top scorer? Not really."), null);
+});
 console.log(`\n${ok} testes passaram`);
