@@ -1,19 +1,9 @@
 {
- "atualizado": "2026-12-22T17:15:57-0300",
+ "atualizado": "2026-12-22T17:32:10-0300",
  "total": 1175,
- "comFoto": 1096,
+ "comFoto": 1098,
  "achadasNestaRodada": 0,
  "faltam": [
-  {
-   "clube": "vila-nova",
-   "id": "396038",
-   "nome": "Higor Luiz De Souza",
-   "nasc": "2004-12-27",
-   "min": 2676,
-   "emprestadoA": null,
-   "buscas": 2,
-   "resultado": "sem-ficha"
-  },
   {
    "clube": "fortaleza",
    "id": "402546",
@@ -30,16 +20,6 @@
    "nome": "Emerson Lima",
    "nasc": "2001-05-13",
    "min": 264,
-   "emprestadoA": null,
-   "buscas": 2,
-   "resultado": "sem-ficha"
-  },
-  {
-   "clube": "fortaleza",
-   "id": "357227",
-   "nome": "Paulo Ricardo",
-   "nasc": "2005-05-23",
-   "min": 77,
    "emprestadoA": null,
    "buscas": 2,
    "resultado": "sem-ficha"
