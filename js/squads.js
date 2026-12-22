@@ -1,3 +1,4 @@
+/* Marca d'água de autoria: Alan Evangelista De Souza Martins · A.E.S.M · assinatura b1dcdb4163 · Entre Linhas */
 /* ==========================================================================
    PLACAR — elencos reais da temporada 2026
    Fonte: ESPN (site.api.espn.com), atualizado em 22/12/2026 às 18:41 pelo robô (uma vez por hora).

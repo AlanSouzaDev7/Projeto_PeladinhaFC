@@ -1119,7 +1119,9 @@ def gravar_elenco():
             last[cid] = last_antigo[cid]
     agora = time.time()
     meta = {"source": "ESPN", "updated": time.strftime("%d/%m/%Y às %H:%M"), "quando": round(agora)}
-    txt = ("/* ==========================================================================\n"
+    # a marca d'água de autoria (scripts/marca-dagua.py) vai junto em toda gravação: o arquivo é refeito de hora em hora
+    txt = ("/* Marca d'água de autoria: Alan Evangelista De Souza Martins · A.E.S.M · assinatura b1dcdb4163 · Entre Linhas */\n"
+           "/* ==========================================================================\n"
            f"   PLACAR — elencos reais da temporada {time.strftime('%Y')}\n"
            f"   Fonte: ESPN (site.api.espn.com), atualizado em {meta['updated']} pelo robô (uma vez por hora).\n"
            "   Linha: [número da camisa, nome, posição (G goleiro · D defensor · M meio-campo · F atacante), idade, id ESPN]\n"
