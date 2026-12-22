@@ -50,6 +50,17 @@ de 40/44 px com 12 px de canto). Estados iguais para todos: passar o mouse (cor)
 desativado (50% de opacidade, cursor proibido) e carregando (`aria-busy="true"`: pulsa devagar; parado com "reduzir
 movimento").
 
+Fonte: **Archivo** (css/fontes.css, SIL OFL 1.1), uma família só para títulos, texto, números e placares, servida pelo
+próprio site. Números com largura fixa (`tabular-nums`) em placares e tabelas; `font-stretch: 75%` (ou a palavra
+`condensed`) nos números grandes. Nada de fonte mono: rótulos em caixa-alta usam a mesma Archivo com 0,05em de espaço.
+
+Listas de jogos: um molde só (`.cp-j.cp-j2` e `.match`) — quando à esquerda (horário, "Fim" ou o minuto), os dois times
+empilhados com o escudo, o placar de cada um à direita e a fase ou o estádio numa linha miúda. Cada grupo abre com
+`.league-h`: a taça da competição, o nome e, embaixo, a bandeira, o país e a rodada.
+
+Separação: espaço, não traço. Sem linha sob o título dos cartões nem faixas desenhadas no fundo; dentro do cartão,
+todo texto e toda caixa ficam a 16 px da borda (tests/mobile/recuo.mjs confere).
+
 Ícones: `GFX.icone(nome, tamanho)` (js/graphics.js), traço de 2 px numa grade de 24, na cor do texto. Nada de emoji como
 ícone (o desenho do emoji muda em cada aparelho). Nomes: bola, amarelo, vermelho, troca, relogio, grafico, estrela,
 estrela-vazia, sobe, desce, fechar, certo, som, mudo, enviar, pausa, tocar.

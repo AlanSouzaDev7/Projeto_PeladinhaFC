@@ -295,3 +295,7 @@ body { font-optical-sizing: auto; font-kerning: normal; }
 .art-rosto.art-esc { background: var(--surface-2); box-shadow: inset 0 0 0 1px var(--line-soft); }
 .art-rosto.art-esc > b :is(img, svg) { width: 26px; height: 26px; }
 .source .cp-selo { max-width: 100%; white-space: normal; }
+/* Bora pro jogo: as formações numa fila só, que rola de lado quando não cabe (antes a última caía sozinha na 2ª linha) */
+.bp-side .chips { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; overscroll-behavior-x: contain; padding-bottom: 2px; }
+.bp-side .chips::-webkit-scrollbar { display: none; }
+.bp-side .chips .chip { flex: none; }
