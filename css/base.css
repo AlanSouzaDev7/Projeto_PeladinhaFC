@@ -233,6 +233,8 @@ img, svg { display: block; }
 .nav-cl-l a { display: inline-flex; align-items: center; gap: 6px; padding: 6px 12px; border-radius: 999px; background: var(--surface-2); color: var(--text); font-weight: 600; font-size: 13px; }
 .nav-cl-l a:hover { background: var(--surface-3, var(--surface-2)); color: var(--text); }
 .nav-cl-l small { color: var(--text-3); font-weight: 600; }
+.tb-ligas .ac-compacto { padding: 4px 8px 8px; }
+.tb-ligas .ac-compacto .ac-h button { min-height: 44px; font-size: 14px; }
 .nav-cl-todos { display: block; margin: 4px 8px 6px; padding: 8px 4px; color: var(--accent); font-weight: 700; font-size: 13.5px; }
 .nav a {
   position: relative;

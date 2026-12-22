@@ -1537,12 +1537,21 @@
       <div class="card"><ol class="rank-list">${rows}</ol>${sourceNote}</div>`;
   }
 
+  /* sanfona país -> liga, com os atalhos de cada liga (clubes, tabela, jogos): o menu suspenso "Clubes" do cabeçalho e a
+     página Tabela usam a mesma (js/ligas.js); pref separa os ids de cada menu */
+  function gruposLigas(pref) {
+    const folha = (l) => `<ul class="nav-cl-l"><li><a href="#/clubes/${l.id}">Clubes${l.clubes ? ` <small>${l.clubes}</small>` : ""}</a></li><li><a href="${l.id === "serie-a" ? "#/tabela" : `#/copa/${l.id}/classificacao`}">Tabela</a></li><li><a href="${l.id === "serie-a" ? "#/" : `#/copa/${l.id}/jogos`}">Jogos</a></li></ul>`;
+    const band = (p) => (window.MUNDO?.bandeira ? MUNDO.bandeira(p.id, 20) : "");
+    return LIGAS.PAISES.map((p) => { const ls = p.ligas.map((l) => ({ ...l, pais: p.id })).filter(LIGAS.ligada);
+      // país com uma liga só abre direto nela: a liga leva a bandeira
+      return { id: `${pref}${p.id}`, nome: p.nome, icone: band(p), filhos: ls.map((l) => ({ id: `${pref}${l.id}`, nome: l.nome, n: l.clubes, icone: ls.length === 1 ? band(p) : "", pronto: folha(l) })) }; }).filter((p) => p.filhos.length);
+  }
   function pageTable() {
     return `${COPA.barra("brasileirao")}<div class="page-head"><div><div class="eyebrow">Brasileirão Série A · ${ROUND}ª rodada</div><h1>Classificação</h1><p data-live="aviso">${temAoVivo() ? `<span class="pill">Ao vivo</span> Com os placares dos jogos em andamento; a tabela oficial é de ${SEG.esc(REAL.updated)}.` : `Classificação oficial, atualizada em ${SEG.esc(REAL.updated)}.`}</p></div></div>
       ${leagueStats()}
       <div class="grid-2" style="margin-top:16px">
         <div class="card">${standingsTable(state.standings)}${legendaDe(state.standings)}${sourceNote}</div>
-        <div>${scorersCard()}</div>
+        <div>${scorersCard()}${window.LIGAS && window.MUNDO?.ids.length ? `<div class="card tb-ligas"><div class="card-h">Tabelas de outras ligas <small>país e divisão</small></div>${LIGAS.menu({ grupos: gruposLigas("tb-"), padrao: [], chave: "placar:tabela-ligas", compacto: true })}</div>` : ""}</div>
       </div>`;
   }
 
@@ -2743,9 +2752,7 @@
     const painel = document.createElement("div");
     painel.id = "nav-clubes"; painel.className = "nav-clubes"; painel.hidden = true;
     link.after(bt, painel);
-    const folha = (l) => `<ul class="nav-cl-l"><li><a href="#/clubes/${l.id}">Clubes${l.clubes ? ` <small>${l.clubes}</small>` : ""}</a></li><li><a href="${l.id === "serie-a" ? "#/tabela" : `#/copa/${l.id}/classificacao`}">Tabela</a></li><li><a href="${l.id === "serie-a" ? "#/" : `#/copa/${l.id}/jogos`}">Jogos</a></li></ul>`;
-    const grupos = () => LIGAS.PAISES.map((p) => ({ id: `nav-${p.id}`, nome: p.nome, icone: window.MUNDO?.bandeira ? MUNDO.bandeira(p.id, 20) : "",
-      filhos: p.ligas.map((l) => ({ ...l, pais: p.id })).filter(LIGAS.ligada).map((l) => ({ id: `nav-${l.id}`, nome: l.nome, n: l.clubes, pronto: folha(l) })) })).filter((p) => p.filhos.length);
+    const grupos = () => gruposLigas("nav-");
     const fecha = (foco) => { if (painel.hidden) return; painel.hidden = true; bt.setAttribute("aria-expanded", "false"); if (foco) bt.focus(); };
     bt.addEventListener("click", () => {
       if (!painel.hidden) return fecha();
