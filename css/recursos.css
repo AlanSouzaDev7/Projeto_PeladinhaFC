@@ -956,3 +956,7 @@ html.ec-aberto { overflow: hidden; }
 .seo-inicial a { text-decoration: underline; text-underline-offset: 2px; }
 .seo-inicial table { display: block; max-width: 100%; overflow-x: auto; border-collapse: collapse; }
 .seo-inicial :is(th, td) { padding: 8px 12px; text-align: left; border-bottom: 1px solid var(--line); white-space: nowrap; }
+
+/* bolão: escolha do campeonato no ranking */
+.bl-comp { display: flex; align-items: center; gap: 8px; margin: 0 0 12px; font-size: 13px; color: var(--text-2); }
+.bl-comp select { min-height: 36px; padding: 4px 10px; border-radius: 10px; border: 1px solid var(--line); background: var(--surface-2); color: var(--text); font: inherit; max-width: 100%; }

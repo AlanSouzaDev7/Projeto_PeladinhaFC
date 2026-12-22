@@ -356,7 +356,10 @@
     const art = (t) => (D.artilharia || []).filter((a) => a.time === t.id).slice(0, 3);
     const col = (t) => `<div><h3 class="cpj-art-h">${escudo(t, 20)} ${nomeT(t)}</h3>${art(t).length ? `<ul class="squad-list">${art(t).map((a) => `<li><div style="flex:1;min-width:0"><b>${esc(a.nome)}</b>${a.pen ? `<small class="sl-sub">${a.pen} de pênalti</small>` : ""}</div><b class="goals">${a.gols}</b></li>`).join("")}</ul>` : `<p class="tc-txt">Ninguém marcou ainda nesta competição.</p>`}</div>`;
     const artilheiros = art(j.casa).length || art(j.fora).length ? `<div class="card"><div class="card-h">Artilheiros dos dois times <small>${esc(c.nome)}</small></div><div class="card-b cpj-art">${col(j.casa)}${col(j.fora)}</div></div>` : "";
-    return { resumo, lado: `${naTabela}${artilheiros}` };
+    // bolão: palpite de placar também nos jogos das ligas e copas de fora (o ranking separa por campeonato)
+    const kick = j.hora ? Date.parse(`${j.data}T${j.hora}:00-03:00`) : "";
+    const bolao = window.BOLAO?.card({ espn: j.id, home: j.casa.abrev || j.casa.nome, away: j.fora.abrev || j.fora.nome, status: j.estado === "post" ? "ft" : j.estado === "in" ? "progress" : "ns", kick }) || "";
+    return { resumo, lado: `${bolao}${naTabela}${artilheiros}` };
   }
   // tabela no mesmo desenho da classificação do Brasileirão
   function tabela(id, linhas, zonas = () => "", compacta = false) {
@@ -921,6 +924,7 @@
         window.DRONE?.mount(corpo);
         window.CONFRONTO?.mount(corpo);
         window.JOGO_LIGA?.monta(corpo);
+        window.BOLAO?.mount(corpo);
         window.LIVE?.mount(corpo);
         return;
       }

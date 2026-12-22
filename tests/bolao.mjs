@@ -81,6 +81,20 @@ await t("jogo encerrado: pontos no /eu e ranking geral com posição e empate", 
   assert.equal(r.voce.apelido, "Beto Galo");
   assert.ok(!JSON.stringify(r).includes("usuario"), "o código da conta não sai no ranking");
 });
+await t("ranking por campeonato: só os jogos daquela liga ou copa (Premier League separada do Brasileirão)", async () => {
+  DB._db.prepare(`INSERT INTO jogos (id, liga, competicao, temporada, data, hora, casa_id, casa, fora_id, fora, gols_casa, gols_fora, estado, atualizado)
+    VALUES ('950', 'eng.1', 'Premier League', '2026', ?, '12:00', 'arsenal', 'Arsenal', 'chelsea', 'Chelsea', NULL, NULL, 'pre', 1)`).run(dia(5));
+  await pede("/bolao/palpite", { metodo: "PUT", token: caio, corpo: { jogo: "950", casa: 3, fora: 0 } });
+  DB._db.prepare("UPDATE jogos SET estado = 'post', gols_casa = 3, gols_fora = 0 WHERE id = '950'").run();
+  const pl = await pede("/bolao/ranking?comp=eng.1");
+  assert.deepEqual(pl.linhas.map((x) => [x.apelido, x.pontos]), [["Caio", 10]], "na Premier League só conta o jogo dela");
+  assert.equal(pl.comp, "eng.1");
+  const br = await pede("/bolao/ranking?comp=bra.1");
+  assert.equal(br.linhas.find((x) => x.apelido === "Caio").pontos, 0, "no Brasileirão o palpite da Premier League não soma");
+  assert.equal((await pede("/bolao/ranking?comp=nada;drop")).status, 400);
+  DB._db.prepare("DELETE FROM palpites WHERE jogo = '950'").run(); DB._db.prepare("DELETE FROM jogos WHERE id = '950'").run(); // os testes seguintes contam só os jogos do Brasileirão
+  DB._db.prepare("DELETE FROM bolao_contados").run();
+});
 let codigo;
 await t("liga: criar devolve um código; amigos entram com ele e veem o ranking só da liga", async () => {
   const sem = await entra("g-sem-apelido");

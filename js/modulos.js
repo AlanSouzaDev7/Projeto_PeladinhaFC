@@ -35,7 +35,7 @@
   // Janela aberta direto: só o topo do clube e ela; o código das outras abas vem quando a pessoa troca de aba
   const SO_JANELA = [...CENAS.filter((n) => n !== "identidades" && n !== "clubes-mundo"), "heatmap", "campo", ...JANELA]; // mercado.js lê o CAMPO ao carregar
   // página do jogo das outras competições: as mesmas peças da partida da Série A
-  const JOGO = ["chance", "torcida", "pressao", "pressao-card", "chutes", "chutes-card", "replay", "jogo-liga"];
+  const JOGO = ["chance", "torcida", "pressao", "pressao-card", "chutes", "chutes-card", "replay", "jogo-liga", "bolao"];
   // com as ligas de fora ligadas, a página de clube também atende os clubes delas (js/clubes-ligas.js)
   const comLigas = (l) => (window.MUNDO?.ids.length ? [...l, "clube-liga", "clubes-ligas"] : l);
   const precisa = (r) => (r.page === "clube" && r.tab === "mercado" ? comLigas(SO_JANELA) : r.page === "clube" ? comLigas(ROTAS.clube) : r.page === "copa" && r.tab === "jogo" ? [...JOGO, ...ROTAS.copa, ...(window.MUNDO?.tem(r.id) ? ["estadios-mundo"] : [])] : r.page === "copa" && r.id === "mundo" ? [] : ROTAS[r.page] || []);

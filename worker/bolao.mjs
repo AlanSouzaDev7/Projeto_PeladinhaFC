@@ -7,7 +7,8 @@
      GET  /bolao/eu                   apelido, pontos, palpites (com os pontos de cada jogo encerrado) e ligas
      PUT  /bolao/apelido {apelido}
      PUT  /bolao/palpite {jogo, casa, fora}   só antes do início do jogo (conferido pelo horário na tabela jogos)
-     GET  /bolao/ranking[?liga=COD]   ranking geral (top 100 + a sua posição) ou de uma liga
+     GET  /bolao/ranking[?liga=COD][&comp=eng.1]   ranking geral (top 100 + a sua posição) ou de uma liga entre amigos;
+                                      com comp, só os jogos daquele campeonato (código da ESPN: bra.1, eng.1, eng.fa...)
      POST /bolao/liga {nome}          cria uma liga e devolve o código de convite
      POST /bolao/liga/entrar {codigo} | POST /bolao/liga/sair {codigo}
    Pontos (calculados pelo servidor, com o placar da tabela jogos, que o robô atualiza):
@@ -40,8 +41,9 @@ const PONTOS_SQL = `CASE
     WHEN p.casa <> p.fora AND p.casa - p.fora = j.gols_casa - j.gols_fora THEN ${PONTOS.saldo}
     ELSE ${PONTOS.resultado} END`;
 // somas por torcedor; com "jogos" (ranking de uma rodada), só os jogos da lista (placeholders a partir de ?inicio)
-const totais = (jogos = [], inicio = 1) => `WITH pts AS (SELECT p.usuario, ${PONTOS_SQL} AS pt FROM palpites p JOIN jogos j ON j.id = p.jogo
-    WHERE j.estado = 'post' AND j.gols_casa IS NOT NULL AND j.gols_fora IS NOT NULL${jogos.length ? ` AND p.jogo IN (${jogos.map((_, i) => `?${inicio + i}`).join(",")})` : ""}),
+// com comp, só os jogos de um campeonato (o placeholder dele vem logo depois dos jogos)
+const totais = (jogos = [], inicio = 1, comp = false) => `WITH pts AS (SELECT p.usuario, ${PONTOS_SQL} AS pt FROM palpites p JOIN jogos j ON j.id = p.jogo
+    WHERE j.estado = 'post' AND j.gols_casa IS NOT NULL AND j.gols_fora IS NOT NULL${jogos.length ? ` AND p.jogo IN (${jogos.map((_, i) => `?${inicio + i}`).join(",")})` : ""}${comp ? ` AND j.liga = ?${inicio + jogos.length}` : ""}),
   tot AS (SELECT usuario, SUM(pt) AS pontos, SUM(pt = ${PONTOS.exato}) AS exatos, COUNT(*) AS jogos FROM pts GROUP BY usuario)`;
 const TOTAIS = totais();
 
@@ -183,19 +185,21 @@ async function geralPorTotais(env, usuario) {
   return { linhas: linhas || [], total: tot?.n || 0, eu };
 }
 
-export async function ranking(env, usuario, liga, jogosTxt = "") {
+export const COMP_OK = /^[a-z]{2,10}(\.[a-z0-9_]{1,30}){1,2}$/;
+export async function ranking(env, usuario, liga, jogosTxt = "", comp = "") {
   if (liga && !CODIGO_OK.test(liga)) return erro(400, "Código de liga inválido.");
+  if (comp && !COMP_OK.test(comp)) return erro(400, "Campeonato inválido.");
   // ranking de uma rodada: o site manda os ids dos jogos dela (até 20)
   const jogos = String(jogosTxt || "").split(",").map((x) => x.trim()).filter(Boolean);
   if (jogos.length > 20 || jogos.some((x) => !/^\d{1,12}$/.test(x))) return erro(400, "Lista de jogos inválida.");
   const cache = typeof caches !== "undefined" ? caches.default : null;
-  const chave = `https://cache.cazestats.interno/bolao/ranking/${liga || "geral"}/${jogos.join("-") || "todos"}`;
+  const chave = `https://cache.cazestats.interno/bolao/ranking/${liga || "geral"}/${jogos.join("-") || "todos"}${comp ? `/${comp}` : ""}`;
   let linhas = null, nome = null, total = null;
   const hit = cache && (await cache.match(chave));
   if (hit) ({ linhas, nome, total = null } = await hit.json());
   else {
     // totais guardados (geral e ligas); sem a tabela ainda (migração 009 não rodada), soma os palpites como antes
-    let guardados = !jogos.length;
+    let guardados = !jogos.length && !comp; // por campeonato, a soma sai dos palpites (os totais guardados são de tudo)
     if (guardados) await atualizaTotais(env).catch((e) => { if (semTabela(e)) guardados = false; else console.error("bolão totais:", e?.message); });
     if (guardados && !liga) {
       const g = await geralPorTotais(env, null);
@@ -211,12 +215,12 @@ export async function ranking(env, usuario, liga, jogosTxt = "") {
       const l = await env.DB.prepare("SELECT nome FROM ligas WHERE codigo = ?1").bind(liga).first();
       if (!l) return erro(404, "Liga não encontrada. Confira o código.");
       nome = l.nome;
-      ({ results: linhas } = await env.DB.prepare(`${totais(jogos, 2)} SELECT a.usuario, a.apelido, COALESCE(t.pontos, 0) AS pontos, COALESCE(t.exatos, 0) AS exatos, COALESCE(t.jogos, 0) AS jogos
+      ({ results: linhas } = await env.DB.prepare(`${totais(jogos, 2, !!comp)} SELECT a.usuario, a.apelido, COALESCE(t.pontos, 0) AS pontos, COALESCE(t.exatos, 0) AS exatos, COALESCE(t.jogos, 0) AS jogos
         FROM ligas_membros m JOIN apelidos a ON a.usuario = m.usuario LEFT JOIN tot t ON t.usuario = m.usuario WHERE m.codigo = ?1
-        ORDER BY pontos DESC, exatos DESC, jogos ASC, a.apelido`).bind(liga, ...jogos).all());
+        ORDER BY pontos DESC, exatos DESC, jogos ASC, a.apelido`).bind(liga, ...jogos, ...(comp ? [comp] : [])).all());
     } else {
-      ({ results: linhas } = await env.DB.prepare(`${totais(jogos, 1)} SELECT a.usuario, a.apelido, t.pontos, t.exatos, t.jogos FROM tot t JOIN apelidos a ON a.usuario = t.usuario WHERE ${SEM_TESTE}
-        ORDER BY t.pontos DESC, t.exatos DESC, t.jogos ASC, a.apelido LIMIT 5000`).bind(...jogos).all());
+      ({ results: linhas } = await env.DB.prepare(`${totais(jogos, 1, !!comp)} SELECT a.usuario, a.apelido, t.pontos, t.exatos, t.jogos FROM tot t JOIN apelidos a ON a.usuario = t.usuario WHERE ${SEM_TESTE}
+        ORDER BY t.pontos DESC, t.exatos DESC, t.jogos ASC, a.apelido LIMIT 5000`).bind(...jogos, ...(comp ? [comp] : [])).all());
     }
     linhas = linhas || [];
     if (cache) await cache.put(chave, new Response(JSON.stringify({ linhas, nome, total }), { headers: { "cache-control": "public, max-age=60" } }));
@@ -233,7 +237,7 @@ export async function ranking(env, usuario, liga, jogosTxt = "") {
     const eu = (await geralPorTotais(env, usuario).catch(() => null))?.eu;
     if (eu) voce = { pos: eu.pos, apelido: eu.apelido, pontos: eu.pontos, exatos: eu.exatos, jogos: eu.jogos, voce: true };
   }
-  return { status: 200, liga: liga || null, nome, rodada: jogos.length > 0, total: total ?? comPos.length, linhas: comPos.slice(0, 100), voce };
+  return { status: 200, liga: liga || null, comp: comp || null, nome, rodada: jogos.length > 0, total: total ?? comPos.length, linhas: comPos.slice(0, 100), voce };
 }
 export async function limpaRanking(liga) {
   const cache = typeof caches !== "undefined" ? caches.default : null;

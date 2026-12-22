@@ -67,6 +67,13 @@
     (view || document).querySelectorAll("[data-bolao-pagina]:not([data-bl-ok])").forEach((el) => { el.dataset.blOk = "1"; preenchePagina(el); });
   }
 
+  /* ---------- ranking por campeonato: Brasileirão e as ligas e copas de fora ligadas no site ---------- */
+  // [id no endereço, código da ESPN, nome]
+  const comps = () => [["brasileirao", "bra.1", "Brasileirão"], ...((window.MUNDO?.todos || []).map((k) => [k, window.MUNDO.C[k].lg, window.MUNDO.C[k].nome]))];
+  const nomeComp = (lg) => comps().find(([, x]) => x === lg)?.[2] || lg;
+  const seletorComp = (atual) => `<label class="bl-comp">Campeonato <select data-bl-comp><option value="">Todos os campeonatos</option>${comps().map(([id, lg, nome]) => `<option value="${esc(id)}"${lg === atual ? " selected" : ""}>${esc(nome)}</option>`).join("")}</select></label>`;
+  document.addEventListener("change", (e) => { const s = e.target.closest?.("[data-bl-comp]"); if (s) location.hash = s.value ? `#/bolao/campeonato/${s.value}` : "#/bolao"; });
+
   /* ---------- página #/bolao ---------- */
   function page(id, tab) {
     const regra = REGRA.map(([t, p]) => `<li><b>${p}</b> ${t}</li>`).join("");
@@ -108,17 +115,19 @@
       return;
     }
     const liga = id === "liga" && tab ? tab : "";
+    // ranking de um campeonato: #/bolao/campeonato/<id> (brasileirao, premier-league, fa-cup...); o servidor recebe o código da ESPN
+    const compId = id === "campeonato" ? el.dataset.tab || "" : "", comp = comps().find(([x]) => x === compId)?.[1] || "";
     // ranking da rodada: #/bolao/rodada/<n> (sem número, a última rodada com jogo encerrado)
     const ultima = ultimaRodada(), rd = id === "rodada" ? Number(tab) || ultima : 0;
     const jogos = rd ? jogosDaRodada(rd) : [];
     let r, d = null;
     try {
-      const q = liga ? `?liga=${encodeURIComponent(liga)}` : rd ? `?jogos=${jogos.join(",")}` : "";
+      const q = liga ? `?liga=${encodeURIComponent(liga)}` : rd ? `?jogos=${jogos.join(",")}` : comp ? `?comp=${encodeURIComponent(comp)}` : "";
       [r, d] = await Promise.all([rd && !jogos.length ? { linhas: [], total: 0, rodada: true } : api(`/bolao/ranking${q}`), logado() ? meu() : null]);
     } catch (e) { el.innerHTML = `<p class="bl-txt">Não deu para carregar o bolão (${esc(e.message)}).</p>`; return; }
     if (rd) { r.rodada = true; r.nome = `${rd}ª rodada`; }
     ultimoR = r; // o card para compartilhar usa a posição deste ranking
-    const chave = rd ? "rodada" : liga;
+    const chave = rd ? "rodada" : comp ? "campeonato" : liga;
     const abas = [["", "Geral", "#/bolao"], ...(ultima ? [["rodada", "Rodada", `#/bolao/rodada/${ultima}`]] : []), ...(d?.ligas || []).map((l) => [l.codigo, l.nome, `#/bolao/liga/${l.codigo}`])];
     const ligaAtual = d?.ligas.find((l) => l.codigo === liga);
     const navRodada = rd ? `<nav class="bl-rodadas" aria-label="Escolher rodada">${rd > 1 ? `<a href="#/bolao/rodada/${rd - 1}" aria-label="Rodada anterior">‹</a>` : "<span></span>"}
@@ -127,7 +136,8 @@
     el.innerHTML = `<div class="bl-grade">
       <div class="card bl-card">
         <nav class="bl-abas" aria-label="Rankings">${abas.map(([c, nome, href]) => `<a href="${href}" class="${c === chave ? "on" : ""}" ${c === chave ? 'aria-current="page"' : ""}>${esc(nome)}</a>`).join("")}</nav>
-        ${rd ? navRodada : `<h2 class="bl-h">${liga ? esc(r.nome || "Liga") : "Ranking geral"}</h2>`}
+        ${rd ? navRodada : `<h2 class="bl-h">${liga ? esc(r.nome || "Liga") : comp ? `Ranking · ${esc(nomeComp(comp))}` : "Ranking geral"}</h2>`}
+        ${!liga && !rd ? seletorComp(comp) : ""}
         ${liga ? `<p class="bl-txt">Código da liga: <b class="bl-cod">${esc(liga)}</b> ${ligaAtual ? `· ${n(ligaAtual.membros)} participante${n(ligaAtual.membros) === 1 ? "" : "s"}` : ""}</p>
           <div class="bl-acoes">${ligaAtual ? `<button type="button" class="bl-btn" data-bl="convidar" data-cod="${esc(liga)}">Copiar convite</button><button type="button" class="bl-btn sec" data-bl="sair" data-cod="${esc(liga)}">Sair da liga</button>` : logado() ? `<button type="button" class="bl-btn" data-bl="entrar-liga" data-cod="${esc(liga)}">Entrar nesta liga</button>` : ""}</div>` : ""}
         ${tabelaRanking(r)}
