@@ -1,4 +1,5 @@
-/* © 2026 Alan Evangelista de Souza Martins (AlanSouzaDev7). Todos os direitos reservados. Autor: Alan Evangelista de Souza Martins. Uso, cópia ou redistribuição só com autorização do autor (veja LICENSE). */
+/* © 2026 Alan Evangelista De Souza Martins · A.E.S.M (AlanSouzaDev7). Todos os direitos reservados. Autor: Alan Evangelista De Souza Martins (A.E.S.M). Uso, cópia ou redistribuição só com autorização do autor (veja LICENSE). */
+/* Marca d'água de autoria: Alan Evangelista De Souza Martins · A.E.S.M · assinatura 0099abfe0b · Entre Linhas */
 /* ==========================================================================
    Entre Linhas — widget para outros sites (blogs, rádios, sites de torcida colarem com <iframe>)
    Endereço: /widget/?tipo=tabela|clube|jogo|jogos&clube=<id>&jogo=<id>&liga=<id>&tema=escuro|claro&linhas=<n>

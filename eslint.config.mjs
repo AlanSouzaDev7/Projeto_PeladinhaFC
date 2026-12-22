@@ -1,4 +1,5 @@
-/* © 2026 Alan Evangelista de Souza Martins (AlanSouzaDev7). Todos os direitos reservados. Autor: Alan Evangelista de Souza Martins. Uso, cópia ou redistribuição só com autorização do autor (veja LICENSE). */
+/* © 2026 Alan Evangelista De Souza Martins · A.E.S.M (AlanSouzaDev7). Todos os direitos reservados. Autor: Alan Evangelista De Souza Martins (A.E.S.M). Uso, cópia ou redistribuição só com autorização do autor (veja LICENSE). */
+/* Marca d'água de autoria: Alan Evangelista De Souza Martins · A.E.S.M · assinatura 56c07b2a50 · Entre Linhas */
 /* Lint do JavaScript (ponto 8 do relatório de pontos fracos). Regras que pegam erro de verdade, sem mexer no estilo:
    os módulos do site falam entre si por variáveis globais em window (PD, SEG, DADOS...), por isso no-undef fica
    desligado e a lista de globais é só documentação. Formatação: .editorconfig. Rodar: npm run lint */
