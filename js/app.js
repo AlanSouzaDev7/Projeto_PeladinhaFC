@@ -958,7 +958,7 @@
     const e = SEG.esc, anos = x.de ? `${x.de}–${x.ate && x.ate !== x.de ? x.ate : x.ate ? "" : "hoje"}` : "";
     return `<div class="card idol reveal${x.foto ? " has-photo" : ""}">${x.foto ? `<img class="idol-photo" src="${e(SEG.url(x.foto.url))}" alt="" loading="lazy" referrerpolicy="no-referrer" data-sem-foto />` : ""}
       <div class="eyebrow" style="color:inherit;opacity:.92;text-shadow:0 1px 3px rgb(0 0 0 / .5)">Ídolo eterno</div><h4>${e(x.nome)}</h4>
-      ${x.gols ? `<p class="idol-num">${x.gols} gols${x.jogos ? ` em ${x.jogos} jogos` : ""}${anos ? ` · ${anos}` : ""}</p>` : ""}
+      ${x.gols && (!x.jogos || x.jogos <= 1000) ? `<p class="idol-num">${x.gols} gols${x.jogos ? ` em ${x.jogos} jogos` : ""}${anos ? ` · ${anos}` : ""}</p>` : ""}
       <small class="idol-credit">Maior artilheiro da história do clube (${x.via === "wikipedia" ? `segundo a <a href="${e(SEG.url(x.wikipedia?.[0] || x.wikidata))}" target="_blank" rel="noopener noreferrer">Wikipédia</a>` : `<a href="${e(SEG.url(x.wikidata))}" target="_blank" rel="noopener noreferrer">Wikidata</a>, conferido na Wikipédia`})${x.foto ? ` · Foto: ${e(x.foto.autor)}, ${e(x.foto.licenca)}` : ""}</small></div>`;
   }
   /* manchetes do próprio clube, lidas pelos robôs de notícias (server/noticias_clubes.py): veículo, quando, o assunto e

@@ -51,4 +51,15 @@ t("segunda via: a Wikipédia aponta o artilheiro que o Wikidata não tem os gols
   assert.equal(pelaWikipedia(todos, "Messi surpassed César Rodríguez to become the all-time top scorer."), null, "recorde batido");
   assert.equal(pelaWikipedia([{ qid: "Q9", nome: "Pelé" }], "Pelé is the all-time top scorer."), null, "nome de uma palavra só");
 });
+t("'terceiro maior artilheiro' não é o maior (Suárez) e o sobrenome único acha o Messi", () => {
+  const todos = [{ qid: "Q5", nome: "Luis Suárez" }, { qid: "Q2", nome: "Lionel Messi" }, { qid: "Q6", nome: "Rafael Márquez" }];
+  assert.equal(pelaWikipedia(todos, "Luis Suárez is the club's third all-time top scorer."), null);
+  assert.equal(pelaWikipedia(todos, "Luis Suárez es uno de los máximos goleadores históricos del club."), null);
+  assert.equal(pelaWikipedia(todos, "Messi is the club's all-time top scorer, with 672 goals.")?.nome, "Lionel Messi");
+});
+t("Barcelona de verdade: frases grudadas por espaço invisível e o nome mais perto da expressão", () => {
+  const todos = [{ qid: "Q5", nome: "Luis Suárez" }, { qid: "Q2", nome: "Lionel Messi" }, { qid: "Q7", nome: "José Samitier" }];
+  const wiki = "Los jugadores que más tantos han marcado son: Lionel Messi, César Rodríguez, Luis Suárez, Ladislao Kubala, y José Samitier.\u200B Destaca el argentino Lionel Messi como máximo goleador histórico con 672 anotaciones.";
+  assert.equal(pelaWikipedia(todos, wiki)?.nome, "Lionel Messi");
+});
 console.log(`\n${ok} testes passaram`);

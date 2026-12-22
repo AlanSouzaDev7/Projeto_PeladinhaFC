@@ -57,9 +57,10 @@ const ARTILHEIRO = new RegExp(["all ?time (top |leading |record )?(goal ?)?score
   "miglior marcatore (di sempre|della storia|di tutti i tempi)", "(cannoniere|capocannoniere) (della storia|di sempre|di tutti i tempi)", "rekordtorschutze",
   "erfolgreichste[rn]? torschutze[n]? (der vereinsgeschichte|aller zeiten)", "meilleur buteur (de l histoire|historique|de tous les temps)", "buteur historique",
   "maior artilheiro (da historia|de sempre|historico|de todos os tempos)", "artilheiro historico", "melhor marcador (de sempre|da historia)"].join("|"));
-const MUDOU = /\b(until|till|hasta|bis|jusqu\w*|fino a|ate (que|ser)|surpass\w*|overtak\w*|overtook|superad\w*|superand\w*|supero|broke|broken|bateu|batid\w*|depass\w*|ubertroffen|uberholt|sorpass\w*|second|segundo|secondo|zweit\w*|deuxieme)\b/;
+// frase de recorde que mudou de dono ("até", "superado") ou de outra posição ("segundo", "terceiro", "um dos")
+const MUDOU = /\b(until|till|hasta|bis|jusqu\w*|fino a|ate (que|ser)|surpass\w*|overtak\w*|overtook|superad\w*|superand\w*|supero|broke|broken|bateu|batid\w*|depass\w*|ubertroffen|uberholt|sorpass\w*|second|segundo|secondo|zweit\w*|deuxieme|third|tercer\w*|terceir\w*|terzo|dritt\w*|troisieme|fourth|cuarto|quarto|viert\w*|quatrieme|fifth|quinto|funft\w*|cinquieme|one of|uno de|una de|um dos|uma das|tra i|einer der|l un des|among|entre (los|os|as|las))\b/;
 export function escolhe(candidatos, textoWiki) {
-  const frases = String(textoWiki || "").split(/(?<=[.!?;])\s+|\n+/).map((f) => ` ${norm(f)} `).filter((f) => ARTILHEIRO.test(f) && !MUDOU.test(f));
+  const frases = String(textoWiki || "").replace(/[\u200B-\u200D\uFEFF]/g, " ").split(/(?<=[.!?;])\s+|\n+/).map((f) => ` ${norm(f)} `).filter((f) => ARTILHEIRO.test(f) && !MUDOU.test(f));
   const ok = [...candidatos].filter((c) => !c.goleiro && c.gols >= 50 && c.jogos >= 1 && c.jogos <= 1000 && c.gols <= c.jogos * 1.8) // 1,8: Peyroteo fez 331 em 197 pelo Sporting (1,68), de verdade
     .sort((a, b) => b.gols - a.gols);
   const c = ok[0];
@@ -69,21 +70,28 @@ export function escolhe(candidatos, textoWiki) {
 }
 
 /* segunda via: o Wikidata não tem os gols do artilheiro (Messi), mas a Wikipédia diz com todas as letras quem é. Entre os
-   jogadores que o Wikidata registra no clube, vale o NOME COMPLETO que aparece primeiro numa frase de "artilheiro de
-   todos os tempos" (sem recorde batido), a até 90 letras da expressão. Nome de uma palavra só não vale (homônimos). */
+   jogadores que o Wikidata registra no clube, vale o nome (completo, ou o sobrenome quando é único no clube) MAIS PERTO
+   da expressão numa frase de "artilheiro de todos os tempos" (no presente, sem recorde batido nem "terceiro"/"um dos"), a até
+   90 letras da expressão. Jogador de nome de uma palavra só não entra (homônimos). */
 export function pelaWikipedia(jogadores, textoWiki) {
-  for (const f of String(textoWiki || "").split(/(?<=[.!?;])\s+|\n+/).map((x) => ` ${norm(x)} `)) {
+  for (const f of String(textoWiki || "").replace(/[\u200B-\u200D\uFEFF]/g, " ").split(/(?<=[.!?;])\s+|\n+/).map((x) => ` ${norm(x)} `)) {
     const m = ARTILHEIRO.exec(f);
     if (!m || MUDOU.test(f)) continue;
     let melhor = null;
+    // sobrenome sozinho vale quando é único entre os jogadores do clube ("Messi is the club's all-time top scorer")
+    const sobre = {};
+    for (const j of jogadores) { const w = norm(j.nome).split(" "); if (w.length >= 2) { const s2 = w[w.length - 1]; sobre[s2] = (sobre[s2] || 0) + 1; } }
     for (const j of jogadores) {
-      const n = norm(j.nome);
-      if (n.split(" ").length < 2) continue;
-      const i = f.indexOf(` ${n} `);
-      if (i < 0 || Math.abs(i - m.index) > 90 + n.length) continue;
-      if (!melhor || i < melhor.i) melhor = { ...j, i };
+      const n = norm(j.nome), ws = n.split(" ");
+      if (ws.length < 2) continue;
+      let i = f.indexOf(` ${n} `);
+      const sb = ws[ws.length - 1];
+      if (i < 0 && sb.length >= 4 && sobre[sb] === 1) i = f.indexOf(` ${sb} `);
+      const dist = i < 0 ? Infinity : Math.abs(i - m.index);
+      if (dist > 90 + n.length) continue;
+      if (!melhor || dist < melhor.dist) melhor = { ...j, dist };
     }
-    if (melhor) { delete melhor.i; return melhor; }
+    if (melhor) { delete melhor.dist; return melhor; }
   }
   return null;
 }
@@ -163,17 +171,25 @@ else if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(impo
       if (ex) { texto += ` ${ex}`; conferido.push({ wiki: host.split(".")[0], url: u }); }
       await dorme(200);
     }
-    // a Wikipédia não respondeu (limite de pedidos, rede): nada muda; o clube volta na próxima rodada
-    if (!texto) return;
+    // a Wikipédia não respondeu, ou só um dos artigos chegou (limite de pedidos, rede): nada muda; o clube volta na próxima rodada
+    if (!texto || conferido.length < urls.length) return;
     out.tentados[c.id] = out.lido;
     let e = escolhe(lista, texto);
     if (!e) {
       // segunda via: todos os jogadores que o Wikidata registra no clube, e o nome que a Wikipédia aponta como artilheiro
       const r = await sparql(`SELECT ?p ?pLabel ?img ?gk WHERE { ?p wdt:P54 wd:${c.qid}; wdt:P106 wd:Q937857. OPTIONAL { ?p wdt:P18 ?img }
         OPTIONAL { ?p wdt:P413 wd:${GOLEIRO}. BIND(true AS ?gk) } SERVICE wikibase:label { bd:serviceParam wikibase:language "pt,en,es,it,de,fr". } } LIMIT 6000`);
-      const todos = (r?.results?.bindings || []).filter((b) => !b.gk).map((b) => ({ qid: qid(b.p.value), nome: b.pLabel.value, img: b.img ? decodeURIComponent(b.img.value.split("/Special:FilePath/").pop()) : null }));
+      if (!r) return; // a consulta falhou: nada muda
+      const todos = (r.results?.bindings || []).filter((b) => !b.gk).map((b) => ({ qid: qid(b.p.value), nome: b.pLabel.value, img: b.img ? decodeURIComponent(b.img.value.split("/Special:FilePath/").pop()) : null }));
       const w = pelaWikipedia(todos, texto);
-      if (w) { const d = lista.find((x) => x.qid === w.qid); e = { ...w, gols: d?.gols ?? null, jogos: d?.jogos || null, de: d?.de ?? null, ate: d?.ate ?? null, via: "wikipedia" }; }
+      // só vale quem tem 50 gols ou mais registrados no clube (a Wikipédia cita fundadores e pioneiros perto dessas frases)
+      // e ninguém pode ter mais gols registrados no clube (Alcántara, 142, não é "o maior" se Samitier tem 333 registrados)
+      const d = w && lista.find((x) => x.qid === w.qid);
+      const maisGols = Math.max(0, ...lista.filter((x) => !x.goleiro && x.jogos >= 1 && x.jogos <= 1000 && x.gols <= x.jogos * 1.8).map((x) => x.gols));
+      if (d && d.gols >= 50 && d.gols >= maisGols) {
+        const sao = d.jogos >= 1 && d.jogos <= 1000 && d.gols <= d.jogos * 1.8; // números só se forem possíveis
+        e = { ...w, gols: d.gols, jogos: sao ? d.jogos : null, de: d.de ?? null, ate: d.ate ?? null, via: "wikipedia" };
+      }
     }
     if (!e) { sem++; if (out.clubes[c.id]?.auto) delete out.clubes[c.id]; return; }
     const sob = norm(e.nome).split(" ").filter((w) => w.length >= 3).pop();
