@@ -1,0 +1,48 @@
+# © 2026 Alan Evangelista De Souza Martins · A.E.S.M (AlanSouzaDev7). Todos os direitos reservados. Autor: Alan Evangelista De Souza Martins (A.E.S.M).
+# Marca d'água de autoria: Alan Evangelista De Souza Martins · A.E.S.M · assinatura c0cf09974c · Entre Linhas
+# Entre Linhas — pessoas das ligas de fora: técnico atual de cada clube (com a carreira), fotos de licença livre dos
+# jogadores (só quando clube, nome e idade conferem com o elenco da ESPN) e o ídolo eterno (maior artilheiro registrado
+# no Wikidata, conferido no artigo do clube na Wikipédia). Fontes públicas e gratuitas: Wikidata (CC0), Wikipédia e
+# Wikimedia Commons. Toda segunda-feira e quando o dono mandar (botão "Run workflow"). Cada robô tem tempo máximo:
+# estourou, grava o que já conferiu e o resto fica para a próxima.
+name: Pessoas das ligas de fora
+
+on:
+  schedule:
+    - cron: "17 6 * * 1"
+  workflow_dispatch:
+
+permissions: {}
+
+concurrency:
+  group: pessoas
+  cancel-in-progress: false
+
+jobs:
+  pessoas:
+    runs-on: ubuntu-latest
+    timeout-minutes: 75
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: "22"
+      - name: Técnicos e fotos dos jogadores (Wikidata e Commons)
+        timeout-minutes: 45
+        continue-on-error: true
+        run: LIMITE_MIN=40 node scripts/pessoas-wikidata.mjs
+      - name: Ídolo eterno de cada clube (Wikidata, conferido na Wikipédia)
+        timeout-minutes: 25
+        continue-on-error: true
+        run: LIMITE_MIN=20 node scripts/idolos-wikidata.mjs
+      - name: Guardar no repositório
+        if: always()
+        run: |
+          git config user.name "cazestats-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add dados/pessoas dados/pessoas-mundo.json dados/tecnicos-mundo.json dados/idolos-mundo.json dados/ligas/idolos-*.json
+          if git diff --cached --quiet; then echo "Nada novo."; exit 0; fi
+          git commit -m "Pessoas das ligas de fora ($(date '+%d/%m %H:%M'))"
+          for i in 1 2 3; do git pull --rebase -X theirs origin main && git push && break; sleep 5; done

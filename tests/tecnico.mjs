@@ -189,5 +189,30 @@ console.log("\n== competições (Cruzeiro)");
   caso("\"como está o <jogador>?\" fala do jogador (não é \"tudo bem?\")", r8.intencao === "jogador", r8.texto.slice(0, 80));
   caso("\"tudo bem?\" continua sendo conversa", T.responde("tudo bem?", D).intencao === "papo");
 }
+/* técnico de um clube de fora (dados/tecnicos-mundo.json) e a personalidade do time dele (só números das súmulas) */
+{
+  console.log("\n== arsenal (liga de fora)");
+  globalThis.TECNICOS_MUNDO = json("dados/tecnicos-mundo.json");
+  const Tm = T.tecnicoDe("arsenal"), M = globalThis.TECNICOS_MUNDO.tecnicos.arsenal;
+  caso("técnico do mundo: nome, fonte e foto do Commons", Tm?.mundo && Tm.nome === M.nome && Tm.slug === T._norm(M.nome).trim().replace(/\s+/g, "-") && (!M.foto || /^https:\/\//.test(Tm.foto.src)), JSON.stringify(Tm).slice(0, 120));
+  caso("saudação na língua do técnico", T.saudacao({ mundo: true, pais: "Espanha" }) === "¡Vamos" && T.saudacao({ mundo: true, pais: "Itália" }) === "Forza" && T.saudacao({ nome: "BR" }) === "");
+  const L = json("dados/ligas/premier-league.json"), ej = json("dados/escalacoes-jogos/arsenal.json");
+  const sq = json("dados/ligas/site-premier-league.json").squads.arsenal || [];
+  const porId = Object.fromEntries(L.jogos.filter((j) => j.estado === "post").map((j) => [String(j.id), j]));
+  const jogos = Object.entries(ej).filter(([jid]) => porId[jid]).map(([jid, e]) => { const j = porId[jid], casa = j.casa.id === "359";
+    return { id: jid, date: j.data, gf: casa ? j.casa.gols : j.fora.gols, gc: casa ? j.fora.gols : j.casa.gols, f: e.f, xi: e.xi, entraram: e.entraram || [] }; }).sort((a, b) => a.date.localeCompare(b.date));
+  const elenco = sq.map(([n, nome, pos, idade, pid]) => ({ id: String(pid), nome, pos, idade }));
+  const P = T.perfilDe(jogos, Tm, elenco);
+  caso("personalidade sai das súmulas: estilo, esquema, rodízio e jovens", P && P.jogos === jogos.length && /gols marcados/.test(P.frases[0]) && /esquema preferido/.test(P.frases.join(" ")) && /troca/.test(P.frases.join(" ")), P?.frases.join(" ").slice(0, 160));
+  const gfC = jogos.reduce((t, j) => t + j.gf, 0) / jogos.length;
+  caso("estilo bate com a conta à parte", P.frases[0].includes(gfC.toFixed(1).replace(".", ",")), `${gfC} | ${P.frases[0]}`);
+  const Dm = { clube: { id: "arsenal", name: "Arsenal", fora: true }, tecnico: Tm, perfil: P, jogos, elenco, artilheiros: [], titulos: [] };
+  const e1 = T.responde("Qual é o estilo do técnico?", Dm, { turnos: [] });
+  caso("pergunta de estilo responde com a personalidade", e1.intencao === "estilo" && e1.texto.includes(M.nome) && e1.texto.includes(P.esquema), e1.texto.slice(0, 160));
+  const e2 = T.responde("Quem é o técnico?", Dm, { turnos: [] });
+  caso("técnico de fora: fonte Wikidata e link para o perfil", e2.texto.includes(M.nome) && e2.links.some(([r, u]) => r === "Fonte: Wikidata" && /wikidata/.test(u)) && e2.links.some(([r, u]) => r === "Perfil do técnico" && u === `#/tecnico/${Tm.slug}`), JSON.stringify(e2.links));
+  const e3 = T.responde("Você é o técnico de verdade?", Dm, { turnos: [] });
+  caso("continua em terceira pessoa: não é o técnico de verdade", e3.intencao === "quem-sou" && /Não sou o/.test(e3.texto), e3.texto.slice(0, 90));
+}
 console.log(falhas ? `\n${falhas} FALHA(S)` : "\nTudo certo");
 process.exit(falhas ? 1 : 0);

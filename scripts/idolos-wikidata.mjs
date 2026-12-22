@@ -1,4 +1,5 @@
 /* © 2026 Alan Evangelista De Souza Martins · A.E.S.M (AlanSouzaDev7). Todos os direitos reservados. Autor: Alan Evangelista De Souza Martins (A.E.S.M). */
+/* Marca d'água de autoria: Alan Evangelista De Souza Martins · A.E.S.M · assinatura 220347c597 · Entre Linhas */
 /* ==========================================================================
    Entre Linhas — ídolo eterno dos clubes de fora do Brasil (dados/idolos-mundo.json)
    Critério, sempre o mesmo e dito na tela: o MAIOR ARTILHEIRO da história do clube registrado no Wikidata (passagens
@@ -140,7 +141,7 @@ else if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(impo
       const ii = pg.imageinfo?.[0]; if (!ii?.thumburl) continue;
       const md = ii.extmetadata || {}, lic = md.LicenseShortName?.value || "";
       if (!lic || /fair use|non-free/i.test(lic)) continue;
-      const autor = String(md.Artist?.value || "").replace(/<[^>]+>/g, "").replace(/\s+/g, " ").trim().slice(0, 120) || "autor no Commons";
+      const autor = String(md.Artist?.value || "").replace(/<[^>]+>/g, "").replace(/&amp;/g, "&").replace(/&quot;/g, '"').replace(/&#0?39;|&apos;/g, "'").replace(/&lt;/g, "<").replace(/&gt;/g, ">").replace(/\s+/g, " ").trim().slice(0, 120) || "autor no Commons";
       const nome = (norma[pg.title] || pg.title).replace(/^File:/, "");
       for (const cid of fotos.get(nome) || fotos.get(nome.replace(/ /g, "_")) || []) out.clubes[cid].foto = { url: ii.thumburl.split("?")[0], autor, licenca: lic, pagina: ii.descriptionurl };
     }
