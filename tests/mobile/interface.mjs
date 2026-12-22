@@ -43,7 +43,7 @@ for (const [nome, w, h, tema] of combinacoes) {
       const botoes = [...document.querySelectorAll("button, [role=button], .tab, .chip")].filter((el) => visivel(el) && !el.closest("[hidden], [aria-hidden=true], .sr-only, .ticker, .mu-trilho, .cp-bar") && !(el.closest("details:not([open])") && !el.closest("summary")));
       const fora = [], pequenos = [], baixos = [], cobertos = [];
       const nomeDe = (el) => (el.getAttribute("aria-label") || el.textContent || el.className || el.tagName).trim().replace(/\s+/g, " ").slice(0, 40);
-      const cab = document.querySelector(".header")?.getBoundingClientRect().bottom || 0, bn = document.querySelector(".bottom-nav"), rodape = bn && getComputedStyle(bn).display !== "none" ? bn.getBoundingClientRect().top : H; // a barra de baixo aparece até o tablet
+      const cab = document.querySelector(".header")?.getBoundingClientRect().bottom || 0, bn = document.querySelector(".bottom-nav"), rodape = bn && getComputedStyle(bn).display !== "none" ? bn.getBoundingClientRect().top : H; // a barra de baixo aparece também no tablet
       for (const el of botoes) {
         const q = el.getBoundingClientRect();
         if (!roladores(el) && (q.left < -1 || q.right > W + 1)) fora.push(nomeDe(el));
