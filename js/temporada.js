@@ -20,9 +20,12 @@
   const carrega = () => (dados ? Promise.resolve(dados) : DADOS.carrega(`temporadas/${ANO}`).then((d) => (dados = d?.jogos?.length ? d : null)));
 
   const lado = (id) => { const c = clube(id); return c ? `${crest(c, 28)}<span>${esc(c.abbr)}</span>` : `<span>${esc(id)}</span>`; };
-  // dia e hora só aparecem quando a CBF confirma; antes disso, o dia da rodada é só a previsão
-  const quando = (j) => (j.gols ? "" : j.hora ? `${dia(j.data)} · ${j.hora}` : "a definir");
-  const jogo = (j) => `<li class="tp-jogo"><span class="tp-l">${lado(j.casa)}</span><b>${j.gols ? `${j.gols[0]}–${j.gols[1]}` : "x"}</b><span class="tp-l">${lado(j.fora)}</span><small>${esc(quando(j))}${j.local ? ` · ${esc(window.RESUMO ? RESUMO.nomeEstadio(j.local) : j.local)}` : ""}</small></li>`;
+  // dia e hora só aparecem quando a CBF confirma; antes disso, "a definir"
+  // no molde das listas de jogos do site: quando à esquerda, os times empilhados, o placar de cada um à direita
+  const time = (id) => { const c = clube(id); return `<span class="cp-t">${c ? crest(c, 24) : ""}<b>${esc(c ? c.name || c.abbr : id)}</b></span>`; };
+  const jogo = (j) => `<li class="cp-j cp-j2 tp-jogo ${j.gols ? "post" : "pre"}"><span class="cp-j-q">${j.gols ? "<small>Fim</small>" : j.hora ? `<b>${esc(dm(j.data))}</b><small>${esc(j.hora)}</small>` : "<small>a definir</small>"}</span>
+    <span class="cp-j-ts">${time(j.casa)}${time(j.fora)}</span><span class="cp-j-pl"><b>${j.gols ? j.gols[0] : ""}</b><b>${j.gols ? j.gols[1] : ""}</b></span>
+    ${j.local ? `<small class="cp-j-l">${esc(window.RESUMO ? RESUMO.nomeEstadio(j.local) : j.local)}</small>` : ""}</li>`;
   const atual = (d) => d.jogos.find((j) => j.estado !== "post")?.rodada || 38;
   function blocoRodada(d) {
     const r = rodada || atual(d), js = d.jogos.filter((j) => j.rodada === r);
@@ -30,7 +33,7 @@
     return `<div class="round-nav"><button type="button" data-tp-r="${r - 1}" ${r > 1 ? "" : "disabled"} aria-label="Rodada anterior">‹</button>
         <div aria-live="polite"><b>${r}ª rodada</b><small>a partir de ${dia(js[0].data)}</small></div>
         <button type="button" data-tp-r="${r + 1}" ${r < 38 ? "" : "disabled"} aria-label="Próxima rodada">›</button></div>
-      ${pausa ? `<p class="tp-nota">Volta depois da pausa para a ${esc(d.pausa.motivo)}.</p>` : ""}<ul class="tp-lista">${js.map(jogo).join("")}</ul>`;
+      ${pausa ? `<p class="tp-nota">Volta depois da pausa para a ${esc(d.pausa.motivo)}.</p>` : ""}<ul class="cp-jogos tp-lista">${js.map(jogo).join("")}</ul>`;
   }
   const grade = (ids, marca, rot) => `<ul class="tp-clubes">${ids.map((id) => { const c = clube(id), h = link(id); if (!c) return ""; const t = `${crest(c, 34)}<span>${esc(c.abbr)}</span>${marca.includes(id) ? `<em>${rot}</em>` : ""}`; return `<li>${h ? `<a href="${h}">${t}</a>` : t}</li>`; }).join("")}</ul>`;
 
@@ -45,7 +48,7 @@
   }
   const page = () => `<div class="page-head"><div><div class="eyebrow">Próxima temporada</div><h1>Brasileirão ${ANO}</h1><p>As 38 rodadas, as datas e os clubes das Séries A e B.</p></div></div><div data-temporada><div class="card"><div class="empty" style="padding:40px">Carregando a tabela…</div></div></div>`;
   /* página inicial: só entre o fim de um campeonato e a 1ª rodada do seguinte */
-  const cartao = () => (window.PD.encerrado() && hojeBR() < `${ANO}-01-29` ? `<div class="card" data-temporada-inicio><div class="card-h">Brasileirão ${ANO}</div><ul class="tp-lista" aria-hidden="true">${'<li class="tp-jogo tp-espera"></li>'.repeat(10)}</ul></div>` : "");
+  const cartao = () => (window.PD.encerrado() && hojeBR() < `${ANO}-01-29` ? `<div class="card" data-temporada-inicio><div class="card-h">Brasileirão ${ANO}</div><ul class="cp-jogos tp-lista" aria-hidden="true">${'<li class="tp-jogo tp-espera"></li>'.repeat(10)}</ul></div>` : "");
   function mount(view) {
     const el = view.querySelector("[data-temporada]:not([data-ok])"), ini = view.querySelector("[data-temporada-inicio]:not([data-ok])");
     if (el) { el.dataset.ok = "1"; carrega().then((d) => { if (!el.isConnected) return; if (d) pinta(el, d); else el.innerHTML = `<div class="card"><div class="empty" style="padding:40px">A tabela não carregou agora. Tente de novo em instantes.</div></div>`; }); }
@@ -55,7 +58,7 @@
         if (!d) ini.hidden = true;
         if (!d || !ini.isConnected) return;
         const comecou = hojeBR() >= d.inicio;
-        ini.innerHTML = `<div class="card-h">Brasileirão ${ANO} ${comecou ? "começou" : `começa em ${dm(d.inicio)}`} <small><a href="#/brasileirao-${ANO}">tabela completa ›</a></small></div><ul class="tp-lista">${d.jogos.filter((j) => j.rodada === 1).map(jogo).join("")}</ul>`;
+        ini.innerHTML = `<div class="card-h">Brasileirão ${ANO} ${comecou ? "começou" : `começa em ${dm(d.inicio)}`} <small><a href="#/brasileirao-${ANO}">tabela completa ›</a></small></div><ul class="cp-jogos tp-lista">${d.jogos.filter((j) => j.rodada === 1).map(jogo).join("")}</ul>`;
       });
     }
   }

@@ -227,17 +227,20 @@
   const MES = ["jan", "fev", "mar", "abr", "mai", "jun", "jul", "ago", "set", "out", "nov", "dez"];
   const dataLonga = (iso) => `${WD[new Date(`${iso}T12:00:00-03:00`).getDay()]}, ${iso.slice(8, 10)} ${MES[+iso.slice(5, 7) - 1]}`;
   const dm = (iso) => `${iso.slice(8, 10)}/${iso.slice(5, 7)}`;
+  /* linha de jogo no molde da lista da página inicial: quando à esquerda, os dois times um embaixo do outro, o placar
+     de cada um à direita; fase e estádio numa linha miúda embaixo. O placar (ou o horário) abre o jogo; o nome, o clube. */
   function linhaJogo(id, j, opts = {}) {
-    const fim = j.estado === "post", vivo = j.estado === "in", pc = j.casa.pen != null && j.fora.pen != null;
-    const meio = fim || vivo ? `<b class="cp-placar${vivo ? " vivo" : ""}">${j.casa.gols ?? "–"}<i>×</i>${j.fora.gols ?? "–"}</b>${pc ? `<small>pên. ${j.casa.pen}–${j.fora.pen}</small>` : vivo ? `<small class="vivo">● ${esc(j.relogio || "ao vivo")}</small>` : ""}`
-      : `<b class="cp-hora">${j.hora || "a definir"}</b>`;
+    const fim = j.estado === "post", vivo = j.estado === "in", pc = j.casa.pen != null && j.fora.pen != null, comGols = fim || vivo;
     const ven = (t) => (fim && ((j.casa.gols !== j.fora.gols && t.gols === Math.max(j.casa.gols, j.fora.gols)) || (pc && t.pen === Math.max(j.casa.pen, j.fora.pen))) ? " ven" : "");
-    return `<li class="cp-j ${j.estado}">
-      <span class="cp-j-q">${opts.data ? `<b>${dm(j.data)}</b>` : ""}<small>${mundo(id) && j.rodada ? esc(rotulo(dadosDe(id), j.rodada)) : esc(j.faseNome)}${j.grupo ? ` · ${esc(j.grupo)}` : ""}</small></span>
-      <a class="cp-t casa${ven(j.casa)}" href="${linkT(id, j.casa)}"><b>${nomeT(j.casa)}</b>${escudo(j.casa)}</a>
-      <a class="cp-meio" href="#/copa/${id}/jogo/${encodeURIComponent(j.id)}" aria-label="Ver o jogo ${esc(j.casa.nome)} x ${esc(j.fora.nome)}">${meio}</a>
-      <a class="cp-t fora${ven(j.fora)}" href="${linkT(id, j.fora)}">${escudo(j.fora)}<b>${nomeT(j.fora)}</b></a>
-      <span class="cp-j-l">${esc(RESUMO.nomeEstadio(j.local))}</span></li>`;
+    const quando = vivo ? `<b class="vivo">${esc(j.relogio || "ao vivo")}</b>` : fim ? `${opts.data ? `<b>${dm(j.data)}</b>` : ""}<small>Fim</small>`
+      : `${opts.data ? `<b>${dm(j.data)}</b>` : ""}<${opts.data ? "small" : "b"}>${j.hora || "a definir"}</${opts.data ? "small" : "b"}>`;
+    const gol = (t) => `<b class="${(ven(t) + (vivo ? " vivo" : "")).trim()}">${comGols ? t.gols ?? "–" : ""}${pc ? `<small>(${t.pen})</small>` : ""}</b>`;
+    const info = [mundo(id) && j.rodada ? rotulo(dadosDe(id), j.rodada) : j.faseNome, j.grupo, RESUMO.nomeEstadio(j.local)].filter(Boolean).map(esc).join(" · ");
+    return `<li class="cp-j cp-j2 ${j.estado}">
+      <a class="cp-j-q" href="#/copa/${id}/jogo/${encodeURIComponent(j.id)}" aria-label="Ver o jogo ${esc(j.casa.nome)} x ${esc(j.fora.nome)}">${quando}</a>
+      <span class="cp-j-ts"><a class="cp-t casa${ven(j.casa)}" href="${linkT(id, j.casa)}">${escudo(j.casa)}<b>${nomeT(j.casa)}</b></a><a class="cp-t fora${ven(j.fora)}" href="${linkT(id, j.fora)}">${escudo(j.fora)}<b>${nomeT(j.fora)}</b></a></span>
+      <a class="cp-meio cp-j-pl" href="#/copa/${id}/jogo/${encodeURIComponent(j.id)}" tabindex="-1" aria-hidden="true">${gol(j.casa)}${gol(j.fora)}</a>
+      ${info ? `<small class="cp-j-l">${info}</small>` : ""}</li>`;
   }
   function listaPorData(id, jogos, vazio = "Sem jogos.") {
     if (!jogos.length) return `<div class="empty" style="padding:24px">${vazio}</div>`;
@@ -475,13 +478,13 @@
     let dia = "", k = 0, h = "";
     for (const j of vis) { if (j.data !== dia) { dia = j.data; h += `<div class="day-h">${diaNome(dia)}</div>`; } h += linhaRodada(id, j, k++, favs); }
     const tab = (v, rot, curto, q) => `<button type="button" class="tab ${f === v ? "on" : ""}" data-cp-filtro="${v}">${curto ? `<span class="l-long">${rot}</span><span class="l-short">${curto}</span>` : rot}${q != null ? ` (${q})` : ""}</button>`;
-    const pais = C[id].mundo ? C[id].paisNome.toUpperCase() : "BRASIL";
+    const pais = C[id].mundo ? C[id].paisNome : "Brasil";
     return `<div class="card cp-rodada"><div class="round-nav">
         <button type="button" data-cp-fase="${rods[i - 1] ?? ""}" ${i > 0 ? "" : "disabled"} aria-label="Rodada anterior">‹</button>
         <div><b>${esc(rotulo(D, r))}</b><small>${esc(C[id].longo)} ${temporada(D)}${n.ft ? ` · <a href="#/copa/${id}/resumo/${r}">Resumo da rodada</a>` : ""}</small></div>
         <button type="button" data-cp-fase="${rods[i + 1] ?? ""}" ${i < rods.length - 1 ? "" : "disabled"} aria-label="Próxima rodada">›</button></div>
       <div class="tabs" data-tabs><span class="tab-ink"></span>${tab("all", "Todos")}${tab("ft", "Encerrados", "Fim", n.ft)}${tab("ns", "A disputar", "A jogar", n.ns)}${tab("fav", `${GFX.icone("estrela", 13)} Favoritos`)}</div>
-      <div class="league-h">${emblema(id, 20)}<span>${esc(pais)}: ${esc(C[id].nome)} <small>· ${esc(rotulo(D, r))}</small></span><a href="#/copa/${id}/classificacao">Tabela ›</a></div>
+      <div class="league-h">${emblema(id, 36)}<span class="lh-t"><b>${esc(C[id].nome)}</b><small>${mundo(id) ? MUNDO.bandeira(C[id].pais, 14) : GFX.flagBR} ${esc(pais)} · ${esc(rotulo(D, r))}</small></span><a href="#/copa/${id}/classificacao">Tabela ›</a></div>
       <div class="cp-lista-rodada">${h || `<div class="empty">Nenhuma partida neste filtro.</div>`}</div>
       <div class="source">Horários de Brasília · jogos, resultados e tabela: ${fonteDe(D)}</div></div>`;
   }
@@ -639,8 +642,14 @@
   function artilharia(id, D, n) {
     const L = D.artilharia.slice(0, n);
     if (!L.length) return `<div class="empty" style="padding:20px">Ainda sem gols.</div>`;
-    const max = L[0].gols;
-    return `<ul class="squad-list cp-art">${L.map((a, i) => `<li><span class="n">${i + 1}º</span>${escudo({ clube: a.clube, nome: a.timeNome, logo: a.logo }, 30)}<div style="flex:1;min-width:0"><b>${esc(a.nome)}</b><small class="sl-sub">${esc(a.clube && byId[a.clube] ? byId[a.clube].abbr : a.timeNome || "")}${a.jogos ? ` · ${a.jogos} jogo${a.jogos > 1 ? "s" : ""} com gol` : ""}${a.pen ? ` · ${a.pen} de pênalti` : ""}</small><div class="bar" style="height:5px;margin-top:5px"><i style="width:100%;transform:scaleX(${(a.gols / max).toFixed(3)});transform-origin:left;background:var(--accent)"></i></div></div><b class="goals">${a.gols}</b></li>`).join("")}</ul>${botaoArte(id)}`;
+    // no molde de "destaques": posição, rosto (foto da ESPN, com o escudo no canto), nome e clube, gols num selo
+    const rosto = (a) => {
+      const cor = a.clube && byId[a.clube] ? display(byId[a.clube]) : "var(--surface-3)", ini = String(a.nome || "").split(" ").filter(Boolean).slice(0, 2).map((p) => p[0]).join("");
+      const urls = a.atleta ? GFX.fotosJogador(a.clube, String(a.atleta)) : [];
+      return `<span class="art-rosto" style="--club:${cor};color:#fff"><b>${esc(ini)}</b>${GFX.imgReserva(urls, "")}<i>${escudo({ clube: a.clube, nome: a.timeNome, logo: a.logo }, 18)}</i></span>`;
+    };
+    const selo = (a) => (a.clube && byId[a.clube] ? `--club:${display(byId[a.clube])};--club-on:${onColor(display(byId[a.clube]))}` : "--club:var(--accent);--club-on:#fff");
+    return `<ul class="squad-list cp-art art-lista">${L.map((a, i) => `<li><span class="n">${i + 1}</span>${rosto(a)}<div class="art-nm"><b>${esc(a.nome)}</b><small>${esc(a.clube && byId[a.clube] ? byId[a.clube].name : a.timeNome || "")}${a.jogos ? ` · ${a.jogos} jogo${a.jogos > 1 ? "s" : ""} com gol` : ""}${a.pen ? ` · ${a.pen} de pênalti` : ""}</small></div><b class="goals art-g" style="${selo(a)}" title="${a.gols} gols">${a.gols}</b></li>`).join("")}</ul>${botaoArte(id)}`;
   }
   function confronto(id, x) {
     const lado = (t, g, p) => `<a class="cp-c-t ${x.vencedor === t.id ? "ven" : x.vencedor ? "per" : ""}" href="${linkT(id, t)}">${escudo(t, 24)}<b>${nomeT(t)}</b><span>${g ?? ""}${p != null ? `<small>(${p})</small>` : ""}</span></a>`;

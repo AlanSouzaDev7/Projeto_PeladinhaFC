@@ -719,6 +719,13 @@
     return REAL.scorers.map(([name, c, gols], k) => ({ name, c, gols, pos: k + 1 })).filter((x) => x.c === cid).slice(0, n).map((x, k) => ({ ...x, rank: k + 1 }));
   }
   const scorerAttrs = (name, cid) => (scorerOf(name, cid) ? ` class="has-ficha" data-scorer="${SEG.esc(name)}|${cid}" tabindex="0" aria-label="Ficha de ${SEG.esc(name)}"` : "");
+  /* rosto do artilheiro: a foto (a guardada do clube ou a da ESPN) num círculo, com o escudo do clube no canto; sem foto,
+     as iniciais na cor do clube */
+  const idArt = (name, cid) => ((window.PLAYER_STATS?.artilheiros || []).find((x) => x.name === name && x.club === cid) || (window.PLAYER_STATS?.artilhariaClubes?.[cid] || []).find((x) => x.name === name))?.id;
+  function rostoArt(name, cid) {
+    const c = byId[cid], id = idArt(name, cid), urls = id ? GFX.fotosJogador(cid, String(id)) : [], ini = String(name).split(" ").filter(Boolean).slice(0, 2).map((p) => p[0]).join("");
+    return `<span class="art-rosto" style="--club:${display(c)};color:${onColor(display(c))}"><b>${SEG.esc(ini)}</b>${GFX.imgReserva(urls, "")}<i>${crest(c, 18)}</i></span>`;
+  }
   function scorersCard(limit = 10, clubId = null) {
     if (clubId) {
       const list = clubTop(clubId, limit), c = byId[clubId];
@@ -729,12 +736,12 @@
     }
     const geral = artilhariaGeral(), list = geral.slice(0, limit);
     if (!list.length) return "";
-    const max = geral[0][2];
     const validada = (window.PLAYER_STATS?.artilhariaValidacao?.ge || 0) > 0;
     return `<div class="card reveal" data-live="art"><div class="card-h">Artilharia <small>${geral.some((x) => x[4]) ? "ao vivo · " : ""}${validada ? "súmulas da ESPN, conferida com o ge" : SEG.esc(REAL.source)}</small></div>
-      <ul class="squad-list">${list.map(([name, cid, g, vivo, rolando], k) => {
+      <ul class="squad-list art-lista">${list.map(([name, cid, g, vivo, rolando], k) => {
         const ficha = scorerOf(name, cid);
-        return `<li${scorerAttrs(name, cid)}><span class="n">${k + 1}º</span>${crest(byId[cid], 36)}<div style="flex:1;min-width:0"><b>${SEG.esc(name)}</b>${golHoje(vivo, rolando)}<div class="bar" style="height:5px;margin-top:5px"><i data-w="${(g / max) * 100}" style="background:${display(byId[cid])}"></i></div></div><b class="goals">${g}</b>${ficha ? `<span class="sc-more" aria-hidden="true">›</span>` : ""}</li>`;
+        const c = byId[cid];
+        return `<li${scorerAttrs(name, cid)}><span class="n">${k + 1}</span>${rostoArt(name, cid)}<div class="art-nm"><b>${SEG.esc(name)}</b>${golHoje(vivo, rolando)}<small>${SEG.esc(c?.name || "")}</small></div><b class="goals art-g" style="--club:${display(c)};--club-on:${onColor(display(c))}" title="${g} gols">${g}</b>${ficha ? `<span class="sc-more" aria-hidden="true">›</span>` : ""}</li>`;
       }).join("")}</ul>${list.some(([n, c]) => scorerOf(n, c)) ? `<div class="source">Clique (ou toque) no jogador para ver a ficha; clique de novo para fechar</div>` : ""}${window.COMPARTILHAR && window.ARTE_ARTILHARIA ? `<div class="cp-wrap">${COMPARTILHAR.botao("artilharia", "brasileirao")}</div>` : ""}</div>`;
   }
   // arte da artilharia (js/arte-artilharia.js): os 5 primeiros da lista da página, com o id da ESPN de cada um
@@ -1035,7 +1042,7 @@
             <button class="tab ${state.filter === "ns" ? "on" : ""}" data-filter="ns"><span class="l-long">A disputar</span><span class="l-short">A jogar</span> (${counts.ns})</button>
             <button class="tab ${state.filter === "fav" ? "on" : ""}" data-filter="fav">★ Favoritos</button>
           </div>
-          <div class="league-h">${flagBR}<span>BRASIL: Série A <small>· ${round}ª rodada</small></span><a href="#/tabela">Tabela ›</a></div>
+          <div class="league-h">${window.TACAS ? TACAS.img("brasileirao", 36) : flagBR}<span class="lh-t"><b>Brasileirão Série A</b><small>${flagBR} Brasil · ${round}ª rodada</small></span><a href="#/tabela">Tabela ›</a></div>
           <div id="match-list">${groups.length ? groups.map((g) => `<div class="day-h">${dayName(g.date)}</div>${g.items.map((m) => matchRow(m, n++)).join("")}`).join("") : `<div class="empty">Nenhuma partida neste filtro.</div>`}</div>
           <div class="source">Jogos, resultados e tabela: ESPN</div>
         </div>
@@ -2749,17 +2756,28 @@
     const link = document.querySelector('.nav a[data-nav="clubes"]');
     if (!link || !window.LIGAS) return;
     const bt = document.createElement("button");
-    bt.type = "button"; bt.className = "nav-mais"; bt.setAttribute("aria-expanded", "false"); bt.setAttribute("aria-controls", "nav-clubes"); bt.setAttribute("aria-label", "Abrir o menu de clubes por liga");
+    bt.type = "button"; bt.className = "nav-mais"; bt.setAttribute("aria-expanded", "false"); bt.setAttribute("aria-controls", "nav-clubes"); bt.setAttribute("aria-label", "Abrir o menu de competições e clubes");
     bt.innerHTML = '<svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>';
     const painel = document.createElement("div");
     painel.id = "nav-clubes"; painel.className = "nav-clubes"; painel.hidden = true;
     link.after(bt, painel);
-    const grupos = () => gruposLigas("nav-");
+    /* três colunas: as principais competições (com a taça de cada uma), os clubes da Série A em escudos e os atalhos;
+       "Todos os clubes e ligas" abre a página com a sanfona de todos os países */
+    const PRINCIPAIS = [["brasileirao", "Brasileirão Série A", "#/"], ["libertadores", "Libertadores", "#/copa/libertadores"], ["copa-do-brasil", "Copa do Brasil", "#/copa/copa-do-brasil"],
+      ["sul-americana", "Sul-Americana", "#/copa/sul-americana"], ["champions-league", "Champions League", "#/copa/champions-league"], ["premier-league", "Premier League", "#/copa/premier-league"], ["laliga", "LaLiga", "#/copa/laliga"]];
+    const MAIS = [["grafico", "Tabela e classificação", "#/tabela"], ["troca", "Simulador da tabela", "#/simulador"], ["estrela", "Bolão", "#/bolao"], ["bola", "Bora pro jogo", "#/bora-pro-jogo"], ["relogio", "Jogos de hoje pelo mundo", "#/copa/mundo"]];
+    const megaMenu = () => {
+      const emb = (id) => (window.COPA ? COPA.emblema(id, 28) : "");
+      const comps = PRINCIPAIS.filter(([id]) => !/^(champions|premier|laliga)/.test(id) || window.MUNDO?.tem(id));
+      return `<div class="mm-col"><h3>Principais competições</h3><ul>${comps.map(([id, nome, href]) => `<li><a href="${href}">${emb(id)}<span>${nome}</span></a></li>`).join("")}</ul></div>
+        <div class="mm-col"><h3>Clubes da Série A</h3><div class="mm-escudos">${CLUBS.map((c) => `<a href="#/clube/${c.id}" title="${SEG.esc(c.name)}">${crest(c, 28)}<span>${SEG.esc(c.short || c.abbr)}</span></a>`).join("")}</div></div>
+        <div class="mm-col"><h3>Mais</h3><ul>${MAIS.map(([ic, nome, href]) => `<li><a href="${href}"><span class="mm-ic">${GFX.icone(ic, 18)}</span><span>${nome}</span></a></li>`).join("")}</ul>
+          <a class="mm-todos" href="#/clubes">Todos os clubes e ligas ›</a></div>`;
+    };
     const fecha = (foco) => { if (painel.hidden) return; painel.hidden = true; bt.setAttribute("aria-expanded", "false"); if (foco) bt.focus(); };
     bt.addEventListener("click", () => {
       if (!painel.hidden) return fecha();
-      painel.innerHTML = `${LIGAS.menu({ grupos: grupos(), padrao: ["nav-brasil"], chave: "placar:menu-clubes", compacto: true })}<a class="nav-cl-todos" href="#/clubes">Todos os clubes ›</a>`;
-      LIGAS.monta(painel);
+      painel.innerHTML = megaMenu();
       painel.hidden = false; bt.setAttribute("aria-expanded", "true");
       painel.querySelector("button, a")?.focus();
     });

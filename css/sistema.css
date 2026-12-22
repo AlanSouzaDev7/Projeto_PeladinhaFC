@@ -226,3 +226,69 @@ select:not([multiple]):not([size]):hover { border-color: color-mix(in srgb, var(
 .ident h1 { font-weight: 800; letter-spacing: -0.025em; }
 :is(.score, .sc-n, .hero-score, .placar, .kpi b, .cp-meio, .mh-placar) { font-variant-numeric: tabular-nums; }
 body { font-optical-sizing: auto; font-kerning: normal; }
+
+/* ---------- listas de jogos no mesmo molde em todo o site ----------
+   quando à esquerda (horário, "Fim" ou o minuto), os times um embaixo do outro e o placar de cada um à direita; sem
+   caixa em volta de cada jogo: a lista respira pelo espaço e acende a linha sob o mouse */
+.cp-jogos { gap: 2px; }
+.cp-j.cp-j2 { grid-template-columns: 58px minmax(0, 1fr) auto; grid-template-rows: auto; column-gap: 14px; row-gap: 2px; align-items: center; padding: 8px 10px; border-radius: 12px; background: transparent; border: 0; box-shadow: none; }
+.cp-j.cp-j2:hover { background: var(--surface-2); }
+.cp-j2 .cp-j-q { grid-row: 1 / span 2; display: grid; justify-items: center; align-content: center; gap: 2px; align-self: stretch; padding-right: 12px; border-right: 1px solid var(--line-soft); color: var(--text-2); text-decoration: none; font-variant-numeric: tabular-nums; }
+.cp-j2 .cp-j-q b { font: 600 13px var(--font); color: var(--text); }
+.cp-j2 .cp-j-q small { font: 500 11.5px var(--font); color: var(--text-3); }
+.cp-j2 .cp-j-q .vivo { color: var(--live); }
+.cp-j2 .cp-j-ts { display: grid; gap: 6px; min-width: 0; }
+.cp-j2 .cp-t, .cp-j2 .cp-t.casa { justify-content: flex-start; text-align: left; font: 600 14px var(--font); gap: 10px; }
+.cp-j2.post:has(.ven) .cp-t:not(.ven) b { color: var(--text-3); }
+.cp-j2 .cp-j-pl { display: grid; gap: 6px; justify-items: end; min-width: 28px; padding: 0 2px; background: none; }
+.cp-j2 .cp-j-pl b { font: 700 15px/22px var(--font); font-variant-numeric: tabular-nums; color: var(--text); }
+.cp-j2.post:has(.ven) .cp-j-pl b:not(.ven) { color: var(--text-3); }
+.cp-j2 .cp-j-pl b.vivo { color: var(--live); }
+.cp-j2 .cp-j-pl small { margin-left: 3px; font-size: 11px; color: var(--text-3); }
+.cp-j2 .cp-j-l { grid-column: 2 / -1; display: block; font: 500 11.5px var(--font); color: var(--text-3); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+@media (max-width: 760px) { .cp-j.cp-j2 { grid-template-columns: 52px minmax(0, 1fr) auto; column-gap: 10px; padding: 8px 6px; } .cp-j2 .cp-j-l { display: block; } }
+
+/* cabeçalho de cada grupo de jogos: a taça da competição, o nome em destaque e, embaixo, o país e a rodada */
+.league-h { gap: 12px; padding: 12px 16px; background: transparent; font: 600 13px var(--font); }
+.league-h > :is(img.taca, .cp-emb) { flex: none; width: 36px; height: 36px; }
+.league-h .lh-t { display: grid; gap: 2px; min-width: 0; }
+.league-h .lh-t b { font: 700 15px/1.2 var(--font); color: var(--text); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.league-h .lh-t small { display: flex; align-items: center; gap: 6px; font: 500 12.5px var(--font); color: var(--text-3); }
+.league-h .lh-t small :is(.flag, .mu-bd) { width: 16px; height: 12px; border-radius: 2px; }
+.league-h .lh-t small .mu-bd { width: 14px; height: 14px; border-radius: 50%; }
+.league-h a { font: 600 13px var(--font); }
+/* data do grupo: miúda, sem caixa-alta gritada */
+.day-h { padding: 10px 16px 4px; }
+
+/* artilharia no molde de "destaques": posição, rosto com o escudo, nome e clube, e os gols num selo na cor do clube */
+.art-lista li { gap: 12px; padding: 8px 16px; border-top: 0; }
+.art-lista .n { width: 18px; text-align: center; font: 600 13px var(--font); color: var(--text-3); }
+.art-rosto { position: relative; flex: none; display: grid; place-items: center; width: 40px; height: 40px; border-radius: 50%; background: var(--club); }
+.art-rosto > b { font: 700 14px var(--font); }
+.art-rosto > img { position: absolute; inset: 0; width: 100%; height: 100%; border-radius: 50%; object-fit: cover; object-position: 50% 15%; background: var(--surface-2); }
+.art-rosto > i { position: absolute; right: -4px; bottom: -3px; display: grid; place-items: center; width: 20px; height: 20px; border-radius: 50%; background: var(--surface); box-shadow: 0 0 0 2px var(--surface); }
+.art-rosto > i :is(img, svg) { width: 16px; height: 16px; }
+.art-nm { flex: 1; min-width: 0; display: grid; gap: 1px; }
+.art-nm b { font: 600 14px/1.25 var(--font); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.art-nm small { font: 500 12px var(--font); color: var(--text-3); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.art-lista .goals.art-g { display: grid; place-items: center; min-width: 34px; height: 30px; padding: 0 6px; border-radius: 8px; background: var(--club); color: var(--club-on, #fff); font: 800 15px var(--font); font-stretch: 100%; text-align: center; }
+
+/* ---------- menu de competições e clubes (cabeçalho, computador): três colunas ---------- */
+.nav-clubes { width: min(820px, calc(100vw - 48px)); max-height: min(78vh, 620px); padding: 20px 8px 16px; display: grid; grid-template-columns: 1.05fr 1.25fr 1fr; gap: 0 8px; }
+.nav-clubes[hidden] { display: none; }
+.mm-col { min-width: 0; padding: 0 12px; }
+.mm-col + .mm-col { border-left: 1px solid var(--line-soft); }
+.mm-col h3 { margin: 0 0 10px; padding: 0 8px; font: 700 14px var(--font); color: var(--text); }
+.mm-col ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 2px; }
+.mm-col li a { display: flex; align-items: center; gap: 12px; min-height: 40px; padding: 6px 8px; border-radius: var(--r-ctl); color: var(--text-2); font: 500 14px var(--font); text-decoration: none; }
+.mm-col li a:hover, .mm-col li a:focus-visible { background: var(--surface-2); color: var(--text); }
+.mm-col li a > :is(img, svg) { flex: none; width: 28px; height: 28px; }
+.mm-ic { flex: none; display: grid; place-items: center; width: 28px; height: 28px; border-radius: 8px; background: var(--surface-2); color: var(--text); }
+.mm-escudos { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 2px; }
+.mm-escudos a { display: grid; justify-items: center; gap: 4px; padding: 8px 2px 6px; border-radius: var(--r-ctl); color: var(--text-3); font: 600 11px/1 var(--font); text-decoration: none; }
+.mm-escudos a:hover, .mm-escudos a:focus-visible { background: var(--surface-2); color: var(--text); }
+.mm-escudos span { max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.mm-todos { display: inline-flex; align-items: center; min-height: 40px; margin: 10px 8px 0; color: var(--ink); font: 600 13.5px var(--font); }
+@media (max-width: 1100px) { .nav-clubes { grid-template-columns: 1fr 1.2fr; } .mm-col:nth-child(3) { grid-column: 1 / -1; border-left: 0; margin-top: 12px; padding-top: 12px; border-top: 1px solid var(--line-soft); } .mm-col:nth-child(3) ul { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.cp-j2 .cp-j-l { text-align: left; }
+.tp-espera { min-height: 58px; border-top: 0; border-radius: 12px; background: var(--surface-2); margin-bottom: 4px; }
