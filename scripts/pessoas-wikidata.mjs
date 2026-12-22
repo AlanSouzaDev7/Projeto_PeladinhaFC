@@ -138,7 +138,7 @@ for (let i = 0; i < arqs.length; i += 50) {
     const ii = pg.imageinfo?.[0]; if (!ii?.thumburl) continue;
     const md = ii.extmetadata || {}, lic = md.LicenseShortName?.value || "";
     if (!lic || /fair use|non-free/i.test(lic)) continue; // só licença livre
-    const autor = String(md.Artist?.value || "").replace(/<[^>]+>/g, "").replace(/&amp;/g, "&").replace(/&quot;/g, '"').replace(/&#0?39;|&apos;/g, "'").replace(/&lt;/g, "<").replace(/&gt;/g, ">").replace(/\s+/g, " ").trim().slice(0, 120) || "autor no Commons";
+    const autor = String(md.Artist?.value || "").replace(/<[^>]+>/g, "").replace(/&amp;/g, "&").replace(/&quot;/g, '"').replace(/&#0?39;|&apos;/g, "'").replace(/&lt;/g, "<").replace(/&gt;/g, ">").replace(/\s+/g, " ").trim().replace(/^(.+?)\s*\1$/, "$1").replace(/^(unknown( author)?|anonymous|anonyme|unbekannt|autor desconocido)$/i, "autor desconhecido").slice(0, 120) || "autor no Commons";
     const nome = (norma[pg.title] || pg.title).replace(/^File:/, "");
     const foto = { url: ii.thumburl.split("?")[0], autor, licenca: lic, pagina: ii.descriptionurl, fonte: "Wikimedia Commons" };
     for (const [tipo, chave] of fotosPendentes.get(nome) || fotosPendentes.get(nome.replace(/ /g, "_")) || []) {
