@@ -1,4 +1,5 @@
 /* © 2026 Alan Evangelista De Souza Martins · A.E.S.M (AlanSouzaDev7). Todos os direitos reservados. Autor: Alan Evangelista De Souza Martins (A.E.S.M). */
+/* Marca d'água de autoria: Alan Evangelista De Souza Martins · A.E.S.M · assinatura 8a79a811f3 · Entre Linhas */
 /* ==========================================================================
    Entre Linhas — índice da busca (dados/busca.json), refeito a cada montagem do site (scripts/montar-site.mjs)
    Clubes de todas as ligas de fora, jogadores de todos os elencos (ESPN) e técnicos (Brasil: js/tecnicos.js;

@@ -1,4 +1,5 @@
 /* © 2026 Alan Evangelista De Souza Martins · A.E.S.M (AlanSouzaDev7). Todos os direitos reservados. Autor: Alan Evangelista De Souza Martins (A.E.S.M). */
+/* Marca d'água de autoria: Alan Evangelista De Souza Martins · A.E.S.M · assinatura 6d39e6b723 · Entre Linhas */
 /* ==========================================================================
    Entre Linhas — jogadores e técnicos dos clubes de fora pelo Wikidata (fotos livres do Wikimedia Commons)
    Para cada clube das ligas de fora (js/identidades-mundo.js, com o código do Wikidata):

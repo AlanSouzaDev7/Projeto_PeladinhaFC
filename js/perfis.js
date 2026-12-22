@@ -1,4 +1,5 @@
 /* © 2026 Alan Evangelista De Souza Martins · A.E.S.M (AlanSouzaDev7). Todos os direitos reservados. Autor: Alan Evangelista De Souza Martins (A.E.S.M). */
+/* Marca d'água de autoria: Alan Evangelista De Souza Martins · A.E.S.M · assinatura e89b1c4425 · Entre Linhas */
 /* ==========================================================================
    Entre Linhas — perfis de quem joga e de quem treina em todas as ligas (window.PERFIS)
    · Jogador de fora (#/jogador/<código da ESPN>-<clube>): a "API" de cada jogador é a consulta que a página faz na
