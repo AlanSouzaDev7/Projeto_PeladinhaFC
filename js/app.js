@@ -2242,6 +2242,7 @@
     window.HERO_SCENES?.mount(view);
     window.GOALBUG?.mount(view);
     window.LINEUP?.mount(view);
+    if (state.route.page === "bora-pro-jogo") window.JOGADAS?.monta(view); // "Descreva a jogada" (js/jogadas.js)
     escudosEntram(view);
     if (state.route.page === "simulador") simBind(view);
     if (state.route.page === "jogador") JOGADOR.mount(view);

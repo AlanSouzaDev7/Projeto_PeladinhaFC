@@ -21,6 +21,7 @@ export const TETOS = {
   busca: { porHora: 3000, sql: "SELECT COALESCE(SUM(n), 0) AS n FROM buscas WHERE hora = ?1", desde: (t) => new Date(t).toISOString().slice(0, 13).replace(/[-T]/g, "") },
   alerta: { porHora: 300, sql: "SELECT COUNT(*) AS n FROM alertas WHERE criado > ?1", desde: (t) => t - 3600e3 },
   janela: { porHora: 400, sql: "SELECT COUNT(*) AS n FROM janela_elencos WHERE quando > ?1", desde: (t) => t - 3600e3 },
+  jogada: { porHora: 1500, sql: "SELECT COUNT(*) AS n FROM jogadas WHERE quando > ?1", desde: (t) => t - 3600e3 },
   voto: { porHora: 800, sql: "SELECT COUNT(*) AS n FROM torcida_votos WHERE quando > ?1", desde: (t) => t - 3600e3 },
 };
 export const CONTA_LINHAS_DIA = 3000; // uma pessoa de verdade grava algumas dezenas por dia

@@ -277,3 +277,14 @@ CREATE TABLE IF NOT EXISTS conta_trocas (
   foto    TEXT,
   expira  INTEGER NOT NULL
 );
+
+-- Entre Linhas — banco de jogadas do Bora pro jogo. Migração: worker/migracoes/014-jogadas.sql
+CREATE TABLE IF NOT EXISTS jogadas (
+  chave   TEXT    PRIMARY KEY,    -- SHA-256 do texto normalizado + clubes + formações + versão do motor
+  clube_a TEXT    NOT NULL,
+  clube_b TEXT    NOT NULL,
+  plano   TEXT    NOT NULL,       -- JSON validado: lado, posições (0 a 10), ações e desfecho
+  n       INTEGER NOT NULL DEFAULT 1,
+  quando  INTEGER NOT NULL
+);
+CREATE INDEX IF NOT EXISTS jogadas_quando ON jogadas (quando);

@@ -20,6 +20,7 @@
      GET /status                              saúde do sistema (worker/status.mjs)
      POST /visita, GET /painel                métricas anônimas e administração (worker/painel.mjs)
      POST /janela/elenco, GET /janela[/<clube>]  Mercado da torcida (worker/mercado-torcida.mjs)
+     GET/POST /jogadas/<chave>                jogadas descritas no Bora pro jogo, em códigos (worker/jogadas.mjs)
      POST /torcida/voto, GET /torcida/<jogo>  voz da torcida: quem vence e Craque do jogo (worker/torcida.mjs)
      /bolao/eu, /bolao/palpite, /bolao/ranking, /bolao/liga   bolão com ranking e ligas entre amigos (worker/bolao.mjs)
      GET /agenda/<clube>.ics                  agenda do favorito: calendário de jogos para assinar (worker/agenda.mjs)
@@ -40,6 +41,7 @@ import { entrar, entrarApp, trocaCodigo, usuarioDa, lerDados, gravarDados, sair,
 import { eu, gravaApelido, gravaPalpite, ranking, criaLiga, entraLiga, saiLiga, atualizaTotais, limpaTotais } from "./bolao.mjs";
 import { avisar, recentes, montaAvisos, enviaAvisos, limpaAvisos } from "./bolao-avisos.mjs";
 import { guardaElenco, rankingJanela, limpaJanela } from "./mercado-torcida.mjs";
+import { guardaJogada, jogadaComCache, limpaJogadas } from "./jogadas.mjs";
 import { vota, resultado as resultadoTorcida, limpaVotos } from "./torcida.mjs";
 import { status, batimento } from "./status.mjs";
 import { protege, desbloqueia, limpaBloqueios } from "./protecao.mjs";
@@ -363,6 +365,20 @@ const app = {
       const r = await rankingJanela(env, jn[1] || "");
       return r.erro ? json({ erro: r.erro }, r.status) : new Response(JSON.stringify({ ok: true, ...r, status: undefined }), { headers: { ...cors, "cache-control": "public, max-age=300" } });
     }
+    // jogadas descritas no Bora pro jogo: o plano em códigos, reaproveitado por quem pedir igual (worker/jogadas.mjs)
+    const jg = /^\/jogadas\/([0-9a-f]{32})$/.exec(path);
+    if (jg && req.method === "GET") {
+      if (!env.DB) return json({ erro: "banco não configurado" }, 503);
+      return jogadaComCache(env, jg[1], (r) => (r.erro ? json({ erro: r.erro }, r.status) : new Response(JSON.stringify({ ok: true, plano: r.plano, n: r.n }), { headers: { ...cors, "cache-control": "public, max-age=3600" } })));
+    }
+    if (jg && req.method === "POST") {
+      if (!env.DB) return json({ erro: "banco não configurado" }, 503);
+      if (+(req.headers.get("content-length") || 0) > 2048) return json({ erro: "pedido grande demais" }, 413);
+      const c = await cota("jogada");
+      if (!c.ok) return json({ erro: c.erro }, c.status);
+      const r = await guardaJogada(env, jg[1], (await req.text()).slice(0, 2049));
+      return r.erro ? json({ erro: r.erro }, r.status) : json({ ok: true });
+    }
     // voz da torcida: "quem vence?" e Craque do jogo (worker/torcida.mjs)
     if (path === "/torcida/voto" && req.method === "POST") {
       if (!env.DB) return json({ erro: "banco não configurado" }, 503);
@@ -487,7 +503,7 @@ const app = {
       return;
     }
     ctx.waitUntil(disparaRobo(env).then((r) => console.log("robô:", r)));
-    if (env.DB) ctx.waitUntil(Promise.all([limpaAntigos(env), limpaGols(env), limpaSessoes(env), limpaAvisos(env), limpaVotos(env), limpaJanela(env), limpaPainel(env), limpaBloqueios(env), limpaTotais(env)]));
+    if (env.DB) ctx.waitUntil(Promise.all([limpaAntigos(env), limpaGols(env), limpaSessoes(env), limpaAvisos(env), limpaVotos(env), limpaJanela(env), limpaJogadas(env), limpaPainel(env), limpaBloqueios(env), limpaTotais(env)]));
   },
 };
 

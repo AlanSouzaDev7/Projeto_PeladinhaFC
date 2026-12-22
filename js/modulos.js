@@ -23,7 +23,7 @@
     jogador: [...ELENCO, "perfis", ...CARTAO],
     tecnico: ["perfis"],
     copa: [...CENAS, "heatmap", "escolhe-clube", "confronto", "clube-liga", "mercado-torcida", ...CARTAO, ...DRONE],
-    "bora-pro-jogo": [...CENAS, ...ELENCO, ...CARTAO],
+    "bora-pro-jogo": [...CENAS, ...ELENCO, "jogadas", ...CARTAO],
     tabela: CARTAO,
     bolao: ["bolao", ...CARTAO],
     galeria: [...CENAS, "clubes-inglaterra", "hero-scenes-inglaterra", "clubes-espanha", "hero-scenes-espanha", "clubes-italia", "hero-scenes-italia", "clubes-alemanha", "hero-scenes-alemanha", "clubes-franca", "hero-scenes-franca", "clubes-portugal", "hero-scenes-portugal", "clubes-arabia", "hero-scenes-arabia", "clubes-eua", "hero-scenes-eua", "clubes-argentina", "hero-scenes-argentina", "clubes-acesso-mundo", "hero-scenes-acesso-mundo", "galeria"], // só na prévia (js/galeria.js)
