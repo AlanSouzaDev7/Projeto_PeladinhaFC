@@ -1,4 +1,5 @@
 # © 2026 Alan Evangelista De Souza Martins · A.E.S.M (AlanSouzaDev7). Todos os direitos reservados. Autor: Alan Evangelista De Souza Martins.
+# Marca d'água de autoria: Alan Evangelista De Souza Martins · A.E.S.M · assinatura 20f29ae5be · Entre Linhas
 """Entre Linhas — marca d'água de autoria no código-fonte (A.E.S.M).
 
 Em cada arquivo de código do projeto (JavaScript, CSS, HTML, Python, testes, robôs e o Worker):

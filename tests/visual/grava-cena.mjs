@@ -1,3 +1,4 @@
+/* Marca d'água de autoria: Alan Evangelista De Souza Martins · A.E.S.M · assinatura 8071f55ad4 · Entre Linhas */
 import { chromium } from "playwright";
 import fs from "node:fs";
 /* grava a abertura de um clube em 12 quadros (para conferir a cena): node tests/visual/grava-cena.mjs <clube> <pasta> [largura] */

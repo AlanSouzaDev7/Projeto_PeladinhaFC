@@ -1,3 +1,4 @@
+/* Marca d'água de autoria: Alan Evangelista De Souza Martins · A.E.S.M · assinatura 08258715a6 · Entre Linhas */
 import { chromium } from "playwright";
 const b = await chromium.launch({ channel: "chrome", args: ["--enable-gpu", "--ignore-gpu-blocklist"] }).catch(() => chromium.launch());
 for (const [nome, q] of [["com mescla", ""], ["sem mescla", "?semmescla"]]) for (const w of [1366, 390]) {
