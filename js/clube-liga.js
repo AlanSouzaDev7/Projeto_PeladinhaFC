@@ -1,4 +1,5 @@
-/* © 2026 Alan Evangelista de Souza Martins (AlanSouzaDev7). Todos os direitos reservados. Autor: Alan Evangelista de Souza Martins. Uso, cópia ou redistribuição só com autorização do autor (veja LICENSE). */
+/* © 2026 Alan Evangelista De Souza Martins · A.E.S.M (AlanSouzaDev7). Todos os direitos reservados. Autor: Alan Evangelista De Souza Martins (A.E.S.M). Uso, cópia ou redistribuição só com autorização do autor (veja LICENSE). */
+/* Marca d'água de autoria: Alan Evangelista De Souza Martins · A.E.S.M · assinatura a7114ed7fc · Entre Linhas */
 /* ==========================================================================
    Entre Linhas — abas da página do clube nas ligas (#/copa/serie-b/clube/<id>/<aba>)
    As mesmas da Série A, tiradas do que a fonte cobre na Série B: jogos, gols e cartões de cada partida (ESPN) e a

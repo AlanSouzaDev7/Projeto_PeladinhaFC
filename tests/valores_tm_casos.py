@@ -1,4 +1,5 @@
-# © 2026 Alan Evangelista de Souza Martins (AlanSouzaDev7). Todos os direitos reservados. Autor: Alan Evangelista de Souza Martins.
+# © 2026 Alan Evangelista De Souza Martins · A.E.S.M (AlanSouzaDev7). Todos os direitos reservados. Autor: Alan Evangelista De Souza Martins (A.E.S.M).
+# Marca d'água de autoria: Alan Evangelista De Souza Martins · A.E.S.M · assinatura 4607d7f772 · Entre Linhas
 """Monitor de valores do Transfermarkt (server/valores_tm.py) sem rede, com casos reais do conjunto transfermarkt-datasets.
 Uso: python -X utf8 tests/valores_tm_casos.py"""
 import sys

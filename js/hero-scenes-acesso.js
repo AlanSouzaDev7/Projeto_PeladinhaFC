@@ -1,4 +1,5 @@
-/* © 2026 Alan Evangelista de Souza Martins (AlanSouzaDev7). Autor: Alan Evangelista de Souza Martins. Todos os direitos reservados. Uso, cópia ou redistribuição só com autorização do autor (veja LICENSE). */
+/* © 2026 Alan Evangelista De Souza Martins · A.E.S.M (AlanSouzaDev7). Autor: Alan Evangelista De Souza Martins (A.E.S.M). Todos os direitos reservados. Uso, cópia ou redistribuição só com autorização do autor (veja LICENSE). */
+/* Marca d'água de autoria: Alan Evangelista De Souza Martins · A.E.S.M · assinatura a965a85d61 · Entre Linhas */
 /* ==========================================================================
    Entre Linhas — cenas de abertura dos clubes da Série B e dos que sobem para a Série A (2027)
    Mesma linguagem das cenas da Série A (js/hero-scenes-clubes.js): céu em camadas, paralaxe, partículas e o mascote

@@ -1,4 +1,5 @@
-/* © 2026 Alan Evangelista de Souza Martins (AlanSouzaDev7). Todos os direitos reservados. Autor: Alan Evangelista de Souza Martins. Uso, cópia ou redistribuição só com autorização do autor (veja LICENSE). */
+/* © 2026 Alan Evangelista De Souza Martins · A.E.S.M (AlanSouzaDev7). Todos os direitos reservados. Autor: Alan Evangelista De Souza Martins (A.E.S.M). Uso, cópia ou redistribuição só com autorização do autor (veja LICENSE). */
+/* Marca d'água de autoria: Alan Evangelista De Souza Martins · A.E.S.M · assinatura fd950b3c6f · Entre Linhas */
 /* Estatísticas do elenco: confere o card da visão geral e a aba nos 20 clubes (computador e celular).
    Uso: npm run api (em outro terminal) e depois  node tests/mobile/estatisticas.mjs */
 import { chromium, devices } from "playwright";

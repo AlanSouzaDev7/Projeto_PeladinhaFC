@@ -1,4 +1,5 @@
-/* © 2026 Alan Evangelista de Souza Martins (AlanSouzaDev7). Todos os direitos reservados. Autor: Alan Evangelista de Souza Martins. */
+/* © 2026 Alan Evangelista De Souza Martins · A.E.S.M (AlanSouzaDev7). Todos os direitos reservados. Autor: Alan Evangelista De Souza Martins (A.E.S.M). */
+/* Marca d'água de autoria: Alan Evangelista De Souza Martins · A.E.S.M · assinatura d21b27e1ba · Entre Linhas */
 /* ==========================================================================
    Entre Linhas — identidade visual de TODOS os clubes que aparecem no site (Séries B, C e D, Copa do Brasil,
    estaduais, Libertadores e Sul-Americana). Os 20 da Série A e os 20 de js/clubes-acesso.js já têm a sua, feita à mão.
@@ -289,7 +290,7 @@ async function processa(x) {
 
 /* ---------- laço ---------- */
 const grava = () => {
-  const txt = `/* Entre Linhas · autor: Alan Evangelista de Souza Martins — identidade visual dos clubes fora das Séries A e B feitas à mão
+  const txt = `/* Entre Linhas · autor: Alan Evangelista De Souza Martins · A.E.S.M — identidade visual dos clubes fora das Séries A e B feitas à mão
    (Wikidata, Wikipédia e Wikimedia Commons; fotos das cidades só com licença livre, com autor e licença).
    Gerado por: node scripts/identidades.mjs (não edite à mão: rode de novo). */
 window.${MUNDO ? "IDENTIDADES_MUNDO" : "IDENTIDADES"} = /*JSON*/${JSON.stringify(antigo)}/*FIM*/;\n`;

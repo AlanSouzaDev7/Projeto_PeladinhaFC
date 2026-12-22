@@ -1,4 +1,5 @@
-/* © 2026 Alan Evangelista de Souza Martins (AlanSouzaDev7). Todos os direitos reservados. Autor: Alan Evangelista de Souza Martins. */
+/* © 2026 Alan Evangelista De Souza Martins · A.E.S.M (AlanSouzaDev7). Todos os direitos reservados. Autor: Alan Evangelista De Souza Martins (A.E.S.M). */
+/* Marca d'água de autoria: Alan Evangelista De Souza Martins · A.E.S.M · assinatura 9550f0ce3c · Entre Linhas */
 /* ==========================================================================
    Entre Linhas — QA dos contratáveis que vêm só do Transfermarkt (jogadores dos elencos lidos que a ESPN não cadastra)
    - aparecem nos reforços com o valor do Transfermarkt e a foto, a ficha abre sem erro (e explica que não há estatística

@@ -1,4 +1,5 @@
-/* © 2026 Alan Evangelista de Souza Martins (AlanSouzaDev7). Todos os direitos reservados. Autor: Alan Evangelista de Souza Martins. */
+/* © 2026 Alan Evangelista De Souza Martins · A.E.S.M (AlanSouzaDev7). Todos os direitos reservados. Autor: Alan Evangelista De Souza Martins (A.E.S.M). */
+/* Marca d'água de autoria: Alan Evangelista De Souza Martins · A.E.S.M · assinatura 9800ce4d65 · Entre Linhas */
 /* ==========================================================================
    Entre Linhas — modelos 3D das taças (three.js), feitos por código a partir das proporções das peças reais.
    Cada taça tem ~10 unidades de altura, base em y = 0 e a frente voltada para +z. Nomes de patrocinador ficam de fora.

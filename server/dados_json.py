@@ -1,5 +1,6 @@
-# © 2026 Alan Evangelista de Souza Martins (AlanSouzaDev7). Todos os direitos reservados.
-# Autor: Alan Evangelista de Souza Martins. Uso, cópia ou redistribuição só com autorização do autor (veja LICENSE).
+# © 2026 Alan Evangelista De Souza Martins · A.E.S.M (AlanSouzaDev7). Todos os direitos reservados.
+# Marca d'água de autoria: Alan Evangelista De Souza Martins · A.E.S.M · assinatura fcbf65a3b8 · Entre Linhas
+# Autor: Alan Evangelista De Souza Martins (A.E.S.M). Uso, cópia ou redistribuição só com autorização do autor (veja LICENSE).
 """Entre Linhas — cópia em JSON dos arquivos de dados, para o carregador único do site e do app (js/dados.js).
 
 Os arquivos js/<nome>.js gravados pelo robô continuam (transição); ao fim de cada rodada, cada um vira

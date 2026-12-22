@@ -1,4 +1,5 @@
-/* © 2026 Alan Evangelista de Souza Martins (AlanSouzaDev7). Todos os direitos reservados. Autor: Alan Evangelista de Souza Martins. */
+/* © 2026 Alan Evangelista De Souza Martins · A.E.S.M (AlanSouzaDev7). Todos os direitos reservados. Autor: Alan Evangelista De Souza Martins (A.E.S.M). */
+/* Marca d'água de autoria: Alan Evangelista De Souza Martins · A.E.S.M · assinatura f2a34c1eec · Entre Linhas */
 /* Cabeçalho em 8 larguras (320 a 1024 px, Chrome e WebKit): logotipo, busca, conta e tema sem sobrepor nem sair da tela;
    a busca abre com um toque (também na lupa) e encontra resultados. Uso: BASE=http://localhost:5173 node tests/qa/cabecalho.mjs */
 import { chromium, webkit } from "playwright";

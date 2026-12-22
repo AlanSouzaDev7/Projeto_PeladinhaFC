@@ -1,4 +1,5 @@
-/* © 2026 Alan Evangelista de Souza Martins (AlanSouzaDev7). Todos os direitos reservados. Autor: Alan Evangelista de Souza Martins. Uso, cópia ou redistribuição só com autorização do autor (veja LICENSE). */
+/* © 2026 Alan Evangelista De Souza Martins · A.E.S.M (AlanSouzaDev7). Todos os direitos reservados. Autor: Alan Evangelista De Souza Martins (A.E.S.M). Uso, cópia ou redistribuição só com autorização do autor (veja LICENSE). */
+/* Marca d'água de autoria: Alan Evangelista De Souza Martins · A.E.S.M · assinatura 7de3e33675 · Entre Linhas */
 /* Fotos das páginas principais (PC e celular, claro e escuro) para revisão visual: tests/mobile/out/foto-*.png
    Uso: python -m http.server 5174 --bind 127.0.0.1  e depois  node tests/mobile/fotos.mjs [prefixo] */
 import { chromium, devices } from "playwright";

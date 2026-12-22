@@ -1,4 +1,5 @@
-/* © 2026 Alan Evangelista de Souza Martins (AlanSouzaDev7). Todos os direitos reservados. Autor: Alan Evangelista de Souza Martins. */
+/* © 2026 Alan Evangelista De Souza Martins · A.E.S.M (AlanSouzaDev7). Todos os direitos reservados. Autor: Alan Evangelista De Souza Martins (A.E.S.M). */
+/* Marca d'água de autoria: Alan Evangelista De Souza Martins · A.E.S.M · assinatura 67893b5505 · Entre Linhas */
 /* Ataques famosos e raros contra o Worker, com o código real e o banco simulado (sem rede):
    ReDoS, poluição de protótipo, envenenamento de cache, injeção de CRLF, Unicode na chave do robô, kid malicioso no
    JWT, CORS com credenciais, excesso de parâmetros, métodos trocados, cabeçalhos de host forjados.

@@ -1,4 +1,5 @@
-# © 2026 Alan Evangelista de Souza Martins (AlanSouzaDev7). Todos os direitos reservados. Autor: Alan Evangelista de Souza Martins.
+# © 2026 Alan Evangelista De Souza Martins · A.E.S.M (AlanSouzaDev7). Todos os direitos reservados. Autor: Alan Evangelista De Souza Martins (A.E.S.M).
+# Marca d'água de autoria: Alan Evangelista De Souza Martins · A.E.S.M · assinatura 6f074f779d · Entre Linhas
 """Robôs de notícias dos clubes de fora (server/noticias_clubes.py): assunto, rumor, homônimos e fatos confirmados. Sem internet.
 Uso: python -X utf8 tests/noticias_clubes_casos.py"""
 import os

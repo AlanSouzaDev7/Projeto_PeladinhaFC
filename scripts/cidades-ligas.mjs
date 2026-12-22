@@ -1,4 +1,5 @@
-/* © 2026 Alan Evangelista de Souza Martins (AlanSouzaDev7). Todos os direitos reservados. Autor: Alan Evangelista de Souza Martins. */
+/* © 2026 Alan Evangelista De Souza Martins · A.E.S.M (AlanSouzaDev7). Todos os direitos reservados. Autor: Alan Evangelista De Souza Martins (A.E.S.M). */
+/* Marca d'água de autoria: Alan Evangelista De Souza Martins · A.E.S.M · assinatura e1a2ba621c · Entre Linhas */
 /* ==========================================================================
    Entre Linhas — SUGESTÕES de foto da cidade para os clubes das ligas de fora. SÓ SUGERE: não baixa, não publica nada.
    1) o clube no Wikidata, pela busca com trava (tem de ser clube de futebol, Q476028, do país da liga);

@@ -1,4 +1,5 @@
-# © 2026 Alan Evangelista de Souza Martins (AlanSouzaDev7). Todos os direitos reservados. Autor: Alan Evangelista de Souza Martins.
+# © 2026 Alan Evangelista De Souza Martins · A.E.S.M (AlanSouzaDev7). Todos os direitos reservados. Autor: Alan Evangelista De Souza Martins (A.E.S.M).
+# Marca d'água de autoria: Alan Evangelista De Souza Martins · A.E.S.M · assinatura 3a251a7821 · Entre Linhas
 """Monitor de saídas (server/movimentos.py) e tarja de origem (server/origem.py), sem internet.
 As manchetes são reais, de novembro e dezembro de 2026: cada armadilha daqui já apareceu de verdade.
 Rodar: python -X utf8 tests/movimentos_casos.py"""

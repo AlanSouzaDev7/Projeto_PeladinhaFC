@@ -1,4 +1,5 @@
-/* © 2026 Alan Evangelista de Souza Martins (AlanSouzaDev7). Todos os direitos reservados. Autor: Alan Evangelista de Souza Martins. */
+/* © 2026 Alan Evangelista De Souza Martins · A.E.S.M (AlanSouzaDev7). Todos os direitos reservados. Autor: Alan Evangelista De Souza Martins (A.E.S.M). */
+/* Marca d'água de autoria: Alan Evangelista De Souza Martins · A.E.S.M · assinatura 5cfa3bb1a2 · Entre Linhas */
 /* Cria o par de chaves VAPID do alerta de gol e grava como segredos do Worker, sem mostrar a chave privada na tela.
    Uso (na pasta do projeto, uma vez):  node worker/gerar-vapid.mjs
    Rodar de novo troca as chaves: quem já tinha ligado o alerta precisa ligar de novo. */

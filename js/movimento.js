@@ -1,4 +1,5 @@
-/* © 2026 Alan Evangelista de Souza Martins (AlanSouzaDev7). Todos os direitos reservados. Autor: Alan Evangelista de Souza Martins. */
+/* © 2026 Alan Evangelista De Souza Martins · A.E.S.M (AlanSouzaDev7). Todos os direitos reservados. Autor: Alan Evangelista De Souza Martins (A.E.S.M). */
+/* Marca d'água de autoria: Alan Evangelista De Souza Martins · A.E.S.M · assinatura eec25924e7 · Entre Linhas */
 /* ==========================================================================
    Entre Linhas — movimento adaptado ao aparelho (carregado no <head>, antes de tudo que anima)
    html.motion-leve: aparelho fraco ou economia de dados. As animações continuam, só mais simples (sem transição de

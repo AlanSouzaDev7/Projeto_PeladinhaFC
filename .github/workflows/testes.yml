@@ -1,4 +1,5 @@
-# © 2026 Alan Evangelista de Souza Martins (AlanSouzaDev7). Todos os direitos reservados. Autor: Alan Evangelista de Souza Martins. Uso, cópia ou redistribuição só com autorização do autor (veja LICENSE).
+# © 2026 Alan Evangelista De Souza Martins · A.E.S.M (AlanSouzaDev7). Todos os direitos reservados. Autor: Alan Evangelista De Souza Martins (A.E.S.M). Uso, cópia ou redistribuição só com autorização do autor (veja LICENSE).
+# Marca d'água de autoria: Alan Evangelista De Souza Martins · A.E.S.M · assinatura 83c8029446 · Entre Linhas
 # Entre Linhas — testes automáticos a cada mudança de código (ponto 4 do relatório de pontos fracos).
 # Três etapas independentes, cada uma com limite de tempo (um teste travado não segura a fila por horas):
 #   lint      ESLint (JavaScript) e Ruff (Python): erros de verdade, sem mexer no estilo;

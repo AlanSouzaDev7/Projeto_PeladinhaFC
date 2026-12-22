@@ -1,4 +1,5 @@
-/* © 2026 Alan Evangelista de Souza Martins (AlanSouzaDev7). Todos os direitos reservados. Autor: Alan Evangelista de Souza Martins. */
+/* © 2026 Alan Evangelista De Souza Martins · A.E.S.M (AlanSouzaDev7). Todos os direitos reservados. Autor: Alan Evangelista De Souza Martins (A.E.S.M). */
+/* Marca d'água de autoria: Alan Evangelista De Souza Martins · A.E.S.M · assinatura e12a9faa7b · Entre Linhas */
 /* ==========================================================================
    Entre Linhas — guarda a temporada em arquivo/<ano>/, fora do alcance do robô (que regrava dados/ a cada rodada e vai
    passar a trazer o ano seguinte). Cada arquivo vai compactado e é conferido depois de gravado; resumo.json traz os

@@ -1,4 +1,5 @@
-/* © 2026 Alan Evangelista de Souza Martins (AlanSouzaDev7). Autor: Alan Evangelista de Souza Martins. Todos os direitos reservados. Uso, cópia ou redistribuição só com autorização do autor (veja LICENSE). */
+/* © 2026 Alan Evangelista De Souza Martins · A.E.S.M (AlanSouzaDev7). Autor: Alan Evangelista De Souza Martins (A.E.S.M). Todos os direitos reservados. Uso, cópia ou redistribuição só com autorização do autor (veja LICENSE). */
+/* Marca d'água de autoria: Alan Evangelista De Souza Martins · A.E.S.M · assinatura 9a9a9cca1b · Entre Linhas */
 /* ==========================================================================
    PLACAR — camada de segurança do navegador
    Carregado no <head>, antes de qualquer outro script. Vale para tudo o que
@@ -107,7 +108,8 @@
   });
 
   // marca d'água de autoria em tempo de execução (não pode ser trocada por outro script da página)
-  const AUTORIA = Object.freeze({ autor: "Alan Evangelista de Souza Martins", usuario: "AlanSouzaDev7", ano: 2026, marcas: ["Entre Linhas"] });
+  // assinatura do autor dentro do próprio programa (resiste a quem apaga os comentários): nome, iniciais e usuário
+  const AUTORIA = Object.freeze({ autor: "Alan Evangelista de Souza Martins", nomeCompleto: "Alan Evangelista De Souza Martins", iniciais: "A.E.S.M", usuario: "AlanSouzaDev7", ano: 2026, marcas: ["Entre Linhas"] });
   // travado: outro script da página não consegue trocar o SEG nem as funções dele
   Object.defineProperty(window, "SEG", { value: Object.freeze({ esc, url, texto, limpa, json, le, AUTORIA }), writable: false, configurable: false, enumerable: true });
 })();

@@ -1,4 +1,5 @@
-# © 2026 Alan Evangelista de Souza Martins (AlanSouzaDev7). Todos os direitos reservados. Autor: Alan Evangelista de Souza Martins.
+# © 2026 Alan Evangelista De Souza Martins · A.E.S.M (AlanSouzaDev7). Todos os direitos reservados. Autor: Alan Evangelista De Souza Martins (A.E.S.M).
+# Marca d'água de autoria: Alan Evangelista De Souza Martins · A.E.S.M · assinatura e0de4a07d3 · Entre Linhas
 """Entre Linhas — monitor de saídas: quem deixou o clube, conferido em duas fontes confiáveis.
 
 O cadastro da ESPN demora semanas para tirar quem foi dispensado. Aqui, as manchetes (Google Notícias: só título, veículo,

@@ -1,4 +1,5 @@
-# © 2026 Alan Evangelista de Souza Martins (AlanSouzaDev7). Todos os direitos reservados. Autor: Alan Evangelista de Souza Martins. Uso, cópia ou redistribuição só com autorização do autor (veja LICENSE).
+# © 2026 Alan Evangelista De Souza Martins · A.E.S.M (AlanSouzaDev7). Todos os direitos reservados. Autor: Alan Evangelista De Souza Martins (A.E.S.M). Uso, cópia ou redistribuição só com autorização do autor (veja LICENSE).
+# Marca d'água de autoria: Alan Evangelista De Souza Martins · A.E.S.M · assinatura add8408cc3 · Entre Linhas
 """Entre Linhas — sugestões de fotos com licença livre (T16 do plano). SÓ SUGERE: não baixa, não troca e não publica nada.
 
 Para cada jogador dos elencos cuja foto atual não é de licença livre, procura no Wikimedia Commons (API oficial) e grava uma

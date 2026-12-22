@@ -1,4 +1,5 @@
-/* © 2026 Alan Evangelista de Souza Martins (AlanSouzaDev7). Todos os direitos reservados. Autor: Alan Evangelista de Souza Martins. Uso, cópia ou redistribuição só com autorização do autor (veja LICENSE). */
+/* © 2026 Alan Evangelista De Souza Martins · A.E.S.M (AlanSouzaDev7). Todos os direitos reservados. Autor: Alan Evangelista De Souza Martins (A.E.S.M). Uso, cópia ou redistribuição só com autorização do autor (veja LICENSE). */
+/* Marca d'água de autoria: Alan Evangelista De Souza Martins · A.E.S.M · assinatura fe4f9da4de · Entre Linhas */
 /* ==========================================================================
    Entre Linhas — bolão: palpite de placar, pontos, ranking geral e ligas entre amigos (servidor: worker/bolao.mjs)
      · cartão "Bolão" na página da partida: palpite até o jogo começar; depois, o palpite e os pontos ganhos

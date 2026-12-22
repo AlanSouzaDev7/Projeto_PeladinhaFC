@@ -1,4 +1,5 @@
-# © 2026 Alan Evangelista de Souza Martins (AlanSouzaDev7). Todos os direitos reservados. Autor: Alan Evangelista de Souza Martins. Uso, cópia ou redistribuição só com autorização do autor (veja LICENSE).
+# © 2026 Alan Evangelista De Souza Martins · A.E.S.M (AlanSouzaDev7). Todos os direitos reservados. Autor: Alan Evangelista De Souza Martins (A.E.S.M). Uso, cópia ou redistribuição só com autorização do autor (veja LICENSE).
+# Marca d'água de autoria: Alan Evangelista De Souza Martins · A.E.S.M · assinatura 15eb6d40a3 · Entre Linhas
 """Casos reais de manchetes para o departamento médico: quem é citado e o que a manchete diz dele.
 Uso: python -X utf8 tests/dm_casos.py   (sem internet; só as regras de leitura)"""
 import os

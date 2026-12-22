@@ -1,4 +1,5 @@
-/* © 2026 Alan Evangelista de Souza Martins (AlanSouzaDev7). Todos os direitos reservados. Autor: Alan Evangelista de Souza Martins. Uso, cópia ou redistribuição só com autorização do autor (veja LICENSE). */
+/* © 2026 Alan Evangelista De Souza Martins · A.E.S.M (AlanSouzaDev7). Todos os direitos reservados. Autor: Alan Evangelista De Souza Martins (A.E.S.M). Uso, cópia ou redistribuição só com autorização do autor (veja LICENSE). */
+/* Marca d'água de autoria: Alan Evangelista De Souza Martins · A.E.S.M · assinatura d6ff08932c · Entre Linhas */
 /* Departamento médico na página do clube: quem está fora (situação, desde quando, parte do corpo, quantos veículos
    confirmam e a manchete com link), e na aba Estatísticas também quem voltou ao time na temporada.
    Usa dados fixos (não depende das notícias do dia). Também confere que nada vaza para os lados no celular.

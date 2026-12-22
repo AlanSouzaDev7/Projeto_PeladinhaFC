@@ -1,4 +1,5 @@
-/* © 2026 Alan Evangelista de Souza Martins (AlanSouzaDev7). Todos os direitos reservados. Autor: Alan Evangelista de Souza Martins. Uso, cópia ou redistribuição só com autorização do autor (veja LICENSE). */
+/* © 2026 Alan Evangelista De Souza Martins · A.E.S.M (AlanSouzaDev7). Todos os direitos reservados. Autor: Alan Evangelista De Souza Martins (A.E.S.M). Uso, cópia ou redistribuição só com autorização do autor (veja LICENSE). */
+/* Marca d'água de autoria: Alan Evangelista De Souza Martins · A.E.S.M · assinatura 72d9c3872d · Entre Linhas */
 /* Simulação de um jogo hipotético ao vivo (Cruzeiro x Flamengo, ~2min40s) sem nenhum jogo real rolando.
    As respostas da ESPN e da API-Football são simuladas a partir do roteiro em tests/sim/jogo.mjs.
    Três cenários, lado a lado e com o mesmo jogo:

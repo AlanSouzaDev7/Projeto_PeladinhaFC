@@ -1,4 +1,5 @@
-/* © 2026 Alan Evangelista de Souza Martins (AlanSouzaDev7). Todos os direitos reservados. Autor: Alan Evangelista de Souza Martins. Uso, cópia ou redistribuição só com autorização do autor (veja LICENSE). */
+/* © 2026 Alan Evangelista De Souza Martins · A.E.S.M (AlanSouzaDev7). Todos os direitos reservados. Autor: Alan Evangelista De Souza Martins (A.E.S.M). Uso, cópia ou redistribuição só com autorização do autor (veja LICENSE). */
+/* Marca d'água de autoria: Alan Evangelista De Souza Martins · A.E.S.M · assinatura 7cea850807 · Entre Linhas */
 /* Jogo hipotético para testes: Cruzeiro x Flamengo, comprimido em ~2min40s.
    Gera, para qualquer instante, a resposta que a ESPN e a API-Football dariam. */
 export const H = { id: "2022", af: 135, club: "cruzeiro", name: "Cruzeiro" };

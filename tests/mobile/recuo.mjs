@@ -1,3 +1,4 @@
+/* Marca d'água de autoria: Alan Evangelista De Souza Martins · A.E.S.M · assinatura d81a9f4d90 · Entre Linhas */
 // acha texto ou caixa com borda encostados na borda do cartão (sem recuo) e ícones cortados por quem rola
 import { chromium } from "playwright";
 const BASE = process.env.BASE || "http://127.0.0.1:8775", L = (process.env.LARGURAS || "1366,375").split(",").map(Number);

@@ -1,4 +1,5 @@
-# © 2026 Alan Evangelista de Souza Martins (AlanSouzaDev7). Autor: Alan Evangelista de Souza Martins. Todos os direitos reservados. Uso, cópia ou redistribuição só com autorização do autor (veja LICENSE).
+# © 2026 Alan Evangelista De Souza Martins · A.E.S.M (AlanSouzaDev7). Autor: Alan Evangelista De Souza Martins (A.E.S.M). Todos os direitos reservados. Uso, cópia ou redistribuição só com autorização do autor (veja LICENSE).
+# Marca d'água de autoria: Alan Evangelista De Souza Martins · A.E.S.M · assinatura 37a38880d0 · Entre Linhas
 """PLACAR — monitor das fotos dos jogadores: confere se cada jogador dos 20 clubes tem foto, procura a foto atual de
 quem não tem, guarda uma cópia no próprio site e troca quando o clube publica uma nova.
 
@@ -663,7 +664,7 @@ def gravar_js():
     c = _ler()
     dados = {cid: do_clube(cid, c) for cid in P.CLUBS}
     open(os.path.join(P.ROOT, "js", "fotos.js"), "w", encoding="utf-8", newline="\n").write(
-        "/* Entre Linhas · autor: Alan Evangelista de Souza Martins — fotos dos jogadores, conferidas e guardadas pelo monitor de fotos (server/fotos.py). As fotos dos sites dos "
+        "/* Entre Linhas · autor: Alan Evangelista De Souza Martins · A.E.S.M — fotos dos jogadores, conferidas e guardadas pelo monitor de fotos (server/fotos.py). As fotos dos sites dos "
         "clubes, TheSportsDB, ESPN, API-Football e Flickr são privadas do dono (sem licença comercial); o comando de retirada "
         "(MODO_VENDA=1) apaga todas. Gerado por: python server/placar_api.py --snapshot */\nwindow.FOTOS = "
         + json.dumps(P.clean_deep(dados), ensure_ascii=False, separators=(",", ":")) + ";\n")

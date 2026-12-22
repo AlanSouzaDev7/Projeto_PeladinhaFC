@@ -1,4 +1,5 @@
-/* © 2026 Alan Evangelista de Souza Martins (AlanSouzaDev7). Todos os direitos reservados. Autor: Alan Evangelista de Souza Martins. */
+/* © 2026 Alan Evangelista De Souza Martins · A.E.S.M (AlanSouzaDev7). Todos os direitos reservados. Autor: Alan Evangelista De Souza Martins (A.E.S.M). */
+/* Marca d'água de autoria: Alan Evangelista De Souza Martins · A.E.S.M · assinatura b9010d8409 · Entre Linhas */
 /* ==========================================================================
    Entre Linhas — replay animado do gol (desenho próprio, sem vídeo de terceiros)
    Fonte: o lance do gol no resumo da ESPN: onde saiu o chute (fieldPositionX/Y), onde cruzou a linha

@@ -1,4 +1,5 @@
-/* © 2026 Alan Evangelista de Souza Martins (AlanSouzaDev7). Todos os direitos reservados. Autor: Alan Evangelista de Souza Martins. Uso, cópia ou redistribuição só com autorização do autor (veja LICENSE). */
+/* © 2026 Alan Evangelista De Souza Martins · A.E.S.M (AlanSouzaDev7). Todos os direitos reservados. Autor: Alan Evangelista De Souza Martins (A.E.S.M). Uso, cópia ou redistribuição só com autorização do autor (veja LICENSE). */
+/* Marca d'água de autoria: Alan Evangelista De Souza Martins · A.E.S.M · assinatura 4573b0b0a5 · Entre Linhas */
 /* Gol ao vivo: um jogo hipotético (Cruzeiro x Flamengo, roteiro em tests/sim/jogo.mjs) rola com a ESPN
    simulada e o site precisa tocar o GOL! do clube que marcou, com o placar e o minuto certos.
    Confere os 3 gols (Cruzeiro 12', Flamengo 61', Cruzeiro 88' de pênalti) no PC e no celular,

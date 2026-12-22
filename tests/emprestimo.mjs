@@ -1,3 +1,4 @@
+/* Marca d'água de autoria: Alan Evangelista De Souza Martins · A.E.S.M · assinatura 105bcad7b0 · Entre Linhas */
 /* Mesa de empréstimos (worker/emprestimo.mjs) com os dados reais do site, sem internet:
    os arquivos da mesa são montados aqui (scripts/emprestimos-dados.mjs) e a API os lê por um fetch de mentira.
    Rodar: node tests/emprestimo.mjs */

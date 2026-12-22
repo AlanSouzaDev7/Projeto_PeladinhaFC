@@ -1,4 +1,5 @@
-/* © 2026 Alan Evangelista de Souza Martins (AlanSouzaDev7). Todos os direitos reservados. Autor: Alan Evangelista de Souza Martins. */
+/* © 2026 Alan Evangelista De Souza Martins · A.E.S.M (AlanSouzaDev7). Todos os direitos reservados. Autor: Alan Evangelista De Souza Martins (A.E.S.M). */
+/* Marca d'água de autoria: Alan Evangelista De Souza Martins · A.E.S.M · assinatura 344e3e3f77 · Entre Linhas */
 /* ==========================================================================
    Entre Linhas — benchmark de perguntas difíceis do assistente do clube (js/tecnico.js)
    30 tipos de pergunta x 3 clubes. A resposta certa de cada uma é calculada AQUI, à parte, direto dos arquivos de

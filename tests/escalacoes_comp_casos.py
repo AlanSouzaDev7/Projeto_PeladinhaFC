@@ -1,4 +1,5 @@
-# © 2026 Alan Evangelista de Souza Martins (AlanSouzaDev7). Todos os direitos reservados. Autor: Alan Evangelista de Souza Martins.
+# © 2026 Alan Evangelista De Souza Martins · A.E.S.M (AlanSouzaDev7). Todos os direitos reservados. Autor: Alan Evangelista De Souza Martins (A.E.S.M).
+# Marca d'água de autoria: Alan Evangelista De Souza Martins · A.E.S.M · assinatura 2baa66647d · Entre Linhas
 """Casos das escalações das outras competições (server/escalacoes_comp.py): leitura da súmula da ESPN e último jogo de cada clube.
 Uso: python -X utf8 tests/escalacoes_comp_casos.py"""
 import json

@@ -1,4 +1,5 @@
-/* © 2026 Alan Evangelista de Souza Martins (AlanSouzaDev7). Todos os direitos reservados. Autor: Alan Evangelista de Souza Martins. */
+/* © 2026 Alan Evangelista De Souza Martins · A.E.S.M (AlanSouzaDev7). Todos os direitos reservados. Autor: Alan Evangelista De Souza Martins (A.E.S.M). */
+/* Marca d'água de autoria: Alan Evangelista De Souza Martins · A.E.S.M · assinatura b9e9977035 · Entre Linhas */
 /* ==========================================================================
    Entre Linhas — junta o visualizador (viva.js), os modelos e a parte usada do three.js em js/taca-viva.js, que o site só
    baixa quando alguém toca numa taça. Também atualiza a versão do arquivo em js/tacas.js (o navegador guarda o antigo).
@@ -19,7 +20,7 @@ const fonte = { ...tudo, original_font_information: undefined, glyphs: Object.fr
 const r = await esbuild.build({
   entryPoints: [path.join(AQUI, "viva.js")], bundle: true, minify: true, format: "iife", target: "es2021", write: false, legalComments: "none",
   alias: { three: path.join(NM, "three/build/three.module.js") },
-  banner: { js: "/* © 2026 Alan Evangelista de Souza Martins (AlanSouzaDev7). Todos os direitos reservados. Gerado por scripts/tacas-3d/empacotar.mjs. Inclui three.js (© 2010-2025 three.js authors, licença MIT). */" },
+  banner: { js: "/* © 2026 Alan Evangelista De Souza Martins · A.E.S.M (AlanSouzaDev7). Todos os direitos reservados. Gerado por scripts/tacas-3d/empacotar.mjs. Inclui three.js (© 2010-2025 three.js authors, licença MIT). */" },
   plugins: [{ name: "pecas", setup(b) {
     b.onResolve({ filter: /^three\/addons\// }, (a) => ({ path: path.join(NM, "three/examples/jsm", a.path.slice(13)) }));
     b.onResolve({ filter: /^fonte-reduzida$/ }, () => ({ path: "fonte", namespace: "fonte" }));

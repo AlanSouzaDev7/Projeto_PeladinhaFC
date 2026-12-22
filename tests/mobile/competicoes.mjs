@@ -1,4 +1,5 @@
-/* © 2026 Alan Evangelista de Souza Martins (AlanSouzaDev7). Todos os direitos reservados. Autor: Alan Evangelista de Souza Martins. Uso, cópia ou redistribuição só com autorização do autor (veja LICENSE). */
+/* © 2026 Alan Evangelista De Souza Martins · A.E.S.M (AlanSouzaDev7). Todos os direitos reservados. Autor: Alan Evangelista De Souza Martins (A.E.S.M). Uso, cópia ou redistribuição só com autorização do autor (veja LICENSE). */
+/* Marca d'água de autoria: Alan Evangelista De Souza Martins · A.E.S.M · assinatura 83016065ec · Entre Linhas */
 /* Outras competições (#/copa/...): Libertadores, Sul-Americana, Copa do Brasil e estaduais.
    - dados (js/competicoes/*.js): fases na ordem do calendário, gols marcados = sofridos na classificação geral,
      confrontos do mata-mata com o vencedor batendo com o placar somado/pênaltis, artilharia sem passar do total de gols;

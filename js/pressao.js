@@ -1,4 +1,5 @@
-/* © 2026 Alan Evangelista de Souza Martins (AlanSouzaDev7). Todos os direitos reservados. Autor: Alan Evangelista de Souza Martins. Uso, cópia ou redistribuição só com autorização do autor (veja LICENSE). */
+/* © 2026 Alan Evangelista De Souza Martins · A.E.S.M (AlanSouzaDev7). Todos os direitos reservados. Autor: Alan Evangelista De Souza Martins (A.E.S.M). Uso, cópia ou redistribuição só com autorização do autor (veja LICENSE). */
+/* Marca d'água de autoria: Alan Evangelista De Souza Martins · A.E.S.M · assinatura 0110a7b8be · Entre Linhas */
 /* ==========================================================================
    Entre Linhas — gráfico de pressão: quem está melhor no jogo, minuto a minuto (cálculo próprio)
    Fonte: os lances do resumo da ESPN (chutes, escanteios, impedimentos, faltas no ataque), cada um com um peso.

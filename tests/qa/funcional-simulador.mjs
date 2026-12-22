@@ -1,3 +1,4 @@
+/* Marca d'água de autoria: Alan Evangelista De Souza Martins · A.E.S.M · assinatura b8d0dd699d · Entre Linhas */
 /* QA funcional — simulador: "Mandantes vencem" soma 3 pontos a cada mandante dos jogos que faltam e a tabela
    simulada continua coerente (P, J, ordem). Uso: BASE=http://127.0.0.1:5182 node tests/qa/funcional-simulador.mjs */
 import { chromium } from "playwright";

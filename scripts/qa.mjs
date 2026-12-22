@@ -1,4 +1,5 @@
-/* © 2026 Alan Evangelista de Souza Martins (AlanSouzaDev7). Todos os direitos reservados. Autor: Alan Evangelista de Souza Martins. */
+/* © 2026 Alan Evangelista De Souza Martins · A.E.S.M (AlanSouzaDev7). Todos os direitos reservados. Autor: Alan Evangelista De Souza Martins (A.E.S.M). */
+/* Marca d'água de autoria: Alan Evangelista De Souza Martins · A.E.S.M · assinatura 4d0c134e1b · Entre Linhas */
 /* ==========================================================================
    Entre Linhas — QA automático (plano, Fase 8) sobre o site montado (node scripts/montar-site.mjs <pasta>):
      1. varredura de links: todo link interno das páginas estáticas e todo endereço dos sitemaps existe na pasta;

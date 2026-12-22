@@ -1,4 +1,5 @@
-# © 2026 Alan Evangelista de Souza Martins (AlanSouzaDev7). Todos os direitos reservados. Autor: Alan Evangelista de Souza Martins.
+# © 2026 Alan Evangelista De Souza Martins · A.E.S.M (AlanSouzaDev7). Todos os direitos reservados. Autor: Alan Evangelista De Souza Martins (A.E.S.M).
+# Marca d'água de autoria: Alan Evangelista De Souza Martins · A.E.S.M · assinatura 54f4b89b71 · Entre Linhas
 """Entre Linhas — robôs de notícias de cada clube das ligas de fora do Brasil.
 
 Um "robô" por clube, em rodízio: a cada rodada do robô de dados (dados.yml) uma parte dos clubes é lida, começando pelos

@@ -1,4 +1,5 @@
-/* © 2026 Alan Evangelista de Souza Martins (AlanSouzaDev7). Todos os direitos reservados. Autor: Alan Evangelista de Souza Martins. */
+/* © 2026 Alan Evangelista De Souza Martins · A.E.S.M (AlanSouzaDev7). Todos os direitos reservados. Autor: Alan Evangelista De Souza Martins (A.E.S.M). */
+/* Marca d'água de autoria: Alan Evangelista De Souza Martins · A.E.S.M · assinatura 9c9a17275b · Entre Linhas */
 /* ==========================================================================
    Entre Linhas — código por página (js/modulos.js): cada rota abre direto e navegando de outra, cada uma só baixa o que
    usa, arquivo que falha avisa e volta, e a primeira carga não engorda.

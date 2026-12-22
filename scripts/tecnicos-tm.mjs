@@ -1,4 +1,5 @@
-/* © 2026 Alan Evangelista de Souza Martins (AlanSouzaDev7). Todos os direitos reservados. Autor: Alan Evangelista de Souza Martins. */
+/* © 2026 Alan Evangelista De Souza Martins · A.E.S.M (AlanSouzaDev7). Todos os direitos reservados. Autor: Alan Evangelista De Souza Martins (A.E.S.M). */
+/* Marca d'água de autoria: Alan Evangelista De Souza Martins · A.E.S.M · assinatura e0dc2d77dd · Entre Linhas */
 /* ==========================================================================
    Entre Linhas — técnicos: segundo passo, pelo Transfermarkt (depois de scripts/tecnicos.mjs).
    Para cada clube das Séries A e B com página no Transfermarkt (server/dados-tm/elencos.json, BRA1 e BRA2), lê a
@@ -76,7 +77,7 @@ const mesmo = (a, b) => {
   const ta = toks(a), tb = new Set(toks(b));
   return ta.length && ta.filter((w) => tb.has(w)).length >= Math.min(2, ta.length);
 };
-const grava = () => fs.writeFileSync(SAIDA, `/* Entre Linhas · autor: Alan Evangelista de Souza Martins — técnico atual de cada clube (Wikipédia em português, campo
+const grava = () => fs.writeFileSync(SAIDA, `/* Entre Linhas · autor: Alan Evangelista De Souza Martins · A.E.S.M — técnico atual de cada clube (Wikipédia em português, campo
    "treinador", e Transfermarkt: técnico principal, data de contratação e retrato). Fotos livres do Commons têm preferência.
    Gerado por: node scripts/tecnicos.mjs e node scripts/tecnicos-tm.mjs */
 window.TECNICOS = /*JSON*/${JSON.stringify(T)}/*FIM*/;\n`);

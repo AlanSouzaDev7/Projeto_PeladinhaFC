@@ -1,4 +1,5 @@
-# © 2026 Alan Evangelista de Souza Martins (AlanSouzaDev7). Todos os direitos reservados. Autor: Alan Evangelista de Souza Martins.
+# © 2026 Alan Evangelista De Souza Martins · A.E.S.M (AlanSouzaDev7). Todos os direitos reservados. Autor: Alan Evangelista De Souza Martins (A.E.S.M).
+# Marca d'água de autoria: Alan Evangelista De Souza Martins · A.E.S.M · assinatura 372058ff3b · Entre Linhas
 """Ligas de fora do Brasil (server/ligas_mundo.py): rodadas, vagas da tabela, fases e troca de temporada. Sem internet.
 Uso: python -X utf8 tests/ligas_mundo_casos.py"""
 import os

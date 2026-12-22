@@ -1,4 +1,5 @@
-/* © 2026 Alan Evangelista de Souza Martins (AlanSouzaDev7). Autor: Alan Evangelista de Souza Martins. Todos os direitos reservados. Uso, cópia ou redistribuição só com autorização do autor (veja LICENSE). */
+/* © 2026 Alan Evangelista De Souza Martins · A.E.S.M (AlanSouzaDev7). Autor: Alan Evangelista De Souza Martins (A.E.S.M). Todos os direitos reservados. Uso, cópia ou redistribuição só com autorização do autor (veja LICENSE). */
+/* Marca d'água de autoria: Alan Evangelista De Souza Martins · A.E.S.M · assinatura 27f1f98c9e · Entre Linhas */
 /* ==========================================================================
    Entre Linhas — camada nativa do app Android (Capacitor). Faz parte do site e só liga dentro do app:
    o app abre o próprio site publicado (app/capacitor.config.json: server.url) e acrescenta "CazeStatsApp/<versão>" ao

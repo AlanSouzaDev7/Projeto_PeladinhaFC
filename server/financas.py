@@ -1,4 +1,5 @@
-# © 2026 Alan Evangelista de Souza Martins (AlanSouzaDev7). Autor: Alan Evangelista de Souza Martins. Todos os direitos reservados. Uso, cópia ou redistribuição só com autorização do autor (veja LICENSE).
+# © 2026 Alan Evangelista De Souza Martins · A.E.S.M (AlanSouzaDev7). Autor: Alan Evangelista De Souza Martins (A.E.S.M). Todos os direitos reservados. Uso, cópia ou redistribuição só com autorização do autor (veja LICENSE).
+# Marca d'água de autoria: Alan Evangelista De Souza Martins · A.E.S.M · assinatura 072d1424f6 · Entre Linhas
 """Entre Linhas — situação financeira de cada clube da Série A para a janela de transferências.
 
 Fontes: só o ge (ge.globo.com) e a ESPN (espn.com.br), para o balancete ficar coerente entre os clubes.

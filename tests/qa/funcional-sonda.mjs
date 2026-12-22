@@ -1,3 +1,4 @@
+/* Marca d'água de autoria: Alan Evangelista De Souza Martins · A.E.S.M · assinatura 3d8adad338 · Entre Linhas */
 /* Sonda: imprime texto e estrutura de uma rota (apoio do QA funcional). Uso: BASE=... node tests/qa/funcional-sonda.mjs "#/tabela" [js] */
 import { chromium } from "playwright";
 const BASE = process.env.BASE || "http://127.0.0.1:5182";

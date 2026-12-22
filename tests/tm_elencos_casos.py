@@ -1,4 +1,5 @@
-# © 2026 Alan Evangelista de Souza Martins (AlanSouzaDev7). Todos os direitos reservados. Autor: Alan Evangelista de Souza Martins.
+# © 2026 Alan Evangelista De Souza Martins · A.E.S.M (AlanSouzaDev7). Todos os direitos reservados. Autor: Alan Evangelista De Souza Martins (A.E.S.M).
+# Marca d'água de autoria: Alan Evangelista De Souza Martins · A.E.S.M · assinatura 107494bde1 · Entre Linhas
 """Leitor das páginas de elenco do Transfermarkt (server/tm_elencos.py) sem rede, com HTML sintético no formato da página
 (nenhum conteúdo do site copiado para o repositório) e a sobreposição no índice de valores (server/valores_tm.py).
 Uso: python -X utf8 tests/tm_elencos_casos.py"""

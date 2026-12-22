@@ -1,4 +1,5 @@
-/* © 2026 Alan Evangelista de Souza Martins (AlanSouzaDev7). Todos os direitos reservados. Autor: Alan Evangelista de Souza Martins. */
+/* © 2026 Alan Evangelista De Souza Martins · A.E.S.M (AlanSouzaDev7). Todos os direitos reservados. Autor: Alan Evangelista De Souza Martins (A.E.S.M). */
+/* Marca d'água de autoria: Alan Evangelista De Souza Martins · A.E.S.M · assinatura cd5da292a9 · Entre Linhas */
 /* Entre Linhas — service worker (registrado por js/offline.js ao abrir o site e por js/alertas.js, mesmo endereço)
    1) Modo offline e site instalável: guarda o site no aparelho e, sem internet, abre a última versão vista.
       · arquivos com versão (css/js ?v=<hash>), fontes e marca: do cache primeiro (o conteúdo nunca muda)

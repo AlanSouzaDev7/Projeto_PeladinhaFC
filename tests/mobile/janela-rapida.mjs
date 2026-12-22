@@ -1,4 +1,5 @@
-/* © 2026 Alan Evangelista de Souza Martins (AlanSouzaDev7). Todos os direitos reservados. Autor: Alan Evangelista de Souza Martins. */
+/* © 2026 Alan Evangelista De Souza Martins · A.E.S.M (AlanSouzaDev7). Todos os direitos reservados. Autor: Alan Evangelista De Souza Martins (A.E.S.M). */
+/* Marca d'água de autoria: Alan Evangelista De Souza Martins · A.E.S.M · assinatura 2c50ee3049 · Entre Linhas */
 /* Janela aberta direto, com os mapas de posição chegando atrasados: a escolha do modo aparece e responde antes deles, a etapa
    espera e se completa, recarregar volta ao mesmo ponto e as outras abas do clube abrem. Também confere que o núcleo é pedido
    junto, e não em fila. Uso: BASE=http://127.0.0.1:8775 node tests/mobile/janela-rapida.mjs */

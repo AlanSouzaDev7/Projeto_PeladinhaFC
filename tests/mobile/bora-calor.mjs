@@ -1,4 +1,5 @@
-/* © 2026 Alan Evangelista de Souza Martins (AlanSouzaDev7). Todos os direitos reservados. Autor: Alan Evangelista de Souza Martins. Uso, cópia ou redistribuição só com autorização do autor (veja LICENSE). */
+/* © 2026 Alan Evangelista De Souza Martins · A.E.S.M (AlanSouzaDev7). Todos os direitos reservados. Autor: Alan Evangelista De Souza Martins (A.E.S.M). Uso, cópia ou redistribuição só com autorização do autor (veja LICENSE). */
+/* Marca d'água de autoria: Alan Evangelista De Souza Martins · A.E.S.M · assinatura d9cc814ede · Entre Linhas */
 /* Bora pro jogo: mapa de calor de quem está sendo arrastado.
    PC (mouse) e Pixel 7 (dedo): segura um lateral, um volante e o centroavante de cada time e confere,
    no meio do arraste, o cartão (nome, posições em %, jogos) e o mapa pintado do lado certo do campo;

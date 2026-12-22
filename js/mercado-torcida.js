@@ -1,4 +1,5 @@
-/* © 2026 Alan Evangelista de Souza Martins (AlanSouzaDev7). Todos os direitos reservados. Autor: Alan Evangelista de Souza Martins. Uso, cópia ou redistribuição só com autorização do autor (veja LICENSE). */
+/* © 2026 Alan Evangelista De Souza Martins · A.E.S.M (AlanSouzaDev7). Todos os direitos reservados. Autor: Alan Evangelista De Souza Martins (A.E.S.M). Uso, cópia ou redistribuição só com autorização do autor (veja LICENSE). */
+/* Marca d'água de autoria: Alan Evangelista De Souza Martins · A.E.S.M · assinatura ec74469ab5 · Entre Linhas */
 /* ==========================================================================
    Entre Linhas — Mercado da torcida (servidor: worker/mercado-torcida.mjs)
      · aba "Mercado da torcida" da página de cada clube: #/clube/<clube>/torcida (endereço próprio: /janela/<clube>)

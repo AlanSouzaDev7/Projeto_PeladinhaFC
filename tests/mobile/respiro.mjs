@@ -1,4 +1,5 @@
-/* © 2026 Alan Evangelista de Souza Martins (AlanSouzaDev7). Todos os direitos reservados. Autor: Alan Evangelista de Souza Martins. */
+/* © 2026 Alan Evangelista De Souza Martins · A.E.S.M (AlanSouzaDev7). Todos os direitos reservados. Autor: Alan Evangelista De Souza Martins (A.E.S.M). */
+/* Marca d'água de autoria: Alan Evangelista De Souza Martins · A.E.S.M · assinatura d5c3f3e17a · Entre Linhas */
 /* ==========================================================================
    Entre Linhas — cartões grudados: percorre o site como um visitante (clubes do Brasil e de fora, ligas, copas, jogos,
    cada aba) e acusa todo par de cartões, um em cima do outro, com menos de 12 px entre eles ou um sobre o outro, e

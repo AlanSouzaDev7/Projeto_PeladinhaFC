@@ -1,4 +1,5 @@
-# © 2026 Alan Evangelista de Souza Martins (AlanSouzaDev7). Todos os direitos reservados. Autor: Alan Evangelista de Souza Martins.
+# © 2026 Alan Evangelista De Souza Martins · A.E.S.M (AlanSouzaDev7). Todos os direitos reservados. Autor: Alan Evangelista De Souza Martins (A.E.S.M).
+# Marca d'água de autoria: Alan Evangelista De Souza Martins · A.E.S.M · assinatura d1affb4d2f · Entre Linhas
 """Entre Linhas — envia os dados/*.json do robô para o banco D1 (pelo Worker da Cloudflare).
 
 Por que: o Cloudflare Pages grátis aceita 500 publicações por mês, e o robô roda cerca de 70 vezes por dia.

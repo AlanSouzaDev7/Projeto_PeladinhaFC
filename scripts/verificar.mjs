@@ -1,4 +1,5 @@
-/* © 2026 Alan Evangelista de Souza Martins (AlanSouzaDev7). Todos os direitos reservados. Autor: Alan Evangelista de Souza Martins. */
+/* © 2026 Alan Evangelista De Souza Martins · A.E.S.M (AlanSouzaDev7). Todos os direitos reservados. Autor: Alan Evangelista De Souza Martins (A.E.S.M). */
+/* Marca d'água de autoria: Alan Evangelista De Souza Martins · A.E.S.M · assinatura 5104c6b023 · Entre Linhas */
 /* ==========================================================================
    Entre Linhas — roda, ANTES de enviar, os mesmos testes que o GitHub roda (jobs "lint" e "rapidos" do
    .github/workflows/testes.yml). Os comandos são lidos do próprio workflow: teste novo no CI entra aqui sozinho.

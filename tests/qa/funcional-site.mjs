@@ -1,3 +1,4 @@
+/* Marca d'água de autoria: Alan Evangelista De Souza Martins · A.E.S.M · assinatura 62570436fb · Entre Linhas */
 /* QA funcional exploratório do site (celular 390x844 e computador 1366x900).
    Tabela (contas e ordem), cartões do campeonato, artilharia nas três páginas, clubes e abas, jogador, busca, comparar,
    rodada (seleção 4-3-3 e craque), partidas, copas, bolão (servidor simulado), compartilhar (canvas sem contaminar),

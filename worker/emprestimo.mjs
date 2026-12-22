@@ -1,3 +1,4 @@
+/* Marca d'água de autoria: Alan Evangelista De Souza Martins · A.E.S.M · assinatura 0ae2a400d1 · Entre Linhas */
 /* Mesa de empréstimos da janela de transferências (o usuário é o dirigente; o clube dono do jogador responde).
    A conversa acontece em etapas, como uma negociação de verdade, e quem decide é a API (não o navegador):
      1. taxa de empréstimo: no mínimo 25% do valor de mercado (renovação: 35%);

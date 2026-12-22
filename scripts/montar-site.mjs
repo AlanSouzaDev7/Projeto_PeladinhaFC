@@ -1,4 +1,5 @@
-/* © 2026 Alan Evangelista de Souza Martins (AlanSouzaDev7). Todos os direitos reservados. Autor: Alan Evangelista de Souza Martins. Uso, cópia ou redistribuição só com autorização do autor (veja LICENSE). */
+/* © 2026 Alan Evangelista De Souza Martins · A.E.S.M (AlanSouzaDev7). Todos os direitos reservados. Autor: Alan Evangelista De Souza Martins (A.E.S.M). Uso, cópia ou redistribuição só com autorização do autor (veja LICENSE). */
+/* Marca d'água de autoria: Alan Evangelista De Souza Martins · A.E.S.M · assinatura 766ae7b16a · Entre Linhas */
 /* ==========================================================================
    Entre Linhas — monta a versão publicada do site em _site/ (Cloudflare Pages), sem framework e sem dependências.
      · versão em cada CSS e JS (E3): index.html passa a pedir css/base.css?v=<hash do conteúdo>. Depois de publicar,
@@ -107,7 +108,7 @@ fs.writeFileSync(path.join(SAIDA, "robots.txt"), `User-agent: *\nAllow: /\nDisal
 const hoje = new Date().toISOString().slice(0, 10);
 // um sitemap por tipo de página e o índice (sitemap.xml continua sendo o endereço do robots.txt e do Search Console);
 // lastmod é o dia em que o conteúdo mudou: a data do jogo encerrado ou do último jogo do jogador
-const CREDITO = "<!-- Entre Linhas · autor: Alan Evangelista de Souza Martins (scripts/paginas-busca.mjs). -->";
+const CREDITO = "<!-- Entre Linhas · autor: Alan Evangelista De Souza Martins · A.E.S.M (scripts/paginas-busca.mjs). -->";
 const tipoDe = (u) => (/\/(jogo|clube|jogador)\//.exec(u)?.[1] || "paginas");
 const MAPAS = { paginas: [SITE], clube: [], jogo: [], jogador: [] };
 for (const u of PAGINAS) MAPAS[tipoDe(u)].push(u);

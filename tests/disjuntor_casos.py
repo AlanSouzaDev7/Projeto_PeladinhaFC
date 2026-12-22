@@ -1,4 +1,5 @@
-# © 2026 Alan Evangelista de Souza Martins (AlanSouzaDev7). Todos os direitos reservados. Autor: Alan Evangelista de Souza Martins.
+# © 2026 Alan Evangelista De Souza Martins · A.E.S.M (AlanSouzaDev7). Todos os direitos reservados. Autor: Alan Evangelista De Souza Martins (A.E.S.M).
+# Marca d'água de autoria: Alan Evangelista De Souza Martins · A.E.S.M · assinatura 4e82ea0011 · Entre Linhas
 """Disjuntor dos pedidos do robô (server/placar_api.py: get) sem rede: um site que passa a recusar (503) para de ser
 consultado na rodada, em vez de estourar o tempo; 404 não conta; um sucesso zera. Uso: python -X utf8 tests/disjuntor_casos.py"""
 import sys

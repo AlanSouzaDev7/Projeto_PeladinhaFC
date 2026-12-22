@@ -1,4 +1,5 @@
-/* © 2026 Alan Evangelista de Souza Martins (AlanSouzaDev7). Todos os direitos reservados. Autor: Alan Evangelista de Souza Martins. */
+/* © 2026 Alan Evangelista De Souza Martins · A.E.S.M (AlanSouzaDev7). Todos os direitos reservados. Autor: Alan Evangelista De Souza Martins (A.E.S.M). */
+/* Marca d'água de autoria: Alan Evangelista De Souza Martins · A.E.S.M · assinatura ac8d65b385 · Entre Linhas */
 /* Replay do gol (js/replay.js) sem rede, com 13 gols reais da 35ª rodada (tests/fixtures/gols-espn.json):
    leitura da narração, plano da jogada e quadros da animação. Uso: node tests/replay.mjs */
 import assert from "node:assert/strict";

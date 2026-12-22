@@ -1,4 +1,5 @@
-/* © 2026 Alan Evangelista de Souza Martins (AlanSouzaDev7). Todos os direitos reservados. Autor: Alan Evangelista de Souza Martins. */
+/* © 2026 Alan Evangelista De Souza Martins · A.E.S.M (AlanSouzaDev7). Todos os direitos reservados. Autor: Alan Evangelista De Souza Martins (A.E.S.M). */
+/* Marca d'água de autoria: Alan Evangelista De Souza Martins · A.E.S.M · assinatura 4ab0392311 · Entre Linhas */
 /* Alerta de gol do favorito sem rede: ESPN simulada, banco D1 simulado (SQLite), serviço de push falso e chaves VAPID
    geradas na hora. Uso: node tests/alertas.mjs */
 import assert from "node:assert/strict";

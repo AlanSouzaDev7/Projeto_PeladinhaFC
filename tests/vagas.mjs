@@ -1,4 +1,5 @@
-/* © 2026 Alan Evangelista de Souza Martins (AlanSouzaDev7). Todos os direitos reservados. Autor: Alan Evangelista de Souza Martins. */
+/* © 2026 Alan Evangelista De Souza Martins · A.E.S.M (AlanSouzaDev7). Todos os direitos reservados. Autor: Alan Evangelista De Souza Martins (A.E.S.M). */
+/* Marca d'água de autoria: Alan Evangelista De Souza Martins · A.E.S.M · assinatura 6e566404dd · Entre Linhas */
 /* Vagas do Brasileirão (js/vagas.js): G-7 com o Palmeiras campeão da Libertadores; 8º condicional enquanto o Grêmio
    (finalista da Copa do Brasil) puder cair; G-8 se ele cair; Sul-Americana nas 6 seguintes. Sem rede.
    Uso: node tests/vagas.mjs */

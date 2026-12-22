@@ -1,4 +1,5 @@
-/* © 2026 Alan Evangelista de Souza Martins (AlanSouzaDev7). Todos os direitos reservados. Autor: Alan Evangelista de Souza Martins. */
+/* © 2026 Alan Evangelista De Souza Martins · A.E.S.M (AlanSouzaDev7). Todos os direitos reservados. Autor: Alan Evangelista De Souza Martins (A.E.S.M). */
+/* Marca d'água de autoria: Alan Evangelista De Souza Martins · A.E.S.M · assinatura 7e86222d01 · Entre Linhas */
 /* ==========================================================================
    Entre Linhas — teste de invasão do Worker (a API de produção), pelas categorias do OWASP Top 10:2025
    Tenta, como um atacante faria: entrar na administração sem ser o dono, forjar o login do Google, gravar dados sem a

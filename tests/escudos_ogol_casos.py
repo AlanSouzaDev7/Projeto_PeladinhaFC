@@ -1,4 +1,5 @@
-# © 2026 Alan Evangelista de Souza Martins (AlanSouzaDev7). Todos os direitos reservados. Autor: Alan Evangelista de Souza Martins.
+# © 2026 Alan Evangelista De Souza Martins · A.E.S.M (AlanSouzaDev7). Todos os direitos reservados. Autor: Alan Evangelista De Souza Martins (A.E.S.M).
+# Marca d'água de autoria: Alan Evangelista De Souza Martins · A.E.S.M · assinatura 7a61acf057 · Entre Linhas
 """Casos do escudo pelo ogol (server/escudos.py): leitura da pesquisa e escolha do clube certo.
 Uso: python -X utf8 tests/escudos_ogol_casos.py"""
 import os

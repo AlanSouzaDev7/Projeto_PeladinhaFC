@@ -1,4 +1,5 @@
-# © 2026 Alan Evangelista de Souza Martins (AlanSouzaDev7). Todos os direitos reservados. Autor: Alan Evangelista de Souza Martins.
+# © 2026 Alan Evangelista De Souza Martins · A.E.S.M (AlanSouzaDev7). Todos os direitos reservados. Autor: Alan Evangelista De Souza Martins (A.E.S.M).
+# Marca d'água de autoria: Alan Evangelista De Souza Martins · A.E.S.M · assinatura 7bcecec309 · Entre Linhas
 """Casos do ranking de títulos (server/titulos.py): leitura da tabela da Wikipédia e o monitor de campeões.
 Uso: python -X utf8 tests/titulos_casos.py"""
 import os

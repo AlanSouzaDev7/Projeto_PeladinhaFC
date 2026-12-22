@@ -1,4 +1,4 @@
-/* © 2026 Alan Evangelista de Souza Martins (AlanSouzaDev7). Todos os direitos reservados. Autor: Alan Evangelista de Souza Martins. */
+/* © 2026 Alan Evangelista De Souza Martins · A.E.S.M (AlanSouzaDev7). Todos os direitos reservados. Autor: Alan Evangelista De Souza Martins (A.E.S.M). */
 /* Clubes das ligas de fora: id da ESPN -> [id do clube no site, liga na ESPN]. Gerado por scripts/clubes-ligas-worker.mjs (não edite à mão). */
 export const CLUBES_LIGAS = {
   "21833": ["abha", "ksa.1"],

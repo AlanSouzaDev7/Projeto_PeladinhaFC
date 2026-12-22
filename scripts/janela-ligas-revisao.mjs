@@ -1,4 +1,5 @@
-/* © 2026 Alan Evangelista de Souza Martins (AlanSouzaDev7). Todos os direitos reservados. Autor: Alan Evangelista de Souza Martins. */
+/* © 2026 Alan Evangelista De Souza Martins · A.E.S.M (AlanSouzaDev7). Todos os direitos reservados. Autor: Alan Evangelista De Souza Martins (A.E.S.M). */
+/* Marca d'água de autoria: Alan Evangelista De Souza Martins · A.E.S.M · assinatura e40aeec539 · Entre Linhas */
 /* Página para o dono conferir caixa, folha e valor do elenco de cada clube das ligas de fora ANTES de publicar a Janela deles.
    Lê dados/mercado/<clube>.json dos clubes de dados/ligas/clubes.json e grava docs/privado/janela-ligas.html (fora do Git).
    Uso: node scripts/janela-ligas-revisao.mjs */

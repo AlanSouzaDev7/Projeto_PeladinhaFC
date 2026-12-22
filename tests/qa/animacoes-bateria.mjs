@@ -1,4 +1,5 @@
-/* © 2026 Alan Evangelista de Souza Martins (AlanSouzaDev7). Todos os direitos reservados. Autor: Alan Evangelista de Souza Martins. */
+/* © 2026 Alan Evangelista De Souza Martins · A.E.S.M (AlanSouzaDev7). Todos os direitos reservados. Autor: Alan Evangelista De Souza Martins (A.E.S.M). */
+/* Marca d'água de autoria: Alan Evangelista De Souza Martins · A.E.S.M · assinatura 482969dafa · Entre Linhas */
 /* ==========================================================================
    Entre Linhas — bateria de animações: cada animação do site medida sozinha, num celular simulado (390x844) com a CPU
    4x mais lenta (Android intermediário) ou 6x ("fraco", aparelho de entrada), e opcionalmente SOB CARGA ("carga"):

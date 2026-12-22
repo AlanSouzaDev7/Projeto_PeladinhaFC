@@ -1,4 +1,5 @@
-/* © 2026 Alan Evangelista de Souza Martins (AlanSouzaDev7). Todos os direitos reservados. Autor: Alan Evangelista de Souza Martins. */
+/* © 2026 Alan Evangelista De Souza Martins · A.E.S.M (AlanSouzaDev7). Todos os direitos reservados. Autor: Alan Evangelista De Souza Martins (A.E.S.M). */
+/* Marca d'água de autoria: Alan Evangelista De Souza Martins · A.E.S.M · assinatura 6118f67e01 · Entre Linhas */
 /* ==========================================================================
    Entre Linhas — os golpes mostrados nos vídeos de segurança de "apps feitos com IA", um por um, contra o nosso
    código: /admin, trocar o ID na URL (IDOR), mexer no "preço" e na "quantidade" (aqui: o placar do palpite),

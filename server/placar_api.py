@@ -1,4 +1,5 @@
-# © 2026 Alan Evangelista de Souza Martins (AlanSouzaDev7). Autor: Alan Evangelista de Souza Martins. Todos os direitos reservados. Uso, cópia ou redistribuição só com autorização do autor (veja LICENSE).
+# © 2026 Alan Evangelista De Souza Martins · A.E.S.M (AlanSouzaDev7). Autor: Alan Evangelista De Souza Martins (A.E.S.M). Todos os direitos reservados. Uso, cópia ou redistribuição só com autorização do autor (veja LICENSE).
+# Marca d'água de autoria: Alan Evangelista De Souza Martins · A.E.S.M · assinatura 3432bd4885 · Entre Linhas
 """
 PLACAR — API de dados ao vivo (Python, só biblioteca padrão)
 
@@ -2804,7 +2805,7 @@ LIVE_DATA_FILE = os.path.join(ROOT, "js", "live-data.js")
 
 def write_js(name, var, data, comment):
     path = os.path.join(ROOT, "js", name)
-    open(path, "w", encoding="utf-8").write(f"/* Entre Linhas · autor: Alan Evangelista de Souza Martins — {comment} (gerado por: python server/placar_api.py --snapshot) */\n"
+    open(path, "w", encoding="utf-8").write(f"/* Entre Linhas · autor: Alan Evangelista De Souza Martins · A.E.S.M — {comment} (gerado por: python server/placar_api.py --snapshot) */\n"
                                             f"window.{var} = " + json.dumps(clean_deep(data), ensure_ascii=False) + ";\n")
     log("gravado", path)
 

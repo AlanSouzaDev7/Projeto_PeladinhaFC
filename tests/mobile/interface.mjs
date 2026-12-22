@@ -1,4 +1,5 @@
-/* © 2026 Alan Evangelista de Souza Martins (AlanSouzaDev7). Todos os direitos reservados. Autor: Alan Evangelista de Souza Martins. */
+/* © 2026 Alan Evangelista De Souza Martins · A.E.S.M (AlanSouzaDev7). Todos os direitos reservados. Autor: Alan Evangelista De Souza Martins (A.E.S.M). */
+/* Marca d'água de autoria: Alan Evangelista De Souza Martins · A.E.S.M · assinatura a3c931bc74 · Entre Linhas */
 /* Padrões de interface (docs/padroes-interface.md, plano 8.3) nas páginas principais, em 10 larguras (320 a 1920 px) e 2 temas:
      1. nada sai da tela de lado (sem rolagem horizontal);
      2. todo botão visível fica dentro da largura da tela (os que estão em faixas que rolam de lado não contam);

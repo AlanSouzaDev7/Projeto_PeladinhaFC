@@ -1,4 +1,5 @@
-/* © 2026 Alan Evangelista de Souza Martins (AlanSouzaDev7). Todos os direitos reservados. Autor: Alan Evangelista de Souza Martins. Uso, cópia ou redistribuição só com autorização do autor (veja LICENSE). */
+/* © 2026 Alan Evangelista De Souza Martins · A.E.S.M (AlanSouzaDev7). Todos os direitos reservados. Autor: Alan Evangelista De Souza Martins (A.E.S.M). Uso, cópia ou redistribuição só com autorização do autor (veja LICENSE). */
+/* Marca d'água de autoria: Alan Evangelista De Souza Martins · A.E.S.M · assinatura db265d6334 · Entre Linhas */
 /* ==========================================================================
    Entre Linhas — Espanha: cadastro, bordão e placar do GOL! de cada clube da LaLiga
    Mesmo contrato dos clubes do Brasil e da Inglaterra (docs/identidade-clube.md). Os símbolos são desenhos próprios,

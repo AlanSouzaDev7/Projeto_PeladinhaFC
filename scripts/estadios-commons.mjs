@@ -1,4 +1,5 @@
-/* © 2026 Alan Evangelista de Souza Martins (AlanSouzaDev7). Todos os direitos reservados. Autor: Alan Evangelista de Souza Martins. */
+/* © 2026 Alan Evangelista De Souza Martins · A.E.S.M (AlanSouzaDev7). Todos os direitos reservados. Autor: Alan Evangelista De Souza Martins (A.E.S.M). */
+/* Marca d'água de autoria: Alan Evangelista De Souza Martins · A.E.S.M · assinatura 1df1ad84e9 · Entre Linhas */
 /* ==========================================================================
    Entre Linhas — catálogo de fotos dos estádios (tomada de drone da página do jogo)
    Para cada estádio que aparece nos jogos (dados/competicoes/*.json) e ainda não tem foto em js/drone.js:
@@ -150,7 +151,7 @@ let novos = 0;
 // grava o catálogo a cada estádio aceito: uma interrupção (limite de pedidos, queda de rede) não perde o que já foi feito
 const ordena = (o) => Object.fromEntries(Object.entries(o).sort(([a], [b]) => a.localeCompare(b)));
 function grava() {
-  const txt = `/* Entre Linhas · autor: Alan Evangelista de Souza Martins — fotos livres (Wikimedia Commons) dos estádios fora do catálogo
+  const txt = `/* Entre Linhas · autor: Alan Evangelista De Souza Martins · A.E.S.M — fotos livres (Wikimedia Commons) dos estádios fora do catálogo
    principal de js/drone.js, achadas pelo Wikidata (vista aérea P8592 ou imagem P18). Gerado por: node scripts/estadios-commons.mjs */
 window.${VAR} = /*JSON*/${JSON.stringify({ est: ordena(cat.est), nomes: ordena(cat.nomes), sem: ordena(cat.sem), recusados: ordena(cat.recusados || {}) }, null, MUNDO ? 0 : 1)}/*FIM*/;
 `;

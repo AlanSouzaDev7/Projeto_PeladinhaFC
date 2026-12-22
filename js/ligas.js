@@ -1,4 +1,5 @@
-/* © 2026 Alan Evangelista de Souza Martins (AlanSouzaDev7). Todos os direitos reservados. Autor: Alan Evangelista de Souza Martins. Uso, cópia ou redistribuição só com autorização do autor (veja LICENSE). */
+/* © 2026 Alan Evangelista De Souza Martins · A.E.S.M (AlanSouzaDev7). Todos os direitos reservados. Autor: Alan Evangelista De Souza Martins (A.E.S.M). Uso, cópia ou redistribuição só com autorização do autor (veja LICENSE). */
+/* Marca d'água de autoria: Alan Evangelista De Souza Martins · A.E.S.M · assinatura 9bbd881a8d · Entre Linhas */
 /* ==========================================================================
    Entre Linhas — cadastro único de países, ligas e divisões, e o menu por liga que abre e fecha (Fase 6, 7.5b)
    Cadastro (LIGAS.PAISES): país -> divisões. Liga nova entra só preenchendo uma linha aqui; nenhuma tela tem lista própria.

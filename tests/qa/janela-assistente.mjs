@@ -1,4 +1,5 @@
-/* © 2026 Alan Evangelista de Souza Martins (AlanSouzaDev7). Todos os direitos reservados. Autor: Alan Evangelista de Souza Martins. */
+/* © 2026 Alan Evangelista De Souza Martins · A.E.S.M (AlanSouzaDev7). Todos os direitos reservados. Autor: Alan Evangelista De Souza Martins (A.E.S.M). */
+/* Marca d'água de autoria: Alan Evangelista De Souza Martins · A.E.S.M · assinatura 8a01c3a653 · Entre Linhas */
 /* ==========================================================================
    Entre Linhas — QA do assistente de reforços e do filtro por continente (aba Janela → Reforços), nos 20 clubes
    Para cada clube: pergunta ao assistente e confere que TODO jogador da resposta cumpre a pergunta (liga, idade,

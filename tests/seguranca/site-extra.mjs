@@ -1,4 +1,5 @@
-/* © 2026 Alan Evangelista de Souza Martins (AlanSouzaDev7). Todos os direitos reservados. Autor: Alan Evangelista de Souza Martins. */
+/* © 2026 Alan Evangelista De Souza Martins · A.E.S.M (AlanSouzaDev7). Todos os direitos reservados. Autor: Alan Evangelista De Souza Martins (A.E.S.M). */
+/* Marca d'água de autoria: Alan Evangelista De Souza Martins · A.E.S.M · assinatura 85dfe4464e · Entre Linhas */
 /* ==========================================================================
    Entre Linhas — testes de invasão complementares no navegador
    1) Injeção de prompt e XSS pelo assistente de reforços (campo de texto livre): pedidos para "ignorar as regras" e

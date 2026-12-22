@@ -1,4 +1,5 @@
-/* © 2026 Alan Evangelista de Souza Martins (AlanSouzaDev7). Todos os direitos reservados. Autor: Alan Evangelista de Souza Martins. Uso, cópia ou redistribuição só com autorização do autor (veja LICENSE). */
+/* © 2026 Alan Evangelista De Souza Martins · A.E.S.M (AlanSouzaDev7). Todos os direitos reservados. Autor: Alan Evangelista De Souza Martins (A.E.S.M). Uso, cópia ou redistribuição só com autorização do autor (veja LICENSE). */
+/* Marca d'água de autoria: Alan Evangelista De Souza Martins · A.E.S.M · assinatura 6c0154204a · Entre Linhas */
 /* ==========================================================================
    Entre Linhas — API de cotas: protege a cota diária de gravações do banco (D1 grátis: 100 mil linhas por dia)
    Sem isto, quem quisesse derrubar o site não precisaria invadir nada: bastava repetir pedidos de gravação (sem login,

@@ -1,4 +1,5 @@
-/* © 2026 Alan Evangelista de Souza Martins (AlanSouzaDev7). Todos os direitos reservados. Autor: Alan Evangelista de Souza Martins. */
+/* © 2026 Alan Evangelista De Souza Martins · A.E.S.M (AlanSouzaDev7). Todos os direitos reservados. Autor: Alan Evangelista De Souza Martins (A.E.S.M). */
+/* Marca d'água de autoria: Alan Evangelista De Souza Martins · A.E.S.M · assinatura d17304d993 · Entre Linhas */
 /* ==========================================================================
    Entre Linhas — "Pergunte ao Entre Linhas" (#/pergunte)
    Perguntas em português respondidas com os dados do próprio site, por regras (sem IA paga, sem custo por pergunta):

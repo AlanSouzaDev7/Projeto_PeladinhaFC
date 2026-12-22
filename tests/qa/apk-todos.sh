@@ -1,5 +1,6 @@
 #!/usr/bin/env bash
-# © 2026 Alan Evangelista de Souza Martins (AlanSouzaDev7). Todos os direitos reservados. Autor: Alan Evangelista de Souza Martins.
+# Marca d'água de autoria: Alan Evangelista De Souza Martins · A.E.S.M · assinatura d60265dc08 · Entre Linhas
+# © 2026 Alan Evangelista De Souza Martins · A.E.S.M (AlanSouzaDev7). Todos os direitos reservados. Autor: Alan Evangelista De Souza Martins (A.E.S.M).
 # QA do APK em todos os aparelhos virtuais: liga cada emulador, instala o APK, roda tests/qa/apk.mjs e desliga.
 # Uso: bash tests/qa/apk-todos.sh [perfis...]   (padrão: cz_celular cz_pequeno cz_tablet cz_dobravel cz_tv)
 SDK="$LOCALAPPDATA/Android/Sdk"; ADB="$SDK/platform-tools/adb.exe"; EMU="$SDK/emulator/emulator.exe"

@@ -1,4 +1,5 @@
-# © 2026 Alan Evangelista de Souza Martins (AlanSouzaDev7). Todos os direitos reservados. Autor: Alan Evangelista de Souza Martins.
+# © 2026 Alan Evangelista De Souza Martins · A.E.S.M (AlanSouzaDev7). Todos os direitos reservados. Autor: Alan Evangelista De Souza Martins (A.E.S.M).
+# Marca d'água de autoria: Alan Evangelista De Souza Martins · A.E.S.M · assinatura 5d3dddd083 · Entre Linhas
 """Rotina das fotos que faltam (server/fotos_faltantes.py), sem internet: só vale a ficha da pessoa certa.
 Rodar: python -X utf8 tests/fotos_faltantes_casos.py"""
 import os

@@ -1,4 +1,4 @@
-/* Entre Linhas · autor: Alan Evangelista de Souza Martins — fotos livres (Wikimedia Commons) dos estádios fora do catálogo
+/* Entre Linhas · autor: Alan Evangelista De Souza Martins · A.E.S.M — fotos livres (Wikimedia Commons) dos estádios fora do catálogo
    principal de js/drone.js, achadas pelo Wikidata (vista aérea P8592 ou imagem P18). Gerado por: node scripts/estadios-commons.mjs */
 window.ESTADIOS_EXTRA = /*JSON*/{
  "est": {

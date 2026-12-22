@@ -1,4 +1,5 @@
-# © 2026 Alan Evangelista de Souza Martins (AlanSouzaDev7). Todos os direitos reservados. Autor: Alan Evangelista de Souza Martins.
+# © 2026 Alan Evangelista De Souza Martins · A.E.S.M (AlanSouzaDev7). Todos os direitos reservados. Autor: Alan Evangelista De Souza Martins (A.E.S.M).
+# Marca d'água de autoria: Alan Evangelista De Souza Martins · A.E.S.M · assinatura 78e2a06e72 · Entre Linhas
 """Busca de imagem pelo Brave Search (server/busca_imagem.py) sem rede: conferência do título, cota do dia e cache.
 Uso: python -X utf8 tests/busca_imagem_casos.py"""
 import os

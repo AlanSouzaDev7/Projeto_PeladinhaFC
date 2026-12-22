@@ -1,4 +1,5 @@
-/* © 2026 Alan Evangelista de Souza Martins (AlanSouzaDev7). Todos os direitos reservados. Autor: Alan Evangelista de Souza Martins. */
+/* © 2026 Alan Evangelista De Souza Martins · A.E.S.M (AlanSouzaDev7). Todos os direitos reservados. Autor: Alan Evangelista De Souza Martins (A.E.S.M). */
+/* Marca d'água de autoria: Alan Evangelista De Souza Martins · A.E.S.M · assinatura 646cba5ff5 · Entre Linhas */
 /* ==========================================================================
    Entre Linhas — assistente de reforços (aba Janela → Reforços) e continentes
    O torcedor pergunta em português ("promessas da Série B", "pontas que recompõem até 5 milhões", "2º volantes

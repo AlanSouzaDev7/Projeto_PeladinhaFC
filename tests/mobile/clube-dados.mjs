@@ -1,4 +1,5 @@
-/* © 2026 Alan Evangelista de Souza Martins (AlanSouzaDev7). Todos os direitos reservados. Autor: Alan Evangelista de Souza Martins. */
+/* © 2026 Alan Evangelista De Souza Martins · A.E.S.M (AlanSouzaDev7). Todos os direitos reservados. Autor: Alan Evangelista De Souza Martins (A.E.S.M). */
+/* Marca d'água de autoria: Alan Evangelista De Souza Martins · A.E.S.M · assinatura 2993e88ce1 · Entre Linhas */
 /* ==========================================================================
    Entre Linhas — números e datas da página do clube (plano de melhorias, K1 a K8) e bugs da Janela (J1 a J3)
    Uso: BASE=http://127.0.0.1:8771 node tests/mobile/clube-dados.mjs   (sem o banco: as respostas do Worker são simuladas)

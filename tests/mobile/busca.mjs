@@ -1,4 +1,5 @@
-/* © 2026 Alan Evangelista de Souza Martins (AlanSouzaDev7). Todos os direitos reservados. Autor: Alan Evangelista de Souza Martins. Uso, cópia ou redistribuição só com autorização do autor (veja LICENSE). */
+/* © 2026 Alan Evangelista De Souza Martins · A.E.S.M (AlanSouzaDev7). Todos os direitos reservados. Autor: Alan Evangelista De Souza Martins (A.E.S.M). Uso, cópia ou redistribuição só com autorização do autor (veja LICENSE). */
+/* Marca d'água de autoria: Alan Evangelista De Souza Martins · A.E.S.M · assinatura ffa78dcf6b · Entre Linhas */
 /* Busca de clubes: só aparecem clubes cujo nome (ou a forma curta) começa com o que foi digitado.
    Confere todas as letras de A a Z e alguns começos de nome, no PC e no celular, contra a lista de clubes do site;
    e que "f" não traz mais o Athletico Paranaense (antes vinha pelo apelido "Furacão").

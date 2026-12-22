@@ -1,4 +1,5 @@
-/* © 2026 Alan Evangelista de Souza Martins (AlanSouzaDev7). Todos os direitos reservados. Autor: Alan Evangelista de Souza Martins. */
+/* © 2026 Alan Evangelista De Souza Martins · A.E.S.M (AlanSouzaDev7). Todos os direitos reservados. Autor: Alan Evangelista De Souza Martins (A.E.S.M). */
+/* Marca d'água de autoria: Alan Evangelista De Souza Martins · A.E.S.M · assinatura 84c4d64af4 · Entre Linhas */
 /* Galeria de aprovação (js/galeria.js): escondida no site oficial; na prévia, cada clube desenha a cena, mostra GOL!, ficha
    e respeita o movimento reduzido. A chave da prévia é simulada aqui. Uso: BASE=http://127.0.0.1:8775 node tests/mobile/galeria.mjs */
 import { chromium } from "playwright";

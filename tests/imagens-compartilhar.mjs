@@ -1,4 +1,5 @@
-/* © 2026 Alan Evangelista de Souza Martins (AlanSouzaDev7). Todos os direitos reservados. Autor: Alan Evangelista de Souza Martins. */
+/* © 2026 Alan Evangelista De Souza Martins · A.E.S.M (AlanSouzaDev7). Todos os direitos reservados. Autor: Alan Evangelista De Souza Martins (A.E.S.M). */
+/* Marca d'água de autoria: Alan Evangelista De Souza Martins · A.E.S.M · assinatura 534ce1d1cb · Entre Linhas */
 /* Imagem de compartilhamento (scripts/imagens-compartilhar.mjs): o que se desenha vem certo dos dados, nada é injetado, e
    a página só troca de imagem quando a dela existe. Uso: node tests/imagens-compartilhar.mjs */
 import assert from "node:assert/strict";

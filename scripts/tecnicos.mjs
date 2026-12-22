@@ -1,4 +1,5 @@
-/* © 2026 Alan Evangelista de Souza Martins (AlanSouzaDev7). Todos os direitos reservados. Autor: Alan Evangelista de Souza Martins. */
+/* © 2026 Alan Evangelista De Souza Martins · A.E.S.M (AlanSouzaDev7). Todos os direitos reservados. Autor: Alan Evangelista De Souza Martins (A.E.S.M). */
+/* Marca d'água de autoria: Alan Evangelista De Souza Martins · A.E.S.M · assinatura 5db683a6e3 · Entre Linhas */
 /* ==========================================================================
    Entre Linhas — técnico atual de cada clube das Séries A e B (assistente do clube do coração, js/tecnico.js).
    Para cada clube:
@@ -132,7 +133,7 @@ for (const c of lista) {
   } catch (err) { console.log(`!! ${c.id}: ${err.message}`); }
   grava();
 }
-function grava() { fs.writeFileSync(SAIDA, `/* Entre Linhas · autor: Alan Evangelista de Souza Martins — técnico atual de cada clube (Wikipédia em português, campo
+function grava() { fs.writeFileSync(SAIDA, `/* Entre Linhas · autor: Alan Evangelista De Souza Martins · A.E.S.M — técnico atual de cada clube (Wikipédia em português, campo
    "treinador"; foto do Wikimedia Commons só com licença livre). Gerado por: node scripts/tecnicos.mjs */
 window.TECNICOS = /*JSON*/${JSON.stringify(antigo)}/*FIM*/;\n`); }
 console.log("pronto");

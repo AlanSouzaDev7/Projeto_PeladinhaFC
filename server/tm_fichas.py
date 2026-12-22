@@ -1,4 +1,5 @@
-# © 2026 Alan Evangelista de Souza Martins (AlanSouzaDev7). Todos os direitos reservados. Autor: Alan Evangelista de Souza Martins.
+# © 2026 Alan Evangelista De Souza Martins · A.E.S.M (AlanSouzaDev7). Todos os direitos reservados. Autor: Alan Evangelista De Souza Martins (A.E.S.M).
+# Marca d'água de autoria: Alan Evangelista De Souza Martins · A.E.S.M · assinatura 7270bd4412 · Entre Linhas
 """Entre Linhas — ficha técnica de cada jogador pelas escalações (transfermarkt-datasets, CC0).
 
 Para cada jogador: em que posição ele foi escalado como titular nas duas últimas temporadas (game_lineups) e os minutos,

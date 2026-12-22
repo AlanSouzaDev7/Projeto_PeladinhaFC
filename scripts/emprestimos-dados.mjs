@@ -1,3 +1,4 @@
+/* Marca d'água de autoria: Alan Evangelista De Souza Martins · A.E.S.M · assinatura 417e49521a · Entre Linhas */
 /* Dados enxutos para a mesa de empréstimos da API (worker/emprestimo.mjs), montados na publicação do site.
    A API não carrega os arquivos grandes do mercado (3 MB): lê só este, com o que precisa para negociar e conferir:
    - clubes[cid].jogadores[id]: valor de mercado, salário, idade, situação no clube (titular/reserva/pouco usado),

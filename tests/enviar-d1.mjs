@@ -1,4 +1,5 @@
-/* © 2026 Alan Evangelista de Souza Martins (AlanSouzaDev7). Todos os direitos reservados. Autor: Alan Evangelista de Souza Martins. */
+/* © 2026 Alan Evangelista De Souza Martins · A.E.S.M (AlanSouzaDev7). Todos os direitos reservados. Autor: Alan Evangelista De Souza Martins (A.E.S.M). */
+/* Marca d'água de autoria: Alan Evangelista De Souza Martins · A.E.S.M · assinatura 48e9ed7065 · Entre Linhas */
 /* Testa o envio dos dados ao banco de ponta a ponta, sem Cloudflare: o Worker real roda num servidor local com o
    D1 simulado (SQLite) e o robô (server/enviar_d1.py) envia os dados/*.json de verdade.
    Uso: node tests/enviar-d1.mjs */

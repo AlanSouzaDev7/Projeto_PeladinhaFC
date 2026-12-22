@@ -1,4 +1,5 @@
-/* © 2026 Alan Evangelista de Souza Martins (AlanSouzaDev7). Todos os direitos reservados. Autor: Alan Evangelista de Souza Martins. */
+/* © 2026 Alan Evangelista De Souza Martins · A.E.S.M (AlanSouzaDev7). Todos os direitos reservados. Autor: Alan Evangelista De Souza Martins (A.E.S.M). */
+/* Marca d'água de autoria: Alan Evangelista De Souza Martins · A.E.S.M · assinatura eeec8e62ed · Entre Linhas */
 /* ==========================================================================
    Entre Linhas — tráfego alto no Worker (a API), sem rede: o código de produção (worker/ao-vivo.mjs) com o banco
    simulado e a ESPN simulada, recebendo um "dia de clássico":

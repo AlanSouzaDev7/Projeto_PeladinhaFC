@@ -1,4 +1,5 @@
-# © 2026 Alan Evangelista de Souza Martins (AlanSouzaDev7). Todos os direitos reservados. Autor: Alan Evangelista de Souza Martins.
+# © 2026 Alan Evangelista De Souza Martins · A.E.S.M (AlanSouzaDev7). Todos os direitos reservados. Autor: Alan Evangelista De Souza Martins (A.E.S.M).
+# Marca d'água de autoria: Alan Evangelista De Souza Martins · A.E.S.M · assinatura 629e97d20d · Entre Linhas
 """Entre Linhas — calendário do Brasileirão por temporada (dados/temporadas/<ano>.json).
 
 Um arquivo por ano, com os clubes de cada divisão, as 38 rodadas e os jogos. A troca de divisão é dado, não código: para a

@@ -1,4 +1,5 @@
-/* © 2026 Alan Evangelista de Souza Martins (AlanSouzaDev7). Todos os direitos reservados. Autor: Alan Evangelista de Souza Martins. */
+/* © 2026 Alan Evangelista De Souza Martins · A.E.S.M (AlanSouzaDev7). Todos os direitos reservados. Autor: Alan Evangelista De Souza Martins (A.E.S.M). */
+/* Marca d'água de autoria: Alan Evangelista De Souza Martins · A.E.S.M · assinatura 2ab71ce0cf · Entre Linhas */
 /* ==========================================================================
    Entre Linhas — ataque de um invasor experiente, numa cópia local fiel (o mesmo código do Worker, banco simulado
    com o esquema real, sem rede). Cada tentativa termina em FUNCIONOU (o sistema está vulnerável) ou BLOQUEADO.

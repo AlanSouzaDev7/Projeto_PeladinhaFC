@@ -1,4 +1,5 @@
-# © 2026 Alan Evangelista de Souza Martins (AlanSouzaDev7). Todos os direitos reservados. Autor: Alan Evangelista de Souza Martins. Uso, cópia ou redistribuição só com autorização do autor (veja LICENSE).
+# © 2026 Alan Evangelista De Souza Martins · A.E.S.M (AlanSouzaDev7). Todos os direitos reservados. Autor: Alan Evangelista De Souza Martins (A.E.S.M). Uso, cópia ou redistribuição só com autorização do autor (veja LICENSE).
+# Marca d'água de autoria: Alan Evangelista De Souza Martins · A.E.S.M · assinatura e986a40e69 · Entre Linhas
 # PLACAR — atualiza os dados do site sem depender de nenhum computador ligado.
 # A cada ~30 minutos o robô roda a API em modo "snapshot" e grava os arquivos de dados em js/ e dados/
 # (tabela, jogos, notícias, estatísticas dos jogadores e histórico dos clubes). O GitHub Pages

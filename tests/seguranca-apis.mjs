@@ -1,4 +1,5 @@
-/* © 2026 Alan Evangelista de Souza Martins (AlanSouzaDev7). Todos os direitos reservados. Autor: Alan Evangelista de Souza Martins. */
+/* © 2026 Alan Evangelista De Souza Martins · A.E.S.M (AlanSouzaDev7). Todos os direitos reservados. Autor: Alan Evangelista De Souza Martins (A.E.S.M). */
+/* Marca d'água de autoria: Alan Evangelista De Souza Martins · A.E.S.M · assinatura f246025f22 · Entre Linhas */
 /* APIs de segurança do Worker: validação dos dados (worker/validacao.mjs) e cotas contra o esgotamento do banco
    (worker/cotas.mjs), testadas com o banco simulado (SQL de verdade, schema real). Sem rede.
    Uso: node tests/seguranca-apis.mjs */

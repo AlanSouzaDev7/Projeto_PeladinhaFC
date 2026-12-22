@@ -1,4 +1,5 @@
-# © 2026 Alan Evangelista de Souza Martins (AlanSouzaDev7). Todos os direitos reservados. Autor: Alan Evangelista de Souza Martins.
+# © 2026 Alan Evangelista De Souza Martins · A.E.S.M (AlanSouzaDev7). Todos os direitos reservados. Autor: Alan Evangelista De Souza Martins (A.E.S.M).
+# Marca d'água de autoria: Alan Evangelista De Souza Martins · A.E.S.M · assinatura fa801c4360 · Entre Linhas
 """Entre Linhas — foto garantida para cada artilheiro (arte da artilharia, js/arte-artilharia.js).
 
 Os 10 primeiros da artilharia do Brasileirão, da Libertadores, da Sul-Americana e da Copa do Brasil. A arte já tenta, no

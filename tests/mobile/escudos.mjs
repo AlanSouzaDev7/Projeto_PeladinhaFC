@@ -1,4 +1,5 @@
-/* © 2026 Alan Evangelista de Souza Martins (AlanSouzaDev7). Todos os direitos reservados. Autor: Alan Evangelista de Souza Martins. Uso, cópia ou redistribuição só com autorização do autor (veja LICENSE). */
+/* © 2026 Alan Evangelista De Souza Martins · A.E.S.M (AlanSouzaDev7). Todos os direitos reservados. Autor: Alan Evangelista De Souza Martins (A.E.S.M). Uso, cópia ou redistribuição só com autorização do autor (veja LICENSE). */
+/* Marca d'água de autoria: Alan Evangelista De Souza Martins · A.E.S.M · assinatura f53ea2e294 · Entre Linhas */
 /* Escudos inteiros nas animações (topo do clube, cortina de entrada e aviso de gol ao vivo).
    Para os 20 clubes, no PC, iPhone 15 e Pixel 7, com a animação rodando até o fim:
    mede o desenho real do escudo (object-fit: contain) e confere, ponto a ponto nas bordas,

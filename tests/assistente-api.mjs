@@ -1,4 +1,5 @@
-/* © 2026 Alan Evangelista de Souza Martins (AlanSouzaDev7). Todos os direitos reservados. Autor: Alan Evangelista de Souza Martins. */
+/* © 2026 Alan Evangelista De Souza Martins · A.E.S.M (AlanSouzaDev7). Todos os direitos reservados. Autor: Alan Evangelista De Souza Martins (A.E.S.M). */
+/* Marca d'água de autoria: Alan Evangelista De Souza Martins · A.E.S.M · assinatura c0ebce2222 · Entre Linhas */
 /* Testes da API do assistente (worker/assistente.mjs) sem internet: ESPN e Wikipédia simuladas.
    Confere entradas validadas, que só os dois endereços permitidos são chamados, que a validação pega uma tabela que
    não bate com os jogos, a confiança da pesquisa e as respostas da rota (cache, método, parâmetros).

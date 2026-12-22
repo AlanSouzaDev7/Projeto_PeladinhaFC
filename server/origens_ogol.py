@@ -1,4 +1,5 @@
-# © 2026 Alan Evangelista de Souza Martins (AlanSouzaDev7). Todos os direitos reservados. Autor: Alan Evangelista de Souza Martins.
+# © 2026 Alan Evangelista De Souza Martins · A.E.S.M (AlanSouzaDev7). Todos os direitos reservados. Autor: Alan Evangelista De Souza Martins (A.E.S.M).
+# Marca d'água de autoria: Alan Evangelista De Souza Martins · A.E.S.M · assinatura 5c1d818413 · Entre Linhas
 """Entre Linhas — completa a tarja de origem de quem nenhuma outra fonte cobre, pela ficha do jogador no ogol.com.br.
 
 Roda no computador do dono (os servidores do GitHub recebem 403 do ogol, e isso não é contornado):

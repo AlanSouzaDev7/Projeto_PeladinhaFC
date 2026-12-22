@@ -1,4 +1,5 @@
-# © 2026 Alan Evangelista de Souza Martins (AlanSouzaDev7). Todos os direitos reservados. Autor: Alan Evangelista de Souza Martins.
+# © 2026 Alan Evangelista De Souza Martins · A.E.S.M (AlanSouzaDev7). Todos os direitos reservados. Autor: Alan Evangelista De Souza Martins (A.E.S.M).
+# Marca d'água de autoria: Alan Evangelista De Souza Martins · A.E.S.M · assinatura fec2c9c535 · Entre Linhas
 """Coerência dos dados (server/coerencia.py, camisas únicas, anos das carreiras, campeões das competições). Sem rede.
 Uso: python -X utf8 tests/coerencia_casos.py"""
 import sys

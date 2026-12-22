@@ -1,4 +1,5 @@
-# © 2026 Alan Evangelista de Souza Martins (AlanSouzaDev7). Todos os direitos reservados. Autor: Alan Evangelista de Souza Martins.
+# © 2026 Alan Evangelista De Souza Martins · A.E.S.M (AlanSouzaDev7). Todos os direitos reservados. Autor: Alan Evangelista De Souza Martins (A.E.S.M).
+# Marca d'água de autoria: Alan Evangelista De Souza Martins · A.E.S.M · assinatura 391bc0ff9a · Entre Linhas
 """Perfil tático do mercado global (server/valores_tm.py: tatica e perfis; server/tm_fichas.py: resumir; server/tm_elencos.py:
 limpa_anterior), sem rede e com dados sintéticos.
 Uso: python -X utf8 tests/tatica_casos.py"""

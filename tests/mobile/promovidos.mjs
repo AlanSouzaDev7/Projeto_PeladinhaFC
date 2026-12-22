@@ -1,4 +1,5 @@
-/* © 2026 Alan Evangelista de Souza Martins (AlanSouzaDev7). Todos os direitos reservados. Autor: Alan Evangelista de Souza Martins. */
+/* © 2026 Alan Evangelista De Souza Martins · A.E.S.M (AlanSouzaDev7). Todos os direitos reservados. Autor: Alan Evangelista De Souza Martins (A.E.S.M). */
+/* Marca d'água de autoria: Alan Evangelista De Souza Martins · A.E.S.M · assinatura 89cf1d2537 · Entre Linhas */
 /* ==========================================================================
    Entre Linhas — clubes completos fora da Série A do momento (quem sobe, até a virada) e a própria virada de temporada
    Uso: BASE=http://127.0.0.1:8773 node tests/mobile/promovidos.mjs   (site montado em _site; sem o banco)

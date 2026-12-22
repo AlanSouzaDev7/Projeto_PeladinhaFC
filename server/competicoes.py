@@ -1,4 +1,5 @@
-# © 2026 Alan Evangelista de Souza Martins (AlanSouzaDev7). Autor: Alan Evangelista de Souza Martins. Todos os direitos reservados. Uso, cópia ou redistribuição só com autorização do autor (veja LICENSE).
+# © 2026 Alan Evangelista De Souza Martins · A.E.S.M (AlanSouzaDev7). Autor: Alan Evangelista De Souza Martins (A.E.S.M). Todos os direitos reservados. Uso, cópia ou redistribuição só com autorização do autor (veja LICENSE).
+# Marca d'água de autoria: Alan Evangelista De Souza Martins · A.E.S.M · assinatura 70b51f16dc · Entre Linhas
 """PLACAR — outras competições: Libertadores, Sul-Americana, Copa do Brasil e estaduais.
 
 Para cada competição, da temporada atual:
@@ -747,7 +748,7 @@ def gravar_js(dados):
     import escudos_locais as EL
     for cid, d in dados.items():
         EL.competicao(d)  # escudos do próprio site no lugar dos externos e de quem não tinha
-        txt = (f"/* Entre Linhas · autor: Alan Evangelista de Souza Martins — {d['nome']} {d['temporada']}: fases, jogos, tabelas, chave, artilharia e manchetes. Fonte: ESPN e Google Notícias. "
+        txt = (f"/* Entre Linhas · autor: Alan Evangelista De Souza Martins · A.E.S.M — {d['nome']} {d['temporada']}: fases, jogos, tabelas, chave, artilharia e manchetes. Fonte: ESPN e Google Notícias. "
                f"Gerado por: python server/placar_api.py --snapshot */\nwindow.COMPETICOES = window.COMPETICOES || {{}};\n"
                f"window.COMPETICOES[{json.dumps(cid)}] = " + json.dumps(P.clean_deep(d), ensure_ascii=False, separators=(",", ":")) + ";\n")
         open(os.path.join(pasta, f"{cid}.js"), "w", encoding="utf-8", newline="\n").write(txt)

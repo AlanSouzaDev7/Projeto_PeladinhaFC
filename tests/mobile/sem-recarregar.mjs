@@ -1,4 +1,5 @@
-/* © 2026 Alan Evangelista de Souza Martins (AlanSouzaDev7). Todos os direitos reservados. Autor: Alan Evangelista de Souza Martins. Uso, cópia ou redistribuição só com autorização do autor (veja LICENSE). */
+/* © 2026 Alan Evangelista De Souza Martins · A.E.S.M (AlanSouzaDev7). Todos os direitos reservados. Autor: Alan Evangelista De Souza Martins (A.E.S.M). Uso, cópia ou redistribuição só com autorização do autor (veja LICENSE). */
+/* Marca d'água de autoria: Alan Evangelista De Souza Martins · A.E.S.M · assinatura ea596c30f0 · Entre Linhas */
 /* "O site atualiza sozinho": com jogo rolando, o placar muda o minuto a cada consulta (12 s) e antes isso
    redesenhava a página inteira. Simula a ESPN (relógio do navegador em 04/11/2026 20:20, Athletico x Vasco rolando,
    gol no meio) e confere, no início, no clube, na tabela e na partida: os elementos continuam os mesmos (a página

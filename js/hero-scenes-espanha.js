@@ -1,4 +1,5 @@
-/* © 2026 Alan Evangelista de Souza Martins (AlanSouzaDev7). Todos os direitos reservados. Autor: Alan Evangelista de Souza Martins. Uso, cópia ou redistribuição só com autorização do autor (veja LICENSE). */
+/* © 2026 Alan Evangelista De Souza Martins · A.E.S.M (AlanSouzaDev7). Todos os direitos reservados. Autor: Alan Evangelista De Souza Martins (A.E.S.M). Uso, cópia ou redistribuição só com autorização do autor (veja LICENSE). */
+/* Marca d'água de autoria: Alan Evangelista De Souza Martins · A.E.S.M · assinatura 71498c854a · Entre Linhas */
 /* ==========================================================================
    Entre Linhas — Espanha: cena de abertura de cada clube da LaLiga (cadastro e GOL! em js/clubes-espanha.js)
    Mesma linguagem da Série A e da Inglaterra: céu em camadas, paralaxe, partículas e um personagem que viaja até formar o

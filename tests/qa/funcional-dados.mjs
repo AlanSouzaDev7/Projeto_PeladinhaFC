@@ -1,3 +1,4 @@
+/* Marca d'água de autoria: Alan Evangelista De Souza Martins · A.E.S.M · assinatura b282f022cc · Entre Linhas */
 /* QA funcional — coerência dos arquivos de dados (sem navegador).
    Tabela: P = 3V+E, J = V+E+D, ordem (P, V, SG, GP), soma GP = soma GC; CA/CV do clube x soma dos jogadores (Brasileirão);
    jogadores: gols ≤ chutes, no alvo ≤ chutes, titular ≤ jogos, minutos ≥ jogos, idade 15–48 (Fábio, do Fluminense, tem 46); artilharia x jogadores.

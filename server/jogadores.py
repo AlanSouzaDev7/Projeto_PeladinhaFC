@@ -1,4 +1,5 @@
-# © 2026 Alan Evangelista de Souza Martins (AlanSouzaDev7). Autor: Alan Evangelista de Souza Martins. Todos os direitos reservados. Uso, cópia ou redistribuição só com autorização do autor (veja LICENSE).
+# © 2026 Alan Evangelista De Souza Martins · A.E.S.M (AlanSouzaDev7). Autor: Alan Evangelista De Souza Martins (A.E.S.M). Todos os direitos reservados. Uso, cópia ou redistribuição só com autorização do autor (veja LICENSE).
+# Marca d'água de autoria: Alan Evangelista De Souza Martins · A.E.S.M · assinatura 43d987702e · Entre Linhas
 """PLACAR — jogadores: estatísticas por jogo e da temporada, mapa de calor com os lances reais e fotos com licença livre.
 
 Fontes
@@ -706,7 +707,7 @@ def gravar_js(clubes):
     pasta = os.path.join(P.ROOT, "js", "jogadores")
     os.makedirs(pasta, exist_ok=True)
     for cid, d in clubes.items():
-        txt = (f"/* Entre Linhas · autor: Alan Evangelista de Souza Martins — jogadores do clube: estatísticas por jogo, temporada, mapa de calor (lances da ESPN) e fotos livres (Wikimedia Commons). "
+        txt = (f"/* Entre Linhas · autor: Alan Evangelista De Souza Martins · A.E.S.M — jogadores do clube: estatísticas por jogo, temporada, mapa de calor (lances da ESPN) e fotos livres (Wikimedia Commons). "
                f"Gerado por: python server/placar_api.py --snapshot */\nwindow.JOGADORES_CLUBE = window.JOGADORES_CLUBE || {{}};\n"
                f"window.JOGADORES_CLUBE[{json.dumps(cid)}] = " + json.dumps(P.clean_deep(d), ensure_ascii=False, separators=(",", ":")) + ";\n")
         open(os.path.join(pasta, f"{cid}.js"), "w", encoding="utf-8", newline="\n").write(txt)

@@ -1,4 +1,5 @@
-/* © 2026 Alan Evangelista de Souza Martins (AlanSouzaDev7). Todos os direitos reservados. Autor: Alan Evangelista de Souza Martins. Uso, cópia ou redistribuição só com autorização do autor (veja LICENSE). */
+/* © 2026 Alan Evangelista De Souza Martins · A.E.S.M (AlanSouzaDev7). Todos os direitos reservados. Autor: Alan Evangelista De Souza Martins (A.E.S.M). Uso, cópia ou redistribuição só com autorização do autor (veja LICENSE). */
+/* Marca d'água de autoria: Alan Evangelista De Souza Martins · A.E.S.M · assinatura d2236e87a2 · Entre Linhas */
 /* ==========================================================================
    Entre Linhas — campeonatos de fora do Brasil: troca de país, cores de cada liga e "Ao vivo no mundo"
    As ligas vêm de js/ligas.js (só as ligadas em PLACAR_CONFIG.ligas); as páginas delas são as mesmas das outras

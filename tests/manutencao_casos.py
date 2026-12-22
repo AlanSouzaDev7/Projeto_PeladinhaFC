@@ -1,4 +1,5 @@
-# © 2026 Alan Evangelista de Souza Martins (AlanSouzaDev7). Todos os direitos reservados. Autor: Alan Evangelista de Souza Martins.
+# © 2026 Alan Evangelista De Souza Martins · A.E.S.M (AlanSouzaDev7). Todos os direitos reservados. Autor: Alan Evangelista De Souza Martins (A.E.S.M).
+# Marca d'água de autoria: Alan Evangelista De Souza Martins · A.E.S.M · assinatura 7767b1f938 · Entre Linhas
 """Robôs de manutenção (server/manutencao.py): cada defeito plantado numa pasta de dados de mentira é achado e consertado.
 Sem internet e sem tocar nos dados de verdade. Uso: python -X utf8 tests/manutencao_casos.py"""
 import json

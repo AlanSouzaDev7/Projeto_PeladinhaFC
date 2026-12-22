@@ -1,4 +1,5 @@
-/* © 2026 Alan Evangelista de Souza Martins (AlanSouzaDev7). Todos os direitos reservados. Autor: Alan Evangelista de Souza Martins. */
+/* © 2026 Alan Evangelista De Souza Martins · A.E.S.M (AlanSouzaDev7). Todos os direitos reservados. Autor: Alan Evangelista De Souza Martins (A.E.S.M). */
+/* Marca d'água de autoria: Alan Evangelista De Souza Martins · A.E.S.M · assinatura 37a8634466 · Entre Linhas */
 /* Entre Linhas — revisão das identidades casadas (js/identidades.js): lista as suspeitas, onde o nome oficial achado
    tem palavras que não estão no nome da ESPN nem são genéricas ("Futebol Clube", "Esporte"...), para conferência à mão.
    Uso: node scripts/revisa-identidades.mjs [--remove id1,id2]  (remove as identidades erradas; voltam a ser procuradas) */

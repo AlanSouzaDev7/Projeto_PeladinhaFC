@@ -1,4 +1,5 @@
-/* © 2026 Alan Evangelista de Souza Martins (AlanSouzaDev7). Todos os direitos reservados. Autor: Alan Evangelista de Souza Martins. Uso, cópia ou redistribuição só com autorização do autor (veja LICENSE). */
+/* © 2026 Alan Evangelista De Souza Martins · A.E.S.M (AlanSouzaDev7). Todos os direitos reservados. Autor: Alan Evangelista De Souza Martins (A.E.S.M). Uso, cópia ou redistribuição só com autorização do autor (veja LICENSE). */
+/* Marca d'água de autoria: Alan Evangelista De Souza Martins · A.E.S.M · assinatura e6c616cb4a · Entre Linhas */
 /* ==========================================================================
    Entre Linhas — Inglaterra: cena de abertura de cada clube (cadastro e GOL! em js/clubes-inglaterra.js)
    Mesma linguagem da Série A (js/hero-scenes-clubes.js): céu em camadas, paralaxe, partículas e um personagem que viaja

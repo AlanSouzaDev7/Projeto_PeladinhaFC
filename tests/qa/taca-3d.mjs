@@ -1,4 +1,5 @@
-/* © 2026 Alan Evangelista de Souza Martins (AlanSouzaDev7). Todos os direitos reservados. Autor: Alan Evangelista de Souza Martins. */
+/* © 2026 Alan Evangelista De Souza Martins · A.E.S.M (AlanSouzaDev7). Todos os direitos reservados. Autor: Alan Evangelista De Souza Martins (A.E.S.M). */
+/* Marca d'água de autoria: Alan Evangelista De Souza Martins · A.E.S.M · assinatura a527f9ade7 · Entre Linhas */
 /* Entre Linhas — taça em 3D ao vivo: abre ao tocar, gira com o dedo, aproxima, fecha e funciona sem placa de vídeo.
    Todas as taças, num celular simulado com a CPU 4x mais lenta. Uso: BASE=http://localhost:5173 node tests/qa/taca-3d.mjs [pasta dos prints] */
 import { chromium } from "playwright";

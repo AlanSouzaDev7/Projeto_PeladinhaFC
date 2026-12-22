@@ -1,4 +1,5 @@
-# © 2026 Alan Evangelista de Souza Martins (AlanSouzaDev7). Todos os direitos reservados. Autor: Alan Evangelista de Souza Martins.
+# © 2026 Alan Evangelista De Souza Martins · A.E.S.M (AlanSouzaDev7). Todos os direitos reservados. Autor: Alan Evangelista De Souza Martins (A.E.S.M).
+# Marca d'água de autoria: Alan Evangelista De Souza Martins · A.E.S.M · assinatura 9ff87eb8fb · Entre Linhas
 """Entre Linhas — checagem automática dos dados: números que não fazem sentido.
 
 Roda no robô depois de gravar os arquivos e grava dados/checagem.json, que a administração mostra.

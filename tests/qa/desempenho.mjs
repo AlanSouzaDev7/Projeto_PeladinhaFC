@@ -1,4 +1,5 @@
-/* © 2026 Alan Evangelista de Souza Martins (AlanSouzaDev7). Todos os direitos reservados. Autor: Alan Evangelista de Souza Martins. */
+/* © 2026 Alan Evangelista De Souza Martins · A.E.S.M (AlanSouzaDev7). Todos os direitos reservados. Autor: Alan Evangelista De Souza Martins (A.E.S.M). */
+/* Marca d'água de autoria: Alan Evangelista De Souza Martins · A.E.S.M · assinatura ae0f13305e · Entre Linhas */
 /* ==========================================================================
    Entre Linhas — desempenho no site publicado, em condições de rede e aparelho simuladas (Chrome, protocolo DevTools):
    TTFB, FCP, LCP, CLS, bytes transferidos, número de pedidos e memória do JavaScript; repete a visita (cache e

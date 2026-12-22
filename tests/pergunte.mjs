@@ -1,4 +1,5 @@
-/* © 2026 Alan Evangelista de Souza Martins (AlanSouzaDev7). Todos os direitos reservados. Autor: Alan Evangelista de Souza Martins. */
+/* © 2026 Alan Evangelista De Souza Martins · A.E.S.M (AlanSouzaDev7). Todos os direitos reservados. Autor: Alan Evangelista De Souza Martins (A.E.S.M). */
+/* Marca d'água de autoria: Alan Evangelista De Souza Martins · A.E.S.M · assinatura 62c979ee67 · Entre Linhas */
 /* "Pergunte ao Entre Linhas" (js/pergunte.js) sem rede: jeitos diferentes de perguntar, apelidos de torcida e respostas
    calculadas com os dados reais (dados/live-data.json e dados/xg.json). Uso: node tests/pergunte.mjs */
 import assert from "node:assert/strict";

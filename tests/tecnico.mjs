@@ -1,4 +1,5 @@
-/* © 2026 Alan Evangelista de Souza Martins (AlanSouzaDev7). Todos os direitos reservados. Autor: Alan Evangelista de Souza Martins. */
+/* © 2026 Alan Evangelista De Souza Martins · A.E.S.M (AlanSouzaDev7). Todos os direitos reservados. Autor: Alan Evangelista De Souza Martins (A.E.S.M). */
+/* Marca d'água de autoria: Alan Evangelista De Souza Martins · A.E.S.M · assinatura 94d2882c67 · Entre Linhas */
 /* Testes de qualidade do assistente do clube do coração (js/tecnico.js), com os dados reais do site:
    cada resposta é conferida com uma conta feita aqui, à parte, a partir das súmulas (dados/escalacoes-jogos), da
    ficha do clube (js/data.js), do ranking de títulos e do técnico (js/tecnicos.js). Também confere a memória curta

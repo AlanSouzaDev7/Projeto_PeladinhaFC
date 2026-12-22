@@ -1,4 +1,5 @@
-# © 2026 Alan Evangelista de Souza Martins (AlanSouzaDev7). Todos os direitos reservados. Autor: Alan Evangelista de Souza Martins.
+# © 2026 Alan Evangelista De Souza Martins · A.E.S.M (AlanSouzaDev7). Todos os direitos reservados. Autor: Alan Evangelista De Souza Martins (A.E.S.M).
+# Marca d'água de autoria: Alan Evangelista De Souza Martins · A.E.S.M · assinatura 8faef6ab78 · Entre Linhas
 """Entre Linhas — API dos técnicos: acompanha a troca de técnico de cada clube das Séries A e B e atualiza o site.
 
 Regra do site (pedido do dono): quando um clube anuncia a SAÍDA do técnico, o técnico anterior continua aparecendo
@@ -294,7 +295,7 @@ def atualizar(forcar=False, agora=None):
 def gravar_js(dados):
     if not dados:
         return
-    txt = ("/* Entre Linhas · autor: Alan Evangelista de Souza Martins — técnico atual de cada clube. Monitorado pelo robô "
+    txt = ("/* Entre Linhas · autor: Alan Evangelista De Souza Martins · A.E.S.M — técnico atual de cada clube. Monitorado pelo robô "
            "(server/tecnicos_api.py): Wikipédia como pista, confirmação pelo site oficial do clube ou por dois veículos de imprensa; "
            "saída anunciada mantém o técnico até o novo ser anunciado. Fotos livres do Commons ou do Transfermarkt. */\n"
            "window.TECNICOS = /*JSON*/" + json.dumps(dados, ensure_ascii=False, separators=(",", ":")) + "/*FIM*/;\n")

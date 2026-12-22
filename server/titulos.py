@@ -1,4 +1,5 @@
-# © 2026 Alan Evangelista de Souza Martins (AlanSouzaDev7). Todos os direitos reservados. Autor: Alan Evangelista de Souza Martins.
+# © 2026 Alan Evangelista De Souza Martins · A.E.S.M (AlanSouzaDev7). Todos os direitos reservados. Autor: Alan Evangelista De Souza Martins (A.E.S.M).
+# Marca d'água de autoria: Alan Evangelista De Souza Martins · A.E.S.M · assinatura 950cadc171 · Entre Linhas
 """Entre Linhas — ranking de títulos da Copa do Brasil, Libertadores, Sul-Americana e estaduais.
 
 Base: a tabela "títulos por clube" de cada competição na Wikipédia em português (clube, número de títulos e os anos),
@@ -223,7 +224,7 @@ def gravar_js():
     d = dados()
     if not d["comps"]:
         return
-    txt = ("/* Entre Linhas · autor: Alan Evangelista de Souza Martins — ranking de títulos (Copa do Brasil, Libertadores, Sul-Americana e "
+    txt = ("/* Entre Linhas · autor: Alan Evangelista De Souza Martins · A.E.S.M — ranking de títulos (Copa do Brasil, Libertadores, Sul-Americana e "
            "estaduais). Fonte: Wikipédia e o robô do site. Gerado por: python server/placar_api.py --snapshot */\n"
            "window.TITULOS = " + json.dumps(P.clean_deep(d), ensure_ascii=False, separators=(",", ":")) + ";\n")
     open(os.path.join(P.ROOT, "js", "titulos.js"), "w", encoding="utf-8", newline="\n").write(txt)

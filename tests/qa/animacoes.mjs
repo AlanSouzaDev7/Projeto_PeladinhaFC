@@ -1,4 +1,5 @@
-/* © 2026 Alan Evangelista de Souza Martins (AlanSouzaDev7). Todos os direitos reservados. Autor: Alan Evangelista de Souza Martins. */
+/* © 2026 Alan Evangelista De Souza Martins · A.E.S.M (AlanSouzaDev7). Todos os direitos reservados. Autor: Alan Evangelista De Souza Martins (A.E.S.M). */
+/* Marca d'água de autoria: Alan Evangelista De Souza Martins · A.E.S.M · assinatura fe94ad467b · Entre Linhas */
 /* ==========================================================================
    Entre Linhas — auditoria de animações e travamentos (Chrome, protocolo DevTools)
    Celular 390x844 com a CPU 4x mais lenta (um Android intermediário) e, com "fraco", 6x (um aparelho de entrada).

@@ -1,4 +1,5 @@
-/* © 2026 Alan Evangelista de Souza Martins (AlanSouzaDev7). Todos os direitos reservados. Autor: Alan Evangelista de Souza Martins. */
+/* © 2026 Alan Evangelista De Souza Martins · A.E.S.M (AlanSouzaDev7). Todos os direitos reservados. Autor: Alan Evangelista De Souza Martins (A.E.S.M). */
+/* Marca d'água de autoria: Alan Evangelista De Souza Martins · A.E.S.M · assinatura 7c87c31f59 · Entre Linhas */
 /* Agenda do favorito sem rede: banco D1 simulado (SQLite) com jogos e o calendário .ics que o Worker devolve.
    Uso: node tests/agenda.mjs */
 import assert from "node:assert/strict";

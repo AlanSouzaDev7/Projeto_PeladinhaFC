@@ -1,4 +1,5 @@
-/* © 2026 Alan Evangelista de Souza Martins (AlanSouzaDev7). Todos os direitos reservados. Autor: Alan Evangelista de Souza Martins. */
+/* © 2026 Alan Evangelista De Souza Martins · A.E.S.M (AlanSouzaDev7). Todos os direitos reservados. Autor: Alan Evangelista De Souza Martins (A.E.S.M). */
+/* Marca d'água de autoria: Alan Evangelista De Souza Martins · A.E.S.M · assinatura f2f841be5d · Entre Linhas */
 /* "Por que essa nota?" (js/nota.js): a explicação soma exatamente a nota gravada pelo robô (server/jogadores.py),
    em todos os jogos de todos os clubes de dados/jogadores/. Uso: node tests/nota.mjs */
 import assert from "node:assert/strict";

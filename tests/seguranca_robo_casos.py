@@ -1,4 +1,5 @@
-# © 2026 Alan Evangelista de Souza Martins (AlanSouzaDev7). Todos os direitos reservados. Autor: Alan Evangelista de Souza Martins.
+# © 2026 Alan Evangelista De Souza Martins · A.E.S.M (AlanSouzaDev7). Todos os direitos reservados. Autor: Alan Evangelista De Souza Martins (A.E.S.M).
+# Marca d'água de autoria: Alan Evangelista De Souza Martins · A.E.S.M · assinatura 95ed062fbc · Entre Linhas
 """Ataques ao robô de dados vindos da internet (sem tocar em servidor de verdade):
 SSRF (file://, metadados da nuvem, rede interna, redirecionamento para dentro), bomba de pixels numa imagem,
 bomba de compressão (gzip), XML com entidades explosivas (billion laughs) e externas (XXE).

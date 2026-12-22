@@ -1,4 +1,5 @@
-/* © 2026 Alan Evangelista de Souza Martins (AlanSouzaDev7). Todos os direitos reservados. Autor: Alan Evangelista de Souza Martins. */
+/* © 2026 Alan Evangelista De Souza Martins · A.E.S.M (AlanSouzaDev7). Todos os direitos reservados. Autor: Alan Evangelista De Souza Martins (A.E.S.M). */
+/* Marca d'água de autoria: Alan Evangelista De Souza Martins · A.E.S.M · assinatura 6eb96bc13d · Entre Linhas */
 /* Conta com Google e sincronização, sem rede: comprovantes do Google assinados com uma chave RSA gerada na hora,
    chaves públicas do Google simuladas e banco D1 simulado (SQLite). Uso: node tests/conta.mjs */
 import assert from "node:assert/strict";

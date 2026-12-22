@@ -1,4 +1,5 @@
-# © 2026 Alan Evangelista de Souza Martins (AlanSouzaDev7). Todos os direitos reservados. Autor: Alan Evangelista de Souza Martins.
+# © 2026 Alan Evangelista De Souza Martins · A.E.S.M (AlanSouzaDev7). Todos os direitos reservados. Autor: Alan Evangelista De Souza Martins (A.E.S.M).
+# Marca d'água de autoria: Alan Evangelista De Souza Martins · A.E.S.M · assinatura 1f65ce730a · Entre Linhas
 """Entre Linhas — carreira de um jogador pelo ogol.com.br (rede zerozero), usado por server/carreiras.py.
 
 Por que o ogol: tem a carreira de temporada em temporada de praticamente todo jogador profissional brasileiro, servida

@@ -1,4 +1,5 @@
-# © 2026 Alan Evangelista de Souza Martins (AlanSouzaDev7). Todos os direitos reservados. Autor: Alan Evangelista de Souza Martins.
+# © 2026 Alan Evangelista De Souza Martins · A.E.S.M (AlanSouzaDev7). Todos os direitos reservados. Autor: Alan Evangelista De Souza Martins (A.E.S.M).
+# Marca d'água de autoria: Alan Evangelista De Souza Martins · A.E.S.M · assinatura c95b6c14d4 · Entre Linhas
 """Entre Linhas — carga única das temporadas anteriores no histórico de jogos (tabela jogos do banco D1).
 
 O robô de cada rodada só vê a temporada atual. Este script busca na ESPN (os mesmos endereços públicos que o robô já

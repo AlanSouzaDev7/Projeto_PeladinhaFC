@@ -1,3 +1,4 @@
+/* Marca d'água de autoria: Alan Evangelista De Souza Martins · A.E.S.M · assinatura 9d16790527 · Entre Linhas */
 /* ==========================================================================
    Entre Linhas — auditoria visual automática (celular 390x844 e computador 1366x900).
    Por página e tamanho de tela procura: textos sobrepostos, texto cortado/estourando o card, contraste baixo,

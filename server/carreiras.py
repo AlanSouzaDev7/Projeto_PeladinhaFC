@@ -1,4 +1,5 @@
-# © 2026 Alan Evangelista de Souza Martins (AlanSouzaDev7). Todos os direitos reservados. Autor: Alan Evangelista de Souza Martins.
+# © 2026 Alan Evangelista De Souza Martins · A.E.S.M (AlanSouzaDev7). Todos os direitos reservados. Autor: Alan Evangelista De Souza Martins (A.E.S.M).
+# Marca d'água de autoria: Alan Evangelista De Souza Martins · A.E.S.M · assinatura 9e179c418a · Entre Linhas
 """Entre Linhas — carreira de cada jogador do elenco (clubes por onde passou), para a linha do tempo da página do jogador.
 
 Fonte: Wikidata (API oficial de consultas, dados CC0). A propriedade "jogou pelo time" (P54) traz cada clube com o ano

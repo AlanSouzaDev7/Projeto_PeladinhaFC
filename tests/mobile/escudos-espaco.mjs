@@ -1,4 +1,5 @@
-/* © 2026 Alan Evangelista de Souza Martins (AlanSouzaDev7). Autor: Alan Evangelista de Souza Martins. Todos os direitos reservados. */
+/* © 2026 Alan Evangelista De Souza Martins · A.E.S.M (AlanSouzaDev7). Autor: Alan Evangelista De Souza Martins (A.E.S.M). Todos os direitos reservados. */
+/* Marca d'água de autoria: Alan Evangelista De Souza Martins · A.E.S.M · assinatura 4d25c98ff9 · Entre Linhas */
 /* Escudos x textos: em cada página e em várias larguras de tela, confere letra por letra que nenhum texto visível fica
    embaixo (ou em cima) de um escudo, que nenhum escudo encosta em outro e que nenhum escudo sai da tela ou do cartão.
    Também lista o tamanho de cada escudo por página (para ver se ficou num tamanho bom).

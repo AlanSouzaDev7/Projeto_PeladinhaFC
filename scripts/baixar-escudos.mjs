@@ -1,4 +1,5 @@
 #!/usr/bin/env node
+/* Marca d'água de autoria: Alan Evangelista De Souza Martins · A.E.S.M · assinatura e0d176b6cc · Entre Linhas */
 /* Baixa os escudos oficiais dos 20 clubes da Série A para dentro do site (img/escudos/serie-a/).
    Por que guardar aqui: o site usava o link direto da Wikimedia. Em 13/12/2026 a Wikimedia renomeou o arquivo do
    Athletico ("Athletico Paranaense (Logo 2019).svg" → "Club_Athletico_Paranaense_logo.svg"), o link antigo passou a

@@ -1,4 +1,5 @@
-# © 2026 Alan Evangelista de Souza Martins (AlanSouzaDev7). Todos os direitos reservados. Autor: Alan Evangelista de Souza Martins.
+# © 2026 Alan Evangelista De Souza Martins · A.E.S.M (AlanSouzaDev7). Todos os direitos reservados. Autor: Alan Evangelista De Souza Martins (A.E.S.M).
+# Marca d'água de autoria: Alan Evangelista De Souza Martins · A.E.S.M · assinatura 128009e600 · Entre Linhas
 """Entre Linhas — busca de imagem pela API oficial do Brave Search, para jogador sem foto em nenhuma outra fonte.
 
 Por que o Brave: a API de busca do Google (Custom Search JSON API) não aceita contas novas desde 20/01/2026 e acaba em

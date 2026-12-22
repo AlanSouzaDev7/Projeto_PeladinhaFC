@@ -1,4 +1,5 @@
-/* © 2026 Alan Evangelista de Souza Martins (AlanSouzaDev7). Todos os direitos reservados. Autor: Alan Evangelista de Souza Martins. */
+/* © 2026 Alan Evangelista De Souza Martins · A.E.S.M (AlanSouzaDev7). Todos os direitos reservados. Autor: Alan Evangelista De Souza Martins (A.E.S.M). */
+/* Marca d'água de autoria: Alan Evangelista De Souza Martins · A.E.S.M · assinatura 052e19a152 · Entre Linhas */
 /* Campeonatos de fora do Brasil (js/mundo.js, js/copa.js, js/jogo-liga.js): desligados, nada muda no site; ligados, a faixa de
    países troca de campeonato, cada liga tem tabela com as vagas, rodada, jogo com minuto a minuto e escalações, clube com elenco,
    e "Jogos de hoje" junta todas. As ligas são ligadas aqui, simulando js/config.js depois da aprovação.

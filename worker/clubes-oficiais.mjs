@@ -1,4 +1,5 @@
-/* © 2026 Alan Evangelista de Souza Martins (AlanSouzaDev7). Todos os direitos reservados. Autor: Alan Evangelista de Souza Martins. Uso, cópia ou redistribuição só com autorização do autor (veja LICENSE). */
+/* © 2026 Alan Evangelista De Souza Martins · A.E.S.M (AlanSouzaDev7). Todos os direitos reservados. Autor: Alan Evangelista De Souza Martins (A.E.S.M). Uso, cópia ou redistribuição só com autorização do autor (veja LICENSE). */
+/* Marca d'água de autoria: Alan Evangelista De Souza Martins · A.E.S.M · assinatura fb866d332d · Entre Linhas */
 /* Nomes oficiais dos 20 clubes da Série A por id da ESPN (gerado de server/config.json + variantes da ESPN).
    Usado pela validação dos dados (worker/validacao.mjs): nenhum arquivo pode dar outro nome a um destes clubes. */
 export const CLUBES_OFICIAIS = {

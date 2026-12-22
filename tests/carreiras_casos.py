@@ -1,4 +1,5 @@
-# © 2026 Alan Evangelista de Souza Martins (AlanSouzaDev7). Todos os direitos reservados. Autor: Alan Evangelista de Souza Martins.
+# © 2026 Alan Evangelista De Souza Martins · A.E.S.M (AlanSouzaDev7). Todos os direitos reservados. Autor: Alan Evangelista De Souza Martins (A.E.S.M).
+# Marca d'água de autoria: Alan Evangelista De Souza Martins · A.E.S.M · assinatura b7d544aaa2 · Entre Linhas
 """Carreiras sem rede: quem é quem (nome + idade), ordem dos clubes e o que fica fora da linha do tempo.
 Uso: python -X utf8 tests/carreiras_casos.py"""
 import sys

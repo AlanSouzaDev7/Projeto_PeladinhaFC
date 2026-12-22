@@ -1,4 +1,5 @@
-/* © 2026 Alan Evangelista de Souza Martins (AlanSouzaDev7). Autor: Alan Evangelista de Souza Martins. Todos os direitos reservados. Uso, cópia ou redistribuição só com autorização do autor (veja LICENSE). */
+/* © 2026 Alan Evangelista De Souza Martins · A.E.S.M (AlanSouzaDev7). Autor: Alan Evangelista De Souza Martins (A.E.S.M). Todos os direitos reservados. Uso, cópia ou redistribuição só com autorização do autor (veja LICENSE). */
+/* Marca d'água de autoria: Alan Evangelista De Souza Martins · A.E.S.M · assinatura a9ec153dca · Entre Linhas */
 /* ==========================================================================
    Entre Linhas — campinho: onde cada ponto do campo fica (GOL, ZAG, LD, VOL, MEI, PD, CA...), a posição de origem
    de cada jogador e o que ele já fez em cada posição (súmulas do Brasileirão, js/heatmaps.js), e a projeção 3D

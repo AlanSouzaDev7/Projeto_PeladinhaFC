@@ -1,4 +1,5 @@
-# © 2026 Alan Evangelista de Souza Martins (AlanSouzaDev7). Todos os direitos reservados. Autor: Alan Evangelista de Souza Martins.
+# © 2026 Alan Evangelista De Souza Martins · A.E.S.M (AlanSouzaDev7). Todos os direitos reservados. Autor: Alan Evangelista De Souza Martins (A.E.S.M).
+# Marca d'água de autoria: Alan Evangelista De Souza Martins · A.E.S.M · assinatura 507e208500 · Entre Linhas
 """Entre Linhas — monitor de valores de mercado, transferências, contratos, posições e fotos do Transfermarkt.
 
 Fonte: transfermarkt-datasets (github.com/dcaribou/transfermarkt-datasets), dados do Transfermarkt publicados em domínio

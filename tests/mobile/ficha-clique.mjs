@@ -1,4 +1,5 @@
-/* © 2026 Alan Evangelista de Souza Martins (AlanSouzaDev7). Todos os direitos reservados. Autor: Alan Evangelista de Souza Martins. Uso, cópia ou redistribuição só com autorização do autor (veja LICENSE). */
+/* © 2026 Alan Evangelista De Souza Martins · A.E.S.M (AlanSouzaDev7). Todos os direitos reservados. Autor: Alan Evangelista De Souza Martins (A.E.S.M). Uso, cópia ou redistribuição só com autorização do autor (veja LICENSE). */
+/* Marca d'água de autoria: Alan Evangelista De Souza Martins · A.E.S.M · assinatura 13780f6505 · Entre Linhas */
 /* Ficha do artilheiro como botão: abre no clique (ou toque), continua aberta ao tirar o mouse e ao rolar
    (a ficha e a página), dá para chegar ao fim dela em telas baixas, e fecha clicando de novo, fora, no ✕ ou com Esc.
    Uso: python -m http.server 5174 --bind 127.0.0.1  e depois  node tests/mobile/ficha-clique.mjs */

@@ -1,4 +1,5 @@
-/* © 2026 Alan Evangelista de Souza Martins (AlanSouzaDev7). Todos os direitos reservados. Autor: Alan Evangelista de Souza Martins. */
+/* © 2026 Alan Evangelista De Souza Martins · A.E.S.M (AlanSouzaDev7). Todos os direitos reservados. Autor: Alan Evangelista De Souza Martins (A.E.S.M). */
+/* Marca d'água de autoria: Alan Evangelista De Souza Martins · A.E.S.M · assinatura 19d8a728e2 · Entre Linhas */
 /* ==========================================================================
    Entre Linhas — identidade visual de todos os outros clubes do site (Séries C e D, Copa do Brasil, estaduais,
    Libertadores e Sul-Americana): a mesma linguagem da Série A, montada a partir dos dados de js/identidades.js.
@@ -104,7 +105,7 @@
     // cena feita à mão de outros clubes continua como foi aprovada
     if (x.cidadeFoto && !K.cidade.FOTOS[c.id] && (c.liga || !H.has?.(c.id))) {
       K.cidade.FOTOS[c.id] = { nome: x.cidade, w960: x.cidadeFoto.src, w1920: x.cidadeFoto.src, ar: 16 / 9, autor: x.cidadeFoto.autor, licenca: x.cidadeFoto.licenca,
-        pagina: x.cidadeFoto.pagina, fonte: x.cidadeFoto.fonte || "Wikimedia Commons", sombra: mix(a, 0.82), luz: a, forca: 0.32, foco: [0.5, 0.5], cel: [0.5, 0.5, 1.2] };
+        pagina: x.cidadeFoto.pagina, fonte: x.cidadeFoto.fonte || "Wikimedia Commons", sombra: mix(a, 0.82), luz: a, forca: 0.32, tom: "natural", foco: [0.5, 0.5], cel: [0.5, 0.5, 1.2] };
     }
     if (H.has?.(c.id)) return;
     const tipo = c.mascote;

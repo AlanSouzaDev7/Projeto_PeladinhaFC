@@ -1,4 +1,5 @@
-/* © 2026 Alan Evangelista de Souza Martins (AlanSouzaDev7). Todos os direitos reservados. Autor: Alan Evangelista de Souza Martins. */
+/* © 2026 Alan Evangelista De Souza Martins · A.E.S.M (AlanSouzaDev7). Todos os direitos reservados. Autor: Alan Evangelista De Souza Martins (A.E.S.M). */
+/* Marca d'água de autoria: Alan Evangelista De Souza Martins · A.E.S.M · assinatura f41875b240 · Entre Linhas */
 /* ==========================================================================
    Entre Linhas — entrar com Google para o app Android (entrar-app.html, aberta no navegador do sistema pelo app)
    O app manda o desafio (SHA-256 de um verificador que fica guardado nele). Aqui a pessoa entra com Google; o Worker

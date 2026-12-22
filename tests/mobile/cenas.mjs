@@ -1,4 +1,5 @@
-/* © 2026 Alan Evangelista de Souza Martins (AlanSouzaDev7). Autor: Alan Evangelista de Souza Martins. Todos os direitos reservados. */
+/* © 2026 Alan Evangelista De Souza Martins · A.E.S.M (AlanSouzaDev7). Autor: Alan Evangelista De Souza Martins (A.E.S.M). Todos os direitos reservados. */
+/* Marca d'água de autoria: Alan Evangelista De Souza Martins · A.E.S.M · assinatura 6c7431102f · Entre Linhas */
 /* Cenas de abertura dos clubes (js/hero-scenes-clubes.js) com a foto real da cidade ao fundo:
    - nos 20 clubes (o Cruzeiro, em js/hero-scenes.js, com Belo Horizonte à noite embaixo do céu estrelado): a foto da cidade carrega e entra na cena, o crédito da foto aparece, a cena desenha (não fica
      preta), sem erros de JavaScript e sem rolagem para os lados;

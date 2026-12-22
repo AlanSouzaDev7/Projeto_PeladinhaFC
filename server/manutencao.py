@@ -1,4 +1,5 @@
-# © 2026 Alan Evangelista de Souza Martins (AlanSouzaDev7). Todos os direitos reservados. Autor: Alan Evangelista de Souza Martins.
+# © 2026 Alan Evangelista De Souza Martins · A.E.S.M (AlanSouzaDev7). Todos os direitos reservados. Autor: Alan Evangelista De Souza Martins (A.E.S.M).
+# Marca d'água de autoria: Alan Evangelista De Souza Martins · A.E.S.M · assinatura dbe39714e8 · Entre Linhas
 """Entre Linhas — robôs de manutenção: acham erro de gravidade baixa ou média nos dados e consertam sozinhos.
 
 Rodam no fim de cada rodada do robô de dados (dados.yml), depois de tudo gravado. Cada regra é um "robô" com um tipo de

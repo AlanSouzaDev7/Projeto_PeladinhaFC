@@ -1,4 +1,5 @@
-# © 2026 Alan Evangelista de Souza Martins (AlanSouzaDev7). Todos os direitos reservados. Autor: Alan Evangelista de Souza Martins.
+# © 2026 Alan Evangelista De Souza Martins · A.E.S.M (AlanSouzaDev7). Todos os direitos reservados. Autor: Alan Evangelista De Souza Martins (A.E.S.M).
+# Marca d'água de autoria: Alan Evangelista De Souza Martins · A.E.S.M · assinatura 474b56c850 · Entre Linhas
 """Balancete da janela (server/financas.py): folha e caixa só pelo ge e pela ESPN, folha conferida só antes de cada
 janela abrir, caixa pela média das janelas do ano. Sem rede. Uso: python -X utf8 tests/financas_casos.py"""
 import json

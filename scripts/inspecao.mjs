@@ -1,4 +1,5 @@
 #!/usr/bin/env node
+/* Marca d'água de autoria: Alan Evangelista De Souza Martins · A.E.S.M · assinatura 73ec072b6c · Entre Linhas */
 /* Inspeção diária do site no ar (roda às 17h pela tarefa agendada "Inspeção diária do Entre Linhas").
    Só LÊ: não muda nada no site. Confere o que um visitante veria e devolve cada problema com a gravidade:
      grave → o site, a API, o login ou a publicação estão quebrados para todo mundo (avisar o dono);

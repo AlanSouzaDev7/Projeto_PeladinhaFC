@@ -1,4 +1,5 @@
-# © 2026 Alan Evangelista de Souza Martins (AlanSouzaDev7). Todos os direitos reservados. Autor: Alan Evangelista de Souza Martins.
+# © 2026 Alan Evangelista De Souza Martins · A.E.S.M (AlanSouzaDev7). Todos os direitos reservados. Autor: Alan Evangelista De Souza Martins (A.E.S.M).
+# Marca d'água de autoria: Alan Evangelista De Souza Martins · A.E.S.M · assinatura 43ba096ae5 · Entre Linhas
 """Entre Linhas — segunda fonte das ligas de fora: a tabela da ESPN conferida com a do TheSportsDB.
 
 O TheSportsDB é uma base aberta e gratuita (chave pública de testes "123", até 30 pedidos por minuto). Uma liga é conferida

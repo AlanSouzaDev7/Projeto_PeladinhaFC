@@ -1,4 +1,5 @@
-# © 2026 Alan Evangelista de Souza Martins (AlanSouzaDev7). Todos os direitos reservados. Autor: Alan Evangelista de Souza Martins.
+# © 2026 Alan Evangelista De Souza Martins · A.E.S.M (AlanSouzaDev7). Todos os direitos reservados. Autor: Alan Evangelista De Souza Martins (A.E.S.M).
+# Marca d'água de autoria: Alan Evangelista De Souza Martins · A.E.S.M · assinatura 90aa98f951 · Entre Linhas
 """Emprestados (server/mercado.py) sem rede: o destino tirado da Wikipédia sai limpo e o jogador só é ligado a alguém da
 ESPN no clube de destino (o Rodriguinho do Cruzeiro, emprestado ao Fortaleza, virava o do Bragantino).
 Uso: python -X utf8 tests/emprestados_casos.py"""

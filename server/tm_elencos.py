@@ -1,4 +1,5 @@
-# © 2026 Alan Evangelista de Souza Martins (AlanSouzaDev7). Todos os direitos reservados. Autor: Alan Evangelista de Souza Martins.
+# © 2026 Alan Evangelista De Souza Martins · A.E.S.M (AlanSouzaDev7). Todos os direitos reservados. Autor: Alan Evangelista De Souza Martins (A.E.S.M).
+# Marca d'água de autoria: Alan Evangelista De Souza Martins · A.E.S.M · assinatura ba5e9559bf · Entre Linhas
 """Entre Linhas — elencos completos do Transfermarkt, uma vez por janela de transferências (janeiro e julho).
 
 O que lê: a página de cada competição (os clubes) e a página de elenco detalhada de cada clube

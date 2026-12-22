@@ -1,4 +1,5 @@
-/* © 2026 Alan Evangelista de Souza Martins (AlanSouzaDev7). Todos os direitos reservados. Autor: Alan Evangelista de Souza Martins. Uso, cópia ou redistribuição só com autorização do autor (veja LICENSE). */
+/* © 2026 Alan Evangelista De Souza Martins · A.E.S.M (AlanSouzaDev7). Todos os direitos reservados. Autor: Alan Evangelista De Souza Martins (A.E.S.M). Uso, cópia ou redistribuição só com autorização do autor (veja LICENSE). */
+/* Marca d'água de autoria: Alan Evangelista De Souza Martins · A.E.S.M · assinatura db464318c4 · Entre Linhas */
 /* ==========================================================================
    Entre Linhas — rede: escala e observabilidade pelo Worker da Cloudflare (worker/ao-vivo.mjs)
    Liga só quando PLACAR_CONFIG.api (ou aoVivo) tem o endereço do Worker (vazio: o site funciona como antes).

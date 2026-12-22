@@ -1,4 +1,5 @@
-/* © 2026 Alan Evangelista de Souza Martins (AlanSouzaDev7). Todos os direitos reservados. Autor: Alan Evangelista de Souza Martins. */
+/* © 2026 Alan Evangelista De Souza Martins · A.E.S.M (AlanSouzaDev7). Todos os direitos reservados. Autor: Alan Evangelista De Souza Martins (A.E.S.M). */
+/* Marca d'água de autoria: Alan Evangelista De Souza Martins · A.E.S.M · assinatura f5a29c68c7 · Entre Linhas */
 /* ==========================================================================
    Entre Linhas — seletor de clube (Bora pro jogo, clube do coração e onde mais precisar escolher um time).
    No lugar da lista nativa do navegador: uma folha que sobe de baixo (no celular) ou um painel no centro (no

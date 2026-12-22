@@ -1,4 +1,5 @@
-# © 2026 Alan Evangelista de Souza Martins (AlanSouzaDev7). Todos os direitos reservados. Autor: Alan Evangelista de Souza Martins.
+# © 2026 Alan Evangelista De Souza Martins · A.E.S.M (AlanSouzaDev7). Todos os direitos reservados. Autor: Alan Evangelista De Souza Martins (A.E.S.M).
+# Marca d'água de autoria: Alan Evangelista De Souza Martins · A.E.S.M · assinatura ec60f13df2 · Entre Linhas
 """Entre Linhas — junta os jogos dos arquivos de dados no formato da tabela `jogos` do banco D1 (histórico).
 
 Fontes (as mesmas que o site já usa, gravadas pelo robô a cada rodada):

@@ -1,4 +1,5 @@
-# © 2026 Alan Evangelista de Souza Martins (AlanSouzaDev7). Todos os direitos reservados. Autor: Alan Evangelista de Souza Martins.
+# © 2026 Alan Evangelista De Souza Martins · A.E.S.M (AlanSouzaDev7). Todos os direitos reservados. Autor: Alan Evangelista De Souza Martins (A.E.S.M).
+# Marca d'água de autoria: Alan Evangelista De Souza Martins · A.E.S.M · assinatura c436c1c4b5 · Entre Linhas
 """Verificação dos jogadores e das fotos (server/verifica_jogadores.py) sem rede.
 Casos reais de 24/11/2026: o id 176810 da ESPN é o Lucas Villalba zagueiro do Cruzeiro E o atacante do Botafogo; o 216098 é
 o Matheus Pereira do Cruzeiro E o do Corinthians. Uso: python -X utf8 tests/verifica_jogadores_casos.py"""

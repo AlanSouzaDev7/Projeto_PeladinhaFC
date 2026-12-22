@@ -1,4 +1,5 @@
-/* © 2026 Alan Evangelista de Souza Martins (AlanSouzaDev7). Autor: Alan Evangelista de Souza Martins. Todos os direitos reservados. */
+/* © 2026 Alan Evangelista De Souza Martins · A.E.S.M (AlanSouzaDev7). Autor: Alan Evangelista De Souza Martins (A.E.S.M). Todos os direitos reservados. */
+/* Marca d'água de autoria: Alan Evangelista De Souza Martins · A.E.S.M · assinatura 131d4d4f7c · Entre Linhas */
 /* Tomada de drone do estádio na faixa da partida (js/drone.js):
    - para cada um dos 20 estádios, abre um jogo nele, espera a câmera parar e confere: foto carregada, sem erro,
      placar e escudos por cima da foto, créditos da foto, nada saindo da tela; guarda um print do quadro final;

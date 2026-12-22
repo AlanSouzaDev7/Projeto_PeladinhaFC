@@ -1,4 +1,5 @@
-# © 2026 Alan Evangelista de Souza Martins (AlanSouzaDev7). Autor: Alan Evangelista de Souza Martins. Todos os direitos reservados. Uso, cópia ou redistribuição só com autorização do autor (veja LICENSE).
+# © 2026 Alan Evangelista De Souza Martins · A.E.S.M (AlanSouzaDev7). Autor: Alan Evangelista De Souza Martins (A.E.S.M). Todos os direitos reservados. Uso, cópia ou redistribuição só com autorização do autor (veja LICENSE).
+# Marca d'água de autoria: Alan Evangelista De Souza Martins · A.E.S.M · assinatura 55160b8711 · Entre Linhas
 """PLACAR — validador dos dados antes de sair do robô (o mesmo critério de worker/validacao.mjs).
 
 Tudo o que o robô coleta na internet (ESPN, sites dos clubes, ogol, Transfermarkt, notícias) pode vir envenenado: um

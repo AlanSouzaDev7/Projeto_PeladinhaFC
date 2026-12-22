@@ -1,4 +1,5 @@
-# © 2026 Alan Evangelista de Souza Martins (AlanSouzaDev7). Todos os direitos reservados. Autor: Alan Evangelista de Souza Martins.
+# © 2026 Alan Evangelista De Souza Martins · A.E.S.M (AlanSouzaDev7). Todos os direitos reservados. Autor: Alan Evangelista De Souza Martins (A.E.S.M).
+# Marca d'água de autoria: Alan Evangelista De Souza Martins · A.E.S.M · assinatura 24b0fc4e3c · Entre Linhas
 """Lista de elenco vazia na ESPN (férias) não apaga posição nem idade de ninguém. Sem internet.
 Uso: python -X utf8 tests/elenco_vazio_casos.py"""
 import os

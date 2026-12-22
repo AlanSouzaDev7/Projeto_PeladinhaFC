@@ -1,4 +1,5 @@
-/* © 2026 Alan Evangelista de Souza Martins (AlanSouzaDev7). Autor: Alan Evangelista de Souza Martins. Todos os direitos reservados. */
+/* © 2026 Alan Evangelista De Souza Martins · A.E.S.M (AlanSouzaDev7). Autor: Alan Evangelista De Souza Martins (A.E.S.M). Todos os direitos reservados. */
+/* Marca d'água de autoria: Alan Evangelista De Souza Martins · A.E.S.M · assinatura 231be0adaf · Entre Linhas */
 /* Fita de notícias andando e escudos grandes da faixa da partida, em aparelhos de tamanhos e formatos diferentes
    (Chrome e Safari/WebKit; telas de 320 px a 2560 px; retrato e paisagem).
    Fita: anda normalmente, depois de clicar numa notícia (o foco fica no link) e depois de um toque no celular; para com

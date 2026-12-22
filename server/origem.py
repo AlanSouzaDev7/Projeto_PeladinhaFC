@@ -1,4 +1,5 @@
-# © 2026 Alan Evangelista de Souza Martins (AlanSouzaDev7). Todos os direitos reservados. Autor: Alan Evangelista de Souza Martins.
+# © 2026 Alan Evangelista De Souza Martins · A.E.S.M (AlanSouzaDev7). Todos os direitos reservados. Autor: Alan Evangelista De Souza Martins (A.E.S.M).
+# Marca d'água de autoria: Alan Evangelista De Souza Martins · A.E.S.M · assinatura 097a874f72 · Entre Linhas
 """Entre Linhas — onde cada jogador foi revelado (a tarja "Cria da Toca", "Revelado pelo Grêmio", "Revelado pelo Envigado"...).
 
 "Revelado" aqui é o clube da base que levou o jogador ao profissional; sem registro de base, o primeiro clube

@@ -1,4 +1,5 @@
-/* © 2026 Alan Evangelista de Souza Martins (AlanSouzaDev7). Todos os direitos reservados. Autor: Alan Evangelista de Souza Martins. Uso, cópia ou redistribuição só com autorização do autor (veja LICENSE). */
+/* © 2026 Alan Evangelista De Souza Martins · A.E.S.M (AlanSouzaDev7). Todos os direitos reservados. Autor: Alan Evangelista De Souza Martins (A.E.S.M). Uso, cópia ou redistribuição só com autorização do autor (veja LICENSE). */
+/* Marca d'água de autoria: Alan Evangelista De Souza Martins · A.E.S.M · assinatura 2a614820a1 · Entre Linhas */
 /* Gera um PDF a partir de uma página HTML local (com o Chrome instalado ou o Chromium do Playwright).
    Uso: node scripts/gerar-pdf.mjs docs/funcionalidades-premium.html docs/FUNCIONALIDADES-PREMIUM.pdf */
 import path from "node:path";

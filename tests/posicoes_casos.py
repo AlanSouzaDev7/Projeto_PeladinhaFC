@@ -1,4 +1,5 @@
-# © 2026 Alan Evangelista de Souza Martins (AlanSouzaDev7). Todos os direitos reservados. Autor: Alan Evangelista de Souza Martins.
+# © 2026 Alan Evangelista De Souza Martins · A.E.S.M (AlanSouzaDev7). Todos os direitos reservados. Autor: Alan Evangelista De Souza Martins (A.E.S.M).
+# Marca d'água de autoria: Alan Evangelista De Souza Martins · A.E.S.M · assinatura abff423392 · Entre Linhas
 """Posição de cada jogador na janela (server/mercado.py: funcao_de), cruzando escalações, Transfermarkt e correções.
 Sem rede. Uso: python -X utf8 tests/posicoes_casos.py"""
 import sys

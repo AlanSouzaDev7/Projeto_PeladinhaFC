@@ -1,4 +1,5 @@
-/* © 2026 Alan Evangelista de Souza Martins (AlanSouzaDev7). Todos os direitos reservados. Autor: Alan Evangelista de Souza Martins. Uso, cópia ou redistribuição só com autorização do autor (veja LICENSE). */
+/* © 2026 Alan Evangelista De Souza Martins · A.E.S.M (AlanSouzaDev7). Todos os direitos reservados. Autor: Alan Evangelista De Souza Martins (A.E.S.M). Uso, cópia ou redistribuição só com autorização do autor (veja LICENSE). */
+/* Marca d'água de autoria: Alan Evangelista De Souza Martins · A.E.S.M · assinatura 85c2f5140d · Entre Linhas */
 /* ==========================================================================
    Entre Linhas — baixa a foto da cidade ESCOLHIDA PELO DONO para cada clube das ligas de fora
    Entrada: as sugestões (docs/privado/imagens/cidades-ligas.json, de scripts/cidades-ligas.mjs) e as escolhas do dono

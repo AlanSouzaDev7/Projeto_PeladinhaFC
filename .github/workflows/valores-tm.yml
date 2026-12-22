@@ -1,4 +1,5 @@
-# © 2026 Alan Evangelista de Souza Martins (AlanSouzaDev7). Todos os direitos reservados. Autor: Alan Evangelista de Souza Martins.
+# © 2026 Alan Evangelista De Souza Martins · A.E.S.M (AlanSouzaDev7). Todos os direitos reservados. Autor: Alan Evangelista De Souza Martins (A.E.S.M).
+# Marca d'água de autoria: Alan Evangelista De Souza Martins · A.E.S.M · assinatura a7bf88e67e · Entre Linhas
 # Entre Linhas — elencos completos do Transfermarkt (valor de mercado, posição, contrato, chegada e foto de todos os
 # jogadores de cada clube), uma vez por janela de transferências: 2 de janeiro e 2 de julho, e quando o dono mandar
 # (botão "Run workflow"). Lê uma página a cada 3 s e para no primeiro bloqueio (server/tm_elencos.py); o que não couber

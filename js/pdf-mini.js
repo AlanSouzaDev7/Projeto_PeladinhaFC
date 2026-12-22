@@ -1,4 +1,5 @@
-/* © 2026 Alan Evangelista de Souza Martins (AlanSouzaDev7). Todos os direitos reservados. Autor: Alan Evangelista de Souza Martins. */
+/* © 2026 Alan Evangelista De Souza Martins · A.E.S.M (AlanSouzaDev7). Todos os direitos reservados. Autor: Alan Evangelista De Souza Martins (A.E.S.M). */
+/* Marca d'água de autoria: Alan Evangelista De Souza Martins · A.E.S.M · assinatura 6557d7a67a · Entre Linhas */
 /* ==========================================================================
    Entre Linhas — gerador de PDF próprio, sem biblioteca de fora (usado pelo assistente do clube: "me manda a última
    escalação em PDF"). Escreve o arquivo PDF direto no navegador: A4 deitado, faixa no alto com as cores do clube,

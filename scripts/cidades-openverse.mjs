@@ -1,4 +1,5 @@
-/* © 2026 Alan Evangelista de Souza Martins (AlanSouzaDev7). Todos os direitos reservados. Autor: Alan Evangelista de Souza Martins. */
+/* © 2026 Alan Evangelista De Souza Martins · A.E.S.M (AlanSouzaDev7). Todos os direitos reservados. Autor: Alan Evangelista De Souza Martins (A.E.S.M). */
+/* Marca d'água de autoria: Alan Evangelista De Souza Martins · A.E.S.M · assinatura 7bda3e2a61 · Entre Linhas */
 /* ==========================================================================
    Entre Linhas — foto da cidade para os clubes que ficaram sem foto livre no Wikimedia Commons (js/identidades.js).
    Fonte: Openverse (api.openverse.org), o buscador aberto de imagens com licença Creative Commons (Flickr e outros),

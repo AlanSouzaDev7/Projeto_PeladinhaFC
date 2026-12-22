@@ -1,4 +1,5 @@
-/* © 2026 Alan Evangelista de Souza Martins (AlanSouzaDev7). Todos os direitos reservados. Autor: Alan Evangelista de Souza Martins. */
+/* © 2026 Alan Evangelista De Souza Martins · A.E.S.M (AlanSouzaDev7). Todos os direitos reservados. Autor: Alan Evangelista De Souza Martins (A.E.S.M). */
+/* Marca d'água de autoria: Alan Evangelista De Souza Martins · A.E.S.M · assinatura 37b2347ae0 · Entre Linhas */
 /* Capturas de tela das páginas principais em várias larguras, para comparar antes e depois de uma mudança visual.
    Uso: BASE=http://127.0.0.1:8775 SAIDA=<pasta> [LARGURAS=360,1366] [TEMA=dark|light] node tests/visual/capturas.mjs
    Grava <pasta>/<rota>-<largura>.png (a página inteira, com "reduzir movimento" ligado para não pegar animação no meio). */

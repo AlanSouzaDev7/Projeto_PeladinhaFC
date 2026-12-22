@@ -1,4 +1,5 @@
-/* © 2026 Alan Evangelista de Souza Martins (AlanSouzaDev7). Autor: Alan Evangelista de Souza Martins. Todos os direitos reservados. Uso, cópia ou redistribuição só com autorização do autor (veja LICENSE). */
+/* © 2026 Alan Evangelista De Souza Martins · A.E.S.M (AlanSouzaDev7). Autor: Alan Evangelista De Souza Martins (A.E.S.M). Todos os direitos reservados. Uso, cópia ou redistribuição só com autorização do autor (veja LICENSE). */
+/* Marca d'água de autoria: Alan Evangelista De Souza Martins · A.E.S.M · assinatura 11c156258c · Entre Linhas */
 /* ==========================================================================
    PLACAR — aparições em tela cheia dos outros 19 clubes
    Mesma linguagem do Cruzeiro: céu em camadas, paralaxe, partículas e um
@@ -508,8 +509,12 @@
     const claro = nova(), cx = claro.getContext("2d");
     cx.drawImage(im, sx, sy, sw, sh, 0, 0, W, H);
     if (f.mono) { cx.globalCompositeOperation = "saturation"; cx.fillStyle = "#808080"; cx.fillRect(0, 0, W, H); }
-    // as cores do clube: matiz nas luzes e sombra tingida embaixo
-    cx.globalCompositeOperation = f.mono ? "soft-light" : "color"; cx.globalAlpha = f.forca; cx.fillStyle = f.luz; cx.fillRect(0, 0, W, H);
+    // as cores do clube: matiz nas luzes e sombra tingida embaixo. "natural" (ligas de fora): um toque de matiz e a cor
+    // entrando como luz suave, que respeita o céu, as janelas e a água da foto (antes a cidade inteira mudava de cor)
+    if (f.tom === "natural") {
+      cx.globalCompositeOperation = "color"; cx.globalAlpha = 0.1; cx.fillStyle = f.luz; cx.fillRect(0, 0, W, H);
+      cx.globalCompositeOperation = "soft-light"; cx.globalAlpha = 0.36; cx.fillRect(0, 0, W, H);
+    } else { cx.globalCompositeOperation = f.mono ? "soft-light" : "color"; cx.globalAlpha = f.forca; cx.fillStyle = f.luz; cx.fillRect(0, 0, W, H); }
     cx.globalAlpha = 1; cx.globalCompositeOperation = "soft-light";
     const ct = cx.createLinearGradient(0, 0, 0, H); ct.addColorStop(0, "rgba(255,255,255,.18)"); ct.addColorStop(0.55, "rgba(128,128,128,0)"); ct.addColorStop(1, "rgba(0,0,0,.45)");
     cx.fillStyle = ct; cx.fillRect(0, 0, W, H);
@@ -537,6 +542,7 @@
     // entra esmaecendo (rápido se a foto já estava pronta no começo da cena)
     if (d.fotoT0 == null) d.fotoT0 = t < 0.4 ? -1 : t;
     const ent = d.fotoT0 < 0 ? 1 : ease.inOutSine(span(t, d.fotoT0, d.fotoT0 + 0.9));
+    d.fotoEnt = ent; // quanto a foto já cobre (as cenas tiram o que desenharam da cidade na mesma medida)
     // câmera: aproxima devagar e respira; o mouse mexe um pouco
     const z = lerp(ZOOM, 1.035, ease.out(span(t, 0, 7))) + Math.sin(t * 0.25) * 0.004;
     const dw = w * z, dh = h * z, ox = (w - dw) / 2 + m.x * -w * 0.012, oy = (h - dh) / 2 + m.y * -h * 0.01;
@@ -877,12 +883,130 @@
   /* caminho em curva do ponto a até o escudo */
   const toCrest = (k, ax, ay, L, lift = 0.25) => [bez(ax, (ax + L.cx) / 2, L.cx, k), bez(ay, Math.min(ay, L.cy) - L.cs * lift, L.cy, k)];
 
+  /* ---------- mescla com a foto da cidade (clubes das ligas de fora) ----------
+     O personagem do clube (canhão, leão, navio...) é desenhado numa camada própria, por cima da foto, e só então entra no
+     quadro, já integrado à cidade, como numa composição de cinema:
+       1. profundidade de campo: a cidade perde um pouco de foco atrás do personagem
+       2. sombra no chão: a silhueta do que é sólido (fumaça e brilho não fazem sombra) cai suave sobre a foto
+       3. luz do ambiente: as cores da cidade, desfocadas, tingem as bordas e o corpo do personagem
+       4. volume: luz de cima e escurecimento embaixo, como num objeto de verdade
+       5. brilho: as partes mais claras do quadro vazam um pouco em volta (luz de estádio, fogo, sol)
+       6. granulação de filme, que une desenho e foto numa imagem só
+     Tudo em camadas pequenas (1/6, 1/10 e 1/12 do tamanho), ampliadas pela placa de vídeo: o custo por quadro é o de
+     poucas cópias de imagem. Em aparelho fraco, com economia de dados ou com movimento reduzido, a cena é a de antes. */
+  const leve = () => matchMedia("(prefers-reduced-motion: reduce)").matches || navigator.connection?.saveData
+    || (navigator.hardwareConcurrency || 8) <= 4 || document.documentElement.classList.contains("motion-leve") || /[?&](estatico|semmescla)/.test(location.search);
+  const tela = (w, h) => { const c = document.createElement("canvas"); c.width = Math.max(1, Math.round(w)); c.height = Math.max(1, Math.round(h)); return c; };
+  let graoPadrao = null;
+  function grao(ctx) {
+    if (graoPadrao) return graoPadrao;
+    const c = tela(160, 160), x = c.getContext("2d"), im = x.createImageData(160, 160), r = rand(20261222);
+    for (let i = 0; i < im.data.length; i += 4) { const v = 96 + r() * 64; im.data[i] = im.data[i + 1] = im.data[i + 2] = v; im.data[i + 3] = 255; }
+    x.putImageData(im, 0, 0);
+    return (graoPadrao = ctx.createPattern(c, "repeat"));
+  }
+  function mescla(sombraCor) {
+    let fg, fgx, sm, smx, bl, blx, rc, rcx, hl, hlx, so, sox, amb = null, ambDe = null, t0 = null, luma = 0.35, luzCor = "255,226,190", nevoaCor = "120,120,130";
+    return {
+      // abre a camada do personagem: mesmo tamanho e mesma escala do quadro, limpa
+      abre(ctx) {
+        const c = ctx.canvas;
+        if (!fg || fg.width !== c.width || fg.height !== c.height) {
+          fg = tela(c.width, c.height); fgx = fg.getContext("2d");
+          sm = tela(c.width / 6, c.height / 6); smx = sm.getContext("2d");
+          bl = tela(c.width / 10, c.height / 10); blx = bl.getContext("2d");
+          rc = tela(c.width / 2, c.height / 2); rcx = rc.getContext("2d");
+          hl = tela(c.width / 6, c.height / 6); hlx = hl.getContext("2d");
+          so = tela(c.width, c.height); sox = so.getContext("2d");
+        }
+        fgx.setTransform(1, 0, 0, 1, 0, 0); fgx.globalAlpha = 1; fgx.globalCompositeOperation = "source-over"; fgx.clearRect(0, 0, fg.width, fg.height);
+        fgx.setTransform(ctx.getTransform());
+        return fgx;
+      },
+      compoe(ctx, d, t, m, celular) {
+        const W = fg.width, H = fg.height, e = ctx.getTransform().a || 1, cam = d.cam;
+        if (t0 == null) t0 = t;
+        const k = ease.inOutSine(span(t, t0, t0 + 0.8));
+        // a cidade desfocada, alinhada com a câmera da foto (refeita só quando a foto muda de tamanho)
+        if (d.prep && ambDe !== d.prep) {
+          ambDe = d.prep; amb = tela(d.prep.claro.width / 12, d.prep.claro.height / 12); const ax = amb.getContext("2d", { willReadFrequently: true });
+          ax.drawImage(d.prep.claro, 0, 0, amb.width, amb.height);
+          // a luz da foto: o brilho médio (cidade de noite ou de dia) e a cor das partes claras (a luz que bate no personagem)
+          try {
+            const px = ax.getImageData(0, 0, amb.width, amb.height).data; let soma = 0, n = 0, r = 0, g = 0, b = 0, nc = 0, mr = 0, mg = 0, mb = 0;
+            for (let i = 0; i < px.length; i += 4) { const l = (0.2126 * px[i] + 0.7152 * px[i + 1] + 0.0722 * px[i + 2]) / 255; soma += l; n++; mr += px[i]; mg += px[i + 1]; mb += px[i + 2]; if (l > 0.55) { r += px[i]; g += px[i + 1]; b += px[i + 2]; nc++; } }
+            luma = soma / n;
+            if (nc) luzCor = [r, g, b].map((v) => Math.round(Math.min(255, (v / nc) * 0.55 + 255 * 0.45))).join(",");
+            nevoaCor = [mr, mg, mb].map((v) => Math.round(Math.min(255, (v / n) * 1.35 + 24))).join(",");
+          } catch { /* imagem de outro endereço sem permissão de leitura: fica a luz padrão */ }
+        }
+        const px = m.x * -W * 0.006, py = m.y * -H * 0.004; // o personagem anda um pouco mais que a foto com o mouse: profundidade
+        ctx.save(); ctx.setTransform(1, 0, 0, 1, 0, 0);
+        if (amb && cam) { ctx.globalAlpha = 0.26 * k; ctx.drawImage(amb, cam.ox * e, cam.oy * e, cam.dw * e, cam.dh * e); } // 1
+        // 2. sombra: alfa ao cubo (o fraco some, o sólido fica), tingida e projetada um pouco para baixo
+        smx.globalAlpha = 1; smx.globalCompositeOperation = "copy"; smx.drawImage(fg, 0, 0, sm.width, sm.height);
+        smx.globalCompositeOperation = "destination-in"; smx.drawImage(sm, 0, 0); smx.drawImage(sm, 0, 0);
+        smx.globalCompositeOperation = "source-in"; smx.fillStyle = sombraCor; smx.fillRect(0, 0, sm.width, sm.height);
+        ctx.globalAlpha = 0.55 * k; ctx.drawImage(sm, px + W * 0.004, py + H * 0.022, W, H * 1.01);
+        // halo: a mesma silhueta, clara e maior, atrás do personagem — a luz da cidade passando em volta dele
+        hlx.globalAlpha = 1; hlx.globalCompositeOperation = "copy"; hlx.drawImage(sm, 0, 0);
+        hlx.globalCompositeOperation = "source-in"; hlx.fillStyle = `rgb(${luzCor})`; hlx.fillRect(0, 0, hl.width, hl.height);
+        ctx.globalCompositeOperation = "screen"; ctx.globalAlpha = (0.16 + (1 - luma) * 0.2) * k; ctx.drawImage(hl, px - W * 0.012, py - H * 0.03, W * 1.024, H * 1.04);
+        ctx.globalCompositeOperation = "source-over";
+        // 3 e 4. luz do ambiente e volume, só sobre o personagem
+        fgx.save(); fgx.setTransform(1, 0, 0, 1, 0, 0); fgx.globalCompositeOperation = "source-atop";
+        if (amb && cam) { fgx.globalAlpha = 0.22 * k; fgx.drawImage(amb, cam.ox * e - px, cam.oy * e - py, cam.dw * e, cam.dh * e); }
+        const v = fgx.createLinearGradient(0, 0, 0, H); v.addColorStop(0, "rgba(255,248,235,.12)"); v.addColorStop(0.5, "rgba(255,255,255,0)"); v.addColorStop(1, "rgba(0,0,0,.26)");
+        fgx.globalAlpha = k; fgx.fillStyle = v; fgx.fillRect(0, 0, W, H);
+        // exposição casada com a foto: na cidade à noite o personagem fica na penumbra; de dia, quase como foi desenhado
+        fgx.globalAlpha = Math.max(0.04, Math.min(0.45, 0.5 - luma)) * k; fgx.fillStyle = sombraCor; fgx.fillRect(0, 0, W, H);
+        // luz de recorte: a borda do lado das luzes da cidade (em cima, à direita) acende; é o que dá volume e põe o
+        // personagem dentro da foto. Borda = o que é personagem e cujo vizinho na direção da luz já não é
+        const dx = Math.max(1, rc.width * 0.0025), dy = Math.max(1, rc.height * 0.006);
+        rcx.globalAlpha = 1; rcx.globalCompositeOperation = "copy"; rcx.drawImage(fg, 0, 0, rc.width, rc.height);
+        rcx.globalCompositeOperation = "destination-out"; rcx.drawImage(fg, -dx, dy, rc.width, rc.height);
+        rcx.globalCompositeOperation = "source-in"; rcx.fillStyle = `rgb(${luzCor})`; rcx.fillRect(0, 0, rc.width, rc.height);
+        fgx.globalAlpha = (0.55 + (1 - luma) * 0.35) * k; fgx.drawImage(rc, 0, 0, W, H);
+        fgx.restore();
+        if (!celular) {
+          // espessura 3D: só o que é sólido (alfa ao cubo), repetido em degraus para baixo e para a esquerda (o lado
+          // contrário à luz) e escurecido, por baixo do personagem — a lateral de uma peça de metal ou de madeira
+          sox.globalAlpha = 1; sox.globalCompositeOperation = "copy"; sox.drawImage(fg, 0, 0);
+          sox.globalCompositeOperation = "destination-in"; sox.drawImage(so, 0, 0); sox.drawImage(so, 0, 0);
+          sox.globalCompositeOperation = "source-atop"; sox.globalAlpha = 0.62; sox.fillStyle = sombraCor; sox.fillRect(0, 0, W, H);
+          const passo = Math.max(1, W * 0.0011);
+          ctx.globalAlpha = k; for (let i = 5; i >= 1; i--) ctx.drawImage(so, px - i * passo, py + i * passo * 1.15);
+        }
+        ctx.globalAlpha = 1; ctx.drawImage(fg, px, py);
+        // névoa baixa passando na frente: a base do personagem sai dela, em vez de flutuar sobre a foto
+        for (let i = 0; i < 3; i++) {
+          const nx = ((t * (14 + i * 7) * e + i * W * 0.37) % (W * 1.5)) - W * 0.25, ny = H * (0.86 + i * 0.045), r = W * (0.32 + i * 0.06);
+          const g = ctx.createRadialGradient(nx, ny, 0, nx, ny, r); g.addColorStop(0, `rgba(${nevoaCor},${0.2 * k * (1 - luma * 0.85)})`); g.addColorStop(1, `rgba(${nevoaCor},0)`);
+          ctx.save(); ctx.translate(0, ny); ctx.scale(1, 0.2); ctx.translate(0, -ny); ctx.fillStyle = g; ctx.fillRect(nx - r, ny - r, r * 2, r * 2); ctx.restore();
+        }
+        if (!celular) {
+          // 5. brilho: cópia pequena do quadro, multiplicada por ela mesma (só o que é claro sobra), somada em "tela"
+          blx.globalAlpha = 1; blx.globalCompositeOperation = "copy"; blx.drawImage(ctx.canvas, 0, 0, bl.width, bl.height);
+          blx.globalCompositeOperation = "multiply"; blx.drawImage(bl, 0, 0);
+          ctx.globalCompositeOperation = "screen"; ctx.globalAlpha = 0.24 * k * (1 - luma); ctx.drawImage(bl, 0, 0, W, H);
+          // 6. granulação: o padrão de ruído muda de lugar a cada quadro
+          ctx.globalCompositeOperation = "overlay"; ctx.globalAlpha = 0.07 * k; ctx.fillStyle = grao(ctx);
+          const gx = Math.floor(Math.random() * 160), gy = Math.floor(Math.random() * 160); ctx.translate(-gx, -gy); ctx.fillRect(gx, gy, W, H);
+        }
+        ctx.restore();
+      },
+    };
+  }
+
   /* fábrica: cada clube só descreve o que desenha */
   function scene(spec) {
     return (st) => {
       const img = HERO_SCENES.kit.crestImg(st.club);
       const data = spec.init ? spec.init(st) : {};
       data.foto = carregaFoto(st.club.id);
+      // clube das ligas de fora: o personagem ganha a camada de mescla com a cidade (os do Brasil seguem como estão)
+      const deFora = !!st.club?.liga && !/^serie-[a-d]$/.test(st.club.liga), F = FOTOS[st.club.id];
+      const mx = deFora && F && !leve() ? mescla(F.sombra || "#000") : null;
       return {
         resize() { data.cache = null; data.prep = null; },
         frame(t, ctx) {
@@ -901,7 +1025,10 @@
             if (!data.cobre) desenho(); const r = camadaFoto(ctx, st, data, t, L.w, L.h, m, spec.luz); data.cobre = r === 2; return r > 0;
           };
           const foto = (fx, fy) => { const pv = noVideo(data, fx, fy); return pv === undefined ? naFoto(data, fx, fy) : pv; };
-          spec.draw({ t, ctx, L, w: L.w, h: L.h, m, d: data, img, fundo, foto });
+          // com a foto cobrindo o quadro, o personagem vai para a camada de mescla (o fundo é desenhado direto no quadro)
+          const camada = mx && data.cobre && !vq && data.cam;
+          spec.draw({ t, ctx: camada ? mx.abre(ctx) : ctx, L, w: L.w, h: L.h, m, d: data, img, fundo, foto });
+          if (camada) mx.compoe(ctx, data, t, m, L.w < 700);
           crestReveal(ctx, img, t, spec.T || 4.6, L, spec.ring, spec.halo);
           if (spec.after) spec.after({ t, ctx, L, w: L.w, h: L.h, m, d: data });
           if (data.prep || vq) vinheta(ctx, L.w, L.h, 0.42);

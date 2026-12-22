@@ -1,4 +1,5 @@
-/* © 2026 Alan Evangelista de Souza Martins (AlanSouzaDev7). Todos os direitos reservados. Autor: Alan Evangelista de Souza Martins. Uso, cópia ou redistribuição só com autorização do autor (veja LICENSE). */
+/* © 2026 Alan Evangelista De Souza Martins · A.E.S.M (AlanSouzaDev7). Todos os direitos reservados. Autor: Alan Evangelista De Souza Martins (A.E.S.M). Uso, cópia ou redistribuição só com autorização do autor (veja LICENSE). */
+/* Marca d'água de autoria: Alan Evangelista De Souza Martins · A.E.S.M · assinatura 002ea1f2a1 · Entre Linhas */
 /* Artilheiros: comparativo top 5 dos dois times em todas as partidas da rodada e o card de cada clube.
    Confere: os dois lados preenchidos (até 5), gols em ordem, ficha abre e mostra os gols por clube,
    nada vaza da tela no PC e no celular. Uso: python -m http.server 5174 --bind 127.0.0.1  e depois  node tests/mobile/artilheiros.mjs */

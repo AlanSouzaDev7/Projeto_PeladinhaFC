@@ -1,4 +1,5 @@
-/* © 2026 Alan Evangelista de Souza Martins (AlanSouzaDev7). Todos os direitos reservados. Autor: Alan Evangelista de Souza Martins. */
+/* © 2026 Alan Evangelista De Souza Martins · A.E.S.M (AlanSouzaDev7). Todos os direitos reservados. Autor: Alan Evangelista De Souza Martins (A.E.S.M). */
+/* Marca d'água de autoria: Alan Evangelista De Souza Martins · A.E.S.M · assinatura 93bb0187be · Entre Linhas */
 /* ==========================================================================
    Entre Linhas — QA só da aba Janela (janela de transferências), em celular 390x844 e computador 1366x900.
    1) recarregar a página não perde nada: modo escolhido, etapa, decisões, filtros dos reforços e rolagem;

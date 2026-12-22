@@ -1,4 +1,5 @@
-/* © 2026 Alan Evangelista de Souza Martins (AlanSouzaDev7). Todos os direitos reservados. Autor: Alan Evangelista de Souza Martins. */
+/* © 2026 Alan Evangelista De Souza Martins · A.E.S.M (AlanSouzaDev7). Todos os direitos reservados. Autor: Alan Evangelista De Souza Martins (A.E.S.M). */
+/* Marca d'água de autoria: Alan Evangelista De Souza Martins · A.E.S.M · assinatura 27e855d7f4 · Entre Linhas */
 /* ==========================================================================
    Entre Linhas — assistente do clube do coração ("Pergunte ao técnico")
    Depois de entrar na conta, o torcedor escolhe o clube do coração; no canto da tela aparece a foto do técnico atual

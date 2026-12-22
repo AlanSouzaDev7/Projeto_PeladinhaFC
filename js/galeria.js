@@ -1,4 +1,5 @@
-/* © 2026 Alan Evangelista de Souza Martins (AlanSouzaDev7). Todos os direitos reservados. Autor: Alan Evangelista de Souza Martins. Uso, cópia ou redistribuição só com autorização do autor (veja LICENSE). */
+/* © 2026 Alan Evangelista De Souza Martins · A.E.S.M (AlanSouzaDev7). Todos os direitos reservados. Autor: Alan Evangelista De Souza Martins (A.E.S.M). Uso, cópia ou redistribuição só com autorização do autor (veja LICENSE). */
+/* Marca d'água de autoria: Alan Evangelista De Souza Martins · A.E.S.M · assinatura 71debd580d · Entre Linhas */
 /* ==========================================================================
    Entre Linhas — galeria de aprovação das identidades (#/galeria/<país>: inglaterra, espanha...)
    Só para o dono, e só na prévia: exige PLACAR_CONFIG.galeria = true, que o site oficial não tem (js/config.js).

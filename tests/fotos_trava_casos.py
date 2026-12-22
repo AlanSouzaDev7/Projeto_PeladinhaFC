@@ -1,4 +1,5 @@
-# © 2026 Alan Evangelista de Souza Martins (AlanSouzaDev7). Todos os direitos reservados. Autor: Alan Evangelista de Souza Martins.
+# © 2026 Alan Evangelista De Souza Martins · A.E.S.M (AlanSouzaDev7). Todos os direitos reservados. Autor: Alan Evangelista De Souza Martins (A.E.S.M).
+# Marca d'água de autoria: Alan Evangelista De Souza Martins · A.E.S.M · assinatura 75e3993668 · Entre Linhas
 """Trava das fotos por clube (server/fotos.py: foto_clube): a foto que um clube já mostra só muda se o jogador trocar de
 clube; a foto baixada para outro clube com um homônimo no elenco (mesmo id da ESPN) nunca aparece.
 Sem rede, numa pasta temporária. Uso: python -X utf8 tests/fotos_trava_casos.py"""

@@ -1,4 +1,5 @@
-/* © 2026 Alan Evangelista de Souza Martins (AlanSouzaDev7). Todos os direitos reservados. Autor: Alan Evangelista de Souza Martins. */
+/* © 2026 Alan Evangelista De Souza Martins · A.E.S.M (AlanSouzaDev7). Todos os direitos reservados. Autor: Alan Evangelista De Souza Martins (A.E.S.M). */
+/* Marca d'água de autoria: Alan Evangelista De Souza Martins · A.E.S.M · assinatura 36cf3d84c1 · Entre Linhas */
 /* ==========================================================================
    Entre Linhas — "Por que essa nota?": a nota de um jogador num jogo, parte por parte
    A mesma conta de server/jogadores.py (nota_jogo): parte de 6,0, de 3 a 10, pesando a posição. Aqui cada parte vira

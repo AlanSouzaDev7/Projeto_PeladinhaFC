@@ -1,4 +1,5 @@
-/* © 2026 Alan Evangelista de Souza Martins (AlanSouzaDev7). Todos os direitos reservados. Autor: Alan Evangelista de Souza Martins. */
+/* © 2026 Alan Evangelista De Souza Martins · A.E.S.M (AlanSouzaDev7). Todos os direitos reservados. Autor: Alan Evangelista De Souza Martins (A.E.S.M). */
+/* Marca d'água de autoria: Alan Evangelista De Souza Martins · A.E.S.M · assinatura 17a42ab743 · Entre Linhas */
 /* Gera a tabela da matriz de compatibilidade (Markdown) a partir de tests/qa/out/matriz.json.
    Status por perfil: APROVADO (nenhum problema), APROVADO COM RESSALVAS (só texto < 11 px decorativo ou alvos
    pequenos), REPROVADO (rola para os lados, erro de JavaScript, falha de carga ou controle sem nome).

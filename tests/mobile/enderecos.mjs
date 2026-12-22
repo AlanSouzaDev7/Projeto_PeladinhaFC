@@ -1,4 +1,5 @@
-/* © 2026 Alan Evangelista de Souza Martins (AlanSouzaDev7). Todos os direitos reservados. Autor: Alan Evangelista de Souza Martins. */
+/* © 2026 Alan Evangelista De Souza Martins · A.E.S.M (AlanSouzaDev7). Todos os direitos reservados. Autor: Alan Evangelista De Souza Martins (A.E.S.M). */
+/* Marca d'água de autoria: Alan Evangelista De Souza Martins · A.E.S.M · assinatura eeec1e8ca2 · Entre Linhas */
 /* ==========================================================================
    Entre Linhas — endereços sem # (páginas para buscadores) e página da próxima temporada
    O endereço canônico fica na barra, a navegação dali não recarrega o site, voltar funciona, jogo de rodada antiga

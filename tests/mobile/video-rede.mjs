@@ -1,4 +1,5 @@
-/* © 2026 Alan Evangelista de Souza Martins (AlanSouzaDev7). Todos os direitos reservados. Autor: Alan Evangelista de Souza Martins. */
+/* © 2026 Alan Evangelista De Souza Martins · A.E.S.M (AlanSouzaDev7). Todos os direitos reservados. Autor: Alan Evangelista De Souza Martins (A.E.S.M). */
+/* Marca d'água de autoria: Alan Evangelista De Souza Martins · A.E.S.M · assinatura 68398d17cf · Entre Linhas */
 /* Vídeo da cidade na página do clube: toca em conexão boa; em internet lenta ou com economia de dados fica a foto, com o
    crédito da foto, e o vídeo nem é pedido. Uso: BASE=http://127.0.0.1:8775 node tests/mobile/video-rede.mjs */
 import { chromium } from "playwright";

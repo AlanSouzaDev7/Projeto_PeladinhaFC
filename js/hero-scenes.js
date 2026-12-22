@@ -1,4 +1,5 @@
-/* © 2026 Alan Evangelista de Souza Martins (AlanSouzaDev7). Autor: Alan Evangelista de Souza Martins. Todos os direitos reservados. Uso, cópia ou redistribuição só com autorização do autor (veja LICENSE). */
+/* © 2026 Alan Evangelista De Souza Martins · A.E.S.M (AlanSouzaDev7). Autor: Alan Evangelista De Souza Martins (A.E.S.M). Todos os direitos reservados. Uso, cópia ou redistribuição só com autorização do autor (veja LICENSE). */
+/* Marca d'água de autoria: Alan Evangelista De Souza Martins · A.E.S.M · assinatura 9fb28987fe · Entre Linhas */
 /* ==========================================================================
    PLACAR — aparições dos escudos em tela cheia (canvas)
    Motor de cena: cuida do tamanho, da nitidez em telas retina, do laço de
@@ -99,9 +100,12 @@
       const tick = (now) => {
         this.raf = null;
         // mede o tempo entre quadros; abaixo de ~40 fps, passa a desenhar em resolução menor e a 30 fps
+        // o modo econômico só liga com lentidão que dura (~meio segundo de quadros lentos seguidos): um soluço isolado,
+        // como a preparação da foto da cidade, feita uma vez só, não derruba a cena para meia resolução
         if (this.last) {
           const dt = now - this.last; this.avg = this.avg ? this.avg * 0.92 + dt * 0.08 : dt;
-          if (!this.lowPower && this.avg > 25 && now - this.t0 > 1500) { this.lowPower = true; this.resize(); }
+          this.lentos = dt > 25 ? (this.lentos || 0) + 1 : Math.max(0, (this.lentos || 0) - 2);
+          if (!this.lowPower && this.lentos > 28 && now - this.t0 > 1500) { this.lowPower = true; this.resize(); }
         }
         this.last = now;
         // terminada a entrada (escudo formado + 4 s), sobra o movimento de fundo: 30 fps bastam e a CPU respira;

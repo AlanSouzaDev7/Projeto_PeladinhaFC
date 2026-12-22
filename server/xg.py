@@ -1,4 +1,5 @@
-# © 2026 Alan Evangelista de Souza Martins (AlanSouzaDev7). Todos os direitos reservados. Autor: Alan Evangelista de Souza Martins.
+# © 2026 Alan Evangelista De Souza Martins · A.E.S.M (AlanSouzaDev7). Todos os direitos reservados. Autor: Alan Evangelista De Souza Martins (A.E.S.M).
+# Marca d'água de autoria: Alan Evangelista De Souza Martins · A.E.S.M · assinatura a984853d2f · Entre Linhas
 """Entre Linhas — xG estimado: chance de um chute virar gol pela posição (o mesmo modelo de js/chutes.js).
 
 Posição de 0 a 100 com o time atacando para x = 100; campo de 105 x 68 m. Modelo logístico de distância e ângulo

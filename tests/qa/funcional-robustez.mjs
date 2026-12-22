@@ -1,3 +1,4 @@
+/* Marca d'água de autoria: Alan Evangelista De Souza Martins · A.E.S.M · assinatura 913fc02e91 · Entre Linhas */
 /* QA funcional — robustez: 20 trocas rápidas de rota, rede lenta (400 kbps), troca celular↔computador e
    cliques repetidos no compartilhar. Conta erros de JavaScript, "Carregando…" preso e rolagem lateral.
    Uso: BASE=http://127.0.0.1:5182 node tests/qa/funcional-robustez.mjs

@@ -1,4 +1,5 @@
-/* © 2026 Alan Evangelista de Souza Martins (AlanSouzaDev7). Todos os direitos reservados. Autor: Alan Evangelista de Souza Martins. Uso, cópia ou redistribuição só com autorização do autor (veja LICENSE). */
+/* © 2026 Alan Evangelista De Souza Martins · A.E.S.M (AlanSouzaDev7). Todos os direitos reservados. Autor: Alan Evangelista De Souza Martins (A.E.S.M). Uso, cópia ou redistribuição só com autorização do autor (veja LICENSE). */
+/* Marca d'água de autoria: Alan Evangelista De Souza Martins · A.E.S.M · assinatura 8b2e38e71b · Entre Linhas */
 /* Campinho do elenco (aba "Elenco" de cada clube): nomes legíveis e sem encostar uns nos outros.
    Para os 20 clubes, no PC (tela cheia e notebook 1280×720), iPhone 15 e Pixel 7:
    - etiquetas de nome do campo que se sobrepõem (nome com nome, ou nome com bolinha de outro jogador)

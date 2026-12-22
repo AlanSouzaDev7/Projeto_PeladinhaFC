@@ -1,3 +1,4 @@
+/* Marca d'água de autoria: Alan Evangelista De Souza Martins · A.E.S.M · assinatura ed0b79780b · Entre Linhas */
 /* QA funcional — reprodução dos bugs confirmados (cada linha FALHA = bug ainda presente).
    Uso: BASE=http://127.0.0.1:5182 node tests/qa/funcional-bugs.mjs */
 import { chromium } from "playwright";

@@ -1,11 +1,13 @@
+/* Marca d'água de autoria: Alan Evangelista De Souza Martins · A.E.S.M · assinatura 47a3b5698f · Entre Linhas */
 /* Entre Linhas — variáveis de tema, base, fundo e cabeçalho (parte de css/styles.css dividida por área; a ordem dos arquivos no index.html é a da cascata) */
-/* © 2026 Alan Evangelista de Souza Martins (AlanSouzaDev7). Autor: Alan Evangelista de Souza Martins. Todos os direitos reservados. Uso, cópia ou redistribuição só com autorização do autor (veja LICENSE). */
+/* © 2026 Alan Evangelista De Souza Martins · A.E.S.M (AlanSouzaDev7). Autor: Alan Evangelista De Souza Martins (A.E.S.M). Todos os direitos reservados. Uso, cópia ou redistribuição só com autorização do autor (veja LICENSE). */
 /* ==========================================================================
    PLACAR — folha de estilos
    Referências: densidade de lista à la Flashscore, painéis e gráficos à la Sofascore.
    ========================================================================== */
 
 :root {
+  --autoria: "Alan Evangelista De Souza Martins · A.E.S.M"; /* assinatura do autor, invisível na página */
   --bg: #0c1117;
   --bg-2: #10161e;
   --surface: #151c25;

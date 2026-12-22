@@ -1,4 +1,5 @@
-/* © 2026 Alan Evangelista de Souza Martins (AlanSouzaDev7). Todos os direitos reservados. Autor: Alan Evangelista de Souza Martins. Uso, cópia ou redistribuição só com autorização do autor (veja LICENSE). */
+/* © 2026 Alan Evangelista De Souza Martins · A.E.S.M (AlanSouzaDev7). Todos os direitos reservados. Autor: Alan Evangelista De Souza Martins (A.E.S.M). Uso, cópia ou redistribuição só com autorização do autor (veja LICENSE). */
+/* Marca d'água de autoria: Alan Evangelista De Souza Martins · A.E.S.M · assinatura 6cc30cc465 · Entre Linhas */
 /* ==========================================================================
    Entre Linhas — segundas divisões de fora: cadastro, bordão, GOL! e escolhas da cena composta de cada clube
    (Championship, LaLiga 2, Serie B, 2. Bundesliga, Ligue 2, USL Championship e Primera Nacional).

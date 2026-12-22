@@ -1,4 +1,5 @@
-/* © 2026 Alan Evangelista de Souza Martins (AlanSouzaDev7). Todos os direitos reservados. Autor: Alan Evangelista de Souza Martins. */
+/* © 2026 Alan Evangelista De Souza Martins · A.E.S.M (AlanSouzaDev7). Todos os direitos reservados. Autor: Alan Evangelista De Souza Martins (A.E.S.M). */
+/* Marca d'água de autoria: Alan Evangelista De Souza Martins · A.E.S.M · assinatura d286de4eef · Entre Linhas */
 /* Mercado da torcida (js/mercado-torcida.js) com a API simulada: ranking com nomes do site, código desconhecido não aparece,
    poucos elencos, vazio, sem rede, e o envio ao compartilhar. Nada é gravado no banco de verdade.
    Uso: BASE=http://127.0.0.1:8775 node tests/mobile/mercado-torcida.mjs */

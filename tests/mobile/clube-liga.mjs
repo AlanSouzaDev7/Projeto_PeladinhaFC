@@ -1,4 +1,5 @@
-/* © 2026 Alan Evangelista de Souza Martins (AlanSouzaDev7). Todos os direitos reservados. Autor: Alan Evangelista de Souza Martins. */
+/* © 2026 Alan Evangelista De Souza Martins · A.E.S.M (AlanSouzaDev7). Todos os direitos reservados. Autor: Alan Evangelista De Souza Martins (A.E.S.M). */
+/* Marca d'água de autoria: Alan Evangelista De Souza Martins · A.E.S.M · assinatura 05cbec76b0 · Entre Linhas */
 /* Abas dos clubes da Série B (js/clube-liga.js): os 20 clubes × 8 abas abrem com conteúdo, as contas batem com a tabela
    oficial, a cena não recomeça ao trocar de aba, e voltar e link direto funcionam.
    Uso: BASE=http://127.0.0.1:8775 node tests/mobile/clube-liga.mjs */

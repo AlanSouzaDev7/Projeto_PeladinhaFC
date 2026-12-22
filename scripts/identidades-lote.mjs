@@ -1,4 +1,5 @@
-/* © 2026 Alan Evangelista de Souza Martins (AlanSouzaDev7). Todos os direitos reservados. Autor: Alan Evangelista de Souza Martins. */
+/* © 2026 Alan Evangelista De Souza Martins · A.E.S.M (AlanSouzaDev7). Todos os direitos reservados. Autor: Alan Evangelista De Souza Martins (A.E.S.M). */
+/* Marca d'água de autoria: Alan Evangelista De Souza Martins · A.E.S.M · assinatura 9a18e03176 · Entre Linhas */
 /* ==========================================================================
    Entre Linhas — identidade visual dos clubes, coleta EM LOTE (mesma saída de scripts/identidades.mjs: js/identidades.js).
    A coleta clube a clube faz ~14 pedidos por clube e esbarra no limite da Wikimedia (horas para 300 clubes). Aqui:
@@ -229,7 +230,7 @@ async function salva(url, pasta, nome, escudo) {
   return { arq: a, buf };
 }
 const grava = () => {
-  fs.writeFileSync(SAIDA + ".tmp", `/* Entre Linhas · autor: Alan Evangelista de Souza Martins — identidade visual dos clubes fora das Séries A e B feitas à mão
+  fs.writeFileSync(SAIDA + ".tmp", `/* Entre Linhas · autor: Alan Evangelista De Souza Martins · A.E.S.M — identidade visual dos clubes fora das Séries A e B feitas à mão
    (Wikidata, Wikipédia e Wikimedia Commons; fotos das cidades só com licença livre, com autor e licença).
    Gerado por: node scripts/identidades-lote.mjs (ou scripts/identidades.mjs, clube a clube). Não edite à mão: rode de novo. */
 window.IDENTIDADES = /*JSON*/${JSON.stringify(antigo)}/*FIM*/;\n`);

@@ -1,4 +1,5 @@
-/* © 2026 Alan Evangelista de Souza Martins (AlanSouzaDev7). Todos os direitos reservados. Autor: Alan Evangelista de Souza Martins. */
+/* © 2026 Alan Evangelista De Souza Martins · A.E.S.M (AlanSouzaDev7). Todos os direitos reservados. Autor: Alan Evangelista De Souza Martins (A.E.S.M). */
+/* Marca d'água de autoria: Alan Evangelista De Souza Martins · A.E.S.M · assinatura 584a7f8602 · Entre Linhas */
 /* Cadastro de ligas (js/ligas.js): ids únicos, ordem, o que fica desligado, e cada clube em uma só divisão.
    Uso: node tests/ligas.mjs */
 import assert from "node:assert/strict";

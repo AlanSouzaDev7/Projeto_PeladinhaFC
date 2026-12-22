@@ -1,4 +1,5 @@
-/* © 2026 Alan Evangelista de Souza Martins (AlanSouzaDev7). Todos os direitos reservados. Autor: Alan Evangelista de Souza Martins. */
+/* © 2026 Alan Evangelista De Souza Martins · A.E.S.M (AlanSouzaDev7). Todos os direitos reservados. Autor: Alan Evangelista De Souza Martins (A.E.S.M). */
+/* Marca d'água de autoria: Alan Evangelista De Souza Martins · A.E.S.M · assinatura 82e5cfed59 · Entre Linhas */
 /* Menu por liga da página Clubes (js/ligas.js): abrir, fechar, memória, expandir e recolher tudo, busca, link direto,
    teclado, carga só ao abrir e tamanhos de tela. Uso: BASE=http://127.0.0.1:8775 node tests/mobile/clubes-ligas.mjs */
 import { chromium } from "playwright";

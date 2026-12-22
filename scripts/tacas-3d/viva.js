@@ -1,4 +1,5 @@
-/* © 2026 Alan Evangelista de Souza Martins (AlanSouzaDev7). Todos os direitos reservados. Autor: Alan Evangelista de Souza Martins. */
+/* © 2026 Alan Evangelista De Souza Martins · A.E.S.M (AlanSouzaDev7). Todos os direitos reservados. Autor: Alan Evangelista De Souza Martins (A.E.S.M). */
+/* Marca d'água de autoria: Alan Evangelista De Souza Martins · A.E.S.M · assinatura d8dd9324e4 · Entre Linhas */
 /* ==========================================================================
    Entre Linhas — taça em 3D ao vivo (o miolo do visualizador; a janela fica em js/tacas.js)
    Arrastar gira, dois dedos ou a roda do mouse aproximam, dois toques voltam à posição inicial, setas e + − no teclado.

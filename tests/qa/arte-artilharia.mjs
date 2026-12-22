@@ -1,4 +1,5 @@
-/* © 2026 Alan Evangelista de Souza Martins (AlanSouzaDev7). Todos os direitos reservados. Autor: Alan Evangelista de Souza Martins. */
+/* © 2026 Alan Evangelista De Souza Martins · A.E.S.M (AlanSouzaDev7). Todos os direitos reservados. Autor: Alan Evangelista De Souza Martins (A.E.S.M). */
+/* Marca d'água de autoria: Alan Evangelista De Souza Martins · A.E.S.M · assinatura 1f6ca11c96 · Entre Linhas */
 /* ==========================================================================
    Entre Linhas — QA da arte da artilharia (js/arte-artilharia.js)
    Para o Brasileirão, a Libertadores, a Sul-Americana e a Copa do Brasil: o botão aparece no card da artilharia, a

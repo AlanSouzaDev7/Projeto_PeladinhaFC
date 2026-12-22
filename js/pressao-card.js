@@ -1,4 +1,5 @@
-/* © 2026 Alan Evangelista de Souza Martins (AlanSouzaDev7). Todos os direitos reservados. Autor: Alan Evangelista de Souza Martins. Uso, cópia ou redistribuição só com autorização do autor (veja LICENSE). */
+/* © 2026 Alan Evangelista De Souza Martins · A.E.S.M (AlanSouzaDev7). Todos os direitos reservados. Autor: Alan Evangelista De Souza Martins (A.E.S.M). Uso, cópia ou redistribuição só com autorização do autor (veja LICENSE). */
+/* Marca d'água de autoria: Alan Evangelista De Souza Martins · A.E.S.M · assinatura b9d72dcb34 · Entre Linhas */
 /* ==========================================================================
    Entre Linhas — cartão "Pressão no jogo" da página da partida (cálculo: js/pressao.js)
    Busca os lances no resumo da ESPN e redesenha a cada minuto enquanto o jogo rola. Fora da região ao vivo da página

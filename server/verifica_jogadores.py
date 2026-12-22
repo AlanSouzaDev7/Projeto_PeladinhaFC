@@ -1,4 +1,5 @@
-# © 2026 Alan Evangelista de Souza Martins (AlanSouzaDev7). Todos os direitos reservados. Autor: Alan Evangelista de Souza Martins.
+# © 2026 Alan Evangelista De Souza Martins · A.E.S.M (AlanSouzaDev7). Todos os direitos reservados. Autor: Alan Evangelista De Souza Martins (A.E.S.M).
+# Marca d'água de autoria: Alan Evangelista De Souza Martins · A.E.S.M · assinatura ecb28f3425 · Entre Linhas
 """Entre Linhas — verificação dos jogadores e das fotos (roda em toda rodada do robô, a cada ~10 min).
 
 Responde três perguntas sobre cada jogador do elenco da janela de transferências:

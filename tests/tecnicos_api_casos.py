@@ -1,4 +1,5 @@
-# © 2026 Alan Evangelista de Souza Martins (AlanSouzaDev7). Todos os direitos reservados. Autor: Alan Evangelista de Souza Martins.
+# © 2026 Alan Evangelista De Souza Martins · A.E.S.M (AlanSouzaDev7). Todos os direitos reservados. Autor: Alan Evangelista De Souza Martins (A.E.S.M).
+# Marca d'água de autoria: Alan Evangelista De Souza Martins · A.E.S.M · assinatura c215949dbf · Entre Linhas
 """Casos da API dos técnicos (server/tecnicos_api.py): leitura da Wikipédia e das notícias, validação pelo site oficial
 e a regra de troca (saída anunciada mantém o técnico até o novo ser anunciado).
 Uso: python -X utf8 tests/tecnicos_api_casos.py"""

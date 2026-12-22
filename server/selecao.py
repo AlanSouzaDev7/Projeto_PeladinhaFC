@@ -1,4 +1,5 @@
-# © 2026 Alan Evangelista de Souza Martins (AlanSouzaDev7). Todos os direitos reservados. Autor: Alan Evangelista de Souza Martins.
+# © 2026 Alan Evangelista De Souza Martins · A.E.S.M (AlanSouzaDev7). Todos os direitos reservados. Autor: Alan Evangelista De Souza Martins (A.E.S.M).
+# Marca d'água de autoria: Alan Evangelista De Souza Martins · A.E.S.M · assinatura 8cc4bd5dfc · Entre Linhas
 """Entre Linhas — candidatos à seleção da rodada: os melhores de cada jogo do Brasileirão, por posição.
 
 Lê dados/jogadores/*.json (notas do Entre Linhas) e grava dados/notas-jogos.json, pequeno o bastante para o site

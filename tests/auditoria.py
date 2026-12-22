@@ -1,4 +1,5 @@
-# © 2026 Alan Evangelista de Souza Martins (AlanSouzaDev7). Todos os direitos reservados. Autor: Alan Evangelista de Souza Martins. Uso, cópia ou redistribuição só com autorização do autor (veja LICENSE).
+# © 2026 Alan Evangelista De Souza Martins · A.E.S.M (AlanSouzaDev7). Todos os direitos reservados. Autor: Alan Evangelista De Souza Martins (A.E.S.M). Uso, cópia ou redistribuição só com autorização do autor (veja LICENSE).
+# Marca d'água de autoria: Alan Evangelista De Souza Martins · A.E.S.M · assinatura e61d2544b9 · Entre Linhas
 """Auditoria de coerência dos dados do site (sem internet): confere se o que o site mostra fecha entre si.
 Tabela (pontos, jogos, saldo, ordem), rodadas (clube jogando duas vezes, placar de jogo encerrado),
 listas do elenco (só quem está no clube; reserva é reserva de verdade), departamento médico, artilharia,

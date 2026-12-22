@@ -1,4 +1,5 @@
-/* © 2026 Alan Evangelista de Souza Martins (AlanSouzaDev7). Todos os direitos reservados. Autor: Alan Evangelista de Souza Martins. */
+/* © 2026 Alan Evangelista De Souza Martins · A.E.S.M (AlanSouzaDev7). Todos os direitos reservados. Autor: Alan Evangelista De Souza Martins (A.E.S.M). */
+/* Marca d'água de autoria: Alan Evangelista De Souza Martins · A.E.S.M · assinatura b268deaf8c · Entre Linhas */
 /* ==========================================================================
    Entre Linhas — tentativas de derrubar o site, no navegador
    1) A API (Worker) fora do ar: cota diária de 100 mil pedidos esgotada por uma botnet (a Cloudflare responde 429 com

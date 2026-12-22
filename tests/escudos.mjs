@@ -1,3 +1,4 @@
+/* Marca d'água de autoria: Alan Evangelista De Souza Martins · A.E.S.M · assinatura a5c243a6b5 · Entre Linhas */
 /* Escudos da Série A: impede que um escudo suma de novo.
    Em 12/2026 o escudo do Athletico sumiu porque o site apontava para um link da Wikimedia e o arquivo foi renomeado lá.
    Agora os 20 escudos ficam no próprio site, e este teste (no CI, antes de publicar) garante que:

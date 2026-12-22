@@ -1,4 +1,5 @@
-# © 2026 Alan Evangelista de Souza Martins (AlanSouzaDev7). Todos os direitos reservados. Autor: Alan Evangelista de Souza Martins.
+# © 2026 Alan Evangelista De Souza Martins · A.E.S.M (AlanSouzaDev7). Todos os direitos reservados. Autor: Alan Evangelista De Souza Martins (A.E.S.M).
+# Marca d'água de autoria: Alan Evangelista De Souza Martins · A.E.S.M · assinatura 9ee5fdcda8 · Entre Linhas
 """Entre Linhas — carreira de UM jogador, pesquisada individualmente (usado por server/carreiras.py).
 
 Fontes, todas por API oficial ou endereço público já usado pelo site:

@@ -1,4 +1,5 @@
-/* © 2026 Alan Evangelista de Souza Martins (AlanSouzaDev7). Todos os direitos reservados. Autor: Alan Evangelista de Souza Martins. Uso, cópia ou redistribuição só com autorização do autor (veja LICENSE). */
+/* © 2026 Alan Evangelista De Souza Martins · A.E.S.M (AlanSouzaDev7). Todos os direitos reservados. Autor: Alan Evangelista De Souza Martins (A.E.S.M). Uso, cópia ou redistribuição só com autorização do autor (veja LICENSE). */
+/* Marca d'água de autoria: Alan Evangelista De Souza Martins · A.E.S.M · assinatura b9881828e6 · Entre Linhas */
 /* ==========================================================================
    Entre Linhas — botão "Agenda no celular" da página do clube (agenda do favorito)
    O calendário vem do Worker (GET <api>/agenda/<clube>.ics). O torcedor ASSINA o endereço, não baixa um arquivo:

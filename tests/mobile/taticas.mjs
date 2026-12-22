@@ -1,4 +1,5 @@
-/* © 2026 Alan Evangelista de Souza Martins (AlanSouzaDev7). Todos os direitos reservados. Autor: Alan Evangelista de Souza Martins. Uso, cópia ou redistribuição só com autorização do autor (veja LICENSE). */
+/* © 2026 Alan Evangelista De Souza Martins · A.E.S.M (AlanSouzaDev7). Todos os direitos reservados. Autor: Alan Evangelista De Souza Martins (A.E.S.M). Uso, cópia ou redistribuição só com autorização do autor (veja LICENSE). */
+/* Marca d'água de autoria: Alan Evangelista De Souza Martins · A.E.S.M · assinatura 2c31a9ca84 · Entre Linhas */
 /* Campinho tático da partida e aba Escalações do clube (js/taticas.js), no PC e no celular:
    a aba lista os jogos com a escalação de cada um; "Montar a minha" abre o campinho editável; na partida, os dois times;
    arrastar um jogador fora da escalação para o time salva só naquele jogo (a escalação do clube não muda); nada vaza.

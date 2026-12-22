@@ -1,4 +1,5 @@
-/* © 2026 Alan Evangelista de Souza Martins (AlanSouzaDev7). Todos os direitos reservados. Autor: Alan Evangelista de Souza Martins. Uso, cópia ou redistribuição só com autorização do autor (veja LICENSE). */
+/* © 2026 Alan Evangelista De Souza Martins · A.E.S.M (AlanSouzaDev7). Todos os direitos reservados. Autor: Alan Evangelista De Souza Martins (A.E.S.M). Uso, cópia ou redistribuição só com autorização do autor (veja LICENSE). */
+/* Marca d'água de autoria: Alan Evangelista De Souza Martins · A.E.S.M · assinatura f749799928 · Entre Linhas */
 /* Testes de invasão do site (navegador). Simula dados maliciosos chegando pelas fontes externas
    (manchetes, notícias, ESPN), endereços forjados, armazenamento local adulterado e o site dentro de
    moldura de outro endereço. Nada pode executar código nem quebrar a página.

@@ -1,4 +1,5 @@
-/* © 2026 Alan Evangelista de Souza Martins (AlanSouzaDev7). Todos os direitos reservados. Autor: Alan Evangelista de Souza Martins. */
+/* © 2026 Alan Evangelista De Souza Martins · A.E.S.M (AlanSouzaDev7). Todos os direitos reservados. Autor: Alan Evangelista De Souza Martins (A.E.S.M). */
+/* Marca d'água de autoria: Alan Evangelista De Souza Martins · A.E.S.M · assinatura 824165a1ec · Entre Linhas */
 /* ==========================================================================
    Entre Linhas — matriz de compatibilidade (QA multidispositivo)
    Rotas x perfis de tela em três motores: Chrome (Chromium), Edge (Chromium) e WebKit (o motor do Safari).

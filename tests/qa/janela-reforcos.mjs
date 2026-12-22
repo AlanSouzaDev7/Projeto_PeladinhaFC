@@ -1,4 +1,5 @@
-/* © 2026 Alan Evangelista de Souza Martins (AlanSouzaDev7). Todos os direitos reservados. Autor: Alan Evangelista de Souza Martins. */
+/* © 2026 Alan Evangelista De Souza Martins · A.E.S.M (AlanSouzaDev7). Todos os direitos reservados. Autor: Alan Evangelista De Souza Martins (A.E.S.M). */
+/* Marca d'água de autoria: Alan Evangelista De Souza Martins · A.E.S.M · assinatura c03fbba9cc · Entre Linhas */
 /* ==========================================================================
    Entre Linhas — QA dos reforços da Janela e das fotos (celular 390x844 e computador 1366x900)
    - fotos: as linhas do mercado global e a busca do topo mostram foto de verdade (imagem carregada, não quebrada);

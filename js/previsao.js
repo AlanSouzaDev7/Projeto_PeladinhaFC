@@ -1,4 +1,5 @@
-/* © 2026 Alan Evangelista de Souza Martins (AlanSouzaDev7). Todos os direitos reservados. Autor: Alan Evangelista de Souza Martins. Uso, cópia ou redistribuição só com autorização do autor (veja LICENSE). */
+/* © 2026 Alan Evangelista De Souza Martins · A.E.S.M (AlanSouzaDev7). Todos os direitos reservados. Autor: Alan Evangelista De Souza Martins (A.E.S.M). Uso, cópia ou redistribuição só com autorização do autor (veja LICENSE). */
+/* Marca d'água de autoria: Alan Evangelista De Souza Martins · A.E.S.M · assinatura c04c360c30 · Entre Linhas */
 /* ==========================================================================
    Entre Linhas — previsão da tabela final (#/previsao): o resto do Brasileirão simulado 10.000 vezes
    Cada jogo que falta: gols de cada time sorteados pelos gols esperados do modelo da "Chance de vitória" (js/chance.js).

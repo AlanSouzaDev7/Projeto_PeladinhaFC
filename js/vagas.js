@@ -1,4 +1,5 @@
-/* © 2026 Alan Evangelista de Souza Martins (AlanSouzaDev7). Todos os direitos reservados. Autor: Alan Evangelista de Souza Martins. Uso, cópia ou redistribuição só com autorização do autor (veja LICENSE). */
+/* © 2026 Alan Evangelista De Souza Martins · A.E.S.M (AlanSouzaDev7). Todos os direitos reservados. Autor: Alan Evangelista De Souza Martins (A.E.S.M). Uso, cópia ou redistribuição só com autorização do autor (veja LICENSE). */
+/* Marca d'água de autoria: Alan Evangelista De Souza Martins · A.E.S.M · assinatura 239aec0724 · Entre Linhas */
 /* ==========================================================================
    Entre Linhas — vagas do Brasileirão (Libertadores, Sul-Americana e rebaixamento) que mudam com os títulos
    As regras (com fonte e data) ficam aqui; a tabela decide sozinha, a cada atualização, o que já está garantido:

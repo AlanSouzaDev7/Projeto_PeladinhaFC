@@ -1,4 +1,5 @@
-# © 2026 Alan Evangelista de Souza Martins (AlanSouzaDev7). Autor: Alan Evangelista de Souza Martins. Todos os direitos reservados. Uso, cópia ou redistribuição só com autorização do autor (veja LICENSE).
+# © 2026 Alan Evangelista De Souza Martins · A.E.S.M (AlanSouzaDev7). Autor: Alan Evangelista De Souza Martins (A.E.S.M). Todos os direitos reservados. Uso, cópia ou redistribuição só com autorização do autor (veja LICENSE).
+# Marca d'água de autoria: Alan Evangelista De Souza Martins · A.E.S.M · assinatura 07c79496c4 · Entre Linhas
 """Entre Linhas — escalação do último jogo de cada clube das outras competições (Bora pro jogo).
 
 A prancheta do Bora pro jogo usa os elencos da Série A (js/squads.js). Para os clubes das Séries B, C e D, da Copa do
@@ -140,7 +141,7 @@ def atualizar(competicoes):
 def gravar_js(dados):
     if not dados or not dados.get("times"):
         return
-    txt = ("/* Entre Linhas · autor: Alan Evangelista de Souza Martins — escalação do último jogo de cada clube das outras competições "
+    txt = ("/* Entre Linhas · autor: Alan Evangelista De Souza Martins · A.E.S.M — escalação do último jogo de cada clube das outras competições "
            "(Bora pro jogo). Fonte: ESPN. Gerado por: python server/placar_api.py --snapshot */\n"
            "window.ESCALACOES_COMP = " + json.dumps(P.clean_deep(dados), ensure_ascii=False, separators=(",", ":")) + ";\n")
     open(os.path.join(P.ROOT, "js", "escalacoes-comp.js"), "w", encoding="utf-8", newline="\n").write(txt)

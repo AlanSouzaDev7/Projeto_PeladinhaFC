@@ -1,4 +1,5 @@
-# © 2026 Alan Evangelista de Souza Martins (AlanSouzaDev7). Todos os direitos reservados. Autor: Alan Evangelista de Souza Martins.
+# © 2026 Alan Evangelista De Souza Martins · A.E.S.M (AlanSouzaDev7). Todos os direitos reservados. Autor: Alan Evangelista De Souza Martins (A.E.S.M).
+# Marca d'água de autoria: Alan Evangelista De Souza Martins · A.E.S.M · assinatura 8909c44948 · Entre Linhas
 """Jogo adiado não é empate (K1) e o dia é o de Brasília, não o de UTC (K3). Sem internet.
 Uso: python -X utf8 tests/jogo_estado_casos.py"""
 import os

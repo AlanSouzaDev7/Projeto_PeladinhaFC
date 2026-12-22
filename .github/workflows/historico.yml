@@ -1,4 +1,5 @@
-# © 2026 Alan Evangelista de Souza Martins (AlanSouzaDev7). Todos os direitos reservados. Autor: Alan Evangelista de Souza Martins.
+# © 2026 Alan Evangelista De Souza Martins · A.E.S.M (AlanSouzaDev7). Todos os direitos reservados. Autor: Alan Evangelista De Souza Martins (A.E.S.M).
+# Marca d'água de autoria: Alan Evangelista De Souza Martins · A.E.S.M · assinatura 8e014d79a5 · Entre Linhas
 # Carga das temporadas anteriores no histórico de jogos (tabela jogos do banco D1). Roda só quando disparado
 # (Actions > "Histórico: temporadas anteriores" > Run workflow, ou: gh workflow run historico.yml -f anos="2023 2024 2025").
 # Pode ser repetido sem problema: o banco só grava jogo novo ou alterado.

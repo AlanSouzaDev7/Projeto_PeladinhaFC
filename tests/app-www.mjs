@@ -1,4 +1,5 @@
-/* © 2026 Alan Evangelista de Souza Martins (AlanSouzaDev7). Todos os direitos reservados. Autor: Alan Evangelista de Souza Martins. Uso, cópia ou redistribuição só com autorização do autor (veja LICENSE). */
+/* © 2026 Alan Evangelista De Souza Martins · A.E.S.M (AlanSouzaDev7). Todos os direitos reservados. Autor: Alan Evangelista De Souza Martins (A.E.S.M). Uso, cópia ou redistribuição só com autorização do autor (veja LICENSE). */
+/* Marca d'água de autoria: Alan Evangelista De Souza Martins · A.E.S.M · assinatura 89b604775c · Entre Linhas */
 /* Entre Linhas (app Android) — confere o app antes de compilar o APK.
    Desde a versão 3 o APK só leva a casca (app/www: index.html, página de "sem conexão" e versao.json) e abre o site
    publicado; a camada nativa do site liga pelo user agent "CazeStatsApp/<versão>" (js/app-nativo.js). Aqui:

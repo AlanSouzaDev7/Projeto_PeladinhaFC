@@ -1,4 +1,5 @@
-# © 2026 Alan Evangelista de Souza Martins (AlanSouzaDev7). Autor: Alan Evangelista de Souza Martins. Todos os direitos reservados. Uso, cópia ou redistribuição só com autorização do autor (veja LICENSE).
+# © 2026 Alan Evangelista De Souza Martins · A.E.S.M (AlanSouzaDev7). Autor: Alan Evangelista De Souza Martins (A.E.S.M). Todos os direitos reservados. Uso, cópia ou redistribuição só com autorização do autor (veja LICENSE).
+# Marca d'água de autoria: Alan Evangelista De Souza Martins · A.E.S.M · assinatura c8eaae4c46 · Entre Linhas
 """PLACAR — Séries C e D do Brasileirão pela Wikipédia (a ESPN não cobre essas duas em 2026).
 
 Lê, pela API oficial do MediaWiki (pt.wikipedia.org/w/api.php), o artigo da temporada e tira dele:

@@ -1,4 +1,5 @@
-# © 2026 Alan Evangelista de Souza Martins (AlanSouzaDev7). Todos os direitos reservados. Autor: Alan Evangelista de Souza Martins.
+# © 2026 Alan Evangelista De Souza Martins · A.E.S.M (AlanSouzaDev7). Todos os direitos reservados. Autor: Alan Evangelista De Souza Martins (A.E.S.M).
+# Marca d'água de autoria: Alan Evangelista De Souza Martins · A.E.S.M · assinatura 03a0df468e · Entre Linhas
 """Entre Linhas — Janela de transferências dos clubes da Série B (dados/mercado/<clube>.json, no formato de server/mercado.py).
 
 Os 4 que caíram da Série A já têm a Janela completa (server/mercado.py). Os outros 16 da Série B da temporada (o cadastro
