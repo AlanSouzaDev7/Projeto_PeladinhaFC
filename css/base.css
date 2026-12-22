@@ -35,10 +35,10 @@
   --dur-rapida: 180ms;
   --dur-media: 320ms;
   --dur-longa: 560ms;
-  --font: "Saira", -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
-  --font-display: "Saira", "Arial Narrow", -apple-system, Roboto, sans-serif;
+  --font: "Archivo", -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --font-display: "Archivo", -apple-system, Roboto, sans-serif;
   /* letra de placar de transmissão: cabeçalhos dos cards, chamadas, rótulos e números das listas */
-  --font-label: "Saira Condensed", "Saira", "Arial Narrow", sans-serif;
+  --font-label: "Archivo", "Arial Narrow", sans-serif;
   --header-h: 64px;
 
   /* cores do clube ativo (sobrescritas via JS nas páginas de clube) */

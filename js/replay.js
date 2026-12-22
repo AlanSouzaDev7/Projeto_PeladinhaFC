@@ -162,7 +162,7 @@
     const P = plano(g), c = cor(cid);
     // boca do gol vista de frente: 7,32 m de largura (y de 44,6 a 55,4) e 2,44 m de altura
     const bx = ((lado === "fora" ? 100 - g.gol.y : g.gol.y) - 44.6) / 10.8 * 100;
-    return { P, html: `<div class="rp-palco"><svg class="rp-campo" viewBox="-2 -2 109 72" role="img" aria-label="Replay do gol de ${esc(g.autor)} aos ${esc(g.min)}">
+    return { P, html: `<div class="rp-palco"><svg class="rp-campo" viewBox="-9 -8 123 84" role="img" aria-label="Replay do gol de ${esc(g.autor)} aos ${esc(g.min)}">
         ${campo()}<polyline class="rp-rastro" fill="none" points=""/>
         ${P.origem && !P.origem.conducao && g.assist ? `<g class="rp-assist"><circle r="1.9" style="fill:${c}"/><text y="-3" text-anchor="middle">${esc(curto(g.assist))}</text></g>` : ""}
         <g class="rp-autor"><circle r="2.1" style="fill:${c}"/><text y="-3.2" text-anchor="middle">${esc(curto(g.autor))}</text></g>

@@ -896,8 +896,8 @@
     const [c1, c2raw] = c.colors, c2 = c2raw || "#ffffff", c3 = c.colors[2] || c2;
     const vivas = [c1, c2, c3].filter((cor) => lum(cor) > 0.32 && lum(cor) < 0.97);
     const destaque = vivas[0] || "#ffffff";
-    try { await Promise.all(['900 96px "Big Shoulders Display"', '800 28px "Big Shoulders Display"', '700 24px "Saira"', '600 20px "Inter"'].map((f) => document.fonts?.load(f))); await document.fonts?.ready; } catch { /* sem fontes */ }
-    const DISP = (w, s) => `${w} ${s}px "Big Shoulders Display", "Saira Condensed", sans-serif`, TXT = (w, s) => `${w} ${s}px "Saira", "Inter", sans-serif`;
+    try { await Promise.all(['900 condensed 96px "Archivo"', '800 condensed 28px "Archivo"', '700 24px "Archivo"', '600 20px "Archivo"'].map((f) => document.fonts?.load(f))); await document.fonts?.ready; } catch { /* sem fontes */ }
+    const DISP = (w, s) => `${w} condensed ${s}px "Archivo", sans-serif`, TXT = (w, s) => `${w} ${s}px "Archivo", sans-serif`;
     const esc2 = escalacaoValida(e, k, cid), porId = new Map(k.elencoFinal.map((j) => [j.id, j]));
     const fichas = FORMACOES[e.form].map((_, i) => ({ i, j: porId.get(esc2[i]), pt: ptSlot(e, i) })).filter((f) => f.j);
     const clubesNota = [...new Set([cid, ...fichas.map((f) => f.j.cidSerieA).filter(Boolean)])];

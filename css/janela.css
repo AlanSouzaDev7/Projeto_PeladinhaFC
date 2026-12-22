@@ -2,16 +2,16 @@
 /* Entre Linhas — janela de transferências, privacidade e extras (parte de css/styles.css dividida por área; a ordem dos arquivos no index.html é a da cascata) */
 /* ==========================================================================
    JANELA DE TRANSFERÊNCIAS (#/clube/<id>/mercado) — mesa de transferências nas cores do clube
-   Linguagem das páginas de notícia de mercado: números grandes e condensados (Big Shoulders Display), o cartão do
+   Linguagem das páginas de notícia de mercado: números grandes e condensados (Archivo a 70% de largura), o cartão do
    negócio (de onde vem, para onde vai, quanto custou) e o carimbo de "negócio fechado" — o único momento de
    exagero da página. O resto é calmo: cartões por posição, minutos reais e a decisão em botões segmentados.
    ========================================================================== */
-.jt { --jt-disp: "Big Shoulders Display", "Saira Condensed", "Arial Narrow", sans-serif; --jt-ink: #0b1220; --mola: cubic-bezier(.2, 1.25, .35, 1); --suave: cubic-bezier(.22, 1, .36, 1);
+.jt { --jt-disp: "Archivo", "Arial Narrow", sans-serif; --jt-ink: #0b1220; --mola: cubic-bezier(.2, 1.25, .35, 1); --suave: cubic-bezier(.22, 1, .36, 1);
   display: grid; grid-template-columns: minmax(0, 1fr); gap: 16px; }
 .jt > * { min-width: 0; }
 .jt-bloco { background: var(--surface); border: 1px solid var(--line-soft); border-radius: 18px; padding: 16px 18px; min-width: 0; }
 .jt-bloco-h { display: flex; align-items: baseline; gap: 6px 12px; flex-wrap: wrap; margin-bottom: 8px; }
-.jt-bloco-h h3 { margin: 0; font: 800 26px/1.15 var(--jt-disp); letter-spacing: .01em; }
+.jt-bloco-h h3 { margin: 0; font: 800 condensed 26px/1.15 var(--jt-disp); letter-spacing: .01em; }
 .jt-bloco-h span { color: var(--text-3); font-size: 13px; }
 
 /* ---------- mesa (topo): clube, modo e os números da janela ---------- */
@@ -25,7 +25,7 @@
 .jt-mesa-topo { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; }
 .jt-escudo { display: grid; place-items: center; width: 64px; height: 64px; filter: drop-shadow(0 8px 14px rgb(0 0 0 / .35)); }
 .jt-mesa-tit small { display: block; font: 600 14px var(--font); opacity: .85; }
-.jt-mesa-tit h2 { margin: 0; font: 900 clamp(32px, 4.4vw, 52px)/1.02 var(--jt-disp); letter-spacing: .005em; text-transform: uppercase; }
+.jt-mesa-tit h2 { margin: 0; font: 900 condensed clamp(32px, 4.4vw, 52px)/1.02 var(--jt-disp); letter-spacing: .005em; text-transform: uppercase; }
 .jt-modo { margin-left: auto; padding: 7px 14px; border-radius: 999px; font: 700 13px var(--font); background: rgb(255 255 255 / .12); box-shadow: inset 0 0 0 1px rgb(255 255 255 / .22); }
 .jt-modo.mg { background: #ffd200; color: #1a1300; box-shadow: none; }
 .jt-stats { display: grid; grid-template-columns: repeat(3, minmax(0, .8fr)) repeat(2, minmax(0, 1.5fr)); gap: 10px; margin-top: 18px; }
@@ -33,7 +33,7 @@
   background: rgb(255 255 255 / .07); box-shadow: inset 0 0 0 1px rgb(255 255 255 / .1); backdrop-filter: blur(6px); }
 .jt-stat.neg { background: rgb(255 77 94 / .16); box-shadow: inset 0 0 0 1px rgb(255 120 130 / .4); }
 .jt-stat-l { display: flex; align-items: center; justify-content: space-between; gap: 6px; font: 600 13px var(--font); opacity: .82; }
-.jt-num { display: block; font: 900 46px/1 var(--jt-disp); letter-spacing: .01em; font-variant-numeric: tabular-nums; white-space: nowrap; transition: color .5s var(--suave), text-shadow .5s; }
+.jt-num { display: block; font: 900 condensed 46px/1 var(--jt-disp); letter-spacing: .01em; font-variant-numeric: tabular-nums; white-space: nowrap; transition: color .5s var(--suave), text-shadow .5s; }
 .jt-stat.larga .jt-num { font-size: clamp(34px, 3.4vw, 46px); }
 .jt-num.mudou { color: #ffe36b; text-shadow: 0 0 22px rgb(255 210 0 / .45); }
 .jt-pontos, .jt-escudos { display: flex; flex-wrap: wrap; align-items: center; gap: 4px; min-height: 18px; }
@@ -51,22 +51,22 @@
 .jt-edita { padding: 3px 10px; border-radius: 999px; border: 0; background: rgb(255 255 255 / .16); color: inherit; font: 700 12px var(--font); cursor: pointer; }
 .jt-edita:hover { background: rgb(255 255 255 / .28); }
 .jt-caixa-f { display: flex; align-items: center; gap: 8px; }
-.jt-caixa-f label { display: flex; align-items: center; gap: 4px; font: 900 30px/1 var(--jt-disp); }
-.jt-caixa-f input { width: 5.2em; padding: 2px 6px; border-radius: 8px; border: 0; background: rgb(255 255 255 / .92); color: var(--jt-ink); font: 900 28px/1.2 var(--jt-disp); }
+.jt-caixa-f label { display: flex; align-items: center; gap: 4px; font: 900 condensed 30px/1 var(--jt-disp); }
+.jt-caixa-f input { width: 5.2em; padding: 2px 6px; border-radius: 8px; border: 0; background: rgb(255 255 255 / .92); color: var(--jt-ink); font: 900 condensed 28px/1.2 var(--jt-disp); }
 .jt-alertas { margin: 12px 0 0; padding: 0; list-style: none; display: grid; gap: 4px; }
 .jt-alertas li, .jt-alertas span { display: block; padding: 8px 12px; border-radius: 10px; background: rgb(255 82 82 / .16); color: #ffd0d0; font-size: 13px; box-shadow: inset 3px 0 0 #ff5252; }
 .jt-bloco .jt-alertas span { color: var(--text); }
 
 /* ---------- escolha do modo ---------- */
 .jt-escolha { text-align: center; padding: 6px 0 2px; }
-.jt-escolha h2 { margin: 4px 0; font: 900 clamp(28px, 3.2vw, 40px)/1.1 var(--jt-disp); }
+.jt-escolha h2 { margin: 4px 0; font: 900 condensed clamp(28px, 3.2vw, 40px)/1.1 var(--jt-disp); }
 .jt-escolha > p { margin: 0 auto 16px; max-width: 54ch; color: var(--text-2); }
 .jt-escolha-g { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; text-align: left; }
 .jt-cartao-modo { position: relative; display: grid; gap: 10px; align-content: start; padding: 22px; border-radius: 18px; border: 1px solid var(--line); background: var(--surface); color: var(--text); cursor: pointer; font: inherit; overflow: hidden;
   transition: transform .35s var(--suave), border-color .3s, box-shadow .35s var(--suave); }
 .jt-cartao-modo::before { content: ""; position: absolute; inset: 0 auto 0 0; width: 6px; background: var(--c1); }
 .jt-cartao-modo.mg::before { background: #ffd200; }
-.jt-cartao-modo b { font: 900 30px/1.1 var(--jt-disp); }
+.jt-cartao-modo b { font: 900 condensed 30px/1.1 var(--jt-disp); }
 .jt-cartao-modo span { color: var(--text-2); line-height: 1.5; }
 .jt-cartao-modo em { justify-self: start; margin-top: 4px; padding: 9px 16px; border-radius: 999px; font: 700 14px var(--font); font-style: normal; background: var(--accent); color: var(--on-accent); }
 .jt-cartao-modo.mg em { background: #ffd200; color: #1a1300; }
@@ -89,7 +89,7 @@
 /* ---------- elenco: cartões por posição ---------- */
 .jt-atalhos { display: flex; flex-wrap: wrap; gap: 6px; margin: 4px 0 6px; }
 .jt-grupo { margin-top: 14px; }
-.jt-grupo h4 { display: flex; align-items: baseline; gap: 8px; margin: 0; padding: 0 0 8px; border-bottom: 1px solid var(--line-soft); font: 800 20px/1.2 var(--jt-disp); letter-spacing: .02em; color: var(--ink); }
+.jt-grupo h4 { display: flex; align-items: baseline; gap: 8px; margin: 0; padding: 0 0 8px; border-bottom: 1px solid var(--line-soft); font: 800 condensed 20px/1.2 var(--jt-disp); letter-spacing: .02em; color: var(--ink); }
 .jt-grupo h4 small { font: 600 13px var(--font); color: var(--text-3); }
 .jt-cards { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 440px), 1fr)); column-gap: 28px; }
 .jt-card { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: 12px; padding: 12px 2px; border-bottom: 1px solid var(--line-soft); border-radius: 4px; transition: background .4s var(--suave); }
@@ -139,7 +139,7 @@
 .jt-av { --t: 44px; position: relative; flex: none; display: grid; place-items: center; width: var(--t); height: var(--t); border-radius: 50%; overflow: hidden;
   background: radial-gradient(circle at 32% 26%, color-mix(in srgb, var(--c1) 70%, #fff) 0%, var(--c1) 58%, color-mix(in srgb, var(--c1) 70%, #000) 100%);
   color: var(--on-c1, #fff); box-shadow: inset 0 0 0 2px rgb(255 255 255 / .2), 0 4px 10px -6px rgb(0 0 0 / .6); }
-.jt-av b { font: 900 calc(var(--t) * .44)/1 var(--jt-disp); letter-spacing: .01em; }
+.jt-av b { font: 900 condensed calc(var(--t) * .44)/1 var(--jt-disp); letter-spacing: .01em; }
 .jt-av.foto { background: linear-gradient(180deg, color-mix(in srgb, var(--c1) 55%, #dfe6ef), var(--c1)); }
 .jt-av.foto img { position: absolute; z-index: 1; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 8%; }
 .jt-av.foto.rosto img { inset: auto; max-width: none; max-height: none; object-fit: fill; }
@@ -223,10 +223,10 @@
 .jt-negocio { position: relative; display: grid; grid-template-columns: auto minmax(0, 1fr) auto auto 36px; align-items: center; gap: 12px; padding: 10px 8px 10px 14px; border-radius: 14px;
   background: linear-gradient(90deg, color-mix(in srgb, #ffd200 12%, var(--surface-2)), var(--surface-2) 40%); box-shadow: inset 4px 0 0 #ffd200; animation: jtChega .55s var(--mola) both; }
 .jt-neg-txt { display: grid; gap: 2px; min-width: 0; }
-.jt-neg-txt b { font: 800 19px/1.2 var(--jt-disp); letter-spacing: .01em; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.jt-neg-txt b { font: 800 condensed 19px/1.2 var(--jt-disp); letter-spacing: .01em; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .jt-neg-txt small { display: flex; align-items: center; gap: 5px; color: var(--text-3); font-size: 12px; }
 .jt-neg-rota { display: flex; align-items: center; gap: 6px; color: var(--text-2); }
-.jt-neg-v { font: 900 24px/1 var(--jt-disp); white-space: nowrap; font-variant-numeric: tabular-nums; }
+.jt-neg-v { font: 900 condensed 24px/1 var(--jt-disp); white-space: nowrap; font-variant-numeric: tabular-nums; }
 .jt-tirar { width: 34px; height: 34px; border-radius: 50%; border: 0; background: transparent; color: var(--text-3); font-size: 20px; cursor: pointer; }
 .jt-tirar:hover { background: var(--surface-3); color: var(--text); }
 @keyframes jtChega { from { opacity: 0; transform: translateX(-18px) scale(.98); } }
@@ -236,11 +236,11 @@
 .jt-fechado.sai { animation: jtFundoSai .4s ease forwards; }
 .jt-fechado-c { position: relative; display: grid; justify-items: center; gap: 10px; width: min(320px, 100%); padding: 26px 22px 30px; border-radius: 24px; color: #fff; text-align: center;
   background: linear-gradient(165deg, var(--c1), color-mix(in srgb, var(--c1) 30%, #0b1220) 70%); box-shadow: 0 30px 60px -20px rgb(0 0 0 / .7); animation: jtCarta .6s cubic-bezier(.2, 1.25, .35, 1) both; }
-.jt-fechado-c > b { font: 900 34px/1.05 "Big Shoulders Display", sans-serif; text-transform: uppercase; }
-.jt-fechado-c small { font: 800 20px "Big Shoulders Display", sans-serif; opacity: .9; }
+.jt-fechado-c > b { font: 900 condensed 34px/1.05 "Archivo", sans-serif; text-transform: uppercase; }
+.jt-fechado-c small { font: 800 condensed 20px "Archivo", sans-serif; opacity: .9; }
 .jt-fechado-c .jt-neg-rota { color: #fff; }
 .jt-fechado-c em { position: absolute; right: -14px; bottom: -16px; padding: 5px 14px; border: 3px solid #ffd200; border-radius: 10px; background: rgb(11 18 32 / .85); color: #ffd200;
-  font: 900 26px/1.1 "Big Shoulders Display", sans-serif; font-style: normal; text-transform: uppercase; letter-spacing: .03em; transform: rotate(-8deg); animation: jtCarimbo .55s cubic-bezier(.3, 1.5, .4, 1) .3s both; }
+  font: 900 condensed 26px/1.1 "Archivo", sans-serif; font-style: normal; text-transform: uppercase; letter-spacing: .03em; transform: rotate(-8deg); animation: jtCarimbo .55s cubic-bezier(.3, 1.5, .4, 1) .3s both; }
 @keyframes jtFundo { from { opacity: 0; } }
 @keyframes jtFundoSai { to { opacity: 0; } }
 @keyframes jtCarta { from { opacity: 0; transform: translateY(26px) scale(.92); } }
@@ -318,7 +318,7 @@ em.jt-les { font: 700 11px var(--font); font-style: normal; }
 .jt-resumo { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; }
 .jt-resumo li { padding: 10px 12px; border-radius: 12px; background: var(--surface-2); }
 .jt-resumo small { display: block; font: 600 12px var(--font); color: var(--text-3); }
-.jt-resumo b { font: 900 26px/1.3 var(--jt-disp); }
+.jt-resumo b { font: 900 condensed 26px/1.3 var(--jt-disp); }
 .jt-share-acoes .jt-share-msg { min-height: 1.4em; margin-top: 10px; color: var(--ink); overflow-wrap: anywhere; }
 
 @media (max-width: 1100px) {

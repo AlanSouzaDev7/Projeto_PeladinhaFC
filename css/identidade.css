@@ -6,7 +6,7 @@
      · Paleta (seção 06): Azul Camisa, Noite de Estádio e Cal (primárias); Gramado, Gramado Escuro, Refletor e
        Vestiário (secundárias); cartões, Taça, Céu, Arquibancada e Rede (terciárias, em pequenas doses).
      · Fundo escuro e denso por padrão; no tema claro o fundo é Cal (nunca branco puro).
-     · Tipografia (07): Space Grotesk (títulos, placares, logotipo), Inter (texto), JetBrains Mono (números e rótulos).
+     · Tipografia (07, revista em 22/12/2026): Archivo em tudo, com números tabulares; largura 75% nos números grandes.
      · Elementos (08): raio do ícone 26%, card 16, botão 12, pílula; status de jogo; últimos 5; diagonal 4-3-3.
    Margens das barras do sistema: o Capacitor 8 injeta --safe-area-inset-* (o env() vem zerado em WebViews antigos).
    ========================================================================== */
@@ -28,9 +28,9 @@
   /* escala do Azul Camisa (06B: 500 é a cor oficial) */
   --f-azul-700: #2633a8;
 
-  --f-sans: "Inter", -apple-system, "Segoe UI", Roboto, sans-serif;
-  --f-display: "Space Grotesk", "Inter", sans-serif;
-  --f-mono: "JetBrains Mono", ui-monospace, "Cascadia Mono", monospace;
+  --f-sans: "Archivo", -apple-system, "Segoe UI", Roboto, sans-serif;
+  --f-display: "Archivo", -apple-system, "Segoe UI", Roboto, sans-serif;
+  --f-mono: "Archivo", -apple-system, "Segoe UI", Roboto, sans-serif;
 
   --sa-top: var(--safe-area-inset-top, env(safe-area-inset-top, 0px));
   --sa-bottom: var(--safe-area-inset-bottom, env(safe-area-inset-bottom, 0px));
@@ -117,7 +117,7 @@
   font-family: var(--f-display);
   font-weight: 700;
 }
-/* rótulos: JetBrains Mono em caixa-alta (seção 07, "Rótulo") */
+/* rótulos: Archivo em caixa-alta (seção 07, "Rótulo") */
 .ident :is(.eyebrow, .card-h small, .day-h, .table th, .cp-fase-pill, [data-cp-eyebrow], .match .time, .tk-tag span, .dados-idade) {
   font-family: var(--f-mono);
   letter-spacing: 0.06em;
@@ -258,7 +258,7 @@
 }
 
 /* ---------- status de jogo (seção 08) ---------- */
-/* AO VIVO: pílula Refletor com texto Noite em JetBrains Mono */
+/* AO VIVO: pílula Refletor com texto Noite */
 .ident .match .time.live,
 .ident .pill:not(.muted) {
   display: inline-flex;

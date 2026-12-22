@@ -437,8 +437,8 @@
     const xiList = (cid) => {
       const c = clubeDe(cid), t = timeExtra(cid);
       const link = byId[cid] ? `<a href="#/clube/${cid}/elenco" style="color:var(--ink)">editar</a>` : t ? `último jogo: x ${SEG.esc(t.vs || "")}` : "";
-      return `<div class="card"><div class="card-h"><span style="display:flex;gap:8px;align-items:center">${crest(c, 26)}${c.abbr}</span><small>${load(cid).f}${link ? ` · ${link}` : ""}</small></div>
-        <ul class="squad-list">${shape(cid).map((s) => `<li><span class="n">${s.p ? s.p.n ?? "–" : ""}</span><b>${s.p ? SEG.esc(s.p.name) : "—"}</b><span class="p">${s.role}</span></li>`).join("")}</ul></div>`;
+      return `<section class="bp-xi"><h3 class="bp-xi-h">${crest(c, 28)}<b>${SEG.esc(c.name || c.abbr)}</b><small>${load(cid).f}${link ? ` · ${link}` : ""}</small></h3>
+        <ul class="squad-list">${shape(cid).map((s) => `<li><span class="n">${s.p ? s.p.n ?? "–" : ""}</span><b>${s.p ? SEG.esc(s.p.name) : "—"}</b><span class="p">${s.role}</span></li>`).join("")}</ul></section>`;
     };
     const pct = (v) => `${Math.round(v * 100)}%`;
     return `<div class="page-head"><div><div class="eyebrow">Prancheta tática</div><h1>Bora pro jogo</h1>
@@ -472,8 +472,8 @@
         <p class="board-cap"></p>
       </div>
       ${window.COMPARTILHAR ? `<div class="cp-wrap">${COMPARTILHAR.botao("bora", `${a}|${b}`)}</div>` : ""}
-      <div class="grid-2" style="margin-top:16px">
-        <div>
+      <div class="card bp-xis"><div class="card-h">Escalações <small>titulares de cada formação</small></div><div class="bp-xis-g">${xiList(a)}${xiList(b)}</div></div>
+      <div class="grid-2 even bp-leitura">
           <div class="card"><div class="card-h">Leitura tática <small>estimativa a partir das formações e dos números reais</small></div>
             <div class="card-b bp-notes">${an.notes.map(([t, d]) => `<div><b>${t}</b><p>${d}</p></div>`).join("")}</div></div>
           <div class="card"><div class="card-h">Tendência do jogo <small>${an.entreLigas ? "confronto hipotético entre ligas, estimativa" : "modelo simples, não é previsão oficial"}</small></div>
@@ -481,8 +481,6 @@
               <div class="bp-prob"><div style="flex:${an.win};background:${ca}"><b>${pct(an.win)}</b>${A.abbr}</div><div style="flex:${an.draw};background:var(--surface-3)"><b>${pct(an.draw)}</b>Empate</div><div style="flex:${an.loss};background:${cb}"><b>${pct(an.loss)}</b>${B.abbr}</div></div>
               <div class="bp-kpis"><div><small>Gols esperados</small><b>${dec(an.xA, 1)} x ${dec(an.xB, 1)}</b></div><div><small>Posse estimada</small><b>${an.poss}% x ${100 - an.poss}%</b></div></div>
             </div></div>
-        </div>
-        <div class="grid-2 even" style="gap:16px">${xiList(a)}${xiList(b)}</div>
       </div>`;
   }
 

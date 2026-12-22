@@ -171,3 +171,58 @@ select:not([multiple]):not([size]):hover { border-color: color-mix(in srgb, var(
 .cp-topo::after { animation: none; opacity: 0; }
 /* abertura da Libertadores: o nome em dourado liso, legível, no lugar do degradê dentro das letras */
 .cp-intro.liber .cpi-txt, .cp-intro.liber .cpi-txt i { background: none; -webkit-background-clip: border-box; background-clip: border-box; color: #e9c46a; }
+
+/* ==========================================================================
+   Ajustes da revisão de 22/12 (prints do dono): recuo dentro dos cartões, texto centrado nas abas, ícones inteiros
+   e menos linhas desenhadas (a separação vem do espaço, não de traços)
+   ========================================================================== */
+/* abas: o texto no meio da pílula (antes ficava no alto quando a aba crescia para 44/48 px) */
+.tab { display: inline-flex; align-items: center; justify-content: center; line-height: 1.2; }
+/* listas que ficam direto no cartão das competições: nunca encostadas na borda */
+.card > :is(.cp-jogos, .cp-news, .cp-chave-g, .cp-camp-in) { padding: 4px 16px 16px; }
+.card > .cp-como { padding: 0 16px 16px 34px; }
+.cp-news { gap: 12px; }
+.cp-news a { gap: 4px; }
+/* simulador: atalhos, jogos e nota com o mesmo recuo do título */
+.sim-jogos > .sim-atalhos { padding: 0 16px 12px; }
+.sim-jogos > .sim-list { padding: 0 16px; }
+:is(.sim-jogos, .sim-tab-card) > .sim-nota { margin: 12px 16px 16px; }
+/* fases da competição: o anel do ponto atual não é mais cortado pela faixa que rola */
+.cp-linha { padding-top: 12px; }
+/* faixa das competições de fora: os nomes das copas inteiros (a fila rola de lado) */
+.cpx-lado .mu-copas a { max-width: none; }
+/* título primeiro; o país ou continente vem logo abaixo, junto do lema */
+.cpx-txt { display: flex; flex-direction: column; align-items: flex-start; }
+.cpx-txt > h1 { order: 1; }
+.cpx-txt > [data-cp-eyebrow] { order: 2; margin: 6px 0 0; }
+.cpx-txt > .cp-lema { order: 3; }
+.cpx-txt > :not(h1, [data-cp-eyebrow], .cp-lema) { order: 4; }
+/* linhas: sem traço sob o título dos cartões e sem as faixas diagonais desenhadas no fundo das competições */
+.card-h, .ident .card-h { border-bottom: 0; }
+.card-h + .card-b { padding-top: 4px; }
+.source { border-top: 0; }
+.cpx-campo { display: none; }
+/* Bora pro jogo: as duas escalações lado a lado num cartão só, largas o bastante para o nome inteiro */
+.bp-xis { margin-top: 16px; }
+.bp-xis-g { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px 32px; padding: 0 16px 12px; }
+.bp-xi-h { display: flex; align-items: center; gap: 10px; margin: 0; padding: 6px 0 10px; font: 700 15px/1.2 var(--font); }
+.bp-xi-h b { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.bp-xi-h small { margin-left: auto; flex: none; font: 500 12.5px var(--font); color: var(--text-3); }
+.bp-xi .squad-list li { padding: 9px 4px; }
+.bp-xi .squad-list b { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-weight: 600; }
+.bp-leitura { margin-top: 16px; gap: 16px; align-items: stretch; }
+.bp-leitura > .card { margin: 0; }
+@media (max-width: 700px) { .bp-xis-g { grid-template-columns: minmax(0, 1fr); } .bp-leitura { grid-template-columns: minmax(0, 1fr); } }
+/* cartões vizinhos dentro de uma grade: o espaço vem da grade, não da margem (a 2ª coluna descia 16 px) */
+:is(.grid-2, .grid-3, .bp-leitura) > .card + .card { margin-top: 0; }
+
+/* ---------- tipografia: Archivo em tudo (css/fontes.css) ---------- */
+/* os rótulos que eram de fonte mono perdem o espaçamento de máquina de escrever */
+.ident .card-h small, .card-h small { letter-spacing: 0; font-weight: 500; font-size: 12.5px; text-transform: none; }
+.ident :is(.eyebrow, .table th, [data-cp-eyebrow], .day-h) { letter-spacing: 0.05em; font-weight: 600; }
+.ident :is(.tk-item small, .tk-h small, .pos, .match .time, .dados-idade) { letter-spacing: 0; }
+/* títulos: mais fechados e firmes; números grandes um pouco estreitos, como nos placares de TV */
+.ident :is(h1, h2, .card-h) { letter-spacing: -0.012em; }
+.ident h1 { font-weight: 800; letter-spacing: -0.025em; }
+:is(.score, .sc-n, .hero-score, .placar, .kpi b, .cp-meio, .mh-placar) { font-variant-numeric: tabular-nums; }
+body { font-optical-sizing: auto; font-kerning: normal; }

@@ -196,7 +196,7 @@
 
 /* ==========================================================================
    IDENTIDADE 2026 — redesenho no modelo dos apps de placar (lista densa, três colunas, cabeçalho enxuto)
-   Fonte: Saira (texto e interface) e Saira Condensed (placares, cabeçalhos, números) — uma família, duas larguras.
+   Fonte: Archivo (css/fontes.css) — uma família, várias larguras.
    O elemento marcante é a FAIXA DA COMPETIÇÃO: campo de cor do torneio com faixas diagonais de grafismo de TV,
    emblema grande e nome em condensada pesada. Todo o resto fica quieto e regular.
    Raios por hierarquia: seções 16 px, controles 10 px, chips/pílulas 999 px, linhas de lista 0.

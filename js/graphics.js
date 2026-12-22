@@ -128,7 +128,7 @@
         <rect x="0" y="13" width="40" height="13" fill="${lum(a) > 0.8 ? "#111" : "rgba(0,0,0,.55)"}"/>
         <rect width="40" height="46" fill="url(#${id}g)"/></g>
       <path d="${shape}" fill="none" stroke="${edge}" stroke-width="2.4"/>
-      <text x="20" y="23.4" text-anchor="middle" font-family="Saira, sans-serif" font-weight="900" font-size="10" font-stretch="75%" fill="#fff" letter-spacing=".4">${club.short}</text>
+      <text x="20" y="23.4" text-anchor="middle" font-family="Archivo, sans-serif" font-weight="900" font-size="10" font-stretch="75%" fill="#fff" letter-spacing=".4">${club.short}</text>
     </svg>`;
   }
 

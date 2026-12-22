@@ -1,164 +1,26 @@
 /* © 2026 Alan Evangelista de Souza Martins (AlanSouzaDev7). Todos os direitos reservados. Autor: Alan Evangelista de Souza Martins. Uso, cópia ou redistribuição só com autorização do autor (veja LICENSE). */
-/* Fontes servidas pelo próprio site (sem Google Fonts). Licença SIL Open Font License 1.1: assets/fontes/OFL-*.txt.
-   Origem: pacotes @fontsource (Saira, Saira Condensed, Big Shoulders Display), só os subconjuntos latin e latin-ext. */
+/* Fonte do site: Archivo (Omnibus-Type), uma família só para títulos, texto, números e placares. Servida pelo próprio
+   site, sem Google Fonts. Licença SIL Open Font License 1.1: assets/fontes/OFL-Archivo.txt. Origem: pacote
+   @fontsource-variable/archivo 5.3.1, eixos de peso (100 a 900) e de largura (62% a 125%), subconjuntos latin e latin-ext.
+   A largura substitui as versões condensadas: font-stretch 75% nos placares e números grandes. */
 @font-face {
-  font-family: "Saira";
+  font-family: "Archivo";
   font-style: normal;
   font-display: swap;
   font-weight: 100 900;
-  font-stretch: 50% 125%;
-  src: url(../assets/fontes/saira-latin-ext-standard-normal.woff2) format("woff2");
+  font-stretch: 62% 125%;
+  src: url(../assets/fontes/archivo-latin-ext-standard-normal.woff2) format("woff2");
   unicode-range:
     U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020,
     U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
 }
 @font-face {
-  font-family: "Saira Condensed";
-  font-style: normal;
-  font-display: swap;
-  font-weight: 500;
-  src: url(../assets/fontes/saira-condensed-latin-ext-500-normal.woff2) format("woff2");
-  unicode-range:
-    U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020,
-    U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
-}
-@font-face {
-  font-family: "Saira Condensed";
-  font-style: normal;
-  font-display: swap;
-  font-weight: 600;
-  src: url(../assets/fontes/saira-condensed-latin-ext-600-normal.woff2) format("woff2");
-  unicode-range:
-    U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020,
-    U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
-}
-@font-face {
-  font-family: "Saira Condensed";
-  font-style: normal;
-  font-display: swap;
-  font-weight: 700;
-  src: url(../assets/fontes/saira-condensed-latin-ext-700-normal.woff2) format("woff2");
-  unicode-range:
-    U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020,
-    U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
-}
-@font-face {
-  font-family: "Saira Condensed";
-  font-style: normal;
-  font-display: swap;
-  font-weight: 800;
-  src: url(../assets/fontes/saira-condensed-latin-ext-800-normal.woff2) format("woff2");
-  unicode-range:
-    U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020,
-    U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
-}
-@font-face {
-  font-family: "Big Shoulders Display";
-  font-style: normal;
-  font-display: swap;
-  font-weight: 700;
-  src: url(../assets/fontes/big-shoulders-display-latin-ext-700-normal.woff2) format("woff2");
-  unicode-range:
-    U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020,
-    U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
-}
-@font-face {
-  font-family: "Big Shoulders Display";
-  font-style: normal;
-  font-display: swap;
-  font-weight: 800;
-  src: url(../assets/fontes/big-shoulders-display-latin-ext-800-normal.woff2) format("woff2");
-  unicode-range:
-    U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020,
-    U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
-}
-@font-face {
-  font-family: "Big Shoulders Display";
-  font-style: normal;
-  font-display: swap;
-  font-weight: 900;
-  src: url(../assets/fontes/big-shoulders-display-latin-ext-900-normal.woff2) format("woff2");
-  unicode-range:
-    U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020,
-    U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
-}
-@font-face {
-  font-family: "Saira";
+  font-family: "Archivo";
   font-style: normal;
   font-display: swap;
   font-weight: 100 900;
-  font-stretch: 50% 125%;
-  src: url(../assets/fontes/saira-latin-standard-normal.woff2) format("woff2");
-  unicode-range:
-    U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191,
-    U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
-}
-@font-face {
-  font-family: "Saira Condensed";
-  font-style: normal;
-  font-display: swap;
-  font-weight: 500;
-  src: url(../assets/fontes/saira-condensed-latin-500-normal.woff2) format("woff2");
-  unicode-range:
-    U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191,
-    U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
-}
-@font-face {
-  font-family: "Saira Condensed";
-  font-style: normal;
-  font-display: swap;
-  font-weight: 600;
-  src: url(../assets/fontes/saira-condensed-latin-600-normal.woff2) format("woff2");
-  unicode-range:
-    U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191,
-    U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
-}
-@font-face {
-  font-family: "Saira Condensed";
-  font-style: normal;
-  font-display: swap;
-  font-weight: 700;
-  src: url(../assets/fontes/saira-condensed-latin-700-normal.woff2) format("woff2");
-  unicode-range:
-    U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191,
-    U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
-}
-@font-face {
-  font-family: "Saira Condensed";
-  font-style: normal;
-  font-display: swap;
-  font-weight: 800;
-  src: url(../assets/fontes/saira-condensed-latin-800-normal.woff2) format("woff2");
-  unicode-range:
-    U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191,
-    U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
-}
-@font-face {
-  font-family: "Big Shoulders Display";
-  font-style: normal;
-  font-display: swap;
-  font-weight: 700;
-  src: url(../assets/fontes/big-shoulders-display-latin-700-normal.woff2) format("woff2");
-  unicode-range:
-    U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191,
-    U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
-}
-@font-face {
-  font-family: "Big Shoulders Display";
-  font-style: normal;
-  font-display: swap;
-  font-weight: 800;
-  src: url(../assets/fontes/big-shoulders-display-latin-800-normal.woff2) format("woff2");
-  unicode-range:
-    U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191,
-    U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
-}
-@font-face {
-  font-family: "Big Shoulders Display";
-  font-style: normal;
-  font-display: swap;
-  font-weight: 900;
-  src: url(../assets/fontes/big-shoulders-display-latin-900-normal.woff2) format("woff2");
+  font-stretch: 62% 125%;
+  src: url(../assets/fontes/archivo-latin-standard-normal.woff2) format("woff2");
   unicode-range:
     U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191,
     U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
