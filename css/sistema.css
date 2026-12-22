@@ -327,3 +327,11 @@ body { font-optical-sizing: auto; font-kerning: normal; }
 :where(div:not([class]):not([style*="display"]), div[class=""]:not([style*="display"]), [data-live], [data-cl-corpo], [data-cp-corpo], .hs-aba, .view, main, section:not([class]))
   > :where(.card, :has(.card)) + :where(.card, :has(> .card), [class*="grid"]) { margin-top: 16px; }
 :where([data-live]) > .card:first-child { margin-top: 0; }
+/* a fila que rola precisa de coluna que encolhe (sem isso, a fila larga empurrava a coluna e as formações de um lado
+   ficavam por cima das do outro no tablet); do lado direito, a sobra vai para o fim da fila, que é o lado que rola */
+.bp-head { grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); }
+.bp-side { min-width: 0; }
+.bp-side .chips { max-width: 100%; }
+.bp-side.r .chips { justify-content: flex-start; }
+.bp-side.r .chips > :first-child { margin-left: auto; }
+@media (max-width: 900px) { .bp-head { grid-template-columns: minmax(0, 1fr); } .bp-side.r .chips > :first-child { margin-left: 0; } }

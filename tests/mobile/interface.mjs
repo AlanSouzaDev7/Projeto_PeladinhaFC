@@ -14,8 +14,10 @@ const TAMANHOS = [["celular mínimo", 320, 640], ["celular pequeno", 360, 640], 
   ["tablet deitado", 1024, 768], ["notebook", 1280, 800], ["notebook grande", 1440, 900], ["desktop", 1920, 1080]];
 // no GitHub (CI): 6 larguras no tema escuro e 2 no claro
 const AMOSTRA = { dark: [320, 375, 768, 1024, 1440, 1920], light: [390, 1280] };
-const ROTAS = ["#/", "#/tabela", "#/clubes", "#/clube/cruzeiro", "#/clube/criciuma/mercado", "#/copa/premier-league", "#/copa/fa-cup/chave", "#/copa/mundo", "#/bora-pro-jogo", "#/simulador", "#/bolao",
+const TODAS = ["#/", "#/tabela", "#/tabela/campeonato/premier-league", "#/clubes", "#/clube/cruzeiro", "#/clube/criciuma/mercado", "#/copa/premier-league", "#/copa/fa-cup/chave", "#/copa/mundo", "#/bora-pro-jogo", "#/simulador", "#/bolao",
   "#/widgets", "#/sobre", "#/status", "#/privacidade", "#/creditos", "#/autor", "#/pergunte"];
+// ROTAS=#/bora-pro-jogo,#/tabela confere só essas (para repetir uma correção sem rodar tudo)
+const ROTAS = process.env.ROTAS ? process.env.ROTAS.split(",") : TODAS;
 const amostra = process.env.CI && !process.env.TUDO;
 const res = [], avisos = [];
 const ok = (c, n, x = "") => { res.push(!!c); if (!c || !amostra) console.log(`${c ? "ok    " : "FALHOU"} · ${n}${x ? ` (${x})` : ""}`); };
