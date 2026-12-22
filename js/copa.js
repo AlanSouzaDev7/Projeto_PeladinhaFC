@@ -72,17 +72,20 @@
 
   /* ---------- trilho de competições (Brasileirão e as outras, no mesmo lugar) ----------
      Cada item leva o emblema nas cores do próprio torneio; o ativo se abre com o nome, preenchido com a cor dele. */
-  function barra(ativo = "brasileirao") {
-    const paises = window.MUNDO?.trilho(ativo) || "";
+  /* para onde a faixa de competições leva: a página da competição (padrão) ou, dentro da aba Tabela, a tabela dela */
+  const ALVO_COPA = (x) => (x === "brasileirao" ? "#/" : `#/copa/${x}`);
+  const ALVO_TABELA = (x) => (x === "brasileirao" || x === "serie-a" ? "#/tabela" : x === "estaduais" ? "#/tabela/campeonato/paulistao" : `#/tabela/campeonato/${x}`);
+  function barra(ativo = "brasileirao", alvo = ALVO_COPA) {
+    const paises = window.MUNDO?.trilho(ativo, alvo === ALVO_COPA ? null : alvo) || "";
     if (mundo(ativo)) return paises;
     const f = familia(ativo), est = ESTADUAIS.includes(ativo) || ativo === "estaduais";
     const item = (href, id, nome, on) => { const [a, b, c] = corDe(id); return `<a class="cp-bar-i ${on ? "on" : ""}" href="${href}" data-cp-ir="${id}" style="--cpc:${a};--cpc2:${b};--cpc3:${c}"${on ? ' aria-current="page"' : ""}>${emblema(id, 24)}<span>${nome}</span></a>`; };
     return `${paises}<nav class="cp-bar" aria-label="Competições">
-      ${item("#/", "brasileirao", "Brasileirão", f === "brasileirao")}
-      ${item("#/copa/libertadores", "libertadores", "Libertadores", f === "libertadores")}
-      ${item("#/copa/sul-americana", "sul-americana", "Sul-Americana", f === "sul-americana")}
-      ${item("#/copa/copa-do-brasil", "copa-do-brasil", "Copa do Brasil", f === "copa-do-brasil")}
-      ${item("#/copa/estaduais", "estaduais", "Estaduais", est)}
+      ${item(alvo("brasileirao"), "brasileirao", "Brasileirão", f === "brasileirao")}
+      ${item(alvo("libertadores"), "libertadores", "Libertadores", f === "libertadores")}
+      ${item(alvo("sul-americana"), "sul-americana", "Sul-Americana", f === "sul-americana")}
+      ${item(alvo("copa-do-brasil"), "copa-do-brasil", "Copa do Brasil", f === "copa-do-brasil")}
+      ${item(alvo("estaduais"), "estaduais", "Estaduais", est)}
     </nav>`;
   }
   // faixa da competição: o emblema grande, o nome e a temporada sobre o campo de cor do torneio (estilo grafismo de TV)
@@ -423,6 +426,35 @@
     </div>`;
   }
 
+  /* ---------- aba Tabela de qualquer campeonato (#/tabela/campeonato/<id>) ----------
+     A mesma página da Tabela do Brasileirão: os números do campeonato em cima, a classificação, a artilharia e a lista
+     das outras tabelas ao lado. A faixa de países, a de competições e as pílulas de divisões levam sempre a outra
+     TABELA, sem abertura animada: quem está olhando tabelas continua olhando tabelas. */
+  function seletorTabela(id) {
+    const c = C[id], f = familia(id), pil = (x, nome) => `<a class="chip${x === id || (x === "serie-a" && id === "brasileirao") ? " on" : ""}" href="${ALVO_TABELA(x)}"${x === id ? ' aria-current="page"' : ""}>${esc(nome)}</a>`;
+    let itens = [];
+    if (f === "brasileirao" || SERIES.includes(id)) itens = [["serie-a", "Série A"], ...SERIES.map((x) => [x, C[x].nome])];
+    else if (c?.tipo === "estadual") itens = ESTADUAIS.map((x) => [x, C[x].nome]);
+    else if (mundo(id)) itens = [...(c.copa && c.pais === "europa" ? [] : c.irmas || []), ...window.MUNDO.copasDe(c.pais).map((x) => [x, C[x].nome])];
+    return itens.length > 1 ? `<nav class="chips tb-camps" aria-label="Outras tabelas">${itens.map(([x, nome]) => pil(x, nome)).join("")}</nav>` : "";
+  }
+  function paginaTabela(id) {
+    const c = C[id];
+    if (!c) return `<div class="empty" style="padding:120px 0"><h1 class="display">Campeonato não encontrado</h1><p><a href="#/tabela" style="color:var(--ink)">Voltar à tabela do Brasileirão</a></p></div>`;
+    const sub = c.mundo ? c.paisNome : c.tipo === "estadual" ? c.longo : "Temporada 2026";
+    return `<div class="cp cp-tb cp-${familia(id)}" data-copa="${id}" data-aba="tabela" data-extra="" data-sub="">
+      ${barra(id, ALVO_TABELA)}
+      <div class="page-head"><div><h1>Classificação</h1><div class="eyebrow">${esc(c.longo || c.nome)} · ${esc(sub)}</div></div></div>
+      ${seletorTabela(id)}
+      <div data-cp-corpo><div class="tb-espera" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div><div class="grid-2 tb-camp"><div class="card tb-espera-c"></div><div class="card tb-espera-c"></div></div></div>
+    </div>`;
+  }
+  function tabelaCampeonato(id, D) {
+    const tabelas = C[id].tipo === "liga" ? tabelasLiga(id, D) : tabelasCopa(id, D);
+    return `${numeros(id, D)}<div class="grid-2 tb-camp"><div>${tabelas}</div>
+      <div><div class="card"><div class="card-h">Artilharia <small><a href="#/copa/${id}/rankings" style="color:var(--ink)">rankings ›</a></small></div>${artilharia(id, D, 10)}</div><div data-tb-lado></div></div></div>`;
+  }
+
   function paginaEstaduais() {
     return `<div class="cp cp-estaduais" data-copa="estaduais">
       ${barra("estaduais")}
@@ -591,8 +623,9 @@
       ${D.jogos.length ? tile(6, "Simulador", "Final", "simule os jogos que faltam e veja quem avança", null, `#/copa/${id}/simulador`, "Simular") : ""}
     </div>`;
   }
-  function classificacaoLiga(id, D) {
-    return numeros(id, D) + D.grupos.map((g, i) => `<div class="card"><div class="card-h">${esc(g.nome)} <small>${g.linhas.length} clubes</small></div>${tabela(id, g.linhas, g.zonas ? zonaLiga(g) : i === 0 || id === "serie-d" ? zonaLiga(D) : () => "")}${g.linhas.some((r) => r.pun) ? `<p class="source">Punição em pontos: ${g.linhas.filter((r) => r.pun).map((r) => `${nomeT(r)} (−${Math.abs(r.pun)})`).join(", ")}.</p>` : ""}${i === 0 ? legendaLiga(D) : ""}</div>`).join("")
+  function classificacaoLiga(id, D) { return numeros(id, D) + tabelasLiga(id, D); }
+  function tabelasLiga(id, D) {
+    return D.grupos.map((g, i) => `<div class="card"><div class="card-h">${esc(g.nome)} <small>${g.linhas.length} clubes</small></div>${tabela(id, g.linhas, g.zonas ? zonaLiga(g) : i === 0 || id === "serie-d" ? zonaLiga(D) : () => "")}${g.linhas.some((r) => r.pun) ? `<p class="source">Punição em pontos: ${g.linhas.filter((r) => r.pun).map((r) => `${nomeT(r)} (−${Math.abs(r.pun)})`).join(", ")}.</p>` : ""}${i === 0 ? legendaLiga(D) : ""}</div>`).join("")
       + (D.grupos.length ? "" : `<div class="card"><div class="card-h">Classificação</div>${tabela(id, D.geral, zonaLiga(D))}${legendaLiga(D)}</div>`)
       + `<p class="source">Fonte: ${fonteDe(D)}</p>`;
   }
@@ -678,10 +711,11 @@
         <div class="cp-bracket">${finais.map((c) => `<section class="cp-col ${c.fase === D.faseAtual ? "atual" : ""}"><h4>${esc(c.fase)}</h4><div class="cp-col-in">${c.confrontos.map((x) => confronto(id, x)).join("")}</div></section>`).join("")}</div></div>
       ${antes.map((c) => `<details class="card cp-antes"${c.fase === D.faseAtual ? " open" : ""}><summary class="card-h">${esc(c.fase)} <small>${c.confrontos.length} confrontos</small></summary><div class="cp-chave-g">${c.confrontos.map((x) => confronto(id, x)).join("")}</div></details>`).join("")}`;
   }
-  function classificacao(id, D) {
+  function classificacao(id, D) { return numeros(id, D) + tabelasCopa(id, D); }
+  function tabelasCopa(id, D) {
     const grupos = D.grupos.length ? `<div class="cp-grupos">${D.grupos.map((g) => `<div class="card cp-grupo"><div class="card-h">${esc(g.nome)}</div>${tabela(id, g.linhas, D.zonas?.length ? zonaLiga(D) : zonasDe(id), true)}</div>`).join("")}</div>${D.zonas?.length ? legendaLiga(D) : legendaDe(id)}` : "";
     const lin = D.geral.filter((r) => r.j);
-    return `${numeros(id, D)}${grupos}<div class="card"><div class="card-h">Classificação geral <small>todos os jogos da competição · 3 pontos por vitória</small></div>${tabela(id, lin, () => "")}
+    return `${grupos}<div class="card"><div class="card-h">Classificação geral <small>todos os jogos da competição · 3 pontos por vitória</small></div>${tabela(id, lin, () => "")}
       <div class="source">Soma de todas as fases, para comparar a campanha de todos os clubes. Desempate: pontos, vitórias, saldo e gols pró. Fonte: ESPN${selo(D.validacao)}</div></div>`;
   }
   function jogos(id, D, filtro) {
@@ -919,7 +953,8 @@
     const corpo = el.querySelector("[data-cp-corpo]");
     if (!D) { corpo.innerHTML = `<div class="card"><div class="empty" style="padding:40px">Dados da competição indisponíveis agora.</div></div>`; return; }
     const nClubes = D.participantes?.length || D.geral.length;
-    el.querySelector("[data-cp-fase]").innerHTML = `<span class="cp-fase-pill${D.encerrado ? " fim" : ""}">${D.encerrado ? (D.campeao ? `${D.rotuloCampeao || "Campeão"}: ${nomeT(D.campeao)}` : "Encerrado") : `<i></i>${esc(C[id].tipo === "liga" && D.jogos.length ? rotulo(D, rodadaAtual(D)) : D.faseAtual || "")}`}</span><small>${D.jogos.length ? `${D.jogos.length} jogos · ` : ""}${nClubes} clubes</small>`;
+    const fasePill = el.querySelector("[data-cp-fase]");
+    if (fasePill) fasePill.innerHTML = `<span class="cp-fase-pill${D.encerrado ? " fim" : ""}">${D.encerrado ? (D.campeao ? `${D.rotuloCampeao || "Campeão"}: ${nomeT(D.campeao)}` : "Encerrado") : `<i></i>${esc(C[id].tipo === "liga" && D.jogos.length ? rotulo(D, rodadaAtual(D)) : D.faseAtual || "")}`}</span><small>${D.jogos.length ? `${D.jogos.length} jogos · ` : ""}${nClubes} clubes</small>`;
     const linha = el.querySelector("[data-cp-linha]");
     if (linha) linha.innerHTML = linhaDoTempo(D);
     if (linha) centraliza(linha, linha.querySelector(".cp-f.atual") || [...linha.querySelectorAll(".cp-f.feita")].pop());
@@ -945,6 +980,8 @@
         window.LIVE?.mount(corpo);
         return;
       }
+      // só a primeira pintura entra com animação; as do ao vivo trocam os números sem mexer na página
+      if (aba === "tabela") { corpo.dataset.vez = String(+(corpo.dataset.vez || 0) + 1); corpo.innerHTML = tabelaCampeonato(id, D); window.TABELA_LADO?.(corpo.querySelector("[data-tb-lado]"), id); return; }
       corpo.innerHTML = liga && aba === "resumo" ? resumoLiga(id, D, decodeURIComponent(el.dataset.extra)) : liga && aba === "geral" ? geralLiga(id, D) : liga && aba === "classificacao" ? classificacaoLiga(id, D) : liga && aba === "jogos" ? jogosLiga(id, D, estado.fase[id])
         : aba === "classificacao" ? classificacao(id, D) : aba === "chave" ? chave(id, D) : aba === "jogos" ? jogos(id, D, estado.fase[id]) : aba === "rankings" ? rankings(id, D) : aba === "titulos" ? titulos(id, D)
         : aba === "clubes" ? clubes(id, D) : aba === "clube" ? clube(id, D, decodeURIComponent(el.dataset.extra), el.dataset.sub) : aba === "simulador" ? simulador(id, D) : aba === "bora" ? bora(id, D) : geral(id, D);
@@ -1075,5 +1112,5 @@
     const D = dadosDe(lid), r = D?.geral.find((x) => x.id === tid);
     return r && window.CLUBE_LIGA ? CLUBE_LIGA.corpo(H, lid, D, r, "estatisticas") : "";
   }
-  window.COPA = { C, ESTADUAIS, SERIES, page, mount, tabelaClube, estatisticasClube, barra, faixa, tema, intro, familia, titulo, carrega, emblema, clubesDe, fonteClubes };
+  window.COPA = { C, ESTADUAIS, SERIES, page, mount, tabela: paginaTabela, seletorTabela, ALVO_TABELA, tabelaClube, estatisticasClube, barra, faixa, tema, intro, familia, titulo, carrega, emblema, clubesDe, fonteClubes };
 })();

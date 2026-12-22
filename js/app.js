@@ -1547,18 +1547,29 @@
   /* sanfona país -> liga, com os atalhos de cada liga (clubes, tabela, jogos): o menu suspenso "Clubes" do cabeçalho e a
      página Tabela usam a mesma (js/ligas.js); pref separa os ids de cada menu */
   function gruposLigas(pref) {
-    const folha = (l) => `<ul class="nav-cl-l"><li><a href="#/clubes/${l.id}">Clubes${l.clubes ? ` <small>${l.clubes}</small>` : ""}</a></li><li><a href="${l.id === "serie-a" ? "#/tabela" : `#/copa/${l.id}/classificacao`}">Tabela</a></li><li><a href="${l.id === "serie-a" ? "#/" : `#/copa/${l.id}/jogos`}">Jogos</a></li></ul>`;
+    const folha = (l) => `<ul class="nav-cl-l"><li><a href="#/clubes/${l.id}">Clubes${l.clubes ? ` <small>${l.clubes}</small>` : ""}</a></li><li><a href="${l.id === "serie-a" ? "#/tabela" : pref === "tb-" ? `#/tabela/campeonato/${l.id}` : `#/copa/${l.id}/classificacao`}">Tabela</a></li><li><a href="${l.id === "serie-a" ? "#/" : `#/copa/${l.id}/jogos`}">Jogos</a></li></ul>`;
     const band = (p) => (window.MUNDO?.bandeira ? MUNDO.bandeira(p.id, 20) : "");
     return LIGAS.PAISES.map((p) => { const ls = p.ligas.map((l) => ({ ...l, pais: p.id })).filter(LIGAS.ligada);
       // país com uma liga só abre direto nela: a liga leva a bandeira
       return { id: `${pref}${p.id}`, nome: p.nome, icone: band(p), filhos: ls.map((l) => ({ id: `${pref}${l.id}`, nome: l.nome, n: l.clubes, icone: ls.length === 1 ? band(p) : "", pronto: folha(l) })) }; }).filter((p) => p.filhos.length);
   }
+  const outrasTabelas = () => (window.LIGAS && window.MUNDO?.ids.length ? `<div class="card tb-ligas"><div class="card-h">Tabelas de outras ligas <small>país e divisão</small></div>${LIGAS.menu({ grupos: gruposLigas("tb-"), padrao: [], chave: "placar:tabela-ligas", compacto: true })}</div>` : "");
+  // a tabela de outro campeonato (js/copa.js) pede a mesma lista ao lado da artilharia
+  // tabela de outro campeonato: os dados começam a baixar quando o dedo ou o mouse chega no link (a troca sai na hora),
+  // e quem trocou de tabela lá embaixo, na lista do lado, volta suave para o topo da tabela nova
+  const tbAntecipa = (e) => { const a = e.target instanceof Element && e.target.closest('a[href^="#/tabela/campeonato/"]'); const id = a && a.getAttribute("href").split("/")[3]; if (id && COPA.C[id]) COPA.carrega(id); };
+  document.addEventListener("pointerover", tbAntecipa, { passive: true });
+  document.addEventListener("pointerdown", tbAntecipa, { passive: true });
+  document.addEventListener("focusin", tbAntecipa);
+  addEventListener("hashchange", (e) => { if (/#\/tabela/.test(e.oldURL) && /#\/tabela(\/campeonato\/|$)/.test(location.hash) && scrollY > 240) requestAnimationFrame(() => scrollTo({ top: 0, behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "instant" : "smooth" })); });
+  window.TABELA_LADO = (slot) => { if (!slot) return; slot.innerHTML = outrasTabelas(); window.LIGAS?.monta(slot); };
   function pageTable() {
-    return `${COPA.barra("brasileirao")}<div class="page-head"><div><div class="eyebrow">Brasileirão Série A · ${ROUND}ª rodada</div><h1>Classificação</h1><p data-live="aviso">${temAoVivo() ? `<span class="pill">Ao vivo</span> Com os placares dos jogos em andamento; a tabela oficial é de ${SEG.esc(REAL.updated)}.` : `Classificação oficial, atualizada em ${SEG.esc(REAL.updated)}.`}</p></div></div>
+    return `${COPA.barra("brasileirao", COPA.ALVO_TABELA)}<div class="page-head"><div><div class="eyebrow">Brasileirão Série A · ${ROUND}ª rodada</div><h1>Classificação</h1><p data-live="aviso">${temAoVivo() ? `<span class="pill">Ao vivo</span> Com os placares dos jogos em andamento; a tabela oficial é de ${SEG.esc(REAL.updated)}.` : `Classificação oficial, atualizada em ${SEG.esc(REAL.updated)}.`}</p></div></div>
+      ${COPA.seletorTabela("brasileirao")}
       ${leagueStats()}
       <div class="grid-2" style="margin-top:16px">
         <div class="card">${standingsTable(state.standings)}${legendaDe(state.standings)}${sourceNote}</div>
-        <div>${scorersCard()}${window.LIGAS && window.MUNDO?.ids.length ? `<div class="card tb-ligas"><div class="card-h">Tabelas de outras ligas <small>país e divisão</small></div>${LIGAS.menu({ grupos: gruposLigas("tb-"), padrao: [], chave: "placar:tabela-ligas", compacto: true })}</div>` : ""}</div>
+        <div>${scorersCard()}${outrasTabelas()}</div>
       </div>`;
   }
 
@@ -1884,7 +1895,7 @@
       r.page === "clubes" ? pageClubs() :
       r.page === "clube" ? pageClub(r.id, r.tab, r.extra) :
       r.page === "partida" ? (!findMatch(r.id) && paginaPronta && !location.hash ? paginaPronta : pageMatch(r.id)) : // jogo de temporada passada: a página guardada
-      r.page === "tabela" ? (r.id ? pageRanking(r.id) : pageTable()) :
+      r.page === "tabela" ? (r.id === "campeonato" ? (r.tab && r.tab !== "serie-a" && r.tab !== "brasileirao" ? COPA.tabela(r.tab) : pageTable()) : r.id ? pageRanking(r.id) : pageTable()) :
       r.page === "bora-pro-jogo" ? LINEUP.pageBora(r.id, r.tab) :
       r.page === "simulador" ? pageSim(r.id) :
       r.page === "jogador" ? JOGADOR.page(r.id, r.tab, r.extra) :
@@ -1951,7 +1962,7 @@
     stamp(view);
     const navKey = r.page === "" || r.page === "partida" || r.page === "copa" ? "home" : r.page === "clube" || r.page === "jogador" ? "clubes" : r.page === "autor" ? "sobre" : r.page === "janela" ? "clubes" : r.page;
     $$("[data-nav]").forEach((a) => a.classList.toggle("active", a.dataset.nav === navKey));
-    document.title = club ? `${club.name}${ABAS_TIT[r.tab] ? `: ${ABAS_TIT[r.tab]}` : ""} — Entre Linhas` : r.page === "tabela" && RANKINGS[r.id] ? `${RANKINGS[r.id].title} — Entre Linhas` : r.page === "partida" ? (findMatch(r.id) ? `${byId[findMatch(r.id).home].abbr} x ${byId[findMatch(r.id).away].abbr} — Entre Linhas` : "Partida — Entre Linhas") : r.page === "bora-pro-jogo" ? "Bora pro jogo — Entre Linhas" : r.page === "bolao" ? "Bolão — Entre Linhas" : window.PAINEL && r.page === PAINEL.ROTA_ADMIN ? "Administração — Entre Linhas" : r.page === "widgets" ? "Widgets — Entre Linhas" : r.page === "xg" ? "xG no Brasileirão — Entre Linhas" : r.page === "previsao" ? "Previsão da tabela final — Entre Linhas" : r.page === "rodada" ? "Resumo da rodada — Entre Linhas" : r.page === "pergunte" ? "Pergunte ao Entre Linhas — Entre Linhas" : r.page === "status" ? "Status — Entre Linhas" : r.page === "creditos" ? "Fontes e créditos — Entre Linhas" : r.page === "simulador" ? "Simulador da tabela — Entre Linhas" : r.page === "jogador" ? `${JOGADOR.get(r.id)?.nome || "Jogador"} — Entre Linhas` : r.page === "copa" ? COPA.titulo(r.id || "libertadores", r.tab, r.extra) : TITULOS[r.page] ? `${r.page === "clubes" && COPA.SERIES.includes(r.id) ? `Clubes da ${COPA.C[r.id].nome}` : TITULOS[r.page]} — Entre Linhas` : "Entre Linhas — Futebol Brasileiro";
+    document.title = club ? `${club.name}${ABAS_TIT[r.tab] ? `: ${ABAS_TIT[r.tab]}` : ""} — Entre Linhas` : r.page === "tabela" && r.id === "campeonato" && COPA.C[r.tab] ? `Classificação: ${COPA.C[r.tab].longo || COPA.C[r.tab].nome} — Entre Linhas` : r.page === "tabela" && RANKINGS[r.id] ? `${RANKINGS[r.id].title} — Entre Linhas` : r.page === "partida" ? (findMatch(r.id) ? `${byId[findMatch(r.id).home].abbr} x ${byId[findMatch(r.id).away].abbr} — Entre Linhas` : "Partida — Entre Linhas") : r.page === "bora-pro-jogo" ? "Bora pro jogo — Entre Linhas" : r.page === "bolao" ? "Bolão — Entre Linhas" : window.PAINEL && r.page === PAINEL.ROTA_ADMIN ? "Administração — Entre Linhas" : r.page === "widgets" ? "Widgets — Entre Linhas" : r.page === "xg" ? "xG no Brasileirão — Entre Linhas" : r.page === "previsao" ? "Previsão da tabela final — Entre Linhas" : r.page === "rodada" ? "Resumo da rodada — Entre Linhas" : r.page === "pergunte" ? "Pergunte ao Entre Linhas — Entre Linhas" : r.page === "status" ? "Status — Entre Linhas" : r.page === "creditos" ? "Fontes e créditos — Entre Linhas" : r.page === "simulador" ? "Simulador da tabela — Entre Linhas" : r.page === "jogador" ? `${JOGADOR.get(r.id)?.nome || "Jogador"} — Entre Linhas` : r.page === "copa" ? COPA.titulo(r.id || "libertadores", r.tab, r.extra) : TITULOS[r.page] ? `${r.page === "clubes" && COPA.SERIES.includes(r.id) ? `Clubes da ${COPA.C[r.id].nome}` : TITULOS[r.page]} — Entre Linhas` : "Entre Linhas — Futebol Brasileiro";
     if (paginaPronta && !location.hash && location.pathname === caminhoPronto) document.title = tituloPronto; // página de busca: o título dela é mais completo
     window.TEMPORADA?.mount(view);
     enhance();
@@ -2093,7 +2104,7 @@
     // outra competição: a abertura em tela cheia já cobre a página, não precisa de saída
     // A abertura entra ANTES da montagem: antes as duas rodavam na mesma tarefa e a abertura só começava depois de a
     // página nova inteira ser desenhada (~0,3 s parada no celular). Agora ela pinta, a montagem acontece por baixo dela.
-    if (!serie && compDe(next) !== compAtual) {
+    if (!serie && next.page !== "tabela" && compDe(next) !== compAtual) {
       const vez = ++vezTroca, c = competicaoDaAbertura(next);
       COPA.intro(c);
       const dados = next.page === "copa" && COPA.C[next.id] ? Promise.race([COPA.carrega(next.id), sleep(400)]) : null;

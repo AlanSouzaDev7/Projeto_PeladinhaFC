@@ -138,13 +138,14 @@
   const emblema = (id, n) => (C[id] && window.TACAS?.tem(id) ? TACAS.img(id, n) : C[id]?.copa ? emblemaCopa(id, n) : bandeira(C[id]?.pais || id, n));
 
   /* ---------- trilho de países: no mesmo lugar em todo campeonato ---------- */
-  function trilho(ativo) {
+  // alvo: para onde cada país leva (por padrão, a página da competição; na aba Tabela, a tabela dela e sem "Ao vivo")
+  function trilho(ativo, alvo = null) {
     if (!ligas.length) return "";
-    const pais = ativo === "mundo" ? "mundo" : C[ativo]?.pais || "brasil";
+    const pais = ativo === "mundo" ? "mundo" : C[ativo]?.pais || "brasil", vai = alvo || ((x) => (x === "brasileirao" ? "#/" : `#/copa/${x}`));
     const item = (id, nome, href) => `<a class="mu-p${id === pais ? " on" : ""}" href="${href}"${id === pais ? ' aria-current="true"' : ""}>${bandeira(id, 22)}<span>${esc(nome)}</span></a>`;
     const deFora = LG.PAISES.filter((p) => p.id !== "brasil" && ligas.some((l) => l.pais === p.id));
-    const europa = C["champions-league"] ? item("europa", "Europa", "#/copa/champions-league") : "";
-    return `<nav class="mu-trilho" aria-label="Trocar de campeonato">${item("mundo", "Ao vivo", "#/copa/mundo")}${item("brasil", "Brasil", "#/")}${europa}${deFora.map((p) => item(p.id, CURTO[p.id] || p.nome, `#/copa/${ligas.find((l) => l.pais === p.id).id}`)).join("")}</nav>`;
+    const europa = C["champions-league"] ? item("europa", "Europa", vai("champions-league")) : "";
+    return `<nav class="mu-trilho" aria-label="${alvo ? "Tabela de outro país" : "Trocar de campeonato"}">${alvo ? "" : item("mundo", "Ao vivo", "#/copa/mundo")}${item("brasil", "Brasil", vai("brasileirao"))}${europa}${deFora.map((p) => item(p.id, CURTO[p.id] || p.nome, vai(ligas.find((l) => l.pais === p.id).id))).join("")}</nav>`;
   }
   // divisões do país, dentro da faixa da competição (como as Séries A, B, C e D do Brasileirão)
   // divisões do país e as copas dele, dentro da faixa da competição (como as Séries A, B, C e D do Brasileirão)
