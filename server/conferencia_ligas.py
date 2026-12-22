@@ -28,7 +28,9 @@ PAUSA = 4  # segundos entre pedidos (o limite da chave pública é de 30 por min
 # liga do site -> (id no TheSportsDB, temporada no formato de lá: "2026-2027" na Europa, "2026" nas de ano civil)
 TSDB = {"premier-league": (4328, "eu"), "championship": (4329, "eu"), "laliga": (4335, "eu"), "laliga-2": (4400, "eu"), "serie-a-italia": (4332, "eu"),
         "serie-b-italia": (4394, "eu"), "bundesliga": (4331, "eu"), "bundesliga-2": (4399, "eu"), "ligue-1": (4334, "eu"), "ligue-2": (4401, "eu"),
-        "liga-portugal": (4344, "eu"), "saudi-pro-league": (4668, "eu"), "mls": (4346, "ano"), "liga-argentina": (4406, "ano")}
+        "liga-portugal": (4344, "eu"), "saudi-pro-league": (4668, "eu"), "mls": (4346, "ano")}
+# fora da conferência: a liga argentina (a ESPN mostra a tabela do ano e o TheSportsDB a das zonas do torneio em curso,
+# que não se comparam), a USL e a Primera Nacional (sem tabela no TheSportsDB)
 TIRA = re.compile(r"\b(fc|cf|afc|sc|ac|ssc|as|us|cd|ud|sd|rc|rcd|club|de|calcio|1|fsv|vfb|vfl|tsg|sv|bv|bsc|ogc|stade|sporting|real|cp)\b")
 
 
