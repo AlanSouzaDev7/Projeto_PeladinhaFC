@@ -481,11 +481,15 @@
     ]
    }
   };
-  const fotoImg = {};
+  // fotos das cidades já abertas: só as dos últimos 6 clubes ficam guardadas (cada uma ocupa ~8 MB depois de aberta;
+  // guardar todas fazia a memória crescer a cada clube visitado e a aba podia travar no celular)
+  const fotoImg = {}, fotoOrdem = [], FOTOS_GUARDADAS = 6;
   function carregaFoto(id) {
     const f = FOTOS[id];
     if (!f) return null;
-    if (fotoImg[id]) return fotoImg[id];
+    if (fotoImg[id]) { fotoOrdem.splice(fotoOrdem.indexOf(id), 1); fotoOrdem.push(id); return fotoImg[id]; }
+    while (fotoOrdem.length >= FOTOS_GUARDADAS) { const velho = fotoOrdem.shift(); if (fotoImg[velho]) { const v = fotoImg[velho]; v.pronta = false; v.falhou = true; v.img.src = ""; delete fotoImg[velho]; } } // quem ainda a segura passa a desenhar sem foto
+    fotoOrdem.push(id);
     const o = { img: new Image(), pronta: false, falhou: false };
     o.img.decoding = "async";
     o.img.onload = () => { (o.img.decode ? o.img.decode() : Promise.resolve()).catch(() => {}).then(() => { o.pronta = true; o.quando = performance.now(); }); };
@@ -777,9 +781,13 @@
     // fora da tela: pausa (economiza bateria); de volta: continua
     o.io = new IntersectionObserver(([e]) => { o.visivel = e.isIntersecting; if (o.falhou) return; if (e.isIntersecting) tenta(); else el.pause(); });
     o.io.observe(el);
-    // app em segundo plano (js/app-nativo.js): o vídeo para; na volta, continua se ainda estiver na tela
-    window.addEventListener("placar:pausa", () => el.pause());
-    window.addEventListener("placar:volta", () => { if (!o.falhou && o.visivel && el.isConnected) tenta(); });
+    // app em segundo plano (js/app-nativo.js): o vídeo para; na volta, continua se ainda estiver na tela.
+    // Os ouvintes saem junto com a cena (o.libera): antes ficavam na janela para sempre e seguravam o vídeo de cada
+    // clube visitado na memória (a aba travava depois de muitos clubes)
+    const ctl = new AbortController();
+    window.addEventListener("placar:pausa", () => el.pause(), { signal: ctl.signal });
+    window.addEventListener("placar:volta", () => { if (!o.falhou && o.visivel && el.isConnected) tenta(); }, { signal: ctl.signal });
+    o.libera = () => { ctl.abort(); o.io?.disconnect(); o.falhou = true; el.pause(); el.removeAttribute("src"); el.load(); };
     // internet lenta (ou o navegador não deixou tocar): em 6 s sem começar, fica a foto
     setTimeout(() => { if (!o.on) falha(); }, 6000);
     return o;
@@ -1014,7 +1022,13 @@
       let mx = null; // criada quando a foto da cidade existe (pode ser registrada depois de a cena começar)
       return {
         resize() { data.cache = null; data.prep = null; },
-        destroy() { mx?.libera(); mx = null; data.cache = null; data.prep = null; },
+        destroy() {
+          mx?.libera(); mx = null;
+          data.vid?.libera?.(); // o vídeo da cidade: ouvintes soltos e o arquivo descarregado
+          // a foto preparada (clara e escura, do tamanho da faixa) é só desta cena: volta a 0x0 na hora
+          for (const c of [data.prep?.claro, data.prep?.escuro]) if (c) { c.width = 0; c.height = 0; }
+          data.cache = null; data.prep = null;
+        },
         frame(t, ctx) {
           const L = layout(st), m = st.mouse;
           // na primeira visita a cena pode começar antes de a foto da cidade ser registrada (clubes de fora: js/clubes-mundo.js);
