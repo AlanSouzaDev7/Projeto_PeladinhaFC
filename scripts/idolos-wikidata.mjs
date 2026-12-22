@@ -52,42 +52,51 @@ async function emParalelo(itens, n, fn) { const fila = [...itens]; await Promise
    top scorer", "record goalscorer", "máximo goleador histórico", "miglior marcatore della storia",
    "Rekordtorschütze", "meilleur buteur de l'histoire", "maior artilheiro da história"); recorde de uma temporada
    ("most goals in a season") não vale, nem frase de recorde batido ("superou", "até 2012", "broke"). */
-const ARTILHEIRO = new RegExp(["all ?time (top |leading |record )?(goal ?)?scorer", "record (goal ?)?scorer", "(top|leading|highest) (goal ?)?scorer (of all time|in (the )?(club s )?history|in the history of)",
-  "most goals in (the )?(club s )?history", "maximo goleador (historico|de (la|su) historia|de todos los tiempos)", "goleador historico", "maximo artillero (historico|de (la|su) historia)",
-  "miglior marcatore (di sempre|della storia|di tutti i tempi)", "(cannoniere|capocannoniere) (della storia|di sempre|di tutti i tempi)", "rekordtorschutze",
-  "erfolgreichste[rn]? torschutze[n]? (der vereinsgeschichte|aller zeiten)", "meilleur buteur (de l histoire|historique|de tous les temps)", "buteur historique",
-  "maior artilheiro (da historia|de sempre|historico|de todos os tempos)", "artilheiro historico", "melhor marcador (de sempre|da historia)"].join("|"));
-// frase de recorde que mudou de dono ("até", "superado") ou de outra posição ("segundo", "terceiro", "um dos")
-const MUDOU = /\b(until|till|hasta|bis|jusqu\w*|fino a|ate (que|ser)|surpass\w*|overtak\w*|overtook|superad\w*|superand\w*|supero|broke|broken|bateu|batid\w*|depass\w*|ubertroffen|uberholt|sorpass\w*|second|segundo|secondo|zweit\w*|deuxieme|third|tercer\w*|terceir\w*|terzo|dritt\w*|troisieme|fourth|cuarto|quarto|viert\w*|quatrieme|fifth|quinto|funft\w*|cinquieme|one of|uno de|una de|um dos|uma das|tra i|einer der|l un des|among|entre (los|os|as|las))\b/;
+const ARTILHEIRO = new RegExp(["all ?time (top ?|leading |record )?(goal ?)?scorer\\b", "record (goal ?)?scorer\\b", "(top ?|leading |highest )(goal ?)?scorer (of all time|in (the )?(club s )?history|in the history of)",
+  "most goals in (the )?(club s )?history", "player with (the )?most goals", "maximo goleador (historico|(de|en) (la|su) historia|de todos los tiempos)\\b", "goleador historico\\b",
+  "maximo artillero (historico|(de|en) (la|su) historia)\\b", "jugador con mas goles\\b", "miglior marcatore (di sempre|della storia|di tutti i tempi)\\b", "(cannoniere|capocannoniere) (della storia|di sempre|di tutti i tempi)\\b",
+  "giocatore con piu gol\\b", "rekordtorschutze\\b", "erfolgreichster torschutze (der vereinsgeschichte|aller zeiten)\\b", "meilleur buteur (de l histoire|historique|de tous les temps)\\b", "buteur historique\\b",
+  "maior artilheiro (da historia|de sempre|historico|de todos os tempos)\\b", "artilheiro historico\\b", "jogador com mais gols\\b", "melhor marcador (de sempre|da historia)\\b"].join("|"), "g");
+// perto da expressão (40 letras antes ou depois): recorde que mudou de dono ("até", "superado") ou outra posição
+// ("segundo", "terceiro"). Longe dela não conta: "a tercera Copa" no fim da frase não desmente o artilheiro do começo
+const MUDOU = /\b(until|till|hasta|bis|jusqu\w*|fino a|ate (que|ser)|surpass\w*|overtak\w*|overtook|superad\w*|superand\w*|supero|broke|broken|bateu|batid\w*|depass\w*|ubertroffen|uberholt|sorpass\w*|second|segundo|secondo|zweit\w*|deuxieme|third|tercer\w*|terceir\w*|terzo|dritt\w*|troisieme|fourth|cuarto|quarto|viert\w*|quatrieme|fifth|quinto|funft\w*|cinquieme)\b/;
+// frases da Wikipédia (o espaço de largura zero também separa) e, em cada uma, onde a expressão válida aparece
+function frasesComArtilheiro(textoWiki) {
+  const out = [];
+  for (const x of String(textoWiki || "").replace(/[\u200B-\u200D\uFEFF]/g, " ").split(/(?<=[.!?;])\s+|\n+/)) {
+    const f = ` ${norm(x)} `, pos = [];
+    for (const m of f.matchAll(ARTILHEIRO)) if (!MUDOU.test(f.slice(Math.max(0, m.index - 40), m.index + m[0].length + 40))) pos.push(m.index);
+    if (pos.length) out.push({ f, pos });
+  }
+  return out;
+}
 export function escolhe(candidatos, textoWiki) {
-  const frases = String(textoWiki || "").replace(/[\u200B-\u200D\uFEFF]/g, " ").split(/(?<=[.!?;])\s+|\n+/).map((f) => ` ${norm(f)} `).filter((f) => ARTILHEIRO.test(f) && !MUDOU.test(f));
+  const frases = frasesComArtilheiro(textoWiki);
   const ok = [...candidatos].filter((c) => !c.goleiro && c.gols >= 50 && c.jogos >= 1 && c.jogos <= 1000 && c.gols <= c.jogos * 1.8) // 1,8: Peyroteo fez 331 em 197 pelo Sporting (1,68), de verdade
     .sort((a, b) => b.gols - a.gols);
   const c = ok[0];
   if (!c) return null;
   const sobrenome = norm(c.nome).split(" ").filter((w) => w.length >= 3).pop();
-  return sobrenome && frases.some((f) => f.includes(` ${sobrenome} `)) ? c : null;
+  // o sobrenome a até 140 letras da expressão, na mesma frase
+  return sobrenome && frases.some(({ f, pos }) => { const i = f.indexOf(` ${sobrenome} `); return i >= 0 && pos.some((p) => Math.abs(p - i) <= 140); }) ? c : null;
 }
 
-/* segunda via: o Wikidata não tem os gols do artilheiro (Messi), mas a Wikipédia diz com todas as letras quem é. Entre os
+/* segunda via: o Wikidata não tem os gols do artilheiro, mas a Wikipédia diz com todas as letras quem é. Entre os
    jogadores que o Wikidata registra no clube, vale o nome (completo, ou o sobrenome quando é único no clube) MAIS PERTO
-   da expressão numa frase de "artilheiro de todos os tempos" (no presente, sem recorde batido nem "terceiro"/"um dos"), a até
-   90 letras da expressão. Jogador de nome de uma palavra só não entra (homônimos). */
+   da expressão (até 90 letras). Jogador de nome de uma palavra só não entra (homônimos). Quem chama confere os gols. */
 export function pelaWikipedia(jogadores, textoWiki) {
-  for (const f of String(textoWiki || "").replace(/[\u200B-\u200D\uFEFF]/g, " ").split(/(?<=[.!?;])\s+|\n+/).map((x) => ` ${norm(x)} `)) {
-    const m = ARTILHEIRO.exec(f);
-    if (!m || MUDOU.test(f)) continue;
+  const sobre = {};
+  for (const j of jogadores) { const w = norm(j.nome).split(" "); if (w.length >= 2) { const s2 = w[w.length - 1]; sobre[s2] = (sobre[s2] || 0) + 1; } }
+  for (const { f, pos } of frasesComArtilheiro(textoWiki)) {
     let melhor = null;
-    // sobrenome sozinho vale quando é único entre os jogadores do clube ("Messi is the club's all-time top scorer")
-    const sobre = {};
-    for (const j of jogadores) { const w = norm(j.nome).split(" "); if (w.length >= 2) { const s2 = w[w.length - 1]; sobre[s2] = (sobre[s2] || 0) + 1; } }
     for (const j of jogadores) {
       const n = norm(j.nome), ws = n.split(" ");
       if (ws.length < 2) continue;
       let i = f.indexOf(` ${n} `);
       const sb = ws[ws.length - 1];
       if (i < 0 && sb.length >= 4 && sobre[sb] === 1) i = f.indexOf(` ${sb} `);
-      const dist = i < 0 ? Infinity : Math.abs(i - m.index);
+      if (i < 0) continue;
+      const dist = Math.min(...pos.map((p) => Math.abs(p - i)));
       if (dist > 90 + n.length) continue;
       if (!melhor || dist < melhor.dist) melhor = { ...j, dist };
     }

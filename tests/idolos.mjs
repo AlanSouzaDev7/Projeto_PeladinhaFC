@@ -62,4 +62,12 @@ t("Barcelona de verdade: frases grudadas por espaço invisível e o nome mais pe
   const wiki = "Los jugadores que más tantos han marcado son: Lionel Messi, César Rodríguez, Luis Suárez, Ladislao Kubala, y José Samitier.\u200B Destaca el argentino Lionel Messi como máximo goleador histórico con 672 anotaciones.";
   assert.equal(pelaWikipedia(todos, wiki)?.nome, "Lionel Messi");
 });
+t("frases reais: River ('topscorer', 'Jugador con más goles'), Celta e Racing ('Entre los...'), Atlético ('tercera Copa')", () => {
+  assert.equal(escolhe([c("Ángel Labruna", 293, 515)], "Ángel Labruna had an outstanding career (he is club's all-time topscorer with 293 goals in 515 matches played).")?.nome, "Ángel Labruna");
+  assert.equal(escolhe([c("Ángel Labruna", 293, 515)], "Jugador con más goles: Ángel Labruna (317 goles en competiciones oficiales).")?.nome, "Ángel Labruna");
+  assert.equal(escolhe([c("Iago Aspas", 203, 512)], "Entre los jugadores en activo en la actualidad del club Iago Aspas es el jugador que más temporadas acumula, al igual que es el máximo goleador histórico.")?.nome, "Iago Aspas");
+  assert.equal(escolhe([c("Alberto Ohaco", 244, 278)], "Entre los más destacados se encuentra el delantero Alberto Ohaco, jugador de un solo club, máximo goleador histórico (244) de la institución;")?.nome, "Alberto Ohaco");
+  assert.equal(escolhe([c("Luis Aragonés", 173, 265)], "En la temporada 1964/65, la del debut de Luis Aragonés -quien acabaría siendo el máximo goleador histórico del Atlético, con 172 goles en partidos oficiales -, el Atlético obtuvo su tercera Copa del Generalísimo.")?.nome, "Luis Aragonés");
+  assert.equal(escolhe([c("Iago Aspas", 203, 512)], "Iago Aspas is one of the club's all-time top scorers."), null, "plural não conta");
+});
 console.log(`\n${ok} testes passaram`);
