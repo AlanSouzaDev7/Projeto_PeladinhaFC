@@ -1,5 +1,5 @@
 {
- "atualizado": "2026-12-22T00:56:45-0300",
+ "atualizado": "2026-12-22T01:14:02-0300",
  "total": 1176,
  "comFoto": 1097,
  "achadasNestaRodada": 0,
@@ -31,7 +31,7 @@
    "nasc": "2001-05-13",
    "min": 264,
    "emprestadoA": null,
-   "buscas": 1,
+   "buscas": 2,
    "resultado": "sem-ficha"
   },
   {
@@ -41,7 +41,7 @@
    "nasc": "2005-05-23",
    "min": 77,
    "emprestadoA": null,
-   "buscas": 1,
+   "buscas": 2,
    "resultado": "sem-ficha"
   },
   {
@@ -51,7 +51,7 @@
    "nasc": "2007-09-10",
    "min": 29,
    "emprestadoA": null,
-   "buscas": 1,
+   "buscas": 2,
    "resultado": "sem-ficha"
   },
   {
@@ -61,7 +61,7 @@
    "nasc": "2008-04-17",
    "min": 15,
    "emprestadoA": null,
-   "buscas": 1,
+   "buscas": 2,
    "resultado": "sem-foto"
   },
   {
