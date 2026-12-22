@@ -1,0 +1,35 @@
+/* © 2026 Alan Evangelista De Souza Martins · A.E.S.M (AlanSouzaDev7). Todos os direitos reservados. Autor: Alan Evangelista De Souza Martins (A.E.S.M). */
+/* Marca d'água de autoria: Alan Evangelista De Souza Martins · A.E.S.M · assinatura 6e93f9faba · Entre Linhas */
+/* Ídolo eterno dos clubes de fora (scripts/idolos-wikidata.mjs): as travas contra erro de cadastro e a conferência na
+   Wikipédia. Sem internet. Uso: node tests/idolos.mjs */
+import assert from "node:assert/strict";
+import { escolhe } from "../scripts/idolos-wikidata.mjs";
+
+let ok = 0;
+const t = (nome, fn) => { fn(); ok++; console.log("✓", nome); };
+const c = (nome, gols, jogos, extra = {}) => ({ nome, gols, jogos, ...extra });
+
+t("Barcelona: o Wikidata sem os gols do Messi não vira 'Samitier é o maior'", () => {
+  const wiki = "Josep Samitier was one of the club's early stars. Lionel Messi is the club's all-time top scorer, with 672 goals.";
+  assert.equal(escolhe([c("Josep Samitier", 333, 454)], wiki), null);
+});
+t("Arsenal: Henry, apontado como artilheiro na Wikipédia, é o ídolo", () => {
+  const wiki = "Thierry Henry is the club's record goalscorer with 228 goals. Ian Wright scored 185.";
+  assert.equal(escolhe([c("Ian Wright", 128, 221), c("Thierry Henry", 228, 377)], wiki)?.nome, "Thierry Henry");
+});
+t("goleiro, gols sem jogos e média impossível ficam de fora", () => {
+  const wiki = "Agustín Orión top scorer? No. Joshua Kimmich record goalscorer. Fulano de Tal maximo goleador.";
+  assert.equal(escolhe([c("Agustín Orión", 120, 131, { goleiro: true }), c("Joshua Kimmich", 318, 0), c("Fulano de Tal", 300, 100)], wiki), null);
+});
+t("artilheiro em outras línguas (alemão, italiano, espanhol, francês, português)", () => {
+  assert.equal(escolhe([c("Uwe Seeler", 404, 476)], "Uwe Seeler ist der Rekordtorschütze des Vereins.")?.nome, "Uwe Seeler");
+  assert.equal(escolhe([c("Giuseppe Meazza", 241, 348)], "Giuseppe Meazza è il miglior marcatore della storia nerazzurra.")?.nome, "Giuseppe Meazza");
+  assert.equal(escolhe([c("Ángel Labruna", 293, 515)], "Ángel Labruna, máximo goleador histórico del club.")?.nome, "Ángel Labruna");
+  assert.equal(escolhe([c("Delio Onnis", 223, 280)], "Delio Onnis est le meilleur buteur de l'histoire du club.")?.nome, "Delio Onnis");
+  assert.equal(escolhe([c("Fernando Peyroteo", 331, 197)], "Peyroteo é o maior artilheiro da história do clube.")?.nome, "Fernando Peyroteo");
+});
+t("sobrenome em outra frase não conta", () => {
+  const wiki = "Henry played here for eight years. The top scorer list is long.";
+  assert.equal(escolhe([c("Thierry Henry", 228, 377)], wiki), null);
+});
+console.log(`\n${ok} testes passaram`);

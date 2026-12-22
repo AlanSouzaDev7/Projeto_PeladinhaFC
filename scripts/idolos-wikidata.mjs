@@ -6,7 +6,7 @@
    do jogador pelo clube com gols e jogos), conferido no artigo do clube na Wikipédia. Nada é escrito à mão.
    Travas contra erro de cadastro (o Wikidata tem: um goleiro com 120 gols, um volante com 318 gols sem jogos):
      - goleiro não entra;
-     - precisa ter o número de jogos, entre 1 e 1000, e no máximo 1,6 gol por jogo;
+     - precisa ter o número de jogos, entre 1 e 1000, e no máximo 1,8 gol por jogo;
      - 30 gols ou mais;
      - o sobrenome precisa aparecer no artigo do clube na Wikipédia (inglês ou a língua do país): segunda fonte.
    Sem candidato que passe em tudo, o clube fica sem ídolo (o cartão não aparece). Foto: Wikimedia Commons, só licença livre.
@@ -42,14 +42,24 @@ async function pede(url, json = true) {
   return null;
 }
 const sparql = (q) => pede(`https://query.wikidata.org/sparql?format=json&query=${encodeURIComponent(q)}`);
+// n tarefas ao mesmo tempo (o Wikidata aceita poucas consultas simultâneas por endereço; a Wikipédia, algumas)
+async function emParalelo(itens, n, fn) { const fila = [...itens]; await Promise.all(Array.from({ length: n }, async () => { while (fila.length) await fn(fila.shift()); })); }
 
-/* ---------- regra: o primeiro candidato que passa em todas as travas ---------- */
+/* ---------- regra: o primeiro candidato que passa em todas as travas ----------
+   A Wikipédia precisa dizer que ele é o artilheiro: o sobrenome na mesma frase de "maior artilheiro", "top scorer",
+   "máximo goleador", "miglior marcatore", "Rekordtorschütze", "meilleur buteur"... (o Wikidata às vezes não tem os gols
+   do verdadeiro artilheiro: sem essa frase, um jogador menor apareceria como "o maior"). */
+const ARTILHEIRO = new RegExp(["top ?(goal)?scorer", "record goalscorer", "leading (goal)?scorer", "all time (top |leading )?(goal)?scorer", "most goals", "highest goalscorer",
+  "maximo goleador", "maximo artillero", "goleador historico", "maximo anotador", "miglior marcatore", "capocannoniere", "record di (reti|gol)", "rekordtorschutze",
+  "erfolgreichster torschutze", "meisten tore", "meilleur buteur", "buteur historique", "record de buts", "maior artilheiro", "melhor marcador", "artilheiro historico"].join("|"), "g");
 export function escolhe(candidatos, textoWiki) {
-  const t = ` ${norm(textoWiki)} `;
+  // a mesma FRASE: "Fulano foi uma estrela. Beltrano é o maior artilheiro" não faz do Fulano o artilheiro
+  const frases = String(textoWiki || "").split(/(?<=[.!?;])\s+|\n+/).map((f) => ` ${norm(f)} `).filter((f) => { ARTILHEIRO.lastIndex = 0; return ARTILHEIRO.test(f); });
+  const trecho = ` ${frases.join(" | ")} `;
   for (const c of [...candidatos].sort((a, b) => b.gols - a.gols)) {
-    if (c.goleiro || c.gols < 30 || !c.jogos || c.jogos < 1 || c.jogos > 1000 || c.gols > c.jogos * 1.6) continue;
+    if (c.goleiro || c.gols < 30 || !c.jogos || c.jogos < 1 || c.jogos > 1000 || c.gols > c.jogos * 1.8) continue; // 1,8: Peyroteo fez 331 em 197 pelo Sporting (1,68), de verdade
     const sobrenome = norm(c.nome).split(" ").filter((w) => w.length >= 3).pop();
-    if (!sobrenome || !t.includes(` ${sobrenome} `)) continue;
+    if (!sobrenome || !trecho.includes(` ${sobrenome} `)) continue;
     return c;
   }
   return null;
@@ -73,13 +83,17 @@ else if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(impo
   const clubes = Object.entries(ID.clubes).filter(([tid, c]) => c.qid && indice.ids[tid]).map(([tid, c]) => ({ tid, qid: c.qid, id: indice.ids[tid], nome: c.nome, pais: c.pais }));
   console.log(`${clubes.length} clubes com código do Wikidata`);
   const ant = fs.existsSync(SAIDA) ? JSON.parse(fs.readFileSync(SAIDA, "utf8")) : {};
-  const out = { lido: new Date().toISOString().slice(0, 10), criterio: "maior artilheiro da história do clube registrado no Wikidata, conferido no artigo do clube na Wikipédia",
+  const out = { lido: new Date().toISOString().slice(0, 10), criterio: "maior artilheiro da história do clube registrado no Wikidata e apontado como artilheiro no artigo do clube na Wikipédia",
     fonte: "Wikidata (CC0), Wikipédia e Wikimedia Commons (licenças livres)", clubes: ant.clubes || {} };
-  const cand = {}, artigos = {};
+  out.tentados = ant.tentados || {};
+  clubes.sort((a, b) => (out.tentados[a.id] || "").localeCompare(out.tentados[b.id] || "")); // nunca tentado ("") primeiro
+  const cand = {}, artigos = {}, consultados = new Set();
   // candidatos: passagens com gols (P1351) e jogos (P1350), somadas por jogador; posição para tirar goleiros; artigos do clube
-  for (let i = 0; i < clubes.length; i += 10) {
-    if (Date.now() - t0 > LIMITE * 0.6) { console.log("tempo: paro os candidatos aqui"); break; }
-    const lote = clubes.slice(i, i + 10), porQ = Object.fromEntries(lote.map((c) => [c.qid, c]));
+  const lotes = [];
+  for (let i = 0; i < clubes.length; i += 8) lotes.push(clubes.slice(i, i + 8));
+  await emParalelo(lotes, 2, async (lote) => {
+    if (Date.now() - t0 > LIMITE * 0.55) return;
+    const porQ = Object.fromEntries(lote.map((c) => [c.qid, c]));
     const r = await sparql(`SELECT ?club ?st ?p ?pLabel ?gols ?jogos ?ini ?fim ?img ?gk WHERE {
       VALUES ?club { ${lote.map((c) => `wd:${c.qid}`).join(" ")} }
       ?p p:P54 ?st. ?st ps:P54 ?club; pq:P1351 ?gols. FILTER(?gols >= 30)
@@ -102,15 +116,17 @@ else if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(impo
     const a = await sparql(`SELECT ?club ?art WHERE { VALUES ?club { ${lote.map((c) => `wd:${c.qid}`).join(" ")} }
       ?art schema:about ?club; schema:isPartOf ?w. FILTER(?w IN (<https://en.wikipedia.org/>, <https://es.wikipedia.org/>, <https://it.wikipedia.org/>, <https://de.wikipedia.org/>, <https://fr.wikipedia.org/>, <https://pt.wikipedia.org/>)) }`);
     for (const b of a?.results?.bindings || []) { const c = porQ[qid(b.club.value)]; if (c) (artigos[c.id] ||= []).push(b.art.value); }
-    await dorme(1200);
-  }
+    if (r && a) lote.forEach((c) => consultados.add(c.id));
+    await dorme(800);
+  });
   // escolha: candidato que passa nas travas e aparece no artigo (inglês ou da língua do país)
   const fotos = new Map();
   let com = 0, sem = 0;
-  for (const c of clubes) {
+  await emParalelo(clubes.filter((c) => consultados.has(c.id)), 4, async (c) => {
+    if (Date.now() - t0 > LIMITE * 0.9) return;
+    out.tentados[c.id] = out.lido;
     const lista = Object.values(cand[c.id] || {}).map((m) => ({ ...m, jogos: m.semJogos ? 0 : m.jogos }));
-    if (!lista.length) { sem++; continue; }
-    if (Date.now() - t0 > LIMITE * 0.9) break;
+    if (!lista.length) { sem++; if (out.clubes[c.id]?.auto) delete out.clubes[c.id]; return; }
     const lingua = LINGUA[c.pais] || "en";
     const urls = (artigos[c.id] || []).filter((u) => u.startsWith("https://en.") || u.startsWith(`https://${lingua}.`));
     let texto = "", conferido = [];
@@ -120,16 +136,16 @@ else if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(impo
       const r = await pede(`https://${host}/w/api.php?action=query&format=json&prop=extracts&explaintext=1&redirects=1&titles=${titulo}`);
       const ex = Object.values(r?.query?.pages || {})[0]?.extract || "";
       if (ex) { texto += ` ${ex}`; conferido.push({ wiki: host.split(".")[0], url: u }); }
-      await dorme(300);
+      await dorme(200);
     }
     const e = escolhe(lista, texto);
-    if (!e) { sem++; if (out.clubes[c.id]?.auto) delete out.clubes[c.id]; continue; }
+    if (!e) { sem++; if (out.clubes[c.id]?.auto) delete out.clubes[c.id]; return; }
     const sob = norm(e.nome).split(" ").filter((w) => w.length >= 3).pop();
     conferido = conferido.filter((x) => texto && x.url); // as páginas lidas; o sobrenome está no texto somado delas
     out.clubes[c.id] = { auto: true, nome: e.nome, qid: e.qid, gols: e.gols, jogos: e.jogos, de: e.de, ate: e.ate, wikidata: `https://www.wikidata.org/wiki/${e.qid}`, wikipedia: conferido.map((x) => x.url), sobrenome: sob };
     if (e.img) (fotos.get(e.img) || fotos.set(e.img, []).get(e.img)).push(c.id);
     com++;
-  }
+  });
   // foto: autor, licença e miniatura (Commons, 50 por pedido), só licença livre
   const arqs = [...fotos.keys()];
   for (let i = 0; i < arqs.length; i += 50) {
@@ -149,5 +165,5 @@ else if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(impo
   }
   fs.writeFileSync(SAIDA, JSON.stringify(out));
   gravaPorLiga(out);
-  console.log(`ídolos: ${com} conferidos, ${sem} clubes sem candidato que passe nas travas · ${Object.values(out.clubes).filter((x) => x.foto).length} com foto · ${Math.round((Date.now() - t0) / 1000)} s`);
+  console.log(`ídolos: ${com} conferidos agora (${Object.keys(out.clubes).length} no arquivo), ${sem} clubes sem candidato que passe nas travas, ${Object.keys(out.tentados).length} de ${clubes.length} já tentados · ${Object.values(out.clubes).filter((x) => x.foto).length} com foto · ${Math.round((Date.now() - t0) / 1000)} s`);
 }

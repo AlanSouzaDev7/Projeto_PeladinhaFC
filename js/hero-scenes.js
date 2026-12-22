@@ -123,7 +123,16 @@
       };
       this.raf = requestAnimationFrame(tick);
     }
-    destroy() { this.alive = false; this.ro.disconnect(); this.io.disconnect(); }
+    // saiu da página: para o desenho e devolve a memória das telas na hora (no celular, abrir clube atrás de clube
+    // acumulava as telas de cada cena até a limpeza automática do navegador, e a aba podia travar)
+    destroy() {
+      if (!this.alive && !this.c.width) return;
+      this.alive = false; this.ro.disconnect(); this.io.disconnect();
+      if (this.raf) cancelAnimationFrame(this.raf);
+      this.raf = null; clearTimeout(this.idle);
+      try { this.scene?.destroy?.(); } catch { /* cena sem limpeza própria */ }
+      if (!this.c.isConnected) { this.c.width = 0; this.c.height = 0; }
+    }
   }
   document.addEventListener("visibilitychange", () => { if (!document.hidden) stages.forEach((s) => s.loop()); });
   window.addEventListener("placar:volta", () => stages.forEach((s) => s.loop()));

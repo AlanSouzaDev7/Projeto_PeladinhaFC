@@ -908,6 +908,11 @@
   function mescla(sombraCor) {
     let fg, fgx, sm, smx, bl, blx, rc, rcx, hl, hlx, so, sox, amb = null, ambDe = null, t0 = null, luma = 0.35, luzCor = "255,226,190", nevoaCor = "120,120,130";
     return {
+      // a cena saiu da página: as camadas (duas do tamanho do quadro e quatro menores) voltam a 0x0 na hora
+      libera() {
+        for (const c of [fg, sm, bl, rc, hl, so, amb]) if (c) { c.width = 0; c.height = 0; }
+        fg = fgx = sm = smx = bl = blx = rc = rcx = hl = hlx = so = sox = amb = ambDe = null;
+      },
       // abre a camada do personagem: mesmo tamanho e mesma escala do quadro, limpa
       abre(ctx) {
         const c = ctx.canvas;
@@ -1009,6 +1014,7 @@
       let mx = null; // criada quando a foto da cidade existe (pode ser registrada depois de a cena começar)
       return {
         resize() { data.cache = null; data.prep = null; },
+        destroy() { mx?.libera(); mx = null; data.cache = null; data.prep = null; },
         frame(t, ctx) {
           const L = layout(st), m = st.mouse;
           // na primeira visita a cena pode começar antes de a foto da cidade ser registrada (clubes de fora: js/clubes-mundo.js);
