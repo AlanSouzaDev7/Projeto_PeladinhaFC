@@ -170,6 +170,8 @@
             <svg class="lines" viewBox="0 0 68 100" preserveAspectRatio="none" fill="none" stroke="rgba(255,255,255,.45)" stroke-width=".4">
               <rect x="2" y="2" width="64" height="96"/><line x1="2" y1="50" x2="66" y2="50"/><circle cx="34" cy="50" r="9"/>
               <rect x="14" y="2" width="40" height="16"/><rect x="24" y="2" width="20" height="6"/><rect x="14" y="82" width="40" height="16"/><rect x="24" y="92" width="20" height="6"/>
+              <path d="M27 18A9 9 0 0 0 41 18M27 82A9 9 0 0 1 41 82M2 3.4A1.4 1.4 0 0 0 3.4 2M64.6 2A1.4 1.4 0 0 0 66 3.4M2 96.6A1.4 1.4 0 0 1 3.4 98M66 96.6A1.4 1.4 0 0 1 64.6 98"/>
+              <g fill="rgba(255,255,255,.6)" stroke="none"><circle cx="34" cy="50" r=".6"/><circle cx="34" cy="13" r=".55"/><circle cx="34" cy="87" r=".55"/></g>
             </svg>
             ${(() => {
               const pts = F[s.f].map(([, , l, dd, da], i) => (s.pos && s.pos[i]) || [l, base((dd + da) / 2)]);
@@ -459,9 +461,16 @@
           <span class="board-tip">Arraste os jogadores para mudar a posição e ver o mapa de calor</span>
         </div>
         <div class="board">
-          <svg class="board-lines" viewBox="0 0 105 68" preserveAspectRatio="none" fill="none" stroke="rgba(255,255,255,.5)" stroke-width=".35">
+          <svg class="board-lines" viewBox="0 0 105 68" preserveAspectRatio="none" fill="none" stroke="rgba(255,255,255,.62)" stroke-width=".32" stroke-linecap="round" aria-hidden="true">
+            <defs><pattern id="bp-rede" width=".5" height=".5" patternUnits="userSpaceOnUse"><path d="M0 0L.5 .5M.5 0L0 .5" stroke="rgba(255,255,255,.5)" stroke-width=".07"/></pattern></defs>
             <rect x="1" y="1" width="103" height="66"/><line x1="52.5" y1="1" x2="52.5" y2="67"/><circle cx="52.5" cy="34" r="9.15"/>
             <rect x="1" y="13.85" width="16.5" height="40.3"/><rect x="1" y="24.85" width="5.5" height="18.3"/><rect x="87.5" y="13.85" width="16.5" height="40.3"/><rect x="98.5" y="24.85" width="5.5" height="18.3"/>
+            <path d="M17.5 26.69A9.15 9.15 0 0 1 17.5 41.31M87.5 26.69A9.15 9.15 0 0 0 87.5 41.31"/>
+            <path d="M2 1A1 1 0 0 1 1 2M103 1A1 1 0 0 0 104 2M1 66A1 1 0 0 1 2 67M104 66A1 1 0 0 0 103 67"/>
+            <path class="board-9m" d="M11.15 1V.4M93.85 1V.4M11.15 67V67.6M93.85 67V67.6M1 11.15H.4M1 56.85H.4M104 11.15H104.6M104 56.85H104.6"/>
+            <g fill="rgba(255,255,255,.75)" stroke="none"><circle cx="52.5" cy="34" r=".45"/><circle cx="12" cy="34" r=".4"/><circle cx="93" cy="34" r=".4"/></g>
+            <g class="board-gols"><rect x=".12" y="30.34" width=".88" height="7.32" fill="url(#bp-rede)"/><rect x="104" y="30.34" width=".88" height="7.32" fill="url(#bp-rede)"/></g>
+            <g class="board-bandeiras" stroke="none">${[[1, 1, 1], [104, 1, -1], [1, 67, 1], [104, 67, -1]].map(([x, y, d]) => `<path class="board-bandeira${d < 0 ? " e" : ""}" d="M${x} ${y}l${2.1 * d} ${y < 34 ? 0.55 : -0.55}l${-2.1 * d} ${y < 34 ? 0.55 : -0.55}z"/><circle cx="${x}" cy="${y}" r=".42" fill="#fff"/>`).join("")}</g>
           </svg>
           <svg class="board-arrows" viewBox="0 0 100 100" preserveAspectRatio="none">
             <defs>${["a", "b"].map((s) => `<marker id="ah-${s}" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="var(--c${s})"/></marker>`).join("")}</defs><g></g>
@@ -505,8 +514,9 @@
       if (e.target.closest("[data-board-reset]")) { stopSim(); if (custom[pairOf(board)]) delete custom[pairOf(board)][bp.phase]; saveCustom(); layoutBoard(board, a, b); }
       if (e.target.closest("[data-phase-play]")) {
         if (bp.timer) return stopSim();
-        const seq = ["def", "a", "def", "b"]; let k = 0;
-        bp.timer = setInterval(() => { bp.phase = seq[k++ % seq.length]; layoutBoard(board, a, b); }, 2200);
+        const jogo = !matchMedia("(prefers-reduced-motion: reduce)").matches && window.JOGADAS?.simula?.(board);
+        if (jogo) bp.timer = "jogadas";
+        else { const seq = ["def", "a", "def", "b"]; let k = 0; bp.timer = setInterval(() => { bp.phase = seq[k++ % seq.length]; layoutBoard(board, a, b); }, 2200); }
         e.target.closest("[data-phase-play]").innerHTML = `${window.GFX.icone("pausa", 12)} Pausar`;
       }
     }
@@ -515,7 +525,8 @@
     if (e.target.closest("[data-bp-swap]")) { const [, , a, b] = location.hash.split("/"); location.hash = `#/bora-pro-jogo/${b || "palmeiras"}/${a || "flamengo"}`; }
   });
   function stopSim() {
-    clearInterval(bp.timer); bp.timer = null;
+    if (bp.timer === "jogadas") window.JOGADAS?.para?.(); else clearInterval(bp.timer);
+    bp.timer = null;
     document.querySelectorAll("[data-phase-play]").forEach((x) => { x.innerHTML = `${window.GFX.icone("tocar", 12)} Simular`; });
   }
   /* escolher o clube: o seletor do site (js/escolhe-clube.js) com a Série A e os clubes das outras competições que têm
@@ -643,7 +654,7 @@
     }
   }
 
-  window.LINEUP = { builder, pageBora, mount, load, players, FORMS, F, shape, last: (cid) => LAST[cid], contexto, deJogo, fromLastMatch, clubeDe,
+  window.LINEUP = { builder, pageBora, mount, load, players, FORMS, F, shape, last: (cid) => LAST[cid], contexto, deJogo, fromLastMatch, clubeDe, stopSim,
     escalado: (cid) => (clubeDe(cid) ? { clube: clubeDe(cid), formacao: load(cid).f, onze: shape(cid).map((s) => s.p?.name || ""),
       campo: shape(cid).map((s) => ({ nome: s.p?.name || "", n: s.p?.n, role: s.role, x: s.l, y: (s.dd + s.da) / 2 })) } : null) };
 })();

@@ -392,8 +392,37 @@ img.flag { object-fit: cover; }
 .jd-falas li.jd-brecha { grid-template-columns: 1fr; border: 1px dashed var(--line); }
 .bt.jd-anim { transition: none; }
 .jd-bola { position: absolute; z-index: 4; width: clamp(10px, 1.3vw, 14px); aspect-ratio: 1; border-radius: 50%; transform: translate(-50%, -50%); pointer-events: none;
-  background: radial-gradient(circle at 35% 30%, #fff 0 45%, #d9d9d9 70%, #9a9a9a); box-shadow: 0 2px 6px rgb(0 0 0 / 0.55); }
-.jd-gol { position: absolute; z-index: 6; transform: translate(-50%, -120%); padding: 4px 10px; border-radius: 999px; background: #fff; color: #111; font: 900 14px var(--font); letter-spacing: 0.04em; pointer-events: none; box-shadow: 0 6px 16px rgb(0 0 0 / 0.4); }
+  background: radial-gradient(circle at 62% 64%, #2b2b2b 0 13%, transparent 14%), radial-gradient(circle at 26% 70%, #2b2b2b 0 9%, transparent 10%),
+    radial-gradient(circle at 35% 30%, #fff 0 45%, #e2e2e2 68%, #9a9a9a); box-shadow: 0 1px 2px rgb(0 0 0 / 0.45); }
+/* a sombra fica no chão: quando a bola sobe (cruzamento, lançamento), ela se afasta e esmaece */
+.jd-sombra { position: absolute; z-index: 3; width: clamp(11px, 1.45vw, 15px); aspect-ratio: 1.7; border-radius: 50%; transform: translate(-50%, -50%); pointer-events: none;
+  background: radial-gradient(closest-side, rgb(0 0 0 / 0.62), rgb(0 0 0 / 0)); }
+/* camada de efeitos da jogada (setas das corridas, rastros, rede balançando, papel picado): entre o gramado e as fichas */
+.jd-fx { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 0; }
+/* durante a jogada, só os protagonistas mostram o nome (os outros ficam com o número) */
+.bt em { transition: opacity 0.25s ease; }
+.bt.jd-mudo em { opacity: 0; }
+/* quem está com a bola ganha um anel branco */
+.bt.jd-dono span { box-shadow: 0 0 0 3px rgb(255 255 255 / 0.92), 0 0 16px 4px rgb(255 255 255 / 0.32), 0 4px 10px rgb(0 0 0 / 0.4); }
+.jd-gol { position: absolute; z-index: 6; transform: translate(-50%, -120%); padding: 4px 10px; border-radius: 999px; background: #fff; color: #111; font: 900 14px var(--font); letter-spacing: 0.04em; pointer-events: none;
+  box-shadow: 0 0 0 3px var(--gc, transparent), 0 6px 16px rgb(0 0 0 / 0.4); animation: jdGol 0.42s cubic-bezier(0.2, 1.4, 0.4, 1) both; }
+.jd-gol[hidden] { display: none; }
+@keyframes jdGol { from { transform: translate(-50%, -60%) scale(0.4); opacity: 0; } to { transform: translate(-50%, -120%) scale(1); opacity: 1; } }
+
+/* o gramado: faixas de corte de 5 m, a luz dos refletores no meio e o canto mais escuro */
+.board {
+  background:
+    radial-gradient(ellipse 62% 55% at 50% 50%, rgb(255 255 255 / 0.07), transparent 72%),
+    radial-gradient(ellipse 125% 105% at 50% 50%, transparent 58%, rgb(0 0 0 / 0.26)),
+    repeating-linear-gradient(90deg, #1f7f47 0 4.7619%, #1a713e 4.7619% 9.5238%),
+    #1b743f;
+}
+.board-lines .board-9m { stroke-width: 0.22; }
+/* bandeirinhas de escanteio nas cores do mandante, mexendo com o vento */
+.board-bandeira { fill: var(--ca, #f5c518); stroke: rgb(255 255 255 / 0.85); stroke-width: 0.1; transform-box: fill-box; transform-origin: left center; animation: jdBandeira 1.7s ease-in-out infinite alternate; }
+.board-bandeira.e { transform-origin: right center; animation-delay: -0.6s; }
+@keyframes jdBandeira { from { transform: skewY(-9deg) scaleX(0.9); } to { transform: skewY(7deg) scaleX(1.05); } }
+@media (prefers-reduced-motion: reduce) { .board-bandeira { animation: none; } .jd-gol { animation: none; } }
 
 /* ídolo eterno dos clubes de fora: gols e jogos do maior artilheiro (js/app.js, idoloFora) */
 .idol-num { margin: 6px 0 0; font-weight: 800; font-variant-numeric: tabular-nums; text-shadow: 0 1px 3px rgb(0 0 0 / 0.6); }

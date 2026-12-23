@@ -5,12 +5,17 @@
    GET  /jogadas/<chave>   -> { plano, n }   jogada já pedida por alguém (cache de borda de 1 dia: a chave nunca muda)
    POST /jogadas/<chave>   { a, b, plano }   jogada nova, interpretada no aparelho de quem pediu
    A chave é o resumo (SHA-256) do texto normalizado + clubes + formações + versão do motor: o texto do torcedor nunca
-   chega aqui. O plano é só código: lado que ataca, posições (0 a 10), ações ligadas e o desfecho pedido. Assim o
+   chega aqui. O plano é só código: lado que ataca, posições (0 a 10), ações ligadas, bola parada, jeito de finalizar e o desfecho pedido. Assim o
    banco não guarda nem mostra texto de ninguém, e um pedido repetido por milhões de pessoas vira uma leitura na borda.
    Fraude: limite por origem e teto por hora (worker/cotas.mjs); a mesma chave só soma o contador (n).
    ========================================================================== */
 const CHAVE = /^[0-9a-f]{32}$/, CLUBE = /^[a-z0-9-]{2,40}$/;
-const ACOES = ["largos", "infiltra", "longe", "cruza", "cabeca", "tabela", "lanca", "dribla", "lateral"];
+const ACOES = ["largos", "infiltra", "longe", "cruza", "cabeca", "tabela", "lanca", "dribla", "lateral", "toques", "saida", "pressao", "contragolpe"];
+// motor 2 (js/jogadas.js): lado pedido, bola parada e o detalhe dela, o jeito de finalizar e quem faz cada ação (posições de 0 a 10)
+const SETOR = new Set([null, "esq", "dir", "meio"]), BP = new Set([null, "escanteio", "falta", "penalti"]);
+const BPD = new Set([null, "curto", "primeiro", "segundo", "marca", "direto", "area"]);
+const FIN = new Set([null, "angulo", "cavadinha", "voleio", "cruzado", "rasteiro", "primeira", "colocado", "forte"]);
+const QUEM = ["cruza", "cabeca", "chute", "lanca", "dribla", "cobra", "tabela", "parede"];
 const DESFECHO = new Set([null, "gol", "defesa", "trave", "fora"]);
 const posicao = (x) => x === null || (Number.isInteger(x) && x >= 0 && x <= 10);
 const lista = (l, max) => Array.isArray(l) && l.length <= max && l.every((x) => Number.isInteger(x) && x >= 0 && x <= 10);
@@ -23,8 +28,12 @@ export function planoValido(p) {
   if (!["a", "b"].includes(p.lado) || !lista(p.cit, 11) || !lista(p.abertos, 2)) return null;
   if (!posicao(p.chutador ?? null) || !posicao(p.infiltrador ?? null) || !DESFECHO.has(p.pede ?? null) || typeof p.contra !== "boolean") return null;
   if (!p.a || typeof p.a !== "object" || Object.keys(p.a).some((k) => !ACOES.includes(k)) || Object.values(p.a).some((v) => typeof v !== "boolean")) return null;
+  if (!SETOR.has(p.setor ?? null) || !BP.has(p.bp ?? null) || !BPD.has(p.bpd ?? null) || !FIN.has(p.fin ?? null)) return null;
+  const quem = p.quem ?? {};
+  if (typeof quem !== "object" || Array.isArray(quem) || Object.keys(quem).some((k) => !QUEM.includes(k)) || Object.values(quem).some((x) => !Number.isInteger(x) || x < 0 || x > 10)) return null;
   return { v: p.v, lado: p.lado, cit: p.cit, abertos: p.abertos, chutador: p.chutador ?? null, infiltrador: p.infiltrador ?? null, pede: p.pede ?? null, contra: p.contra,
-    a: Object.fromEntries(ACOES.map((k) => [k, !!p.a[k]])) };
+    a: Object.fromEntries(ACOES.map((k) => [k, !!p.a[k]])), setor: p.setor ?? null, bp: p.bp ?? null, bpd: p.bpd ?? null, fin: p.fin ?? null,
+    quem: Object.fromEntries(QUEM.filter((k) => quem[k] != null).map((k) => [k, quem[k]])) };
 }
 
 export async function leJogada(env, chave) {

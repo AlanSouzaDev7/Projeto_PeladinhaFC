@@ -5,7 +5,9 @@
    Mesma linguagem das cenas da Série A (js/hero-scenes-clubes.js): céu em camadas, paralaxe, partículas e o mascote
    ou o símbolo do clube que viaja até formar o escudo. Cada clube tem a sua história, desenhada do zero em canvas:
    o Tigre do Vale no canavial, o Papo na serra das uvas, a Locomotiva da Fonte Luminosa, a Cobra Coral do Arruda...
-   O fundo é desenhado (sem foto da cidade); depois da entrada, sobra o movimento de fundo em laço contínuo.
+   Ao fundo, a FOTO DA CIDADE de cada clube (Wikimedia Commons, licença livre, crédito na faixa), nas cores do clube
+   (clube preto e branco ganha a cidade em preto e branco); o fundo desenhado fica de reserva enquanto a foto carrega.
+   Depois da entrada, sobra o movimento de fundo em laço contínuo.
    ========================================================================== */
 (() => {
   const K = window.HERO_SCENES?.kit;
@@ -13,6 +15,32 @@
   const { clamp, lerp, span, ease, rand } = K;
   const { sky, glow, starfield, stars, ridge, drawRidge, waves, shimmer, sun, bird, rooster, particles, raios, flare, nevoa, toCrest, reg, lionHead, caravel } = K.pecas;
   const TAU = Math.PI * 2;
+  /* ---------- a foto da cidade de cada clube ----------
+     Entra por cima do fundo desenhado da cena (a mesma camada das fotos da Série A: câmera se aproximando, a cidade
+     "acendendo" com a luz da cena); os personagens e os efeitos continuam por cima. luz = a cor viva do clube. */
+  const FOTOS_B = {
+    "novorizontino": {"nome":"Rio Tietê em Novo Horizonte","w960":"img/livres/cenas/margem-do-gigante-rio-tiete-em-novo-horizonte-na-da3e112c.webp","autor":"MARCO AURÉLIO ESPARZ…","licenca":"CC BY-SA 3.0","pagina":"https://commons.wikimedia.org/wiki/File:Margem_do_gigante_Rio_Tiet%C3%AA_em_Novo_Horizonte,_na_SP-333_-_panoramio.jpg","luz":"#ffd200","sombra":"#1a1500","forca":0.3},
+    "juventude": {"nome":"Caxias do Sul vista do Cristo","w960":"img/livres/cenas/vista-caxias-do-sul-a-partir-do-cristo2-dff49269.webp","autor":"Amanari","licenca":"CC BY-SA 4.0","pagina":"https://commons.wikimedia.org/wiki/File:Vista_Caxias_do_Sul,_a_partir_do_Cristo2.jpg","luz":"#00843d","sombra":"#021a0c","forca":0.36},
+    "vila-nova": {"nome":"Goiânia à noite","w960":"img/livres/cenas/goiania2006-78efc392.webp","autor":"Guilherme Morais","licenca":"CC BY 2.0","pagina":"https://commons.wikimedia.org/wiki/File:Goi%C3%A2nia2006.jpg","luz":"#d2001f","sombra":"#2a0006","forca":0.34},
+    "fortaleza": {"nome":"Praia do Mucuripe, Fortaleza","w960":"img/livres/cenas/praia-do-mucuripe-14419adb.webp","autor":"Rafael Ramos e David Andrade","licenca":"CC BY-SA 3.0","pagina":"https://commons.wikimedia.org/wiki/File:Praia_do_Mucuripe.jpg","luz":"#0b3c8c","sombra":"#050f26","forca":0.34},
+    "criciuma": {"nome":"Criciúma","w960":"img/livres/cenas/criciuma-sc-brazil-panoramio-d1fa5355.webp","autor":"Josue Marinho","licenca":"CC BY 3.0","pagina":"https://commons.wikimedia.org/wiki/File:Crici%C3%BAma,_SC,_Brazil_-_panoramio.jpg","luz":"#f6c400","sombra":"#141000","forca":0.3},
+    "atletico-go": {"nome":"Goiânia e o Zoológico","w960":"img/livres/cenas/goianiadozoo-d7fd1b39.webp","autor":"Dasneviano","licenca":"Public domain","pagina":"https://commons.wikimedia.org/wiki/File:Goianiadozoo.jpg","luz":"#c8102e","sombra":"#1c0206","forca":0.36},
+    "crb": {"nome":"Orla de Maceió","w960":"img/livres/cenas/orla-de-maceio-2023-99691fb6.webp","autor":"PrimistaWiki","licenca":"CC BY 4.0","pagina":"https://commons.wikimedia.org/wiki/File:Orla_de_Macei%C3%B3_2023.jpg","luz":"#d2001f","sombra":"#2a0006","forca":0.32},
+    "goias": {"nome":"Goiânia","w960":"img/livres/cenas/goiania-agosto-de-2019-bca9d021.webp","autor":"Boaventuravinicius","licenca":"CC BY-SA 3.0","pagina":"https://commons.wikimedia.org/wiki/File:Goi%C3%A2nia_Agosto_de_2019.jpg","luz":"#00843d","sombra":"#021a0c","forca":0.36},
+    "sport": {"nome":"Avenida Boa Viagem, Recife","w960":"img/livres/cenas/recife-inicio-da-avenida-boa-viagem-f715888e.webp","autor":"Portal da Copa/ME","licenca":"CC BY 3.0 br","pagina":"https://commons.wikimedia.org/wiki/File:Recife_-_In%C3%ADcio_da_Avenida_Boa_Viagem.jpg","luz":"#d2001f","sombra":"#140203","forca":0.36},
+    "operario-pr": {"nome":"Ponta Grossa","w960":"img/livres/cenas/ponta-grossa-brazil-5dfe17c3.webp","autor":"Jefo1234","licenca":"CC BY-SA 3.0","pagina":"https://commons.wikimedia.org/wiki/File:Ponta_Grossa,_Brazil.jpg","luz":"#8a8a8a","sombra":"#050505","forca":0.3,"mono":true},
+    "sao-bernardo": {"nome":"São Bernardo do Campo do alto","w960":"img/livres/cenas/visao-panoramica-de-sao-bernardo-do-campo-8e1b6e54.webp","autor":"Jhlimones","licenca":"CC BY-SA 4.0","pagina":"https://commons.wikimedia.org/wiki/File:Vis%C3%A3o_Panor%C3%A2mica_de_S%C3%A3o_Bernardo_do_Campo.jpg","luz":"#ffd200","sombra":"#141000","forca":0.3},
+    "botafogo-sp": {"nome":"Ribeirão Preto do alto","w960":"img/livres/cenas/ribeirao-preto-vista-da-zona-sul-ano-2026-026598a9.webp","autor":"And Ribeirão 1980","licenca":"CC0","pagina":"https://commons.wikimedia.org/wiki/File:Ribeir%C3%A3o_Preto_Vista_da_Zona_Sul_-_Ano_2026.jpg","luz":"#d2001f","sombra":"#140203","forca":0.34},
+    "athletic": {"nome":"Centro histórico de São João del-Rei","w960":"img/livres/cenas/centro-historico-sao-joao-del-rei-thais-andressa-6ff1cc79.webp","autor":"Thais Andressa","licenca":"CC BY-SA 4.0","pagina":"https://commons.wikimedia.org/wiki/File:Centro_Hist%C3%B3rico_S%C3%A3o_Jo%C3%A3o_del-Rei-Thais_Andressa_-_2019-12-18.jpg","luz":"#9a9a9a","sombra":"#050505","forca":0.3,"mono":true},
+    "cuiaba": {"nome":"Cuiabá","w960":"img/livres/cenas/cuiaba2-6d9fbf1a.webp","autor":"Mateus Hidalgo","licenca":"CC BY-SA 2.5 br","pagina":"https://commons.wikimedia.org/wiki/File:Cuiaba2.jpg","luz":"#f2c200","sombra":"#032012","forca":0.32},
+    "nautico": {"nome":"Boa Viagem, Recife","w960":"img/livres/cenas/skyline-do-bairro-boa-viagem-recife-pernambuco-b-d1e57e34.webp","autor":"Lauro Moura","licenca":"CC BY-SA 2.0","pagina":"https://commons.wikimedia.org/wiki/File:Skyline_do_Bairro_Boa_Viagem_Recife_Pernambuco_Brasil.jpg","luz":"#d2001f","sombra":"#2a0006","forca":0.34},
+    "ceara": {"nome":"Fortaleza vista do alto","w960":"img/livres/cenas/vista-de-fortaleza-2021-ffe9f9dc.webp","autor":"Esquilo","licenca":"CC BY-SA 3.0","pagina":"https://commons.wikimedia.org/wiki/File:Vista_de_Fortaleza,_2021.jpg","luz":"#7a7a7a","sombra":"#050505","forca":0.3,"mono":true},
+    "maringa": {"nome":"Maringá","w960":"img/livres/cidades/maringa-dd6720.webp","autor":"Allice Hunter","licenca":"CC BY-SA 4.0","pagina":"https://commons.wikimedia.org/wiki/File:Montagem_Maring%C3%A1.jpg","luz":"#00843d","sombra":"#050505","forca":0.34},
+    "santa-cruz": {"nome":"Zona Sul do Recife","w960":"img/livres/cenas/zona-sul-da-cidade-do-recife-pernambuco-brasil-b27c627c.webp","autor":"Luci Correia","licenca":"CC BY 2.0","pagina":"https://commons.wikimedia.org/wiki/File:Zona_Sul_da_Cidade_do_Recife,_Pernambuco,_Brasil.jpg","luz":"#d2001f","sombra":"#0b0b0b","forca":0.34},
+    "ferroviaria": {"nome":"Araraquara ao entardecer","w960":"img/livres/cenas/araraquara-on-july-2016-02-6d7af705.webp","autor":"Sturm","licenca":"CC BY-SA 4.0","pagina":"https://commons.wikimedia.org/wiki/File:Araraquara_on_July_2016_02.jpg","luz":"#9c2236","sombra":"#1c0408","forca":0.36},
+    "inter-limeira": {"nome":"Limeira","w960":"img/livres/cidades/limeira-7d28ec.webp","autor":"Nonotosko","licenca":"CC BY-SA 3.0","pagina":"https://commons.wikimedia.org/wiki/File:Mural_Limeira.png","luz":"#f39200","sombra":"#050505","forca":0.3,"mono":true},
+  };
+  if (K.cidade?.FOTOS) for (const [id, f] of Object.entries(FOTOS_B)) if (!K.cidade.FOTOS[id]) K.cidade.FOTOS[id] = { ar: 1.778, foco: [0.5, 0.5], cel: [0.5, 0.5, 1.2], ...f, w1920: f.w960 };
 
   /* ---------- personagens novos (silhuetas próprias) ---------- */
   // tigre correndo de lado: corpo, pernas em galope, cauda e listras
