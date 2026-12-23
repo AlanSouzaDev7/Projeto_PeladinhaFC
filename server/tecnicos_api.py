@@ -295,9 +295,11 @@ def atualizar(forcar=False, agora=None):
 def gravar_js(dados):
     if not dados:
         return
+    # a marca d'água de autoria (scripts/marca-dagua.py) vai junto em toda gravação, na 2ª linha (o arquivo é refeito pelo robô)
     txt = ("/* Entre Linhas · autor: Alan Evangelista De Souza Martins · A.E.S.M — técnico atual de cada clube. Monitorado pelo robô "
            "(server/tecnicos_api.py): Wikipédia como pista, confirmação pelo site oficial do clube ou por dois veículos de imprensa; "
            "saída anunciada mantém o técnico até o novo ser anunciado. Fotos livres do Commons ou do Transfermarkt. */\n"
+           "/* Marca d'água de autoria: Alan Evangelista De Souza Martins · A.E.S.M · assinatura 835350685a · Entre Linhas */\n"
            "window.TECNICOS = /*JSON*/" + json.dumps(dados, ensure_ascii=False, separators=(",", ":")) + "/*FIM*/;\n")
     open(os.path.join(P.ROOT, "js", "tecnicos.js"), "w", encoding="utf-8", newline="\n").write(txt)
     P.log("técnicos gravados em js/tecnicos.js")
