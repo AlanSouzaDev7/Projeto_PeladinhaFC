@@ -1,5 +1,5 @@
 {
- "atualizado": "2026-12-23T05:58:13-0300",
+ "atualizado": "2026-12-23T06:15:54-0300",
  "total": 1171,
  "comFoto": 1088,
  "achadasNestaRodada": 0,
@@ -158,7 +158,7 @@
    "clube": "atletico-mg",
    "id": "399720",
    "nome": "Lucas Santos",
-   "nasc": "2007-03-08",
+   "nasc": null,
    "min": 0,
    "emprestadoA": null,
    "buscas": 1,
