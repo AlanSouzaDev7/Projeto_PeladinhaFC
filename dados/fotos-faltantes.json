@@ -1,7 +1,7 @@
 {
- "atualizado": "2026-12-23T05:37:58-0300",
- "total": 1166,
- "comFoto": 1089,
+ "atualizado": "2026-12-23T05:58:13-0300",
+ "total": 1171,
+ "comFoto": 1088,
  "achadasNestaRodada": 0,
  "faltam": [
   {
@@ -126,9 +126,69 @@
   },
   {
    "clube": "atletico-mg",
+   "id": "5339137",
+   "nome": "João Pedro Dos Santos Barros",
+   "nasc": null,
+   "min": 0,
+   "emprestadoA": null,
+   "buscas": 1,
+   "resultado": "sem-ficha"
+  },
+  {
+   "clube": "atletico-mg",
+   "id": "5339139",
+   "nome": "Pedro Henrique Xavier Pinheiro",
+   "nasc": null,
+   "min": 0,
+   "emprestadoA": null,
+   "buscas": 1,
+   "resultado": "sem-ficha"
+  },
+  {
+   "clube": "atletico-mg",
    "id": "398929",
    "nome": "Eric",
    "nasc": "2006-01-08",
+   "min": 0,
+   "emprestadoA": null,
+   "buscas": 1,
+   "resultado": "sem-ficha"
+  },
+  {
+   "clube": "atletico-mg",
+   "id": "399720",
+   "nome": "Lucas Santos",
+   "nasc": "2007-03-08",
+   "min": 0,
+   "emprestadoA": null,
+   "buscas": 1,
+   "resultado": "sem-ficha"
+  },
+  {
+   "clube": "atletico-mg",
+   "id": "5339138",
+   "nome": "Adama Koné",
+   "nasc": null,
+   "min": 0,
+   "emprestadoA": null,
+   "buscas": 1,
+   "resultado": "sem-ficha"
+  },
+  {
+   "clube": "atletico-mg",
+   "id": "5339140",
+   "nome": "Luiz Henrique Bento Alves",
+   "nasc": null,
+   "min": 0,
+   "emprestadoA": null,
+   "buscas": 1,
+   "resultado": "sem-ficha"
+  },
+  {
+   "clube": "atletico-mg",
+   "id": "5339141",
+   "nome": "Jonatas José Marcinkevicius",
+   "nasc": null,
    "min": 0,
    "emprestadoA": null,
    "buscas": 1,
