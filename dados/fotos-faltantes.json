@@ -1,8 +1,8 @@
 {
- "atualizado": "2026-12-25T21:44:57-0300",
- "total": 1166,
- "comFoto": 1083,
- "achadasNestaRodada": 0,
+ "atualizado": "2026-12-25T22:05:40-0300",
+ "total": 1188,
+ "comFoto": 1103,
+ "achadasNestaRodada": 3,
  "faltam": [
   {
    "clube": "fortaleza",
@@ -442,6 +442,26 @@
    "min": 0,
    "emprestadoA": null,
    "buscas": 2,
+   "resultado": "sem-ficha"
+  },
+  {
+   "clube": "sao-paulo",
+   "id": "285004",
+   "nome": "Maílton dos Santos",
+   "nasc": "1998-05-31",
+   "min": 0,
+   "emprestadoA": null,
+   "buscas": 1,
+   "resultado": "sem-ficha"
+  },
+  {
+   "clube": "sao-paulo",
+   "id": "376669",
+   "nome": "Guilherme Batista",
+   "nasc": "2006-03-20",
+   "min": 0,
+   "emprestadoA": null,
+   "buscas": 1,
    "resultado": "sem-ficha"
   },
   {
