@@ -1,5 +1,5 @@
 {
- "atualizado": "2026-12-26T02:13:59-0300",
+ "atualizado": "2026-12-26T02:34:46-0300",
  "total": 1165,
  "comFoto": 1082,
  "achadasNestaRodada": 0,
@@ -831,7 +831,7 @@
    "nasc": null,
    "min": 0,
    "emprestadoA": null,
-   "buscas": 1,
+   "buscas": 2,
    "resultado": "sem-ficha"
   }
  ]
