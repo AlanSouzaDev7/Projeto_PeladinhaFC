@@ -1,5 +1,5 @@
 {
- "atualizado": "2026-12-26T01:11:56-0300",
+ "atualizado": "2026-12-26T01:37:25-0300",
  "total": 1165,
  "comFoto": 1082,
  "achadasNestaRodada": 0,
@@ -21,7 +21,7 @@
    "nasc": "2001-05-13",
    "min": 264,
    "emprestadoA": null,
-   "buscas": 3,
+   "buscas": 4,
    "resultado": "sem-ficha"
   },
   {
@@ -31,7 +31,7 @@
    "nasc": "2007-09-10",
    "min": 29,
    "emprestadoA": null,
-   "buscas": 3,
+   "buscas": 4,
    "resultado": "sem-ficha"
   },
   {
@@ -41,7 +41,7 @@
    "nasc": "2008-04-17",
    "min": 15,
    "emprestadoA": null,
-   "buscas": 3,
+   "buscas": 4,
    "resultado": "sem-foto"
   },
   {
@@ -501,7 +501,7 @@
    "nasc": "2007-03-27",
    "min": 0,
    "emprestadoA": null,
-   "buscas": 1,
+   "buscas": 2,
    "resultado": "sem-ficha"
   },
   {
@@ -511,7 +511,7 @@
    "nasc": "2005-09-03",
    "min": 0,
    "emprestadoA": null,
-   "buscas": 1,
+   "buscas": 2,
    "resultado": "sem-ficha"
   },
   {
@@ -521,7 +521,7 @@
    "nasc": "2006-02-21",
    "min": 0,
    "emprestadoA": null,
-   "buscas": 1,
+   "buscas": 2,
    "resultado": "sem-ficha"
   },
   {
@@ -531,7 +531,7 @@
    "nasc": "2006-02-26",
    "min": 0,
    "emprestadoA": null,
-   "buscas": 1,
+   "buscas": 2,
    "resultado": "sem-ficha"
   },
   {
@@ -541,7 +541,7 @@
    "nasc": "2007-04-14",
    "min": 0,
    "emprestadoA": null,
-   "buscas": 1,
+   "buscas": 2,
    "resultado": "sem-ficha"
   },
   {
@@ -551,7 +551,7 @@
    "nasc": null,
    "min": 0,
    "emprestadoA": null,
-   "buscas": 1,
+   "buscas": 2,
    "resultado": "sem-ficha"
   },
   {
@@ -561,7 +561,7 @@
    "nasc": "2006-02-13",
    "min": 0,
    "emprestadoA": null,
-   "buscas": 1,
+   "buscas": 2,
    "resultado": "sem-ficha"
   },
   {
@@ -571,7 +571,7 @@
    "nasc": "2006-06-16",
    "min": 0,
    "emprestadoA": null,
-   "buscas": 1,
+   "buscas": 2,
    "resultado": "sem-ficha"
   },
   {
@@ -581,7 +581,7 @@
    "nasc": "2006-03-24",
    "min": 0,
    "emprestadoA": null,
-   "buscas": 1,
+   "buscas": 2,
    "resultado": "sem-ficha"
   },
   {
