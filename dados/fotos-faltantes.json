@@ -1,7 +1,7 @@
 {
- "atualizado": "2026-12-27T02:49:58-0300",
- "total": 1164,
- "comFoto": 1081,
+ "atualizado": "2026-12-27T03:05:59-0300",
+ "total": 1168,
+ "comFoto": 1082,
  "achadasNestaRodada": 0,
  "faltam": [
   {
@@ -66,6 +66,26 @@
   },
   {
    "clube": "athletico-pr",
+   "id": "5339403",
+   "nome": "Bruno Gabriel Pereira De Souza",
+   "nasc": null,
+   "min": 0,
+   "emprestadoA": null,
+   "buscas": 1,
+   "resultado": "sem-ficha"
+  },
+  {
+   "clube": "athletico-pr",
+   "id": "5339404",
+   "nome": "Thomaz Haislan Santarosa Pereira",
+   "nasc": null,
+   "min": 0,
+   "emprestadoA": null,
+   "buscas": 1,
+   "resultado": "sem-ficha"
+  },
+  {
+   "clube": "athletico-pr",
    "id": "5337925",
    "nome": "Italo Dos Santos Laudelino",
    "nasc": null,
@@ -102,6 +122,16 @@
    "min": 0,
    "emprestadoA": null,
    "buscas": 2,
+   "resultado": "sem-ficha"
+  },
+  {
+   "clube": "athletico-pr",
+   "id": "5339405",
+   "nome": "Gabriel Fernandes Fraga",
+   "nasc": null,
+   "min": 0,
+   "emprestadoA": null,
+   "buscas": 1,
    "resultado": "sem-ficha"
   },
   {
