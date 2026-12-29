@@ -1,7 +1,7 @@
 {
- "atualizado": "2026-12-29T14:30:42-0300",
- "total": 1172,
- "comFoto": 1077,
+ "atualizado": "2026-12-29T14:46:47-0300",
+ "total": 1166,
+ "comFoto": 1070,
  "achadasNestaRodada": 0,
  "faltam": [
   {
@@ -562,6 +562,16 @@
    "min": 0,
    "emprestadoA": null,
    "buscas": 2,
+   "resultado": "sem-ficha"
+  },
+  {
+   "clube": "santos",
+   "id": "emp-joaofernandes",
+   "nome": "João Fernandes",
+   "nasc": null,
+   "min": 0,
+   "emprestadoA": "Portuguesa Santista",
+   "buscas": 1,
    "resultado": "sem-ficha"
   },
   {
