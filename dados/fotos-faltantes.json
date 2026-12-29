@@ -1,7 +1,7 @@
 {
- "atualizado": "2026-12-28T20:43:49-0300",
- "total": 1166,
- "comFoto": 1079,
+ "atualizado": "2026-12-28T21:00:20-0300",
+ "total": 1176,
+ "comFoto": 1081,
  "achadasNestaRodada": 0,
  "faltam": [
   {
@@ -225,16 +225,6 @@
    "resultado": "sem-ficha"
   },
   {
-   "clube": "bahia",
-   "id": "286201",
-   "nome": "Wagner Leonardo",
-   "nasc": null,
-   "min": 0,
-   "emprestadoA": null,
-   "buscas": 1,
-   "resultado": "sem-ficha"
-  },
-  {
    "clube": "botafogo",
    "id": "419140",
    "nome": "Kauã Serafim",
@@ -426,12 +416,102 @@
   },
   {
    "clube": "gremio",
+   "id": "422530",
+   "nome": "Vitor Wächter",
+   "nasc": "2009-01-20",
+   "min": 0,
+   "emprestadoA": null,
+   "buscas": 1,
+   "resultado": "sem-ficha"
+  },
+  {
+   "clube": "gremio",
+   "id": "5339516",
+   "nome": "Gael Cortelini Farias",
+   "nasc": null,
+   "min": 0,
+   "emprestadoA": null,
+   "buscas": 1,
+   "resultado": "sem-ficha"
+  },
+  {
+   "clube": "gremio",
    "id": "421523",
    "nome": "Vagner",
    "nasc": "2008-07-27",
    "min": 0,
    "emprestadoA": null,
    "buscas": 2,
+   "resultado": "sem-ficha"
+  },
+  {
+   "clube": "gremio",
+   "id": "422536",
+   "nome": "David Brendo",
+   "nasc": "2009-01-15",
+   "min": 0,
+   "emprestadoA": null,
+   "buscas": 1,
+   "resultado": "sem-ficha"
+  },
+  {
+   "clube": "gremio",
+   "id": "5339512",
+   "nome": "Bernardo Ferreira De Paula",
+   "nasc": null,
+   "min": 0,
+   "emprestadoA": null,
+   "buscas": 1,
+   "resultado": "sem-ficha"
+  },
+  {
+   "clube": "gremio",
+   "id": "5339514",
+   "nome": "Bernardo Matheus Tramontini",
+   "nasc": null,
+   "min": 0,
+   "emprestadoA": null,
+   "buscas": 1,
+   "resultado": "sem-ficha"
+  },
+  {
+   "clube": "gremio",
+   "id": "5339515",
+   "nome": "Athos Thawan Miranda Da Silva",
+   "nasc": null,
+   "min": 0,
+   "emprestadoA": null,
+   "buscas": 1,
+   "resultado": "sem-ficha"
+  },
+  {
+   "clube": "gremio",
+   "id": "5339510",
+   "nome": "Izaac De Castro Lobato Das Chagas",
+   "nasc": null,
+   "min": 0,
+   "emprestadoA": null,
+   "buscas": 1,
+   "resultado": "sem-ficha"
+  },
+  {
+   "clube": "gremio",
+   "id": "5339511",
+   "nome": "João Victor De Souza De Freitas",
+   "nasc": null,
+   "min": 0,
+   "emprestadoA": null,
+   "buscas": 1,
+   "resultado": "sem-ficha"
+  },
+  {
+   "clube": "gremio",
+   "id": "5339513",
+   "nome": "Santiago Lopes De Almeida Castro",
+   "nasc": null,
+   "min": 0,
+   "emprestadoA": null,
+   "buscas": 1,
    "resultado": "sem-ficha"
   },
   {
