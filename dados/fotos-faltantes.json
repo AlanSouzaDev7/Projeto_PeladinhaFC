@@ -1,7 +1,7 @@
 {
- "atualizado": "2026-12-28T21:32:03-0300",
+ "atualizado": "2026-12-28T21:49:14-0300",
  "total": 1176,
- "comFoto": 1081,
+ "comFoto": 1080,
  "achadasNestaRodada": 0,
  "faltam": [
   {
@@ -218,6 +218,16 @@
    "clube": "atletico-mg",
    "id": "5339141",
    "nome": "Jonatas José Marcinkevicius",
+   "nasc": null,
+   "min": 0,
+   "emprestadoA": null,
+   "buscas": 1,
+   "resultado": "sem-ficha"
+  },
+  {
+   "clube": "bahia",
+   "id": "286201",
+   "nome": "Wagner Leonardo",
    "nasc": null,
    "min": 0,
    "emprestadoA": null,
