@@ -1,7 +1,7 @@
 {
- "atualizado": "2026-12-30T18:15:38-0300",
- "total": 1150,
- "comFoto": 1052,
+ "atualizado": "2026-12-30T18:31:17-0300",
+ "total": 1110,
+ "comFoto": 1014,
  "achadasNestaRodada": 0,
  "faltam": [
   {
@@ -225,16 +225,6 @@
    "resultado": "sem-ficha"
   },
   {
-   "clube": "bahia",
-   "id": "286201",
-   "nome": "Wagner Leonardo",
-   "nasc": null,
-   "min": 0,
-   "emprestadoA": null,
-   "buscas": 1,
-   "resultado": "sem-ficha"
-  },
-  {
    "clube": "botafogo",
    "id": "419140",
    "nome": "Kauã Serafim",
@@ -331,16 +321,6 @@
    "nasc": null,
    "min": 0,
    "emprestadoA": "[[FK Banga Gargždai",
-   "buscas": 2,
-   "resultado": "sem-ficha"
-  },
-  {
-   "clube": "corinthians",
-   "id": "415446",
-   "nome": "Yago Veloso",
-   "nasc": "2007-02-06",
-   "min": 0,
-   "emprestadoA": null,
    "buscas": 2,
    "resultado": "sem-ficha"
   },
