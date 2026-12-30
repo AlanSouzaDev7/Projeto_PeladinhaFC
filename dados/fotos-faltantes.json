@@ -1,7 +1,7 @@
 {
- "atualizado": "2026-12-30T18:31:17-0300",
- "total": 1110,
- "comFoto": 1014,
+ "atualizado": "2026-12-30T18:46:02-0300",
+ "total": 1150,
+ "comFoto": 1053,
  "achadasNestaRodada": 0,
  "faltam": [
   {
@@ -321,6 +321,16 @@
    "nasc": null,
    "min": 0,
    "emprestadoA": "[[FK Banga Gargždai",
+   "buscas": 2,
+   "resultado": "sem-ficha"
+  },
+  {
+   "clube": "corinthians",
+   "id": "415446",
+   "nome": "Yago Veloso",
+   "nasc": "2007-02-06",
+   "min": 0,
+   "emprestadoA": null,
    "buscas": 2,
    "resultado": "sem-ficha"
   },
