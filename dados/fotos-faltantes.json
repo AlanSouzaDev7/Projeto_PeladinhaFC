@@ -1,5 +1,5 @@
 {
- "atualizado": "2026-12-30T13:20:19-0300",
+ "atualizado": "2026-12-30T13:35:42-0300",
  "total": 1161,
  "comFoto": 1064,
  "achadasNestaRodada": 0,
@@ -222,16 +222,6 @@
    "min": 0,
    "emprestadoA": null,
    "buscas": 2,
-   "resultado": "sem-ficha"
-  },
-  {
-   "clube": "bahia",
-   "id": "286201",
-   "nome": "Wagner Leonardo",
-   "nasc": null,
-   "min": 0,
-   "emprestadoA": null,
-   "buscas": 1,
    "resultado": "sem-ficha"
   },
   {
@@ -772,6 +762,16 @@
    "min": 0,
    "emprestadoA": null,
    "buscas": 2,
+   "resultado": "sem-ficha"
+  },
+  {
+   "clube": "juventude",
+   "id": "200775",
+   "nome": "Vitor Bueno",
+   "nasc": null,
+   "min": 0,
+   "emprestadoA": null,
+   "buscas": 1,
    "resultado": "sem-ficha"
   },
   {
