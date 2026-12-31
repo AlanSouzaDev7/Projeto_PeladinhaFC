@@ -1,5 +1,5 @@
 {
- "atualizado": "2026-12-31T18:46:02-0300",
+ "atualizado": "2026-12-31T19:02:31-0300",
  "total": 1150,
  "comFoto": 1052,
  "achadasNestaRodada": 0,
@@ -311,7 +311,7 @@
    "nasc": "2006-02-16",
    "min": 0,
    "emprestadoA": null,
-   "buscas": 2,
+   "buscas": 3,
    "resultado": "sem-ficha"
   },
   {
@@ -321,7 +321,7 @@
    "nasc": "2007-04-17",
    "min": 0,
    "emprestadoA": null,
-   "buscas": 2,
+   "buscas": 3,
    "resultado": "sem-ficha"
   },
   {
@@ -331,7 +331,7 @@
    "nasc": null,
    "min": 0,
    "emprestadoA": "[[FK Banga Gargždai",
-   "buscas": 2,
+   "buscas": 3,
    "resultado": "sem-ficha"
   },
   {
@@ -341,7 +341,7 @@
    "nasc": "2007-02-06",
    "min": 0,
    "emprestadoA": null,
-   "buscas": 2,
+   "buscas": 3,
    "resultado": "sem-ficha"
   },
   {
@@ -361,7 +361,7 @@
    "nasc": null,
    "min": 0,
    "emprestadoA": "Independiente Juniors",
-   "buscas": 2,
+   "buscas": 3,
    "resultado": "sem-ficha"
   },
   {
@@ -371,7 +371,7 @@
    "nasc": "1996-12-28",
    "min": 0,
    "emprestadoA": null,
-   "buscas": 2,
+   "buscas": 3,
    "resultado": "sem-ficha"
   },
   {
@@ -381,7 +381,7 @@
    "nasc": "2008-05-16",
    "min": 0,
    "emprestadoA": null,
-   "buscas": 2,
+   "buscas": 3,
    "resultado": "sem-ficha"
   },
   {
@@ -391,7 +391,7 @@
    "nasc": "2008-01-31",
    "min": 0,
    "emprestadoA": null,
-   "buscas": 2,
+   "buscas": 3,
    "resultado": "sem-ficha"
   },
   {
@@ -401,7 +401,7 @@
    "nasc": "2005-07-15",
    "min": 0,
    "emprestadoA": null,
-   "buscas": 2,
+   "buscas": 3,
    "resultado": "sem-ficha"
   },
   {
@@ -411,7 +411,7 @@
    "nasc": "2005-09-12",
    "min": 0,
    "emprestadoA": null,
-   "buscas": 2,
+   "buscas": 3,
    "resultado": "sem-ficha"
   },
   {
@@ -421,7 +421,7 @@
    "nasc": null,
    "min": 0,
    "emprestadoA": "Juazeirense",
-   "buscas": 2,
+   "buscas": 3,
    "resultado": "sem-foto"
   },
   {
@@ -451,7 +451,7 @@
    "nasc": "2008-07-27",
    "min": 0,
    "emprestadoA": null,
-   "buscas": 2,
+   "buscas": 3,
    "resultado": "sem-ficha"
   },
   {
