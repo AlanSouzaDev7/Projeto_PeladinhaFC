@@ -1,8 +1,8 @@
 {
- "atualizado": "2026-12-31T12:15:54-0300",
- "total": 1152,
- "comFoto": 1054,
- "achadasNestaRodada": 0,
+ "atualizado": "2026-12-31T12:34:52-0300",
+ "total": 1176,
+ "comFoto": 1070,
+ "achadasNestaRodada": 6,
  "faltam": [
   {
    "clube": "fortaleza",
@@ -156,6 +156,36 @@
   },
   {
    "clube": "atletico-mg",
+   "id": "398949",
+   "nome": "Estevan",
+   "nasc": "2007-07-03",
+   "min": 0,
+   "emprestadoA": null,
+   "buscas": 1,
+   "resultado": "sem-ficha"
+  },
+  {
+   "clube": "atletico-mg",
+   "id": "398932",
+   "nome": "Pedro Oliveira",
+   "nasc": "2006-04-20",
+   "min": 0,
+   "emprestadoA": null,
+   "buscas": 1,
+   "resultado": "sem-ficha"
+  },
+  {
+   "clube": "atletico-mg",
+   "id": "408978",
+   "nome": "Kawê",
+   "nasc": "2007-01-27",
+   "min": 0,
+   "emprestadoA": null,
+   "buscas": 1,
+   "resultado": "sem-ficha"
+  },
+  {
+   "clube": "atletico-mg",
    "id": "5339137",
    "nome": "João Pedro Dos Santos Barros",
    "nasc": null,
@@ -176,6 +206,16 @@
   },
   {
    "clube": "atletico-mg",
+   "id": "383040",
+   "nome": "Zé Phelipe",
+   "nasc": "2005-06-14",
+   "min": 0,
+   "emprestadoA": null,
+   "buscas": 1,
+   "resultado": "sem-foto"
+  },
+  {
+   "clube": "atletico-mg",
    "id": "398929",
    "nome": "Eric",
    "nasc": "2006-01-08",
@@ -188,7 +228,7 @@
    "clube": "atletico-mg",
    "id": "399720",
    "nome": "Lucas Santos",
-   "nasc": "2007-03-08",
+   "nasc": null,
    "min": 0,
    "emprestadoA": null,
    "buscas": 2,
@@ -216,6 +256,36 @@
   },
   {
    "clube": "atletico-mg",
+   "id": "314835",
+   "nome": "Gabriel Teixeira",
+   "nasc": "2001-04-01",
+   "min": 0,
+   "emprestadoA": null,
+   "buscas": 1,
+   "resultado": "sem-ficha"
+  },
+  {
+   "clube": "atletico-mg",
+   "id": "383035",
+   "nome": "Lucas Louback",
+   "nasc": "2006-04-13",
+   "min": 0,
+   "emprestadoA": null,
+   "buscas": 1,
+   "resultado": "sem-ficha"
+  },
+  {
+   "clube": "atletico-mg",
+   "id": "392166",
+   "nome": "Pedro Geovane Paranhos Santos",
+   "nasc": "2006-10-12",
+   "min": 0,
+   "emprestadoA": null,
+   "buscas": 0,
+   "resultado": null
+  },
+  {
+   "clube": "atletico-mg",
    "id": "5339141",
    "nome": "Jonatas José Marcinkevicius",
    "nasc": null,
@@ -223,6 +293,16 @@
    "emprestadoA": null,
    "buscas": 2,
    "resultado": "sem-ficha"
+  },
+  {
+   "clube": "atletico-mg",
+   "id": "269843",
+   "nome": "Júnior Santos",
+   "nasc": "1994-10-11",
+   "min": 0,
+   "emprestadoA": null,
+   "buscas": 0,
+   "resultado": null
   },
   {
    "clube": "botafogo",
