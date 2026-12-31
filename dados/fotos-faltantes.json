@@ -1,5 +1,5 @@
 {
- "atualizado": "2026-12-31T10:18:01-0300",
+ "atualizado": "2026-12-31T10:32:45-0300",
  "total": 1151,
  "comFoto": 1053,
  "achadasNestaRodada": 0,
@@ -225,16 +225,6 @@
    "resultado": "sem-ficha"
   },
   {
-   "clube": "bahia",
-   "id": "286201",
-   "nome": "Wagner Leonardo",
-   "nasc": null,
-   "min": 0,
-   "emprestadoA": null,
-   "buscas": 1,
-   "resultado": "sem-ficha"
-  },
-  {
    "clube": "botafogo",
    "id": "419140",
    "nome": "Kauã Serafim",
@@ -252,6 +242,16 @@
    "min": 0,
    "emprestadoA": null,
    "buscas": 2,
+   "resultado": "sem-ficha"
+  },
+  {
+   "clube": "botafogo",
+   "id": "196873",
+   "nome": "Jair",
+   "nasc": null,
+   "min": 0,
+   "emprestadoA": null,
+   "buscas": 1,
    "resultado": "sem-ficha"
   },
   {
