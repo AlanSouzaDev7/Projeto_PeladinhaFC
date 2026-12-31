@@ -1,7 +1,7 @@
 {
- "atualizado": "2026-12-31T12:50:16-0300",
+ "atualizado": "2026-12-31T13:05:10-0300",
  "total": 1152,
- "comFoto": 1053,
+ "comFoto": 1054,
  "achadasNestaRodada": 0,
  "faltam": [
   {
@@ -222,16 +222,6 @@
    "min": 0,
    "emprestadoA": null,
    "buscas": 2,
-   "resultado": "sem-ficha"
-  },
-  {
-   "clube": "bahia",
-   "id": "286201",
-   "nome": "Wagner Leonardo",
-   "nasc": null,
-   "min": 0,
-   "emprestadoA": null,
-   "buscas": 1,
    "resultado": "sem-ficha"
   },
   {
