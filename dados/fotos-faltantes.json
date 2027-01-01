@@ -1,8 +1,8 @@
 {
- "atualizado": "2026-12-31T22:57:39-0300",
- "total": 1162,
- "comFoto": 1062,
- "achadasNestaRodada": 1,
+ "atualizado": "2026-12-31T23:21:19-0300",
+ "total": 1195,
+ "comFoto": 1087,
+ "achadasNestaRodada": 4,
  "faltam": [
   {
    "clube": "fortaleza",
@@ -32,6 +32,16 @@
    "min": 29,
    "emprestadoA": null,
    "buscas": 6,
+   "resultado": "sem-ficha"
+  },
+  {
+   "clube": "bragantino",
+   "id": "381283",
+   "nome": "Filipe",
+   "nasc": "2006-02-13",
+   "min": 17,
+   "emprestadoA": null,
+   "buscas": 1,
    "resultado": "sem-ficha"
   },
   {
@@ -226,9 +236,9 @@
   },
   {
    "clube": "bahia",
-   "id": "286201",
-   "nome": "Wagner Leonardo",
-   "nasc": null,
+   "id": "314846",
+   "nome": "Kayky Chagas",
+   "nasc": "2003-06-11",
    "min": 0,
    "emprestadoA": null,
    "buscas": 1,
@@ -259,6 +269,16 @@
    "id": "196873",
    "nome": "Jair",
    "nasc": null,
+   "min": 0,
+   "emprestadoA": null,
+   "buscas": 1,
+   "resultado": "sem-ficha"
+  },
+  {
+   "clube": "bragantino",
+   "id": "266676",
+   "nome": "Luan Cândido",
+   "nasc": "2001-02-02",
    "min": 0,
    "emprestadoA": null,
    "buscas": 1,
@@ -382,6 +402,36 @@
    "min": 0,
    "emprestadoA": null,
    "buscas": 3,
+   "resultado": "sem-ficha"
+  },
+  {
+   "clube": "fluminense",
+   "id": "357480",
+   "nome": "Kayky",
+   "nasc": "2005-05-01",
+   "min": 0,
+   "emprestadoA": null,
+   "buscas": 1,
+   "resultado": "sem-ficha"
+  },
+  {
+   "clube": "fluminense",
+   "id": "382971",
+   "nome": "João Loiola",
+   "nasc": "2005-04-14",
+   "min": 0,
+   "emprestadoA": null,
+   "buscas": 2,
+   "resultado": "sem-ficha"
+  },
+  {
+   "clube": "fluminense",
+   "id": "361441",
+   "nome": "Gustavo Dohnmann",
+   "nasc": "2005-03-15",
+   "min": 0,
+   "emprestadoA": null,
+   "buscas": 2,
    "resultado": "sem-ficha"
   },
   {
@@ -583,6 +633,36 @@
    "emprestadoA": null,
    "buscas": 3,
    "resultado": "sem-ficha"
+  },
+  {
+   "clube": "santos",
+   "id": "417363",
+   "nome": "João Fernandes",
+   "nasc": "2004-05-25",
+   "min": 0,
+   "emprestadoA": null,
+   "buscas": 1,
+   "resultado": "sem-foto"
+  },
+  {
+   "clube": "santos",
+   "id": "360818",
+   "nome": "Luis Fellipe",
+   "nasc": "2003-09-09",
+   "min": 0,
+   "emprestadoA": null,
+   "buscas": 1,
+   "resultado": "sem-ficha"
+  },
+  {
+   "clube": "santos",
+   "id": "285116",
+   "nome": "Vinicius",
+   "nasc": "2001-01-30",
+   "min": 0,
+   "emprestadoA": null,
+   "buscas": 0,
+   "resultado": null
   },
   {
    "clube": "santos",
