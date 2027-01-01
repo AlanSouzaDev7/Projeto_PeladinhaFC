@@ -1,5 +1,5 @@
 {
- "atualizado": "2027-01-01T02:56:53-0300",
+ "atualizado": "2027-01-01T03:25:43-0300",
  "total": 1195,
  "comFoto": 1087,
  "achadasNestaRodada": 0,
@@ -1051,7 +1051,7 @@
    "nasc": "2008-01-18",
    "min": 0,
    "emprestadoA": null,
-   "buscas": 2,
+   "buscas": 3,
    "resultado": "sem-ficha"
   },
   {
@@ -1061,7 +1061,7 @@
    "nasc": null,
    "min": 0,
    "emprestadoA": null,
-   "buscas": 2,
+   "buscas": 3,
    "resultado": "sem-ficha"
   },
   {
@@ -1071,7 +1071,7 @@
    "nasc": null,
    "min": 0,
    "emprestadoA": null,
-   "buscas": 2,
+   "buscas": 3,
    "resultado": "sem-ficha"
   },
   {
@@ -1081,7 +1081,7 @@
    "nasc": null,
    "min": 0,
    "emprestadoA": null,
-   "buscas": 2,
+   "buscas": 3,
    "resultado": "sem-ficha"
   }
  ]
