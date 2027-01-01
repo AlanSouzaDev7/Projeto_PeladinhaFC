@@ -1,8 +1,8 @@
 {
- "atualizado": "2026-12-31T22:40:26-0300",
- "total": 1150,
- "comFoto": 1052,
- "achadasNestaRodada": 0,
+ "atualizado": "2026-12-31T22:57:39-0300",
+ "total": 1162,
+ "comFoto": 1062,
+ "achadasNestaRodada": 1,
  "faltam": [
   {
    "clube": "fortaleza",
@@ -222,6 +222,16 @@
    "min": 0,
    "emprestadoA": null,
    "buscas": 2,
+   "resultado": "sem-ficha"
+  },
+  {
+   "clube": "bahia",
+   "id": "286201",
+   "nome": "Wagner Leonardo",
+   "nasc": null,
+   "min": 0,
+   "emprestadoA": null,
+   "buscas": 1,
    "resultado": "sem-ficha"
   },
   {
@@ -581,6 +591,16 @@
    "nasc": null,
    "min": 0,
    "emprestadoA": "Portuguesa Santista",
+   "buscas": 1,
+   "resultado": "sem-ficha"
+  },
+  {
+   "clube": "vitoria",
+   "id": "251863",
+   "nome": "Willean Lepu",
+   "nasc": "1997-01-16",
+   "min": 0,
+   "emprestadoA": null,
    "buscas": 1,
    "resultado": "sem-ficha"
   },
