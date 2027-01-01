@@ -1,8 +1,8 @@
 {
- "atualizado": "2026-12-31T23:21:19-0300",
+ "atualizado": "2026-12-31T23:43:12-0300",
  "total": 1195,
  "comFoto": 1087,
- "achadasNestaRodada": 4,
+ "achadasNestaRodada": 0,
  "faltam": [
   {
    "clube": "fortaleza",
@@ -661,8 +661,8 @@
    "nasc": "2001-01-30",
    "min": 0,
    "emprestadoA": null,
-   "buscas": 0,
-   "resultado": null
+   "buscas": 1,
+   "resultado": "sem-ficha"
   },
   {
    "clube": "santos",
