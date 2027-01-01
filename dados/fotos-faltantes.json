@@ -1,7 +1,7 @@
 {
- "atualizado": "2027-01-01T17:26:47-0300",
+ "atualizado": "2027-01-01T17:43:53-0300",
  "total": 1167,
- "comFoto": 1060,
+ "comFoto": 1059,
  "achadasNestaRodada": 0,
  "faltam": [
   {
@@ -538,6 +538,16 @@
    "clube": "gremio",
    "id": "5339515",
    "nome": "Athos Thawan Miranda Da Silva",
+   "nasc": null,
+   "min": 0,
+   "emprestadoA": null,
+   "buscas": 1,
+   "resultado": "sem-ficha"
+  },
+  {
+   "clube": "gremio",
+   "id": "318130",
+   "nome": "Luis Mandaca",
    "nasc": null,
    "min": 0,
    "emprestadoA": null,
