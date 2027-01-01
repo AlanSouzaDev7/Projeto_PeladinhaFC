@@ -1,7 +1,7 @@
 {
- "atualizado": "2027-01-01T16:21:46-0300",
+ "atualizado": "2027-01-01T16:36:56-0300",
  "total": 1185,
- "comFoto": 1077,
+ "comFoto": 1076,
  "achadasNestaRodada": 0,
  "faltam": [
   {
@@ -268,6 +268,16 @@
    "clube": "botafogo",
    "id": "196873",
    "nome": "Jair",
+   "nasc": null,
+   "min": 0,
+   "emprestadoA": null,
+   "buscas": 1,
+   "resultado": "sem-ficha"
+  },
+  {
+   "clube": "botafogo",
+   "id": "269675",
+   "nome": "Ademir",
    "nasc": null,
    "min": 0,
    "emprestadoA": null,
