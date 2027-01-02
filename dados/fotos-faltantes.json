@@ -1,6 +1,6 @@
 {
- "atualizado": "2027-01-02T12:07:55-0300",
- "total": 1166,
+ "atualizado": "2027-01-02T12:21:35-0300",
+ "total": 1165,
  "comFoto": 1062,
  "achadasNestaRodada": 0,
  "faltam": [
@@ -609,16 +609,6 @@
    "id": "360818",
    "nome": "Luis Fellipe",
    "nasc": "2003-09-09",
-   "min": 0,
-   "emprestadoA": null,
-   "buscas": 1,
-   "resultado": "sem-ficha"
-  },
-  {
-   "clube": "santos",
-   "id": "285116",
-   "nome": "Vinicius",
-   "nasc": null,
    "min": 0,
    "emprestadoA": null,
    "buscas": 1,
