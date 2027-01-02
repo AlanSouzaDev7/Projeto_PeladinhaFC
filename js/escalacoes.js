@@ -1,2 +1,2 @@
 /* Entre Linhas · autor: Alan Evangelista De Souza Martins · A.E.S.M — escalação anunciada para o próximo jogo (ESPN; X e Instagram oficiais dos clubes pelas APIs oficiais, quando há chave) (gerado por: python server/placar_api.py --snapshot) */
-window.ESCALACOES = {"updated": "02/01/2027 às 01:31", "clubes": {}};
+window.ESCALACOES = {"updated": "02/01/2027 às 01:47", "clubes": {}};
