@@ -58,6 +58,12 @@ C.jogos_temporada = lambda cid, lg: (json.loads(json.dumps(jogos)), [])
 C.tabelas = lambda lg, js: []
 C.noticias = lambda nome: []
 C.escudos = lambda d: None  # sem rede: escudos do Wikidata ficam de fora do teste
+# os jogos simulados são de 2026 e o site só aceita os do ano corrente: o relógio do módulo fica em julho de 2026
+import types
+_t, _agora = C.time, 1782907200  # 01/07/2026 12:00 UTC
+C.time = types.SimpleNamespace(**{k: getattr(_t, k) for k in dir(_t) if not k.startswith("__")})
+C.time.time = lambda: _agora
+C.time.strftime = lambda f, t=None: _t.strftime(f, t or _t.gmtime(_agora))
 d = C.montar("paulistao")
 ok(d["encerrado"] and d["campeao"] and d["campeao"]["nome"] == "Beta", f"competição encerrada, campeão pela Final: {d['campeao']}")
 ok(not any(c["fase"] == "1ª fase" for c in d["chave"]), "fase de pontos corridos fora do mata-mata (cada clube joga 3 vezes nela)")

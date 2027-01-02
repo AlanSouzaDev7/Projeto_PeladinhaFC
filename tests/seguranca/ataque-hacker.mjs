@@ -8,6 +8,7 @@
    ========================================================================== */
 import { createHash, generateKeyPairSync, createSign } from "node:crypto";
 import fs from "node:fs";
+import { gunzipSync } from "node:zlib";
 import worker from "../../worker/ao-vivo.mjs";
 import { d1Simulado } from "../sim/d1.mjs";
 import { _protecao } from "../../worker/protecao.mjs";
@@ -27,7 +28,8 @@ const pede = (caminho, { metodo = "GET", corpo, cab = {} } = {}) => worker.fetch
 
 // ---------- 1) renomear 5 clubes para todo mundo com a chave do robô roubada ----------
 // (cenário: a chave vazou de um log, de uma máquina do dono ou de um segredo mal guardado)
-const copa = JSON.parse(fs.readFileSync(new URL("../../dados/competicoes/copa-do-brasil.json", import.meta.url), "utf8"));
+// a edição guardada de 2026: no começo do ano os 5 clubes ainda não entraram na copa, e não haveria nome para trocar
+const copa = JSON.parse(gunzipSync(fs.readFileSync(new URL("../../arquivo/2026/competicoes/copa-do-brasil.json.gz", import.meta.url))).toString());
 const ALVOS = { cruzeiro: "Raposa Hackeada", flamengo: "Mengo Invadido", palmeiras: "Porco Pwned", gremio: "Grêmio 0wned", corinthians: "Timão Hackeado" };
 const forjado = JSON.parse(JSON.stringify(copa), (k, v) => {
   if (v && typeof v === "object" && !Array.isArray(v) && ALVOS[v.clube]) return { ...v, nome: ALVOS[v.clube], clube: null };
