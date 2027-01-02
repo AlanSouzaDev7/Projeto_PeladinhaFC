@@ -234,7 +234,7 @@ body { font-optical-sizing: auto; font-kerning: normal; }
 .cp-jogos { gap: 2px; }
 .cp-j.cp-j2 { grid-template-columns: 58px minmax(0, 1fr) auto; grid-template-rows: auto; column-gap: 14px; row-gap: 2px; align-items: center; padding: 8px 10px; border-radius: 12px; background: transparent; border: 0; box-shadow: none; }
 .cp-j.cp-j2:hover { background: var(--surface-2); }
-.cp-j2 .cp-j-q { grid-row: 1 / span 2; display: grid; justify-items: center; align-content: center; gap: 2px; align-self: stretch; padding-right: 12px; border-right: 1px solid var(--line-soft); color: var(--text-2); text-decoration: none; font-variant-numeric: tabular-nums; }
+.cp-j2 .cp-j-q { grid-column: 1; grid-row: 1 / span 2; display: grid; justify-items: center; align-content: center; gap: 2px; align-self: stretch; padding-right: 12px; border-right: 1px solid var(--line-soft); color: var(--text-2); text-decoration: none; font-variant-numeric: tabular-nums; }
 .cp-j2 .cp-j-q b { font: 600 13px var(--font); color: var(--text); }
 .cp-j2 .cp-j-q small { font: 500 11.5px var(--font); color: var(--text-3); }
 .cp-j2 .cp-j-q .vivo { color: var(--live); }
