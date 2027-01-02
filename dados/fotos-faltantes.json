@@ -1,7 +1,7 @@
 {
- "atualizado": "2027-01-01T22:30:15-0300",
- "total": 1167,
- "comFoto": 1059,
+ "atualizado": "2027-01-01T22:46:27-0300",
+ "total": 1114,
+ "comFoto": 1007,
  "achadasNestaRodada": 0,
  "faltam": [
   {
@@ -379,16 +379,6 @@
    "id": "417547",
    "nome": "Lucas Perez",
    "nasc": "2007-03-02",
-   "min": 0,
-   "emprestadoA": null,
-   "buscas": 3,
-   "resultado": "sem-ficha"
-  },
-  {
-   "clube": "flamengo",
-   "id": "106507",
-   "nome": "Luiz Da Silva",
-   "nasc": "1996-12-28",
    "min": 0,
    "emprestadoA": null,
    "buscas": 3,
