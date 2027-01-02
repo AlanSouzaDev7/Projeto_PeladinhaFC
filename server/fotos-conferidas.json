@@ -145,6 +145,21 @@
     "nome": "Kayke Santos",
     "f": "Transfermarkt",
     "id": "1273513"
+   },
+   "5339404": {
+    "nome": "Thomaz Haislan Santarosa Pereira",
+    "f": "Clube",
+    "id": "https://atleticopr-www-static.s3.sa-east-1.amazonaws.com/wp-content/uploads/2026/02/thomaz.jpg"
+   },
+   "5337924": {
+    "nome": "Rair Barbosa Santos",
+    "f": "Clube",
+    "id": "https://atleticopr-www-static.s3.sa-east-1.amazonaws.com/wp-content/uploads/2025/05/Rair.jpg"
+   },
+   "5337925": {
+    "nome": "Italo Dos Santos Laudelino",
+    "f": "Transfermarkt",
+    "id": "1362389"
    }
   },
   "atletico-mg": {
@@ -1159,6 +1174,11 @@
     "nome": "Ygor",
     "f": "O Correio de Hoje",
     "id": "https://ocorreiodehoje.com.br/wp-content/uploads/2026/11/P08-ygor-pereira-1024x675.jpg"
+   },
+   "422536": {
+    "nome": "David Brendo",
+    "f": "Transfermarkt",
+    "id": "1497529"
    }
   },
   "internacional": {
