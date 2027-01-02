@@ -7,6 +7,7 @@
    Uso: node tests/tecnico.mjs */
 import fs from "node:fs";
 import vm from "node:vm";
+import zlib from "node:zlib";
 import { createRequire } from "node:module";
 const require = createRequire(import.meta.url);
 const T = require("../js/tecnico.js");
@@ -15,7 +16,8 @@ const PERG = require("../js/pergunte.js");
 
 let falhas = 0;
 const caso = (nome, ok, extra = "") => { console.log(`${ok ? "ok   " : "FALHA"} ${nome}${extra ? ` — ${extra}` : ""}`); if (!ok) falhas++; };
-const json = (p) => JSON.parse(fs.readFileSync(p, "utf8"));
+// a temporada conferida é a de 2026, do arquivo (arquivo/2026): os arquivos de dados/ viram a edição nova em janeiro
+const json = (p) => { const a = p.replace(/^dados\//, "arquivo/2026/") + ".gz"; return JSON.parse(fs.existsSync(a) ? zlib.gunzipSync(fs.readFileSync(a)) : fs.readFileSync(p, "utf8")); };
 const ctx = { window: {}, console }; vm.createContext(ctx);
 vm.runInContext(fs.readFileSync("js/data.js", "utf8").replace(/^const CLUBS/m, "var CLUBS"), ctx);
 const CLUBS = ctx.CLUBS, byId = Object.fromEntries(CLUBS.map((c) => [c.id, c]));
@@ -131,6 +133,27 @@ for (const id of ["cruzeiro", "flamengo", "palmeiras", "bahia"]) {
   // pergunta fora do que sabe: não inventa
   r = T.responde("Qual é a cor favorita do roupeiro?", D);
   caso("fora do alcance: diz que não sabe", !r.ok, r.texto.slice(0, 80));
+}
+/* ---------- virada do ano: a edição nova já está no site e o clube ainda não jogou nela ---------- */
+console.log("\n== virada do ano (Cruzeiro em janeiro)");
+{
+  const D = montaD("cruzeiro", TECNICOS.cruzeiro || { nome: "Técnico" });
+  const nova = (extra = {}) => ({ temporada: "2027", encerrado: false, campeao: null, faseAtual: "1ª fase", jogos: [], artilharia: [], ...extra });
+  D.comps = { "copa-do-brasil": nova(), mineiro: nova(), carioca: nova(), libertadores: json("dados/competicoes/libertadores.json") };
+  const p = (q) => T.responde(q, D, { turnos: [] }).texto;
+  const camp = p("como foi o Cruzeiro na Copa do Brasil?");
+  caso("Copa do Brasil que o clube ainda vai jogar: 'ainda não tem jogo', e não 'não disputou'", /ainda não tem jogo na Copa do Brasil de 2027/.test(camp) && !/não disputou/.test(camp), camp.slice(0, 110));
+  const art = p("quem é o artilheiro do Cruzeiro na Copa do Brasil");
+  caso("artilheiro da última edição disputada, com o ano", /Copa do Brasil de 2026/.test(art) && /\d+ gols?/.test(art), art.slice(0, 110));
+  const est = p("quem é o artilheiro do Cruzeiro no Mineiro");
+  caso("estadual que acabou de virar: não diz que ninguém marcou", /ainda não marcou no Mineiro de 2027/.test(est) && !/Ninguém/.test(est), est.slice(0, 120));
+  const fin = p("qual foi o placar da final da Copa do Brasil?");
+  caso("final que ainda não aconteceu", /ainda não foi disputada/.test(fin), fin.slice(0, 110));
+  // clube que não está na Série A da temporada: a tabela é a da Série B, com o nome dela
+  const B = { ...D, tabelaNome: "Série B de 2026", tabela: [["novorizontino", 73, 38, 21, 10, 7, 67, 30], ["cruzeiro", 65, 38, 17, 14, 7, 45, 33]] };
+  const pB = T.responde("como foi o Cruzeiro na Série B?", B, { turnos: [] }).texto;
+  caso("clube da Série B: posição e pontos na tabela dele", /[Nn]a Série B de 2026, o Cruzeiro terminou em 2º lugar, com 65 pontos/.test(pB) && !/Brasileirão/.test(pB), pB.slice(0, 110));
+  caso("estadual de outro estado continua 'não disputou'", /não disputou o Carioca/.test(p("como foi o Cruzeiro no Carioca?")));
 }
 /* ---------- competições: cada resposta conferida com uma conta à parte nos arquivos de dados ---------- */
 console.log("\n== competições (Cruzeiro)");

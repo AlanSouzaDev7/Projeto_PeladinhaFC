@@ -13,11 +13,13 @@
 import fs from "node:fs";
 import path from "node:path";
 import vm from "node:vm";
+import zlib from "node:zlib";
 import { createRequire } from "node:module";
 const require = createRequire(import.meta.url);
 const T = require(path.resolve(process.argv[2] || "js/tecnico.js"));
 const PERG = require("../js/pergunte.js");
-const J = (p) => JSON.parse(fs.readFileSync(p, "utf8"));
+// a temporada conferida é a de 2026, do arquivo (arquivo/2026): os arquivos de dados/ viram a edição nova em janeiro
+const J = (p) => { const a = p.replace(/^dados\//, "arquivo/2026/") + ".gz"; return JSON.parse(fs.existsSync(a) ? zlib.gunzipSync(fs.readFileSync(a)) : fs.readFileSync(p, "utf8")); };
 const norm = (s) => String(s).normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase();
 const ctx = { window: {}, console }; vm.createContext(ctx);
 vm.runInContext(fs.readFileSync("js/data.js", "utf8").replace(/^const CLUBS/m, "var CLUBS").replace(/^const CRESTS/m, "var CRESTS"), ctx);

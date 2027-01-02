@@ -142,7 +142,7 @@ def campo_treinador(wikitext):
     campo = re.sub(r"<ref[\s\S]*?(?:</ref>|/>)|<!--[\s\S]*?-->", "", m.group(1))
     campo = re.sub(r"\{\{[^{}]*\}\}", " ", campo).strip()
     campo = re.split(r"\s\|\s*[a-z_]+\s*=", campo)[0].strip()
-    if re.match(r"^'*\s*(vago|a definir)\b", campo, re.I) or not campo:
+    if re.match(r"^'*\s*(vago|a definir|indefinido|sem t[eé]cnico)\b", campo, re.I) or not campo:
         return {"nome": None, "vago": True}
     link = re.search(r"\[\[([^\]|]+)(?:\|([^\]]+))?\]\]", campo)
     nome = (link.group(2) or link.group(1)) if link else campo

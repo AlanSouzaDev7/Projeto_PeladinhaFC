@@ -285,7 +285,10 @@ window.DRONE = (() => {
   const CASA = { "athletico-pr": "ligga-arena", "atletico-mg": "arena-mrv", bahia: "fonte-nova", botafogo: "nilton-santos", bragantino: "nabi-abi-chedid",
     chapecoense: "arena-conda", corinthians: "neo-quimica", coritiba: "couto-pereira", cruzeiro: "mineirao", flamengo: "maracana", fluminense: "maracana",
     gremio: "arena-gremio", internacional: "beira-rio", mirassol: "maiao", palmeiras: "allianz", remo: "baenao", santos: "vila-belmiro", "sao-paulo": "morumbi",
-    vasco: "sao-januario", vitoria: "barradao" };
+    vasco: "sao-januario", vitoria: "barradao",
+    // os que subiram para 2027: a foto está no catálogo extra (js/estadios.js)
+    fortaleza: "x:estadio-governador-placido-castelo", juventude: "x:estadio-alfredo-jaconi",
+    novorizontino: "x:estadio-doutor-jorge-ismael-de-biasi", "vila-nova": "x:estadio-onesio-brasileiro-alvarenga" };
 
   // catálogo extra (js/estadios.js, gerado por scripts/estadios-commons.mjs): estádios dos jogos das outras competições,
   // pelo nome exato que a ESPN publica; a chave ganha o prefixo "x:" para não se confundir com o catálogo principal
@@ -303,7 +306,8 @@ window.DRONE = (() => {
       const m = doMundo().nomes[venue];
       return m && doMundo().est[m] ? `m:${m}` : null;   // estádio fora dos catálogos: sem tomada (não mostra outro)
     }
-    return mundo ? null : CASA[mandante] || null;
+    const casa = mundo ? null : CASA[mandante];
+    return casa && ficha(casa) ? casa : null;
   }
   const ficha = (k) => (k && k.startsWith("x:") ? extra().est[k.slice(2)] : k && k.startsWith("m:") ? doMundo().est[k.slice(2)] : EST[k]);
   const esc = (s) => (window.SEG ? window.SEG.esc(s) : String(s).replace(/[&<>"']/g, ""));

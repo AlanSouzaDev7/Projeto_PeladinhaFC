@@ -107,6 +107,21 @@ window.ESTADIOS_EXTRA = /*JSON*/{
    "aerea": false,
    "wikidata": "Q641448"
   },
+  "arena-romeirao": {
+   "ar": 1.333,
+   "nome": "Arena Romeirão",
+   "w960": "img/livres/estadios/arena-mauro-sampaio-o-romeirao-95c8db9c.webp",
+   "w1920": "img/livres/estadios/arena-mauro-sampaio-o-romeirao-95c8db9c.webp",
+   "autor": "Fllp2016",
+   "licenca": "CC BY-SA 4.0",
+   "pagina": "https://commons.wikimedia.org/wiki/File:Arena_Mauro_Sampaio,O_Romeir%C3%A3o.jpg",
+   "foco": [
+    50,
+    50
+   ],
+   "aerea": false,
+   "wikidata": "Q5402099"
+  },
   "claro-arena": {
    "ar": 1.537,
    "nome": "Claro Arena",
@@ -302,6 +317,21 @@ window.ESTADIOS_EXTRA = /*JSON*/{
    "aerea": false,
    "wikidata": "Q4755061"
   },
+  "estadio-bento-mendes-de-freitas": {
+   "ar": 1.333,
+   "nome": "Estádio Bento Mendes de Freitas",
+   "w960": "img/livres/estadios/bento-freitas-f9a674c7.webp",
+   "w1920": "img/livres/estadios/bento-freitas-f9a674c7.webp",
+   "autor": "Augustoruas",
+   "licenca": "CC BY-SA 3.0",
+   "pagina": "https://commons.wikimedia.org/wiki/File:Bento_Freitas.jpg",
+   "foco": [
+    50,
+    50
+   ],
+   "aerea": false,
+   "wikidata": "Q5401982"
+  },
   "estadio-bicentenario-de-la-florida": {
    "ar": 1.5,
    "nome": "Estadio Bicentenario de La Florida",
@@ -392,6 +422,21 @@ window.ESTADIOS_EXTRA = /*JSON*/{
    "aerea": false,
    "wikidata": "Q1159010"
   },
+  "estadio-conde-rodolfo-crespi": {
+   "ar": 1.333,
+   "nome": "Estádio Conde Rodolfo Crespi",
+   "w960": "img/livres/estadios/ju-jovem-bc7e67f9.webp",
+   "w1920": "img/livres/estadios/ju-jovem-bc7e67f9.webp",
+   "autor": "Érico Andrei (ericof)",
+   "licenca": "CC BY-SA 2.5",
+   "pagina": "https://commons.wikimedia.org/wiki/File:Ju_Jovem.JPG",
+   "foco": [
+    50,
+    50
+   ],
+   "aerea": false,
+   "wikidata": "Q5402163"
+  },
   "estadio-defensores-del-chaco": {
    "ar": 1.333,
    "nome": "Estadio Defensores del Chaco",
@@ -422,6 +467,21 @@ window.ESTADIOS_EXTRA = /*JSON*/{
    "aerea": false,
    "wikidata": "Q143064"
   },
+  "estadio-doutor-hercilio-luz": {
+   "ar": 1.333,
+   "nome": "Estádio Doutor Hercílio Luz",
+   "w960": "img/livres/estadios/estadio-doutor-hercilio-luz-2019-17f8b9ec.webp",
+   "w1920": "img/livres/estadios/estadio-doutor-hercilio-luz-2019-17f8b9ec.webp",
+   "autor": "Falecio",
+   "licenca": "CC BY 4.0",
+   "pagina": "https://commons.wikimedia.org/wiki/File:Est%C3%A1dio_Doutor_Herc%C3%ADlio_Luz_2019.jpg",
+   "foco": [
+    50,
+    50
+   ],
+   "aerea": false,
+   "wikidata": "Q10276881"
+  },
   "estadio-doutor-jorge-ismael-de-biasi": {
    "ar": 1.4,
    "nome": "Estádio Doutor Jorge Ismael de Biasi",
@@ -451,6 +511,21 @@ window.ESTADIOS_EXTRA = /*JSON*/{
    ],
    "aerea": false,
    "wikidata": "Q1343230"
+  },
+  "estadio-durival-britto-e-silva": {
+   "ar": 2.698,
+   "nome": "Estádio Durival Britto e Silva",
+   "w960": "img/livres/estadios/vila-panoramica-f5c1c6a0.webp",
+   "w1920": "img/livres/estadios/vila-panoramica-f5c1c6a0.webp",
+   "autor": "Fabiowerlang at English Wikipedia",
+   "licenca": "Public domain",
+   "pagina": "https://commons.wikimedia.org/wiki/File:Vila_panoramica.jpg",
+   "foco": [
+    50,
+    50
+   ],
+   "aerea": false,
+   "wikidata": "Q1370663"
   },
   "estadio-el-teniente": {
    "ar": 1.455,
@@ -752,6 +827,21 @@ window.ESTADIOS_EXTRA = /*JSON*/{
    "aerea": false,
    "wikidata": "Q10277090"
   },
+  "estadio-joaquim-henrique-nogueira": {
+   "ar": 3.306,
+   "nome": "Estádio Joaquim Henrique Nogueira",
+   "w960": "img/livres/estadios/alligatorsarena-2032818c.webp",
+   "w1920": "img/livres/estadios/alligatorsarena-2032818c.webp",
+   "autor": "Danielcuei",
+   "licenca": "Public domain",
+   "pagina": "https://commons.wikimedia.org/wiki/File:Alligatorsarena.JPG",
+   "foco": [
+    50,
+    50
+   ],
+   "aerea": false,
+   "wikidata": "Q4788929"
+  },
   "estadio-jorge-luis-hirschi": {
    "ar": 1.333,
    "nome": "Estadio Jorge Luis Hirschi",
@@ -916,6 +1006,21 @@ window.ESTADIOS_EXTRA = /*JSON*/{
    ],
    "aerea": false,
    "wikidata": "Q9255342"
+  },
+  "estadio-maximino-porpino-filho": {
+   "ar": 1.35,
+   "nome": "Estádio Maximino Porpino Filho",
+   "w960": "img/livres/estadios/modelao-4421c0f4.webp",
+   "w1920": "img/livres/estadios/modelao-4421c0f4.webp",
+   "autor": "Manoel jr99",
+   "licenca": "CC BY-SA 4.0",
+   "pagina": "https://commons.wikimedia.org/wiki/File:Modelao.png",
+   "foco": [
+    50,
+    50
+   ],
+   "aerea": false,
+   "wikidata": "Q9255344"
   },
   "estadio-metropolitano-roberto-melendez": {
    "ar": 1.333,
@@ -1082,6 +1187,36 @@ window.ESTADIOS_EXTRA = /*JSON*/{
    "aerea": false,
    "wikidata": "Q10276778"
   },
+  "estadio-municipal-martins-pereira": {
+   "ar": 1.333,
+   "nome": "Estádio Municipal Martins Pereira",
+   "w960": "img/livres/estadios/martins-pereira-stadium-at-night-48bef3d1.webp",
+   "w1920": "img/livres/estadios/martins-pereira-stadium-at-night-48bef3d1.webp",
+   "autor": "Nadelschwein",
+   "licenca": "CC BY 3.0",
+   "pagina": "https://commons.wikimedia.org/wiki/File:Martins_Pereira_stadium_at_night.JPG",
+   "foco": [
+    50,
+    50
+   ],
+   "aerea": false,
+   "wikidata": "Q5402085"
+  },
+  "estadio-municipal-oliverio-bazzani-filho": {
+   "ar": 1.371,
+   "nome": "Estádio Municipal Olivério Bazzani Filho",
+   "w960": "img/livres/estadios/fonte-luminosa-2011-033fb631.webp",
+   "w1920": "img/livres/estadios/fonte-luminosa-2011-033fb631.webp",
+   "autor": "- Marcos Digital",
+   "licenca": "CC BY-SA 3.0",
+   "pagina": "https://commons.wikimedia.org/wiki/File:Fonte_Luminosa_2011.jpg",
+   "foco": [
+    50,
+    50
+   ],
+   "aerea": false,
+   "wikidata": "Q5402040"
+  },
   "estadio-municipal-parque-do-sabia": {
    "ar": 1.333,
    "nome": "Estádio Municipal Parque do Sabiá",
@@ -1096,6 +1231,21 @@ window.ESTADIOS_EXTRA = /*JSON*/{
    ],
    "aerea": false,
    "wikidata": "Q1370705"
+  },
+  "estadio-municipal-prefeito-dilzon-luiz-de-melo": {
+   "ar": 1.333,
+   "nome": "Estádio Municipal Prefeito Dilzon Luiz de Melo",
+   "w960": "img/livres/estadios/boa-ec-melao-ce85176f.webp",
+   "w1920": "img/livres/estadios/boa-ec-melao-ce85176f.webp",
+   "autor": "Oluap2512",
+   "licenca": "CC BY-SA 3.0",
+   "pagina": "https://commons.wikimedia.org/wiki/File:Boa_Ec_Mel%C3%A3o.jpg",
+   "foco": [
+    50,
+    50
+   ],
+   "aerea": false,
+   "wikidata": "Q6814167"
   },
   "estadio-municipal-romelio-martinez": {
    "ar": 1.333,
@@ -1457,6 +1607,21 @@ window.ESTADIOS_EXTRA = /*JSON*/{
    "aerea": false,
    "wikidata": "Q1369320"
   },
+  "estadio-salvador-venancio-da-costa": {
+   "ar": 1.778,
+   "nome": "Estádio Salvador Venâncio da Costa",
+   "w960": "img/livres/estadios/salvador-costa1-e19585f0.webp",
+   "w1920": "img/livres/estadios/salvador-costa1-e19585f0.webp",
+   "autor": "Luizengmec",
+   "licenca": "CC BY-SA 4.0",
+   "pagina": "https://commons.wikimedia.org/wiki/File:Salvador_Costa1.jpg",
+   "foco": [
+    50,
+    50
+   ],
+   "aerea": false,
+   "wikidata": "Q9255536"
+  },
   "estadio-santa-cruz": {
    "ar": 1.778,
    "nome": "Estádio Santa Cruz",
@@ -1532,6 +1697,21 @@ window.ESTADIOS_EXTRA = /*JSON*/{
    "aerea": false,
    "wikidata": "Q21044371"
   },
+  "parque-esportivo-montanha-dos-vinhedos": {
+   "ar": 1.333,
+   "nome": "Parque Esportivo Montanha dos Vinhedos",
+   "w960": "img/livres/estadios/parque-esportivo-montanha-dos-vinhedos-2a59a2fc.webp",
+   "w1920": "img/livres/estadios/parque-esportivo-montanha-dos-vinhedos-2a59a2fc.webp",
+   "autor": "BGImages",
+   "licenca": "CC BY-SA 4.0",
+   "pagina": "https://commons.wikimedia.org/wiki/File:Parque_Esportivo_Montanha_dos_Vinhedos.jpg",
+   "foco": [
+    50,
+    50
+   ],
+   "aerea": false,
+   "wikidata": "Q5402152"
+  },
   "polideportivo-de-pueblo-nuevo": {
    "ar": 1.333,
    "nome": "Polideportivo de Pueblo Nuevo",
@@ -1593,7 +1773,6 @@ window.ESTADIOS_EXTRA = /*JSON*/{
   "Arena Pantanal": "arena-pantanal",
   "Atanasio Girardot": "unidad-deportiva-atanasio-girardot",
   "Bezerrão": "estadio-walmir-campelo-bezerra",
-  "Castelão (São Luis)": "estadio-governador-placido-castelo",
   "Ciudad de Lanús": "estadio-ciudad-de-lanus-nestor-diaz-perez",
   "Ciudad de Vicente López": "estadio-ciudad-de-vicente-lopez",
   "Defensores del Chaco": "estadio-defensores-del-chaco",
@@ -1604,19 +1783,24 @@ window.ESTADIOS_EXTRA = /*JSON*/{
   "Estadio Banco Guayaquil": "estadio-banco-guayaquil",
   "Estadio Banco Pichincha": "estadio-monumental-isidro-romero-carbo",
   "Estadio Bellavista": "estadio-bellavista",
+  "Estádio Bento Freitas": "estadio-bento-mendes-de-freitas",
   "Estádio Brinco de Ouro da Princesa": "estadio-brinco-de-ouro-da-princesa",
   "Estadio Campeón del Siglo": "estadio-campeon-del-siglo",
   "Estádio Castor Cifuentes": "estadio-municipal-castor-cifuentes",
   "Estadio Centenario": "estadio-centenario",
+  "Estádio Conde Rodolfo Crespi": "estadio-conde-rodolfo-crespi",
   "Estádio da Ressacada": "estadio-aderbal-ramos-da-silva",
   "Estádio da Serrinha": "estadio-haile-pinheiro",
   "Estádio do Café": "estadio-do-cafe",
   "Estádio do Canindé": "estadio-doutor-oswaldo-teixeira-duarte",
   "Estádio dos Aflitos": "estadio-eladio-de-barros-carvalho",
   "Estadio dos Eucaliptos": "estadio-ildo-meneghetti",
+  "Estadio Doutor Hercilio Luz": "estadio-doutor-hercilio-luz",
   "Estádio Dr. Jorge Ismael de Biasi": "estadio-doutor-jorge-ismael-de-biasi",
+  "Estádio Durival de Britto e Silva": "estadio-durival-britto-e-silva",
   "Estadio El Teniente": "estadio-el-teniente",
   "Estadio Estadual Lourival Baptista": "estadio-estadual-lourival-baptista",
+  "Estádio Fonte Luminosa": "estadio-municipal-oliverio-bazzani-filho",
   "Estadio Francisco Sánchez Rumoroso": "estadio-francisco-sanchez-rumoroso",
   "Estádio Francisco Stédile (Centenário)": "estadio-francisco-stedile",
   "Estádio Governador Antônio Mariz": "estadio-municipal-governador-antonio-mariz",
@@ -1625,6 +1809,7 @@ window.ESTADIOS_EXTRA = /*JSON*/{
   "Estadio Inca Garcilaso de la Vega": "estadio-inca-garcilaso-de-la-vega",
   "Estádio Italo Mário Limongi": "estadio-italo-mario-limongi",
   "Estádio Jânio Moraes": "estadio-janio-moraes",
+  "Estádio Joaquim Henrique Nogueira": "estadio-joaquim-henrique-nogueira",
   "Estadio Jorge Luis Hirschi": "estadio-jorge-luis-hirschi",
   "Estádio José Mammoud Abbas": "estadio-jose-mammoud-abbas",
   "Estádio Leônidas Sodré de Castro": "estadio-leonidas-sodre-de-castro",
@@ -1632,12 +1817,16 @@ window.ESTADIOS_EXTRA = /*JSON*/{
   "Estádio Luso Brasileiro": "estadio-luso-brasileiro",
   "Estadio Manuel Murillo Toro": "estadio-manuel-murillo-toro",
   "Estadio Más Monumental": "estadio-monumental-river-plate",
+  "Estádio Mauro Sampaio": "arena-romeirao",
+  "Estádio Maximino Porpino Filho": "estadio-maximino-porpino-filho",
   "Estadio Miguel Grau del Callao": "estadio-miguel-grau-callao",
   "Estadio Misael Delgado": "polideportivo-misael-delgado",
   "Estádio Moça Bonita": "estadio-proletario-guilherme-da-silveira",
   "Estadio Monumental de Lima": "estadio-monumental-peru",
   "Estadio Municipal de La Cisterna": "estadio-municipal-de-la-cisterna",
   "Estadio Municipal de La Florida": "estadio-bicentenario-de-la-florida",
+  "Estádio Municipal Dr. Mário Martins Pereira": "estadio-municipal-martins-pereira",
+  "Estádio Municipal Prefeito Dilzon Luiz de Melo": "estadio-municipal-prefeito-dilzon-luiz-de-melo",
   "Estadio Nacional de Lima": "estadio-nacional-del-peru",
   "Estadio Nacional Julio Martínez Prádanos": "estadio-nacional-julio-martinez-pradanos",
   "Estadio Nemesio Camacho El Campín": "estadio-nemesio-camacho-el-campin",
@@ -1657,6 +1846,7 @@ window.ESTADIOS_EXTRA = /*JSON*/{
   "Estádio Regional Willie Davids": "estadio-regional-willie-davids",
   "Estádio Rei Pelé": "estadio-rei-pele",
   "Estádio Roberto Santos (Pituaçu)": "estadio-roberto-santos",
+  "Estádio Salvador Venâncio da Costa": "estadio-salvador-venancio-da-costa",
   "Estadio San Carlos de Apoquindo": "claro-arena",
   "Estádio Santa Cruz": "estadio-santa-cruz",
   "Estádio Serra Dourada": "estadio-serra-dourada",
@@ -1676,6 +1866,7 @@ window.ESTADIOS_EXTRA = /*JSON*/{
   "Malvinas Argentinas (Mendoza)": "estadio-malvinas-argentinas",
   "Metropolitano Roberto Meléndez": "estadio-metropolitano-roberto-melendez",
   "Moisés Lucarelli": "estadio-moises-lucarelli",
+  "Montanha dos Vinhedos": "parque-esportivo-montanha-dos-vinhedos",
   "Monumental de Victoria (José Dellagiovanna)": "estadio-jose-dellagiovanna",
   "Municipal Villa Ingenio": "estadio-municipal-de-el-alto",
   "Orlando Scarpelli": "estadio-orlando-scarpelli",
@@ -1696,28 +1887,40 @@ window.ESTADIOS_EXTRA = /*JSON*/{
   "Banco del Austro Alejandro Serrano Aguil": 1796613792185,
   "Canarinho": 1796648303274,
   "Centro de Treinamento Joao Saldanha": 1796613973249,
+  "Diego Armando Maradona": 1796648444803,
   "Estádio 19 de Outubro": 1796611263064,
   "Estádio Adauto Moraes": 1796646867801,
   "Estádio Aniceto Moscoso": 1796612110198,
   "Estadio Antonio Magalhães Rossel": 1796611404569,
   "Estádio Arthur Tavares Melo": 1796648192128,
+  "Estádio Augustinho Pires de Lima": 1798856844779,
   "Estádio Benito Agnelo Castellano": 1796612464938,
+  "Estádio Claúdio Moacyr de Azevedo": 1798855928797,
+  "Estádio Distrital do Jardim Inamar": 1798855565536,
   "Estádio do Vale": 1796612640409,
   "Estádio Elcyr Resende de Mendonca": 1796611937524,
   "Estádio Eurico Gaspar Dutra": 1796614264676,
   "Estádio Joaquim Portugal": 1796610211173,
   "Estádio Jonas Duarte": 1796646978848,
   "Estádio Leôncio de Souza Miranda": 1796648407882,
+  "Estadio Luiz Benedito": 1798856065995,
   "Estadio Manische": 1796647944416,
   "Estádio Municipal Cicero de Souza Marques": 1796610862836,
   "Estádio Municipal Irmão Gino Maria Rossi": 1796613007144,
   "Estádio Municipal João Saldanha": 1796614083524,
+  "Estádio Municipal José Ângelo Cassol": 1798856597806,
+  "Estádio Municipal José de Abreu Bianco": 1798856951558,
+  "Estádio Municipal Juca Sampaio": 1798856176057,
+  "Estádio Municipal Orfelino Martins Valente": 1798856672819,
+  "Estádio Municipal Passo Das Emas": 1798857093777,
+  "Estádio Municipal Waldomiro Borges": 1798856350934,
   "Estadio Río Parapití": 1796614444805,
+  "Estádio Vermelhão da Serra": 1798855744150,
   "Estadio VGD": 1796610679515,
   "Estadio Víctor Agustín Ugarte": 1796647762522,
   "Fumeirão": 1796647156907,
   "Municipal Carlos Zamith": 1796647407446,
-  "Diego Armando Maradona": 1796648444803
+  "Estádio José Candido dos Santos": 1798850000000
  },
  "recusados": {
   "Q82709": "Estádio Diego Armando Maradona de Nápoles (Itália), não o do Argentinos Juniors"

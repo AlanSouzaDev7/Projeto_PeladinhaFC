@@ -32,12 +32,22 @@ COMPETICOES = {
     "gauchao": {"lg": "bra.camp.gaucho", "nome": "Gauchão", "tipo": "estadual", "uf": "RS"},
     # Brasileirão Séries B, C e D (a Série A tem o site principal). B: ESPN, com placar ao vivo; C e D: a ESPN não tem
     # 2026, então classificação, participantes e artilharia vêm da Wikipédia e os jogos da API-Football (se houver chave)
-    "serie-b": {"lg": "bra.2", "nome": "Série B", "tipo": "liga", "zonas": [[1, 4, "acesso", "Acesso à Série A"], [17, 20, "queda", "Rebaixamento à Série C"]]},
+    "serie-b": {"lg": "bra.2", "nome": "Série B", "tipo": "liga",
+                # desde 2026: 1º e 2º sobem direto, 3º ao 6º disputam as outras duas vagas em playoffs (regulamento da CBF)
+                "zonas": [[1, 2, "acesso", "Acesso à Série A"], [3, 6, "pre", "Playoffs do acesso"], [17, 20, "queda", "Rebaixamento à Série C"]]},
     "serie-c": {"lg": "bra.3", "nome": "Série C", "tipo": "liga", "wiki": "Campeonato Brasileiro de Futebol de {ano} - Série C", "af": 75,
                 "zonas": [[1, 8, "acesso", "2ª fase (briga pelo acesso)"], [19, 20, "queda", "Rebaixamento à Série D"]]},
     "serie-d": {"lg": "bra.4", "nome": "Série D", "tipo": "liga", "wiki": "Campeonato Brasileiro de Futebol de {ano} - Série D", "af": 76,
                 "zonas": [[1, 4, "acesso", "Mata-mata (2ª fase)"]]},
 }
+# zonas que mudam com o número de clubes: a Série C passa de 20 para 24 em 2027 (CBF, 09/10/2026), ainda com 2 rebaixados
+ZONAS_ANO = {("serie-c", "2027"): [[1, 8, "acesso", "2ª fase (briga pelo acesso)"], [23, 24, "queda", "Rebaixamento à Série D"]]}
+
+
+def zonas_de(cid, ano):
+    return ZONAS_ANO.get((cid, str(ano))) or COMPETICOES[cid].get("zonas")
+
+
 SERIES = ("serie-b", "serie-c", "serie-d")
 SB = "https://site.api.espn.com/apis/site/v2/sports/soccer"
 ST = "https://site.web.api.espn.com/apis/v2/sports/soccer"
@@ -538,7 +548,7 @@ def montar_wiki(cid):
     campeao = {"id": tid(fim["campeao"]), "clube": None, "nome": fim["campeao"], "logo": None, "fonte": fim["fonte"], "url": fim["url"], "data": fim["data"], "detalhe": fim["detalhe"]} if fim else None
     return {"id": cid, "nome": c["nome"], "tipo": c["tipo"], "uf": None, "lg": c["lg"], "temporada": ano, "updated": time.strftime("%d/%m/%Y às %H:%M"),
             "fases": fases, "faseAtual": "Encerrado" if fim else (fases[-1]["rotulo"] if fases else None), "encerrado": bool(fim), "campeao": campeao, "jogos": jogos, "grupos": grupos,
-            "chave": chave(jogos, fases) if jogos else [], "geral": geral, "artilharia": artilheiros, "participantes": participantes, "zonas": c.get("zonas"),
+            "chave": chave(jogos, fases) if jogos else [], "geral": geral, "artilharia": artilheiros, "participantes": participantes, "zonas": zonas_de(cid, ano),
             "noticias": noticias(f"Brasileirão {c['nome']}"), "aoVivo": bool(jogos),
             "fonte": "Wikipédia (classificação, participantes e artilharia; CC BY-SA 4.0)" + (" · API-Football (jogos)" if jogos else ""),
             "fonteUrl": fonte.get("url")}
@@ -696,7 +706,7 @@ def montar_espn(cid):
         for g in grupos:
             g["nome"] = "Classificação"
         ch = []
-    return {"id": cid, "nome": c["nome"], "tipo": c["tipo"], "uf": c.get("uf"), "lg": c["lg"], "temporada": time.strftime("%Y"), "zonas": c.get("zonas"), "aoVivo": True,
+    return {"id": cid, "nome": c["nome"], "tipo": c["tipo"], "uf": c.get("uf"), "lg": c["lg"], "temporada": time.strftime("%Y"), "zonas": zonas_de(cid, ano), "aoVivo": True,
             "updated": time.strftime("%d/%m/%Y às %H:%M"), "fases": fases, "faseAtual": "Encerrado" if encerrado else fase_atual(fases, jogos),
             "encerrado": encerrado, "campeao": campeao, "jogos": jogos, "grupos": grupos, "chave": ch, "geral": geral, "artilharia": artilharia(jogos),
             "noticias": noticias({"libertadores": "Libertadores", "sul-americana": "Sul-Americana", "copa-do-brasil": "Copa do Brasil", "serie-b": "Brasileirão Série B"}.get(cid, c["nome"])),

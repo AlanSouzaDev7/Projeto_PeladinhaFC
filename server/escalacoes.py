@@ -30,6 +30,9 @@ PERFIS = {
     "internacional": ("SCInternacional", "scinternacional"), "mirassol": ("MirassolFC", "mirassolfc"), "palmeiras": ("Palmeiras", "palmeiras"),
     "remo": ("ClubeDoRemo", "clubedoremo"), "santos": ("SantosFC", "santosfc"), "sao-paulo": ("SaoPauloFC", "saopaulofc"),
     "vasco": ("VascodaGama", "vascodagama"), "vitoria": ("ECVitoria", "ecvitoria"),
+    # os que subiram para 2027: perfis ligados no site oficial de cada um (conferidos em 01/01/2027)
+    "fortaleza": ("FortalezaEC", "fortalezaec"), "novorizontino": ("Oficial_Tigre", "oficialnovorizontino"), "vila-nova": ("vilanovafc", "vilanovafc"),
+    "juventude": (None, "ecjuventude"),  # o site do clube não liga nenhum perfil do X
 }
 TERMOS = re.compile(r"escala[cç][aã]o|escalad[oa]s?|\btime (para|de hoje)|\bonze\b|titulares|vamos com|relacionados", re.I)
 

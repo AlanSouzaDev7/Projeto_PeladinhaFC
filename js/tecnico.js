@@ -161,17 +161,20 @@
   function golsNaComp(D, comp) {
     const E = D.estat; if (!E) return null;
     const i = (c) => E.campos.indexOf(c), jogos = new Set(), lista = [];
+    // em janeiro as súmulas têm duas edições do mesmo campeonato (o estadual novo e o do ano passado): vale a mais recente
+    const anoDe = (r) => String(r[i("date")] || "").slice(0, 4);
+    const ano = Object.values(E.jogadores).flatMap((p) => p.jogos || []).filter((r) => r[i("min")] > 0 && mesmaComp(r[i("comp")], comp)).map(anoDe).sort().at(-1) || null;
     for (const [pid, p] of Object.entries(E.jogadores)) {
-      const ls = (p.jogos || []).filter((r) => r[i("min")] > 0 && mesmaComp(r[i("comp")], comp));
+      const ls = (p.jogos || []).filter((r) => r[i("min")] > 0 && mesmaComp(r[i("comp")], comp) && anoDe(r) === ano);
       ls.forEach((r) => jogos.add(String(r[i("eid")])));
       if (ls.length) lista.push({ id: pid, nome: p.n, g: ls.reduce((s, r) => s + (+r[i("g")] || 0), 0), jogos: ls.length });
     }
-    const art = (D.comps?.[COMP_ARQ[comp]]?.artilharia || []).filter((b) => b.clube === D.clube.id);
+    const arq = D.comps?.[COMP_ARQ[comp]], art = (ano && arq?.temporada && String(arq.temporada) !== ano ? [] : arq?.artilharia || []).filter((b) => b.clube === D.clube.id);
     for (const b of art) {
       const x = lista.find((a) => a.id === String(b.atleta)) || lista.find((a) => norm(a.nome).trim() === norm(b.nome).trim());
       if (x) x.g = Math.max(x.g, +b.gols || 0); else lista.push({ id: String(b.atleta), nome: b.nome, g: +b.gols || 0, jogos: +b.jogos || 0 });
     }
-    return { lista, jogos: jogos.size || (art.length ? Math.max(...art.map((b) => +b.jogos || 0)) : 0) };
+    return { lista, ano, jogos: jogos.size || (art.length ? Math.max(...art.map((b) => +b.jogos || 0)) : 0) };
   }
   function golsPor(D, comp) {
     const E = D.estat; if (!E) return null;
@@ -192,6 +195,7 @@
     res.lista.sort((a, b) => b.g - a.g || a.jogos - b.jogos);
     return res;
   }
+  const EST_ARQ = new Set(["paulistao", "carioca", "mineiro", "gauchao"]); // estadual é de um estado só: quem não está nele não entra
   // jogos do clube numa competição (arquivo da competição): campanha, fase, eliminação
   function jogosNaComp(D, comp) {
     const d = D.comps?.[COMP_ARQ[comp]]; if (!d) return null;
@@ -202,6 +206,8 @@
     const C = D.clube, x = jogosNaComp(D, comp);
     if (!x) return null;
     const { d, js } = x, ano = d.temporada || "";
+    // edição em andamento (a Copa do Brasil começa sem os grandes): ainda não jogou não é o mesmo que não disputou
+    if (!js.length && !d.encerrado && !EST_ARQ.has(COMP_ARQ[comp])) return { jogou: false, longo: `O ${C.name} ainda não tem jogo ${naComp(comp)}${ano ? ` de ${ano}` : ""}.${d.faseAtual ? ` A competição está ${/^(oitavas|quartas)/i.test(d.faseAtual) ? "nas" : "na"} ${String(d.faseAtual).toLowerCase()}.` : ""}` };
     if (!js.length) return { jogou: false, longo: `O ${C.name} não disputou ${/^(Libertadores|Copa do Brasil|Sul-Americana)$/.test(comp) ? "a" : "o"} ${comp}${ano ? ` em ${ano}` : ""}.` };
     const fim = js.filter((j) => j.estado === "post");
     let v = 0, e = 0, dd = 0, gp = 0, gc = 0;
@@ -356,23 +362,25 @@
     // posição, pontos, quanto faltou: Brasileirão
     // melhor/pior ataque e defesa do Brasileirão (comparado com a tabela)
     const atq = /(melhor|pior) ataque|ataque mais/.test(t), dfs = /(melhor|pior) defesa|defesa menos/.test(t);
-    if ((atq || dfs) && (!comp || comp === "Brasileirão") && D.tabela?.length) {
+    // a tabela é a da divisão do clube: Brasileirão (Série A) ou, para quem não está nela, a Série B (D.tabelaNome)
+    const daL = D.tabelaNome ? `da ${D.tabelaNome}` : "do Brasileirão", naL = D.tabelaNome ? `Na ${D.tabelaNome}` : "No Brasileirão";
+    if ((atq || dfs) && (!comp || comp === "Brasileirão") && (D.tabela || []).some((r) => r[0] === C.id)) {
       const T = D.tabela, pior = /pior/.test(t), idx = atq ? 6 : 7;
       const ord = [...T].sort((a, b) => (atq !== pior ? b[idx] - a[idx] : a[idx] - b[idx]));
       const pos = ord.findIndex((r) => r[0] === C.id) + 1, eu = T.find((r) => r[0] === C.id), top = ord[0];
       const oQue = `${pior ? "pior" : "melhor"} ${atq ? "ataque" : "defesa"}`, n = (r) => `${r[idx]} gols ${atq ? "marcados" : "sofridos"}`;
-      return { texto: pos === 1 ? `Sim! O ${C.name} ${eu[2] >= 38 ? "teve" : "tem"} ${atq ? "o" : "a"} ${oQue} do Brasileirão: ${n(eu)}.` : `Não: o ${C.name} ${eu[2] >= 38 ? "terminou" : "está"} com ${atq ? "o" : "a"} ${pos}${atq ? "º" : "ª"} ${oQue} (${n(eu)}). ${atq ? "O" : "A"} ${oQue} é do ${D.nomeDe?.(top[0]) || top[0]}, com ${n(top)}.` };
+      return { texto: pos === 1 ? `Sim! O ${C.name} ${eu[2] >= 38 ? "teve" : "tem"} ${atq ? "o" : "a"} ${oQue} ${daL}: ${n(eu)}.` : `Não: o ${C.name} ${eu[2] >= 38 ? "terminou" : "está"} com ${atq ? "o" : "a"} ${pos}${atq ? "º" : "ª"} ${oQue} (${n(eu)}). ${atq ? "O" : "A"} ${oQue} é do ${D.nomeDe?.(top[0]) || top[0]}, com ${n(top)}.` };
     }
     if (/posica|coloca|lugar|terminou|ficou em|pontos|faltar|tabela|foi (bem|mal)|caiu|rebaixad|z-?4/.test(t) && (!comp || comp === "Brasileirão")) {
       // pontos em casa / fora: raio-x do Brasileirão
-      if (casa != null && D.raiox?.[casa ? "casa" : "fora"]) { const x = D.raiox[casa ? "casa" : "fora"]; return { texto: `No Brasileirão, o ${C.name} fez ${pl(x.pts, "ponto", "pontos")} ${casa ? "em casa" : "fora de casa"}, em ${pl(x.j, "jogo", "jogos")} (${num(x.aprov, 1)}% de aproveitamento).` }; }
+      if (casa != null && D.raiox?.[casa ? "casa" : "fora"]) { const x = D.raiox[casa ? "casa" : "fora"]; return { texto: `${naL}, o ${C.name} fez ${pl(x.pts, "ponto", "pontos")} ${casa ? "em casa" : "fora de casa"}, em ${pl(x.j, "jogo", "jogos")} (${num(x.aprov, 1)}% de aproveitamento).` }; }
       const L = linhaTabela(D);
       if (!L) return null;
       const lider = L.lider, dif = lider[1] - L.p;
       const fim = L.j >= 38;
       const queda = L.total >= 20 && L.pos > L.total - 4;
       const zona = /caiu|rebaixad|z-?4/.test(t) ? (queda ? `Sim: ${fim ? "terminou" : "está"} no Z-4. ` : `Não: ${fim ? "terminou" : "está"} fora do Z-4. `) : "";
-      return { semEnfeite: !!zona, texto: `${zona}No Brasileirão, o ${C.name} ${fim ? "terminou" : "está"} em ${L.pos}º lugar, com ${L.p} pontos (${L.v} vitórias, ${L.e} empates e ${L.d} derrotas; saldo ${L.gp - L.gc > 0 ? "+" : ""}${L.gp - L.gc}).${L.pos === 1 ? " Primeiro lugar!" : ` ${fim ? "Ficou" : "Está"} a ${pl(dif, "ponto", "pontos")} do líder, ${D.nomeDe?.(lider[0]) || lider[0]}.`}`, links: [["Ver a tabela", "#/tabela"]] };
+      return { semEnfeite: !!zona, texto: `${zona}${naL}, o ${C.name} ${fim ? "terminou" : "está"} em ${L.pos}º lugar, com ${L.p} pontos (${L.v} vitórias, ${L.e} empates e ${L.d} derrotas; saldo ${L.gp - L.gc > 0 ? "+" : ""}${L.gp - L.gc}).${L.pos === 1 ? " Primeiro lugar!" : ` ${fim ? "Ficou" : "Está"} a ${pl(dif, "ponto", "pontos")} do líder, ${D.nomeDe?.(lider[0]) || lider[0]}.`}`, links: [["Ver a tabela", D.tabelaNome ? "#/copa/serie-b/classificacao" : "#/tabela"]] };
     }
     // gols por faixa de minutos (raio-x do Brasileirão)
     if (/ultimos 15|fim do jogo|fim dos jogos|final dos jogos|reta final|final do jogo|depois dos 75|acrescimos|primeiro tempo|segundo tempo|faixa|comeco dos jogos|inicio dos jogos|comeco do jogo|primeiros minutos|primeiros 15/.test(t) && D.raiox?.faixas) {
@@ -535,6 +543,7 @@
         out.push(`${comp}${rot === "final" ? "" : ` (${rot})`} em ${dm(j.data)}: ${C.name} ${eu.gols} x ${ele.gols} ${ele.nome}${eu.pen != null ? `, ${eu.pen} x ${ele.pen} nos pênaltis` : ""}${gols.length ? ` — gols de ${lista(gols)}` : eu.gols > 0 ? " (a súmula dessa partida não traz quem marcou)" : ""}`);
       }
     }
+    if (!out.length && so && so !== TODAS && D.comps?.[COMP_ARQ[so]] && !D.comps[COMP_ARQ[so]].encerrado) return { texto: `A final ${daComp(so)}${D.comps[COMP_ARQ[so]].temporada ? ` de ${D.comps[COMP_ARQ[so]].temporada}` : ""} ainda não foi disputada.` };
     if (!out.length) return { texto: so && so !== TODAS ? `O ${C.name} não chegou à final ${daComp(so)} nesta temporada.` : `O ${C.name} não disputou finais nesta temporada nas competições que o site acompanha (${Object.keys(COMP_ARQ).join(", ")}).` };
     if (jog) return { semEnfeite: true, texto: marcou.length ? `Sim! ${jog.nome} marcou ${lista(marcou)}.` : `Não: ${jog.nome} não marcou nas finais do ${C.name} na temporada (${out.length === 1 ? out[0] : `${pl(out.length, "final", "finais")}`}).`, jogador: { id: jog.id, nome: jog.nome } };
     return { texto: `${out.length === 1 ? "A final" : "As finais"} do ${C.name} na temporada: ${out.join("; ")}.` };
@@ -780,6 +789,8 @@
       const RES = /\b(vitorias?|derrotas?|empates?|aproveitamento|saldo|em casa|fora de casa|mandante|visitante|goleada|sequencia|invict\w*|posicao|colocacao|lugar|terminou|ficou em|pontos|faltaram|faltou|casa ou fora|reta final|primeiro tempo|segundo tempo)\b|ultima vitoria|ultima derrota|ultimo empate|ultimos (\d+ )?(jogos|resultados|partidas)|ultimos 15|fim do jogo|depois dos 75|quantos jogos (o time |o clube |a equipe |o \w+ )?(fez|jogou|disputou|teve)|(jogou|fez|disputou) quantas (partidas|jogos)|quantas partidas|jogos na temporada|comeco dos jogos|inicio dos jogos|primeiros minutos|(melhor|pior) (ataque|defesa)|\b(empatou|perdeu|ganhou|venceu) (muito|pouco|mais|menos|quantas|quantos)\b|foi (bem|mal)|\b(caiu|rebaixad\w*|z-?4)\b|sem (vencer|ganhar)|jejum|maior placar|aplicou|acrescimos|gols (o time |o clube |a equipe |o \w+ )?(fez|marcou|sofreu|levou|tomou)|gols (sofridos|marcados)|sofreu quantos|levou quantos/;
       const doTime = /\b(time|clube|equipe)\b/.test(t) || t.includes(` ${norm(C.name).trim()} `) || (C.nick && t.includes(` ${norm(C.nick).trim()} `));
       const outra = INTENCOES.find(([, re]) => re.test(t))?.[0];
+      // "como foi na Série B?": a campanha na tabela da divisão dele
+      if (D.tabelaNome && /\bserie b\b|segundona|segunda divisao/.test(t) && !jog1 && !/artilheir|goleador/.test(t)) { const r = respostaResultados(D, RES.test(t) ? t : `${t} posicao`, null); if (r) return ok("resultados", r); }
       if (RES.test(t) && (!jog1 || doTime) && !["campanha", "titulos", "pdf", "ultimo-jogo", "ultima-escalacao", "tecnico", "historia"].includes(outra)) {
         const r = respostaResultados(D, t, compPre);
         if (r) return ok("resultados", r, { comp: compPre });
@@ -1019,16 +1030,20 @@
       const C = D.clube;
       if (comp && comp !== "Brasileirão" && comp !== "estadual") {
         const x = comp !== TODAS ? jogosNaComp(D, comp) : null;
-        if (x && !x.js.length) return { texto: campanhaTexto(D, comp).longo };
         const G = golsPor(D, comp);
-        const ondeTxt = comp === TODAS ? "na temporada, somando todas as competições" : naComp(comp);
+        if (x && !x.js.length && !(G?.jogos && !x.d.encerrado)) return { texto: campanhaTexto(D, comp).longo };
+        // a edição nova ainda não teve jogo do clube: a resposta é a da última que ele disputou, com o ano
+        const passada = x && G?.ano && x.d.temporada && String(x.d.temporada) !== G.ano ? ` de ${G.ano}` : "";
+        const ondeTxt = comp === TODAS ? "na temporada, somando todas as competições" : `${naComp(comp)}${passada}`;
+        // as súmulas dos estaduais vêm sem os gols e a artilharia da edição passada já saiu do arquivo: não dá para dizer quem marcou
+        if (passada && EST_ARQ.has(COMP_ARQ[comp])) return { texto: `O ${C.name} ainda não marcou ${naComp(comp)} de ${x.d.temporada}, e da edição de ${G.ano} as súmulas não trazem quem fez os gols, então prefiro não chutar.` };
         if (G && G.jogos) {
           const marc = G.lista.filter((a) => a.g > 0);
           if (!marc.length) return { texto: `Ninguém do ${C.name} marcou ${ondeTxt} (${pl(G.jogos, "jogo", "jogos")} nas súmulas).` };
           const [a, ...resto] = marc, empate = resto.filter((b) => b.g === a.g);
           const topo = empate.length ? `${lista([a, ...empate].map((b) => b.nome))}, com ${pl(a.g, "gol", "gols")} cada` : `${a.nome}, com ${pl(a.g, "gol", "gols")} em ${pl(a.jogos, "jogo", "jogos")}`;
           const depois = resto.filter((b) => b.g < a.g).slice(0, 2);
-          const total = x ? campanhaTexto(D, comp) : null;
+          const total = x && !passada ? campanhaTexto(D, comp) : null;
           // próximas perguntas naturais: as outras competições e a campanha nesta
           const outras = ["Libertadores", "Copa do Brasil", "Brasileirão"].filter((k) => k !== comp).slice(0, 2).map((k) => `E ${naComp(k)}?`);
           const sugestoesExtra = [...(comp !== TODAS && COMP_ARQ[comp] ? [`Como foi o ${C.name} ${naComp(comp)}?`] : []), ...outras];
@@ -1142,8 +1157,15 @@
     const estat = jog?.jogadores ? { campos: jog.campos, jogadores: jog.jogadores } : null;
     if (estat) for (const [pid, p] of Object.entries(estat.jogadores)) if (!vistos.has(pid)) { vistos.add(pid); elenco.push({ id: pid, nome: p.n }); }
     const tecnico = tecnicoDe(id);
+    // quem não está na Série A da temporada (os que sobem, até a virada; os que caíram, depois dela): tabela da Série B
+    let tabela = liveData?.standings || [], tabelaNome = null;
+    if (!fora && !tabela.some((r) => r[0] === id)) {
+      const B = window.COMPETICOES?.["serie-b"] || await carrega("competicoes/serie-b"), linhas = (B?.grupos?.length === 1 ? B.grupos[0].linhas : B?.geral) || [];
+      const idDe = (r) => r.clube || window.CLUBES_ACESSO?.deTime(r)?.id || r.nome;
+      if (linhas.some((r) => idDe(r) === id)) { tabela = linhas.map((r) => [idDe(r), r.p, r.j, r.v, r.e, r.d, r.gp, r.gc]); tabelaNome = `Série B de ${B.temporada}`; }
+    }
     return { clube: { ...c, id, name: c.name, serieA, fora, rivalNome: rival?.name, motto: window.SCENES?.motto?.(id) || null }, tecnico, perfil: perfilDe(jogos, tecnico, elenco), jogos, elenco, artilheiros: artC, titulos, pergunte, estat,
-      resultados: clubForm?.clubs?.[id]?.all || [], tabela: liveData?.standings || [], raiox: raioX?.clubs?.[id] || null,
+      resultados: clubForm?.clubs?.[id]?.all || [], tabela, tabelaNome, raiox: raioX?.clubs?.[id] || null,
       artilheirosBR: window.PLAYER_STATS?.artilheiros || [], nomeDe: (x) => clubeDe(x)?.name || x, dm: dmTodos?.clubs?.[id] || null,
       api: apiAssistente(id) };
   }

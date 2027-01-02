@@ -88,10 +88,12 @@
       .sort((a, b) => (b.date || "").localeCompare(a.date || "") || b.rodada - a.rodada);
   }
   const linkJogo = (D, j, c) => { const m = D.jogos.find((x) => x.id === j.rota || (j.id && String(x.espn) === String(j.id))); return m ? ["Ver o jogo", `#/partida/${m.id}`] : [`Partidas do ${c.abbr}`, `#/clube/${c.id}/partidas`]; };
+  // clube com página no site que não está na Série A da temporada (os que sobem ou caíram)
+  const foraDaA = (c) => resposta(`${c.name} não está na tabela da Série A desta temporada.`, [[`Página do ${c.abbr || c.name}`, `#/clube/${c.id}`], ["Série B", "#/copa/serie-b"]]);
   const R = {
     posicao(D, [c]) {
       const tab = D.tabela.slice().sort(ordemTabela), i = tab.findIndex((r) => r.id === c.id), r = tab[i];
-      if (!r) return null;
+      if (!r) return tab.length ? foraDaA(c) : null;
       const lider = tab[0], dist = lider.p - r.p;
       return resposta(`${c.name} está em ${i + 1}º lugar, com ${r.p} pontos em ${r.j} jogos (${r.v} vitórias, ${r.e} empates e ${r.d} derrotas).${i === 0 ? " É o líder." : ` Está a ${dist} ponto${dist === 1 ? "" : "s"} do líder, ${D.nome(lider.id)}.`}`, [["Ver a tabela", "#/tabela"], [`Página do ${c.abbr}`, `#/clube/${c.id}`]]);
     },
@@ -106,6 +108,7 @@
     },
     z4(D, cs) {
       const tab = D.tabela.slice().sort(ordemTabela), z = tab.slice(-4), n = tab.length;
+      if (cs.length && !tab.some((r) => r.id === cs[0].id)) return foraDaA(cs[0]);
       if (cs.length) { const i = tab.findIndex((r) => r.id === cs[0].id); const dentro = i >= n - 4; const corte = tab[n - 5]; return resposta(`${cs[0].name} está em ${i + 1}º, ${dentro ? `dentro do Z4, a ${corte.p - tab[i].p} ponto(s) de sair` : `fora do Z4, ${tab[i].p - tab[n - 4].p} ponto(s) acima da zona`}.`, [["Ver a tabela", "#/tabela"], ["Chances na previsão", "#/previsao"]]); }
       return resposta(`Hoje no Z4: ${z.map((r) => `${D.nome(r.id)} (${r.p})`).join(", ")}. O primeiro fora da zona é o ${D.nome(tab[n - 5].id)}, com ${tab[n - 5].p}.`, [["Ver a tabela", "#/tabela"], ["Chances na previsão", "#/previsao"]]);
     },

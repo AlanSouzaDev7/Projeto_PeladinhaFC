@@ -108,8 +108,9 @@ async function artigo(x) {
   return null;
 }
 /* o item precisa ser um estádio E ter o nome do jogo no nome ou num apelido (sem isso, "Estádio da Serrinha" virava a foto
-   do Serra Dourada, outro estádio da mesma cidade) */
-const PARADA = new Set(["estadio", "stadium", "arena", "municipal", "olimpico", "nacional", "club", "clube", "the", "del", "das", "dos", "presidente", "doutor"]);
+   do Serra Dourada, outro estádio da mesma cidade). Título e prenome comum não contam: por "José", o José Cândido dos
+   Santos (Naviraí) virava o Bruno José Daniel (Santo André) */
+const PARADA = new Set(["estadio", "stadium", "arena", "municipal", "olimpico", "nacional", "club", "clube", "the", "del", "das", "dos", "presidente", "doutor", "prefeito", "governador", "jose", "joao", "antonio", "francisco"]);
 const norm = (s) => String(s || "").normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase();
 const fichas = (s) => norm(s).split(/[^a-z0-9]+/).filter((t) => t.length > 2 && !PARADA.has(t));
 async function escolhe(x, ids, langs) {

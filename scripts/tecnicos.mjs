@@ -91,7 +91,7 @@ async function processa(c) {
   const m = /\|\s*(treinador|técnico|tecnico)\s*=\s*([^\n]*)/i.exec(wt);
   if (!m) return null;
   const campo = limpa(m[2]).replace(/\{\{[^{}]*\}\}/g, " ").split(/\s\|\s*[a-z_]+\s*=/i)[0].trim();
-  if (/^'*\s*(vago|a definir)\b/i.test(campo)) return { nome: null, vago: true, fonte: `https://pt.wikipedia.org/wiki/${encodeURIComponent(artigo.replace(/ /g, "_"))}`, lido: new Date().toISOString().slice(0, 10) };
+  if (/^'*\s*(vago|a definir|indefinido|sem t[eé]cnico)\b/i.test(campo)) return { nome: null, vago: true, fonte: `https://pt.wikipedia.org/wiki/${encodeURIComponent(artigo.replace(/ /g, "_"))}`, lido: new Date().toISOString().slice(0, 10) };
   const link = /\[\[([^\]|]+)(?:\|([^\]]+))?\]\]/.exec(campo);
   const nome = (link ? link[2] || link[1] : campo.replace(/\{\{[^}]*\}\}/g, "")).replace(/\s*\(.*?\)\s*/g, " ").replace(/['[\]]/g, "").trim();
   if (!nome || nome.length < 3 || /interino|a definir/i.test(nome) && !link) return null;

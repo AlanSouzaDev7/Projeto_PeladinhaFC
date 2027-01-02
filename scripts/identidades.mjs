@@ -110,8 +110,12 @@ function nomesDe(e) {
   for (const l of ["pt", "es", "en"]) for (const a of e?.aliases?.[l] || []) out.push(a.value);
   return out;
 }
+// verbetes errados achados na conferência à mão de 01/01/2027 (id na ESPN:verbete): o Tigre argentino não é o Tigres do México,
+// o Paraná Clube (1989) não é o Pinheiros que o formou e a Decisão Goiana (Goiana) estava com a cidade de Bonito
+const RECUSADOS = new Set(["7767:Q849823", "3453:Q1274277", "18425:Q2714209", "132492:Q10372660"]);
 function confere(x, e) {
-  if (!e) return 0;
+  if (!e || RECUSADOS.has(`${x.id}:${e.id}`)) return 0;
+  if (/^(campeonato|copa|ta[cç]a|liga|torneio) /i.test(rotulo(e))) return 0; // "Rondoniense" não é o Campeonato Rondoniense
   const tipos = vals(e, "P31").map(qid);
   const desc = semAc(e.descriptions?.pt?.value || e.descriptions?.es?.value || e.descriptions?.en?.value || "").toLowerCase();
   const eClube = tipos.some((t) => CLUBE.has(t)) || /futebol|football|futbol|soccer/.test(desc);

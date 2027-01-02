@@ -66,7 +66,8 @@
   const ligaDe = (id) => byId[id]?.liga || null;
   const tabelaDe = (id) => (ligaDe(id) ? window.CLUBES_LIGAS?.tabela(ligaDe(id), id) || [] : naSerieA(id) ? state.standings : tabelaB());
   const rowOf = (id) => state.standings.find((r) => r.id === id) || (ligaDe(id) ? tabelaDe(id) : tabelaB()).find((r) => r.id === id) || { id, ...VAZIA };
-  const vagaB = (p) => (p <= 4 ? "Acesso à Série A" : p >= 17 ? "Rebaixamento à Série C" : "Meio da tabela");
+  // Série B desde 2026: 1º e 2º sobem direto; do 3º ao 6º, playoffs pelas outras duas vagas (regulamento da CBF)
+  const vagaB = (p) => (p <= 2 ? "Acesso à Série A" : p <= 6 ? "Playoffs do acesso" : p >= 17 ? "Rebaixamento à Série C" : "Meio da tabela");
   /* próximo jogo: o da rodada atual, se ainda não foi disputado; senão o que a CBF indica */
   // próximo adversário: o primeiro jogo do clube ainda não encerrado, em qualquer rodada (inclusive adiados).
   // Assim que o jogo da rodada termina, a tabela já mostra o adversário seguinte; com a bola rolando, o de agora.
@@ -185,7 +186,7 @@
 
   function standingsTable(rows, highlight = null, compact = false) {
     const hs = (t) => `<th class="hide-sm">${t}</th>`;
-    const daB = rows.some((r) => r.id === highlight && !naSerieA(r.id)), Z = daB ? { zona: (p) => (p <= 4 ? "lib" : p >= 17 ? "z4" : ""), nome: vagaB } : rows.some((r) => !naSerieA(r.id)) ? null : vagasDe(rows), // tabela da temporada seguinte: as vagas extras de 2026 não valem
+    const daB = rows.some((r) => r.id === highlight && !naSerieA(r.id)), Z = daB ? { zona: (p) => (p <= 2 ? "lib" : p <= 6 ? "pre" : p >= 17 ? "z4" : ""), nome: vagaB } : rows.some((r) => !naSerieA(r.id)) ? null : vagasDe(rows), // tabela da temporada seguinte: as vagas extras de 2026 não valem
       condAberta = new Map((Z?.cond || []).filter((c) => c.estado === "aberta").map((c) => [c.clube, c]));
     return `<table class="table">
       <thead><tr><th>#</th><th>Clube</th><th>P</th><th>J</th>${compact ? "" : ["V", "E", "D", "GP", "GC"].map(hs).join("")}<th>SG</th>${compact ? "" : ["%", "CA", "CV", "Próx."].map(hs).join("")}</tr></thead>
@@ -989,7 +990,7 @@
     const max = rows[0].p;
     const Y = (p) => pt + (1 - p / max) * (h - pt - pb);
     // linha da zona de Libertadores pelas vagas reais (js/vagas.js: G-7 com o Palmeiras campeão da Libertadores)
-    const nL = daB ? 4 : Math.min(rows.length, vagasDe(rows)?.nLib || 4), lib = rows[nL - 1];
+    const nL = daB ? 6 : Math.min(rows.length, vagasDe(rows)?.nLib || 4), lib = rows[nL - 1];
     return `<svg class="chart pts-chart" viewBox="0 0 ${w} ${h}" preserveAspectRatio="none">
       <line x1="0" x2="${w}" y1="${Y(lib.p)}" y2="${Y(lib.p)}" stroke="#1f6feb" stroke-dasharray="4 4"/>
       <line x1="0" x2="${w}" y1="${Y(rows[16].p)}" y2="${Y(rows[16].p)}" stroke="#ff4d5e" stroke-dasharray="4 4"/>

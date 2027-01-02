@@ -20,7 +20,7 @@
       como: ["47 clubes da América do Sul. As três fases preliminares são mata-mata em ida e volta.", "32 clubes na fase de grupos: 8 grupos de 4, todos contra todos em ida e volta. Os 2 primeiros avançam; o 3º vai para os playoffs da Sul-Americana.",
         "Das oitavas à semifinal, mata-mata em ida e volta. Empate no placar somado vai para os pênaltis (o gol fora de casa não desempata).", "Final em jogo único, em estádio escolhido antes do torneio."] },
     "sul-americana": { nome: "Sul-Americana", longo: "Copa Sul-Americana", lema: "O caminho do continente", cores: ["#2f7bdc", "#071a3a", "#7fd3ff"], tipo: "copa", lg: "conmebol.sudamericana",
-      como: ["A 1ª fase é em jogo único, entre clubes do mesmo país.", "Fase de grupos: 8 grupos de 4, ida e volta. O 1º vai direto às oitavas; o 2º joga os playoffs contra um 3º colocado da Libertadores.",
+      como: ["A 1ª fase é em jogo único, entre clubes do mesmo país. Brasileiros e argentinos entram direto na fase de grupos.", "Fase de grupos: 8 grupos de 4, ida e volta. O 1º vai direto às oitavas; o 2º joga os playoffs contra um 3º colocado da Libertadores.",
         "Playoffs, oitavas, quartas e semifinal em ida e volta; empate no placar somado vai para os pênaltis.", "Final em jogo único, em estádio escolhido antes do torneio."] },
     "copa-do-brasil": { nome: "Copa do Brasil", longo: "Copa do Brasil", lema: "Mata-mata do primeiro ao último jogo", cores: ["#13a551", "#0a2a5e", "#ffd23f"], tipo: "mata", lg: "bra.copa_do_brazil", como: null },
     paulistao: { nome: "Paulistão", longo: "Campeonato Paulista", lema: "O estadual de São Paulo", cores: ["#d6202f", "#111111", "#ffffff"], tipo: "estadual", uf: "SP", lg: "bra.camp.paulista" },
@@ -29,11 +29,13 @@
     gauchao: { nome: "Gauchão", longo: "Campeonato Gaúcho", lema: "O estadual do Rio Grande do Sul", cores: ["#1e9e4a", "#d62828", "#f4c430"], tipo: "estadual", uf: "RS", lg: "bra.camp.gaucho" },
     // Brasileirão: a Série A é o site principal; B, C e D usam esta página, com a identidade do Brasileirão em outro tom
     "serie-b": { nome: "Série B", longo: "Brasileirão Série B", lema: "20 clubes, 38 rodadas, 4 vagas na elite", cores: ["#2f6fe4", "#0a1a3f", "#ffd23f"], tipo: "liga", serie: "B", lg: "bra.2",
-      como: ["20 clubes em pontos corridos, todos contra todos em turno e returno: 38 rodadas.", "Os 4 primeiros sobem para a Série A do ano seguinte.", "Os 4 últimos caem para a Série C.", "Desempate: vitórias, saldo de gols, gols pró, confronto direto, cartões vermelhos e amarelos."] },
+      como: ["20 clubes em pontos corridos, todos contra todos em turno e returno: 38 rodadas.", "O 1º e o 2º sobem direto para a Série A. Do 3º ao 6º, playoffs em ida e volta (3º x 6º e 4º x 5º): os dois vencedores também sobem.", "Os 4 últimos caem para a Série C.", "Desempate: vitórias, saldo de gols, gols pró, confronto direto, cartões vermelhos e amarelos."] },
     "serie-c": { nome: "Série C", longo: "Brasileirão Série C", lema: "Do pontos corridos ao quadrangular do acesso", cores: ["#12a37a", "#062a22", "#c8f169"], tipo: "liga", serie: "C", lg: "bra.3",
+      // 2027 é a transição da CBF: 24 clubes (serão 28 a partir de 2028), no mesmo formato
+      comoDesde: { ano: 2027, como: ["1ª fase: 24 clubes em turno único, 23 rodadas.", "Os 8 primeiros vão à 2ª fase: dois grupos de 4, ida e volta. Os 2 primeiros de cada grupo sobem para a Série B.", "Os líderes dos grupos fazem a final, em ida e volta.", "Os 2 últimos da 1ª fase caem para a Série D."] },
       como: ["1ª fase: 20 clubes em turno único, 19 rodadas.", "Os 8 primeiros vão à 2ª fase: dois grupos de 4, ida e volta. Os 2 primeiros de cada grupo sobem para a Série B.", "Os líderes dos grupos fazem a final, em ida e volta.", "Os 2 últimos da 1ª fase caem para a Série D."] },
-    "serie-d": { nome: "Série D", longo: "Brasileirão Série D", lema: "96 clubes de todo o país atrás de 4 vagas", cores: ["#d9472b", "#2a0d08", "#ffb547"], tipo: "liga", serie: "D", lg: "bra.4",
-      como: ["1ª fase: 96 clubes em 16 grupos de 6, divididos por região, em ida e volta.", "Os 4 primeiros de cada grupo seguem para o mata-mata (ida e volta) até a final.", "Os 4 semifinalistas sobem para a Série C."] },
+    "serie-d": { nome: "Série D", longo: "Brasileirão Série D", lema: "96 clubes de todo o país atrás de 6 vagas", cores: ["#d9472b", "#2a0d08", "#ffb547"], tipo: "liga", serie: "D", lg: "bra.4",
+      como: ["1ª fase: 96 clubes em 16 grupos de 6, divididos por região, em ida e volta.", "Os 4 primeiros de cada grupo seguem para o mata-mata (ida e volta) até a final.", "Os 4 semifinalistas sobem para a Série C. Os 4 eliminados nas quartas disputam mais 2 vagas em playoffs, em ida e volta."] },
     ...(window.MUNDO?.C || {}), // ligas de fora do Brasil (js/mundo.js), só as ligadas em js/config.js
   };
   const mundo = (id) => !!C[id]?.mundo;
@@ -41,7 +43,12 @@
   const temporada = (D) => esc(D?.temporada || "");
   const SERIES = ["serie-b", "serie-c", "serie-d"];
   const ESTADUAIS = ["paulistao", "carioca", "mineiro", "gauchao"];
-  // identidade do Brasileirão 2026 (Série A): verde-bandeira, amarelo-ouro e azul-marinho
+  // ano da edição que está no site: o dos dados dela (em janeiro os estaduais já são os novos e a Libertadores ainda é a
+  // que terminou). Antes de os dados chegarem, o do calendário; carrega() acerta
+  const anoDe = (id) => String(dadosDe(id)?.temporada || (ESTADUAIS.includes(id) || id === "copa-do-brasil" ? new Date(Date.now() - 3 * 3600e3).getUTCFullYear() : window.PD.ano()));
+  const spanAno = (id) => `<span data-cp-ano="${id}">${esc(anoDe(id))}</span>`;
+  const acertaAno = (id) => document.querySelectorAll(`[data-cp-ano="${id}"]`).forEach((el) => { el.textContent = anoDe(id); });
+  // identidade do Brasileirão (Série A): verde-bandeira, amarelo-ouro e azul-marinho
   const BRASILEIRAO = { nome: "Brasileirão", cores: ["#00a859", "#062a1a", "#ffd200"] };
   const familia = (id) => (id === "mundo" && window.MUNDO?.ids.length ? "mundo" : id === "estaduais" ? "estaduais" : SERIES.includes(id) ? "brasileirao" : C[id] ? id : "brasileirao");
 
@@ -95,12 +102,12 @@
     const f = familia(id), c = C[id], [e1, e2, e3] = corFaixa(id);
     const serie = c?.serie || (f === "brasileirao" ? "A" : null);
     const nome = f === "brasileirao" ? "Brasileirão" : id === "estaduais" ? "Estaduais" : c?.tipo === "estadual" ? c.nome : c?.longo || "";
-    const sub = f === "brasileirao" ? `Série ${serie} · ${window.PD.ano()}` : opts.sub || (c?.mundo ? c.paisNome : c?.tipo === "estadual" ? `${c.longo} · 2026` : "Temporada 2026");
+    const sub = f === "brasileirao" ? `Série ${serie} · ${C[id] ? spanAno(id) : window.PD.ano()}` : opts.sub ? esc(opts.sub) : c?.mundo ? esc(c.paisNome) : c?.tipo === "estadual" ? `${esc(c.longo)} · ${spanAno(id)}` : c ? `Temporada ${spanAno(id)}` : "";
     const series = c?.mundo ? MUNDO.divisoes(id) : f === "brasileirao" ? `<nav class="cpx-series" aria-label="Séries do Brasileirão">${["A", "B", "C", "D"].map((x) => `<a href="${SERIE_HREF[x]}" class="${x === serie ? "on" : ""}"${x === serie ? ' aria-current="page"' : ""}>Série ${x}</a>`).join("")}</nav>` : "";
     return `<section class="cpx-faixa cpx-${c?.mundo ? "mundo" : f === "brasileirao" ? `bra serie-${serie.toLowerCase()}` : f}${c?.uf ? ` uf-${c.uf.toLowerCase()}` : ""}" style="--e1:${e1};--e2:${e2};--e3:${e3}" data-cpx-faixa="${id}">
       <div class="cpx-campo" aria-hidden="true"><i></i><i></i><i></i></div>
       ${c?.mundo && !window.TACAS?.tem(id) ? `<span class="cpx-emb">${emblema(id, 84)}</span>` : c?.mundo ? `<button type="button" class="cpx-emb" data-taca="${esc(id)}" data-nome="${esc(c.longo)}" aria-label="Ver a taça em 3D" aria-haspopup="dialog">${emblema(id, 84)}<span class="taca-3d" aria-hidden="true">3D</span></button>` : `<button type="button" class="cpx-emb" data-taca="${C[id] || id === "estaduais" ? id : "brasileirao"}" data-nome="${esc(c?.longo || (id === "estaduais" ? "Estaduais" : "Brasileirão Série A"))}" aria-label="Ver a taça em 3D" aria-haspopup="dialog">${emblema(id, 84)}<span class="taca-3d" aria-hidden="true">3D</span></button>`}
-      <div class="cpx-txt"><small data-cp-eyebrow>${esc(sub)}</small><h1>${esc(nome)}</h1>${opts.lema !== false && c?.lema ? `<p class="cp-lema">${esc(c.lema)}</p>` : ""}${c?.mundo ? MUNDO.botaoInicial(id) : ""}</div>
+      <div class="cpx-txt"><small data-cp-eyebrow>${sub}</small><h1>${esc(nome)}</h1>${opts.lema !== false && c?.lema ? `<p class="cp-lema">${esc(c.lema)}</p>` : ""}${c?.mundo ? MUNDO.botaoInicial(id) : ""}</div>
       <div class="cpx-lado"><div class="cp-topo-fase" data-cp-fase>${opts.fase || ""}</div>${series}</div>
     </section>`;
   }
@@ -121,7 +128,7 @@
     if (reduzido() || id === "mundo") return;
     const f = ESTADUAIS.includes(id) || SERIES.includes(id) ? id : familia(id), c = C[id], [e1, e2, e3] = corFaixa(id);
     const nome = f === "brasileirao" ? "Brasileirão" : id === "estaduais" ? "Estaduais" : c?.tipo === "estadual" ? c.nome : c?.nome || "";
-    const sub = f === "brasileirao" ? `Série A · ${window.PD.ano()}` : SERIES.includes(id) ? `${c.longo.replace("Brasileirão ", "")} · 2026` : c?.lema || "Temporada 2026";
+    const sub = f === "brasileirao" ? `Série A · ${window.PD.ano()}` : SERIES.includes(id) ? `${esc(c.longo.replace("Brasileirão ", ""))} · ${spanAno(id)}` : esc(c?.lema || "");
     document.querySelector(".cpx-intro")?.remove();
     // abertura completa em TODA troca de competição (antes, da 2ª vez na visita ela vinha curta, sem a taça girando,
     // e parecia que a animação tinha falhado ao voltar para uma competição já aberta)
@@ -131,7 +138,7 @@
     el.setAttribute("aria-hidden", "true");
     el.style.cssText = `--e1:${e1};--e2:${e2};--e3:${e3}`;
     el.innerHTML = `<div class="cpx-i-fundo"></div><div class="cpx-i-faixas"><i></i><i></i><i></i></div>
-      <div class="cpx-i-centro"><div class="cpx-i-emb">${emblema(id, 120)}</div><div class="cpx-i-nome"><b>${esc(nome)}</b><small>${esc(sub)}</small></div></div>`;
+      <div class="cpx-i-centro"><div class="cpx-i-emb">${emblema(id, 120)}</div><div class="cpx-i-nome"><b>${esc(nome)}</b><small>${sub}</small></div></div>`;
     document.body.appendChild(el);
     const taca = C[id] || id === "estaduais" ? id : "brasileirao";
     if (!curta) requestAnimationFrame(() => window.TACAS?.gira(el.querySelector(".cpx-i-emb"), taca, { dura: 1150 })); // a taça entra girando
@@ -158,13 +165,15 @@
     if (!C[id]) return Promise.resolve(null);
     if (dadosDe(id)) return Promise.resolve(dadosDe(id));
     if (prom[id]) return prom[id];
-    return (prom[id] = (async () => {
+    prom[id] = (async () => {
       if (mundo(id)) { const [d] = await Promise.all([DADOS.carrega(`ligas/${id}`), DADOS.carrega("ligas/clubes").catch(() => null)]); if (!d) delete prom[id]; return d || null; }
       if (window.PD?.LIVE) {
         try { const r = await fetch(`/api/competicao/${id}`, { cache: "no-store" }); if (r.ok) { const d = await SEG.json(r); (window.COMPETICOES = window.COMPETICOES || {})[id] = d; return d; } } catch { /* arquivo */ }
       }
       return (await DADOS.carrega(`competicoes/${id}`)) || null;
-    })());
+    })();
+    prom[id].then(() => acertaAno(id)).catch(() => {});
+    return prom[id];
   }
   // no dia de jogo: placar direto da ESPN a cada 30 s (o arquivo do robô é de até 30 min atrás)
   let vivoTimer = null;
@@ -442,10 +451,10 @@
   function paginaTabela(id) {
     const c = C[id];
     if (!c) return `<div class="empty" style="padding:120px 0"><h1 class="display">Campeonato não encontrado</h1><p><a href="#/tabela" style="color:var(--ink)">Voltar à tabela do Brasileirão</a></p></div>`;
-    const sub = c.mundo ? c.paisNome : c.tipo === "estadual" ? c.longo : "Temporada 2026";
+    const sub = c.mundo ? esc(c.paisNome) : `Temporada ${spanAno(id)}`;
     return `<div class="cp cp-tb cp-${familia(id)}" data-copa="${id}" data-aba="tabela" data-extra="" data-sub="">
       ${barra(id, ALVO_TABELA)}
-      <div class="page-head"><div><h1>Classificação</h1><div class="eyebrow">${esc(c.longo || c.nome)} · ${esc(sub)}</div></div></div>
+      <div class="page-head"><div><h1>Classificação</h1><div class="eyebrow">${esc(c.longo || c.nome)} · ${sub}</div></div></div>
       ${seletorTabela(id)}
       <div data-cp-corpo><div class="tb-espera" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div><div class="grid-2 tb-camp"><div class="card tb-espera-c"></div><div class="card tb-espera-c"></div></div></div>
     </div>`;
@@ -582,7 +591,7 @@
         ${campeao}${r ? rodadaCard(id, D, r) : ""}
         <div class="card"><div class="card-h">${esc(D.grupos[0]?.nome && D.grupos[0].nome !== "Classificação" ? D.grupos[0].nome : "Classificação")} <small><a href="#/copa/${id}/classificacao" style="color:var(--ink)">completa ›</a></small></div>${tabela(id, tab, zonaLiga(D), true)}${legendaLiga(D)}</div>
         ${varias ? D.grupos.slice(1).map((g) => `<div class="card"><div class="card-h">${esc(g.nome)}</div>${tabela(id, g.linhas, zonaLiga(g), true)}</div>`).join("") : ""}
-        ${semJogos ? `<div class="card cp-aviso"><div class="card-h">Sem placar ao vivo nesta série</div><p>A ESPN não cobre a ${esc(C[id].nome)} de 2026. Classificação e artilharia vêm da Wikipédia, que os editores atualizam depois de cada rodada. Com a chave paga da API-Football no robô, os jogos e o placar ao vivo entram aqui.</p></div>` : ""}
+        ${semJogos ? `<div class="card cp-aviso"><div class="card-h">Sem placar ao vivo nesta série</div><p>A ESPN não cobre a ${esc(C[id].nome)} de ${temporada(D)}. Classificação e artilharia vêm da Wikipédia, que os editores atualizam depois de cada rodada. Com a chave paga da API-Football no robô, os jogos e o placar ao vivo entram aqui.</p></div>` : ""}
       </div>
       <div>
         <div class="card"><div class="card-h">Artilharia <small><a href="#/copa/${id}/rankings" style="color:var(--ink)">rankings ›</a></small></div>${artilharia(id, D, 10)}</div>
@@ -642,7 +651,8 @@
   function como(id, D) {
     const c = C[id];
     if (c.mundo && !c.copa) return MUNDO.como(id, D).map((t) => `<li>${esc(t)}</li>`).join("");
-    if (c.como) return c.como.map((t) => `<li>${esc(t)}</li>`).join("");
+    const regra = c.comoDesde && +D.temporada >= c.comoDesde.ano ? c.comoDesde.como : c.como;
+    if (regra) return regra.map((t) => `<li>${esc(t)}</li>`).join("");
     // Copa do Brasil e estaduais: o formato sai dos próprios jogos da temporada
     return D.fases.map((f) => `<li><b>${esc(f.rotulo)}</b>: ${f.mata ? (f.idaVolta ? "mata-mata em ida e volta" : "mata-mata em jogo único") : "fase de pontos corridos"}${f.jogos ? ` · ${f.jogos} jogo${f.jogos > 1 ? "s" : ""}` : ""}</li>`).join("")
       + (c.copa ? `<li>Empate no placar (ou no placar somado) vai para a prorrogação ou direto aos pênaltis, conforme o regulamento de cada fase.</li>`

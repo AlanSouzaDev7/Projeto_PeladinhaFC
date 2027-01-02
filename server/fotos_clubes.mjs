@@ -34,6 +34,11 @@ export const PAGINAS = {
   "sao-paulo": "https://www.saopaulofc.net/esporte/futebol-masculino-profissional/",
   vasco: "https://vasco.com.br/elenco",
   vitoria: "https://ecvitoria.com.br/elenco/masculino/",
+  // os que subiram para 2027 (conferidas em 01/01/2027)
+  fortaleza: "https://fortaleza1918.com.br/elenco/",
+  juventude: "https://www.juventude.com.br/plantel/profissional",
+  novorizontino: "https://www.gremionovorizontino.com.br/elenco",
+  "vila-nova": "https://www.vilanovafc.com.br/elenco-profissional",
 };
 
 // páginas públicas das categorias de base (conferidas em 18/12/2026): os garotos que a ESPN lista no profissional mas que
