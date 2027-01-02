@@ -1,7 +1,7 @@
 {
- "atualizado": "2027-01-01T23:01:50-0300",
+ "atualizado": "2027-01-01T23:17:26-0300",
  "total": 1167,
- "comFoto": 1059,
+ "comFoto": 1063,
  "achadasNestaRodada": 0,
  "faltam": [
   {
@@ -66,42 +66,12 @@
   },
   {
    "clube": "athletico-pr",
-   "id": "5337924",
-   "nome": "Rair Barbosa Santos",
-   "nasc": null,
-   "min": 0,
-   "emprestadoA": null,
-   "buscas": 3,
-   "resultado": "sem-ficha"
-  },
-  {
-   "clube": "athletico-pr",
    "id": "5339403",
    "nome": "Bruno Gabriel Pereira De Souza",
    "nasc": null,
    "min": 0,
    "emprestadoA": null,
    "buscas": 1,
-   "resultado": "sem-ficha"
-  },
-  {
-   "clube": "athletico-pr",
-   "id": "5339404",
-   "nome": "Thomaz Haislan Santarosa Pereira",
-   "nasc": null,
-   "min": 0,
-   "emprestadoA": null,
-   "buscas": 1,
-   "resultado": "sem-ficha"
-  },
-  {
-   "clube": "athletico-pr",
-   "id": "5337925",
-   "nome": "Italo Dos Santos Laudelino",
-   "nasc": null,
-   "min": 0,
-   "emprestadoA": null,
-   "buscas": 3,
    "resultado": "sem-ficha"
   },
   {
@@ -502,16 +472,6 @@
    "min": 0,
    "emprestadoA": null,
    "buscas": 3,
-   "resultado": "sem-ficha"
-  },
-  {
-   "clube": "gremio",
-   "id": "422536",
-   "nome": "David Brendo",
-   "nasc": "2009-01-15",
-   "min": 0,
-   "emprestadoA": null,
-   "buscas": 1,
    "resultado": "sem-ficha"
   },
   {
