@@ -7,7 +7,7 @@ import os from "node:os";
 import path from "node:path";
 import { gravaEmprestimos } from "../scripts/emprestimos-dados.mjs";
 import worker from "../worker/ao-vivo.mjs";
-import { rotaEmprestimo, desempenhoPositivo, salarioMinimo, prazoMaximo, taxaMinima, _emprestimo, SITE } from "../worker/emprestimo.mjs";
+import { rotaEmprestimo, desempenhoPositivo, salarioMinimo, prazoMaximo, taxaMinima, pedidaInicial, _emprestimo, SITE } from "../worker/emprestimo.mjs";
 
 const pasta = fs.mkdtempSync(path.join(os.tmpdir(), "emprestimo-"));
 gravaEmprestimos(process.cwd(), pasta);
@@ -71,35 +71,44 @@ r = await negocia({ tipo: "renovacao", clube: clubeB, jogador: idBruno, etapa: "
 fala("Usuário", "Aceito a compra."); fala(bruno?.dono, r.d.mensagem);
 ok(r.d.fase === "fechado" && r.d.acordo?.compra === true && r.d.acordo.preco === precoCompra, "compra fechada");
 
-console.log("\nRenovação do Matías Viña (Cruzeiro, emprestado pelo Flamengo): desempenho abaixo do critério");
-const idVina = idDe("cruzeiro", "Matías Viña");
-const base = { tipo: "renovacao", clube: "cruzeiro", jogador: idVina };
+// emprestado com desempenho abaixo do critério: também muda com os dados reais (o empréstimo do Viña acabou em 31/12/2026),
+// então o teste procura um e faz as contas da taxa pelo valor dele
+let resv = null, clubeR = null;
+for (const c of ["cruzeiro", ...Object.keys(clubes).filter((x) => x !== "cruzeiro")]) {
+  const m = await api("GET", `/emprestimo/monitor?clube=${c}`);
+  const x = m.d.emprestados?.find((y) => y.positivo === false && y.dono && clubes[c].jogadores[idDe(c, y.nome)]?.v >= 1e6);
+  if (x) { resv = x; clubeR = c; break; }
+}
+console.log(`\nRenovação do ${resv?.nome} (${clubeR}, emprestado pelo ${resv?.dono}): desempenho abaixo do critério`);
+const idResv = idDe(clubeR, resv?.nome), jResv = clubes[clubeR].jogadores[idResv];
+const pedidaR = pedidaInicial(jResv, "renovacao"), minR = taxaMinima(jResv, "renovacao"), ofertaR = Math.round(jResv.v * 0.3);
+const base = { tipo: "renovacao", clube: clubeR, jogador: idResv };
 r = await negocia({ ...base, etapa: "abrir" });
-fala("Usuário", "Quero renovar o empréstimo do Matías Viña."); fala("Flamengo", r.d.mensagem);
-ok(r.d.fase === "taxa" && r.d.pedida === 1000000, `abre pedindo 40% (${r.d.pedida})`);
-r = await negocia({ ...base, etapa: "taxa", taxa: 750000 });
-fala("Usuário", "Ofereço € 750 mil."); fala("Flamengo", r.d.mensagem);
-ok(r.d.resultado === "contraproposta" && r.d.contra === 880000, `€ 750 mil (30%) recebe contraproposta de 35%, arredondada (${r.d.contra})`);
-r = await negocia({ ...base, etapa: "taxa", taxa: 880000, tentativa: 1 });
-fala("Usuário", "Aceito € 880 mil."); fala("Flamengo", r.d.mensagem);
+fala("Usuário", `Quero renovar o empréstimo do ${resv.nome}.`); fala(resv.dono, r.d.mensagem);
+ok(r.d.fase === "taxa" && r.d.pedida === pedidaR, `abre pedindo 40% (${r.d.pedida})`);
+r = await negocia({ ...base, etapa: "taxa", taxa: ofertaR });
+fala("Usuário", `Ofereço € ${ofertaR}.`); fala(resv.dono, r.d.mensagem);
+ok(r.d.resultado === "contraproposta" && r.d.contra === minR, `€ ${ofertaR} (30%) recebe contraproposta de 35%, arredondada (${r.d.contra})`);
+r = await negocia({ ...base, etapa: "taxa", taxa: minR, tentativa: 1 });
+fala("Usuário", `Aceito € ${minR}.`); fala(resv.dono, r.d.mensagem);
 ok(r.d.fase === "salario" && r.d.resultado === "aceito", "taxa de 35% aceita, passa ao salário");
-r = await negocia({ ...base, etapa: "salario", taxa: 880000, salarioPct: 50 });
-fala("Usuário", "Pagamos 50% do salário."); fala("Flamengo", r.d.mensagem);
+r = await negocia({ ...base, etapa: "salario", taxa: minR, salarioPct: 50 });
+fala("Usuário", "Pagamos 50% do salário."); fala(resv.dono, r.d.mensagem);
 ok(r.d.resultado === "recusado" && r.d.fase === "salario", "50% do salário é recusado (mínimo 70% na renovação)");
-r = await negocia({ ...base, etapa: "salario", taxa: 880000, salarioPct: 70, tentativa: 1 });
-fala("Usuário", "Pagamos 70%."); fala("Flamengo", r.d.mensagem);
+r = await negocia({ ...base, etapa: "salario", taxa: minR, salarioPct: 70, tentativa: 1 });
+fala("Usuário", "Pagamos 70%."); fala(resv.dono, r.d.mensagem);
 ok(r.d.fase === "prazo" && JSON.stringify(r.d.opcoes) === "[6,12]", "70% aceito; prazo de 6 ou 12 meses", JSON.stringify(r.d.opcoes));
-r = await negocia({ ...base, etapa: "prazo", taxa: 880000, salarioPct: 70, meses: 18 });
-fala("Usuário", "Por 18 meses."); fala("Flamengo", r.d.mensagem);
+r = await negocia({ ...base, etapa: "prazo", taxa: minR, salarioPct: 70, meses: 18 });
+fala("Usuário", "Por 18 meses."); fala(resv.dono, r.d.mensagem);
 ok(r.d.resultado === "contraproposta" && r.d.contra === 12, "18 meses é demais na renovação: contraproposta de 12");
-r = await negocia({ ...base, etapa: "prazo", taxa: 880000, salarioPct: 70, meses: 12 });
-fala("Usuário", "Fechado, 12 meses."); fala("Flamengo", r.d.mensagem);
-ok(r.d.fase === "fechado" && r.d.acordo.meses === 12 && r.d.acordo.taxa === 880000 && r.d.acordo.ateMes === "2027-12", "renovação fechada até 12/2027");
+r = await negocia({ ...base, etapa: "prazo", taxa: minR, salarioPct: 70, meses: 12 });
+fala("Usuário", "Fechado, 12 meses."); fala(resv.dono, r.d.mensagem);
+ok(r.d.fase === "fechado" && r.d.acordo.meses === 12 && r.d.acordo.taxa === minR && r.d.acordo.ateMes === "2027-12", "renovação fechada até 12/2027");
 
 console.log("\nNão dá para pular etapas nem baixar o que foi recusado");
 r = await negocia({ ...base, etapa: "prazo", taxa: 100000, salarioPct: 70, meses: 12 });
 ok(r.d.fase === "taxa" && r.d.resultado === "recusado", "taxa abaixo do mínimo na etapa do prazo volta para a taxa");
-r = await negocia({ ...base, etapa: "prazo", taxa: 880000, salarioPct: 10, meses: 12 });
+r = await negocia({ ...base, etapa: "prazo", taxa: minR, salarioPct: 10, meses: 12 });
 ok(r.d.fase === "salario", "salário abaixo do mínimo na etapa do prazo volta para o salário");
 
 console.log("\nEmpréstimo novo: titular de outro clube da Série A para o Cruzeiro");
@@ -149,11 +158,11 @@ ok(gw.status === 200 && (await gw.json()).regras?.taxaNovo === 0.25, "GET /empre
 console.log("\nCaixa: nada fecha acima do que o clube ainda pode gastar");
 r = await negocia({ tipo: "renovacao", clube: clubeB, jogador: idBruno, etapa: "obrigacao", aceita: true, caixa: precoCompra - 1 });
 ok(r.d.semCaixa === true && r.d.fase === "obrigacao" && !r.d.acordo, "compra obrigatória com o caixa um euro abaixo do preço: não fecha");
-r = await negocia({ ...base, etapa: "taxa", taxa: 880000, caixa: 500000 });
+r = await negocia({ ...base, etapa: "taxa", taxa: minR, caixa: minR - 1 });
 ok(r.d.semCaixa === true && r.d.fase === "taxa", "taxa acima do caixa: não passa ao salário");
-r = await negocia({ ...base, etapa: "prazo", taxa: 880000, salarioPct: 70, meses: 12, caixa: 500000 });
+r = await negocia({ ...base, etapa: "prazo", taxa: minR, salarioPct: 70, meses: 12, caixa: minR - 1 });
 ok(!r.d.acordo, "nem pulando para a última etapa");
-r = await negocia({ ...base, etapa: "taxa", taxa: 880000, caixa: 880000 });
+r = await negocia({ ...base, etapa: "taxa", taxa: minR, caixa: minR });
 ok(r.d.fase === "salario", "com o dinheiro exato, fecha");
 const livre = Object.keys(JSON.parse(fs.readFileSync(path.join(pasta, "clubes.json"), "utf8")).livres || {})[0];
 if (livre) ok((await negocia({ tipo: "novo", clube: "mirassol", jogador: livre, etapa: "abrir" })).status === 409, "quem está livre no mercado não se pede emprestado");
